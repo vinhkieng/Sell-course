@@ -6,7 +6,7 @@ import config from './config.js';
 import app from './app.js';
 import { kiemTraKetNoiCsdl } from './repositories/heThongRepository.js';
 import { taoThuMucLuuTru, chepChinhSachMacDinh } from './lib/khoiDong.js';
-import { donFileTamQuaHan } from './services/fileTamService.js';
+import { donFileTamQuaHan } from './chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js';
 import logger from './lib/logger.js';
 
 await taoThuMucLuuTru();

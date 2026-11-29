@@ -4,18 +4,18 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthProvider.jsx'
 import { ThongBaoProvider } from './contexts/ThongBaoProvider.jsx'
 import AppRouter from './router/AppRouter.jsx'
-import CuonTrang from './components/he_thong/CuonTrang.jsx'
-import ErrorBoundary from './components/he_thong/ErrorBoundary.jsx'
+import TuCuonTrang from './components/he_thong/TuCuonTrang.jsx'
+import BatLoiTrang from './components/he_thong/BatLoiTrang.jsx'
 
 function Goc() {
   return (
     <>
-      <CuonTrang />
+      <TuCuonTrang />
       <AuthProvider>
         <ThongBaoProvider>
-          <ErrorBoundary>
+          <BatLoiTrang>
             <AppRouter />
-          </ErrorBoundary>
+          </BatLoiTrang>
         </ThongBaoProvider>
       </AuthProvider>
     </>

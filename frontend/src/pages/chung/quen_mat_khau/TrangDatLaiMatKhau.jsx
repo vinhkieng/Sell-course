@@ -7,10 +7,10 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../../hooks/useAuth.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
 import { useDemNguoc } from '../../../hooks/useDemNguoc.js'
-import { datLaiMatKhau, guiLaiMaDatLai } from '../../../api/taiKhoan.js'
-import { docLuotCho, luuLuotCho, xoaLuotCho, LUOT_DAT_LAI_MAT_KHAU as KHOA } from '../../../utils/luotChoMa.js'
+import { datLaiMatKhau, guiLaiMaDatLai } from '../../../api/quenMatKhau.js'
+import { docLuotCho, luuLuotCho, xoaLuotCho, LUOT_DAT_LAI_MAT_KHAU as KHOA } from '../../../utils/thoiGianChoGuiLaiMa.js'
 import KhungTaiKhoan, { DongBao } from '../../../components/khung_trang/KhungTaiKhoan.jsx'
-import ONhap from '../../../components/bieu_mau/ONhap.jsx'
+import ONhapChung from '../../../components/bieu_mau/ONhapChung.jsx'
 import './TrangDatLaiMatKhau.css'
 
 const MA_SAI = 'Mã xác nhận không đúng hoặc đã hết hạn'
@@ -92,7 +92,7 @@ function TrangDatLaiMatKhau() {
           <Link to="/quen-mat-khau" onClick={() => xoaLuotCho(KHOA)}>Nhập lại Gmail</Link>
         </div>
 
-        <ONhap
+        <ONhapChung
           nhan="Mã xác nhận"
           loi={loi.ma}
           type="text"
@@ -102,7 +102,7 @@ function TrangDatLaiMatKhau() {
           value={form.ma}
           onChange={(e) => doi('ma', sauSo(e.target.value))}
         />
-        <ONhap
+        <ONhapChung
           nhan="Mật khẩu mới"
           loi={loi.mat_khau_moi}
           goiY="Mật khẩu gồm 6 chữ số"
@@ -113,7 +113,7 @@ function TrangDatLaiMatKhau() {
           value={form.mat_khau_moi}
           onChange={(e) => doi('mat_khau_moi', sauSo(e.target.value))}
         />
-        <ONhap
+        <ONhapChung
           nhan="Nhập lại mật khẩu mới"
           loi={loi.nhap_lai}
           type="password"

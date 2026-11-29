@@ -5,7 +5,7 @@
 // ma_file_tam, thoi_luong }. maGoc: mã file của bài đang sửa, không xóa file này khi chọn file khác
 // (trang cha xóa lúc bấm "Lưu bài học").
 import { useEffect, useRef } from 'react'
-import { guiFileTam, xoaFileTam } from '../../../../api/khoaHoc.js'
+import { guiFileTam, xoaFileTam } from '../../../../api/taoKhoaHoc.js'
 import {
   KHONG_PHAT_DUOC,
   LOAI_BAI,
@@ -17,7 +17,7 @@ import {
   VIDEO_TOI_DA_BYTE,
   dinhDangDungLuong,
 } from '../../../../utils/soanKhoaHoc.js'
-import OTruong from './OTruong.jsx'
+import ONhapTaoKhoaHoc from './ONhapTaoKhoaHoc.jsx'
 
 const THEO_LOAI = {
   [LOAI_BAI.VIDEO]: { nhan: 'File video', duoi: '.mp4', toiDa: VIDEO_TOI_DA_BYTE, cauSai: VIDEO_SAI, goiY: 'File .mp4, tối đa 300MB.', chuChon: 'Chọn file video', accept: 'video/mp4,.mp4' },
@@ -146,7 +146,7 @@ function ChonFileBai({ loai, file, setFile, maGoc, soBaiHienCo, maDangDung }) {
   )
 
   return (
-    <OTruong nhan={luat.nhan} batBuoc loi={file?.loi} goiY={file ? luat.goiY : undefined}>
+    <ONhapTaoKhoaHoc nhan={luat.nhan} batBuoc loi={file?.loi} goiY={file ? luat.goiY : undefined}>
       <input ref={oChon} type="file" accept={luat.accept} hidden onChange={chon} />
       {!file ? (
         <div className="tkh-tha">
@@ -180,7 +180,7 @@ function ChonFileBai({ loai, file, setFile, maGoc, soBaiHienCo, maDangDung }) {
           )}
         </div>
       )}
-    </OTruong>
+    </ONhapTaoKhoaHoc>
   )
 }
 

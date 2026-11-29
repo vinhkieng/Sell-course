@@ -3,6 +3,7 @@
 File này giải thích toàn bộ thư mục Do_An: có những thư mục và file nào, mỗi cái làm gì, thuộc phần chức năng nào, và khi bị hỏi "chức năng này nằm ở đâu" thì mở file nào. File chỉ để đọc, không điều khiển chương trình.
 
 - Ngày soát: 28/11/2026, theo code ở commit "tao khoa hoc done".
+- Cập nhật 29/11/2026: code được sắp xếp lại theo chức năng (backend/chuc_nang; hai thư mục repositories và middleware giữ tên cũ; frontend đổi tên một số file và tách api theo chức năng). Tài liệu này đã ghi theo tên mới.
 - Tình trạng: Phần 1 đến Phần 7 đã làm xong (cả máy chủ và trang). Phần 8 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
 - Các thư mục chỉ nói là gì, không liệt kê bên trong: node_modules, .git, dist, backend/luu_tru.
 - File backend/.env chỉ nêu tên biến, không ghi giá trị.
@@ -36,12 +37,14 @@ File này giải thích toàn bộ thư mục Do_An: có những thư mục và 
 | Database | Cơ sở dữ liệu MySQL tên ava, nơi lưu tài khoản, khóa học, đơn hàng. Gồm 23 bảng. |
 | API (đường xử lý ở máy chủ) | Một địa chỉ ở máy chủ mà trang gọi tới để làm một việc, ví dụ POST /api/tai-khoan/dang-nhap là "đăng nhập". |
 | GET, POST, PUT, DELETE | Kiểu của yêu cầu: GET là xin đọc dữ liệu, POST là gửi dữ liệu mới hoặc làm một thao tác, PUT là sửa, DELETE là xóa. |
-| Route (đường dẫn) | Ở backend là bảng ghi "địa chỉ API này thì gọi hàm nào". Ở frontend là bảng ghi "địa chỉ trang này thì hiện trang nào". |
-| Middleware (lớp kiểm tra trung gian) | Hàm chạy trước khi tới phần xử lý chính, ví dụ kiểm tra đã đăng nhập chưa, kiểm tra dữ liệu gửi lên có đúng không. |
-| Controller (bộ nhận yêu cầu) | Hàm nhận yêu cầu, gọi service, rồi gửi kết quả về trang. Không chứa câu SQL. |
-| Service (bộ nghiệp vụ) | Nơi chứa luật nghiệp vụ theo đặc tả, ví dụ "sai 5 lần thì chặn 5 phút". |
-| Repository (bộ truy cập dữ liệu) | Nơi chứa câu SQL đọc ghi database. Mỗi bảng hoặc nhóm bảng một file. |
-| Validator (bộ kiểm dữ liệu) | Bộ luật kiểm dữ liệu gửi lên (độ dài, định dạng), viết bằng thư viện Zod. |
+| Route (đường dẫn) | Ở backend là bảng ghi "địa chỉ API này thì gọi hàm nào" (file .duongDan.js). Ở frontend là bảng ghi "địa chỉ trang này thì hiện trang nào" (router/AppRouter.jsx). |
+| Middleware (lớp kiểm tra trung gian) | Hàm chạy trước khi tới phần xử lý chính, ví dụ kiểm tra đã đăng nhập chưa, kiểm tra dữ liệu gửi lên có đúng không. Phần dùng cho mọi địa chỉ nằm ở backend/middleware. |
+| Thư mục chức năng | Thư mục backend/chuc_nang/<tên>, mỗi chức năng một thư mục, tên giống thư mục trang ở frontend. Gồm tối đa 4 file .duongDan, .kiemTra, .nhanYeuCau, .xuLy. |
+| duongDan (địa chỉ API) | File ghi các địa chỉ API của một chức năng và ai được gọi. |
+| kiemTra (bộ kiểm dữ liệu) | Bộ luật kiểm dữ liệu gửi lên (độ dài, định dạng), viết bằng thư viện Zod. |
+| nhanYeuCau (bộ nhận yêu cầu) | Hàm nhận yêu cầu, gọi phần luật, rồi gửi kết quả về trang. Không chứa câu SQL. |
+| xuLy (luật nghiệp vụ) | Nơi chứa luật nghiệp vụ theo đặc tả, ví dụ "sai 5 lần thì chặn 5 phút". |
+| Repository (bộ truy cập dữ liệu) | Nơi chứa câu SQL đọc ghi database, trong thư mục backend/repositories, mỗi bảng một file tên <tên bảng>Repository.js. |
 | Component (thành phần giao diện) | Một mảnh giao diện React dùng lại được, ví dụ đầu trang, ô nhập, hộp thoại. |
 | Hook | Hàm đặc biệt của React (tên bắt đầu bằng use) để dùng chung một cách xử lý, ví dụ useAuth lấy người đang đăng nhập. |
 | Context | Cách React chia sẻ một dữ liệu cho mọi trang mà không phải truyền tay, ví dụ thông tin người đang đăng nhập. |
@@ -77,31 +80,70 @@ Do_An/                                     Thư mục gốc của đồ án
     CLAUDE.md                              Quy tắc riêng khi viết code backend
     package.json                           Tên dự án backend, các lệnh npm, danh sách thư viện
     package-lock.json                      Ghi chính xác bản của từng thư viện đã cài (máy tự tạo)
-    app.js                                 Tạo ứng dụng Express, gắn các lớp bảo vệ và các route
+    app.js                                 Tạo ứng dụng Express, gắn các lớp bảo vệ và mọi địa chỉ API
     server.js                              Điểm khởi động máy chủ, việc chạy định kỳ mỗi giờ
     config.js                              Đọc và kiểm tra file .env một lần
     node_modules/                          Thư viện đã cài bằng npm install (rất nặng, không đưa lên GitHub)
+    chuc_nang/                             Mỗi chức năng một thư mục, tên theo thư mục thiết kế
+      tatCaDuongDan.js                     Gom địa chỉ API của mọi chức năng; chặn nhóm /quan-tri, /nguoi-cung-cap, /ho-so
+      chinh_sach/                          Trang Chính sách (Phần 1)
+        chinhSach.duongDan.js              Địa chỉ GET /api/chinh-sach
+        chinhSach.nhanYeuCau.js            Nhận yêu cầu, trả nội dung chính sách
+        chinhSach.xuLy.js                  Đọc file chinh_sach.json, đánh số các điều
+      dang_ky/                             Đăng ký (Phần 2)
+        dangKy.duongDan.js                 Địa chỉ POST /api/tai-khoan/dang-ky
+        dangKy.kiemTra.js                  Luật ô đăng ký; ô Gmail, mật khẩu dùng lại ở Phần 3, 4, 5
+        dangKy.nhanYeuCau.js               Nhận yêu cầu đăng ký
+        dangKy.xuLy.js                     Chặn trùng tên, Gmail rồi tạo tài khoản
+      dang_nhap/                           Đăng nhập và xác nhận bằng mã (Phần 3)
+        dangNhap.duongDan.js               Địa chỉ đăng nhập, xác nhận mã, gửi lại mã
+        dangNhap.kiemTra.js                Luật ô đăng nhập và ô mã
+        dangNhap.nhanYeuCau.js             Nhận yêu cầu, đặt cookie phiên hoặc cookie chờ xác nhận
+        dangNhap.xuLy.js                   Tạm chặn, so mật khẩu, tài khoản bị khóa, địa chỉ mạng mới, gửi mã
+      dang_xuat/                           Đăng xuất (Phần 3)
+        dangXuat.duongDan.js               Địa chỉ POST /api/tai-khoan/dang-xuat
+        dangXuat.nhanYeuCau.js             Xóa cookie phiên
+      ho_so/                               Hồ sơ cá nhân và hợp đồng admin (Phần 5)
+        hoSo.duongDan.js                   Địa chỉ /api/ho-so (cần đăng nhập)
+        hoSo.kiemTra.js                    Luật ô hồ sơ và đổi mật khẩu
+        hoSo.nhanYeuCau.js                 Nhận yêu cầu, nhận file ảnh đại diện
+        hoSo.xuLy.js                       Xem, sửa hồ sơ, đổi ảnh đại diện, đổi mật khẩu
+      khung_trang/                         Khung trang dùng chung (Phần 1)
+        khungTrang.duongDan.js             Người đang xem, menu danh mục, cổng thanh toán, số tròn, kiểm tra kết nối
+        khungTrang.nhanYeuCau.js           Trả dữ liệu cho đầu trang, chân trang, menu quản trị
+        khungTrang.xuLy.js                 Gom thông tin người đang xem trang
+      lay_anh/                             Lấy ảnh bìa, ảnh đại diện (C12)
+        layAnh.duongDan.js                 Địa chỉ GET /api/anh/...
+        layAnh.nhanYeuCau.js               Trả file ảnh, chặn thư mục và tên file lạ
+      quan_tri_danh_muc/                   Quản trị danh mục (Phần 6)
+        quanTriDanhMuc.duongDan.js         Địa chỉ /api/quan-tri/danh-muc (chỉ admin)
+        quanTriDanhMuc.kiemTra.js          Luật tên danh mục, gộp, số trang
+        quanTriDanhMuc.nhanYeuCau.js       Nhận yêu cầu xem, thêm, sửa tên, xóa, gộp
+        quanTriDanhMuc.xuLy.js             Luật thêm, đổi tên, xóa, gộp danh mục
+      quen_mat_khau/                       Quên và đặt lại mật khẩu (Phần 4)
+        quenMatKhau.duongDan.js            Địa chỉ quên mật khẩu, gửi lại mã, đặt lại mật khẩu
+        quenMatKhau.kiemTra.js             Luật ô Gmail, mã, mật khẩu mới
+        quenMatKhau.nhanYeuCau.js          Nhận yêu cầu, trả câu báo
+        quenMatKhau.xuLy.js                Gửi mã đặt lại, so mã, đổi mật khẩu
+      tao_admin/                           Tạo admin cho lệnh npm run seed (C2)
+        taoAdmin.kiemTra.js                Luật ba dòng ADMIN_ trong .env
+        taoAdmin.xuLy.js                   Tạo admin kèm hợp đồng mẫu (dùng cho seed và kiểm thử)
+      tao_khoa_hoc/                        Tạo khóa học (Phần 7)
+        taoKhoaHoc.duongDan.js             Danh mục cho bước 1, file tạm, đăng khóa
+        taoKhoaHoc.kiemTra.js              Luật bước 1, bài học, câu trắc nghiệm, file tạm
+        taoKhoaHoc.nhanYeuCau.js           Nhận yêu cầu, nhận file gửi lên bằng multer
+        taoKhoaHoc.xuLy.js                 Hai khu: tải file khi tạo khóa, đăng khóa học; dọn file tạm quá 24 giờ
     constants/
       nghiepVu.js                          Các con số nghiệp vụ (90%, 60%, 7 ngày, 5 lần, 300MB...)
       trangThai.js                         Các giá trị ENUM chép đúng file SQL
       vaiTro.js                            Số vai trò: 1 admin, 2 học viên, 3 người cung cấp
-    controllers/
-      .gitkeep                             File rỗng giữ thư mục khi còn trống (nay không cần nữa)
-      anhController.js                     Trả ảnh bìa, ảnh đại diện (GET /api/anh/...)
-      chinhSachController.js               Trả nội dung trang Chính sách
-      congThanhToanController.js           Trả tên cổng thanh toán mặc định
-      danhMucController.js                 Menu danh mục và quản trị danh mục
-      fileTamController.js                 Nhận và xóa file tạm lúc tạo khóa
-      hoSoController.js                    Xem, sửa hồ sơ, đổi ảnh đại diện, đổi mật khẩu
-      khoaHocController.js                 Đăng khóa học mới
-      quanTriController.js                 Ba con số trên menu khu quản trị
-      taiKhoanController.js                Đăng ký, đăng nhập, xác nhận mã, đăng xuất, quên mật khẩu
     database/
       db.js                                Nhóm kết nối MySQL dùng chung và hàm chạy giao dịch
     du_lieu_mac_dinh/
       chinh_sach.json                      Nội dung mặc định 12 điều của trang Chính sách
     lib/
       boDem.js                             Ba bộ đếm trong bộ nhớ (sai mật khẩu, chặn IP, số lần gửi mã)
+      chuViet.js                           Bảng chữ cái tiếng Việt có dấu được chấp nhận
       diaChiIp.js                          Lấy và chuẩn hóa địa chỉ IP
       email.js                             Gửi email qua Gmail, hộp thư giả khi kiểm thử
       httpError.js                         Lớp lỗi có mã HTTP và các hàm tắt loi400, loi404...
@@ -109,6 +151,7 @@ Do_An/                                     Thư mục gốc của đồ án
       loaiFile.js                          Nhận biết loại file thật bằng mấy byte đầu
       logger.js                            Ghi nhật ký, không ghi mật khẩu hay dữ liệu bí mật
       maGioiThieu.js                       Sinh mã giới thiệu 8 ký tự
+      taoMa6So.js                          Tạo mã 6 chữ số gửi qua Gmail (Phần 3, 4)
       token.js                             Tạo, đọc, xóa cookie phiên ava_phien và cookie chờ xác nhận
     luu_tru/                               File người dùng tải lên và chinh_sach.json đang dùng (không đưa lên GitHub)
     middleware/
@@ -131,29 +174,9 @@ Do_An/                                     Thư mục gốc của đồ án
       quanTriVienRepository.js             Câu SQL bảng quan_tri_vien (hợp đồng admin)
       thongBaoRepository.js                Câu SQL bảng thong_bao (mới có 1 hàm đếm)
       xacMinhIpRepository.js               Câu SQL bảng xac_minh_ip (mã xác nhận đăng nhập)
-    routes/
-      index.js                             Gom mọi nhóm route, có đường kiểm tra kết nối
-      anhRoutes.js                         Nhóm /api/anh
-      chinhSachRoutes.js                   Nhóm /api/chinh-sach
-      congThanhToanRoutes.js               Nhóm /api/cong-thanh-toan
-      danhMucRoutes.js                     Nhóm /api/danh-muc
-      hoSoRoutes.js                        Nhóm /api/ho-so
-      nguoiCungCapRoutes.js                Nhóm /api/nguoi-cung-cap (file tạm, đăng khóa)
-      quanTriDanhMucRoutes.js              Nhóm /api/quan-tri/danh-muc
-      quanTriRoutes.js                     Nhóm /api/quan-tri (chỉ admin)
-      taiKhoanRoutes.js                    Nhóm /api/tai-khoan
     scripts/
       kiemThu.js                           Lệnh npm test: tạo lại database ava_test rồi chạy kiểm thử
       seed.js                              Lệnh npm run seed: tạo tài khoản admin
-    services/
-      .gitkeep                             File rỗng giữ thư mục (nay không cần nữa)
-      chinhSachService.js                  Đọc file chinh_sach.json
-      danhMucService.js                    Luật thêm, đổi tên, xóa, gộp danh mục
-      fileTamService.js                    Luật nhận file tạm, dọn file tạm quá 24 giờ
-      hoSoService.js                       Luật xem, sửa hồ sơ, ảnh đại diện, đổi mật khẩu
-      khoaHocService.js                    Luật đăng khóa học
-      taiKhoanService.js                   Luật đăng ký, đăng nhập, xác nhận mã, quên mật khẩu
-      taoAdminService.js                   Tạo admin (dùng cho seed và kiểm thử)
     tests/
       duLieuKiemThu.js                     Dữ liệu dùng chung cho kiểm thử (admin kiểm thử, Origin)
       troGiup.js                           Hàm tạo nhanh người dùng, danh mục, khóa học cho kiểm thử
@@ -166,13 +189,6 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_05_ho_so.test.js                Kiểm thử Phần 5
       phan_06_quan_tri_danh_muc.test.js    Kiểm thử Phần 6
       phan_07_tao_khoa_hoc.test.js         Kiểm thử Phần 7
-    validators/
-      .gitkeep                             File rỗng giữ thư mục (nay không cần nữa)
-      chuViet.js                           Bảng chữ cái tiếng Việt có dấu được chấp nhận
-      danhMucValidator.js                  Luật tên danh mục, gộp, số trang
-      hoSoValidator.js                     Luật ô hồ sơ và đổi mật khẩu
-      khoaHocValidator.js                  Luật bước 1, bài học, câu trắc nghiệm, file tạm
-      taiKhoanValidator.js                 Luật đăng ký, đăng nhập, mã xác nhận, quên mật khẩu
   database/
     AVA_CSDL_18-11.sql                     File tạo database ava gồm 23 bảng
   docs/
@@ -231,6 +247,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_22_quan_tri_don_hang.md         Kiểm thử Phần 22 (chưa làm)
       phan_23_quan_tri_rut_tien.md         Kiểm thử Phần 23 (chưa làm)
       phan_24_quan_tri_chinh_sach.md       Kiểm thử Phần 24 (chưa làm)
+    tra_cuu_chuc_nang.md                   Tra nhanh: chức năng X nằm ở thư mục và file nào
   frontend/                                Giao diện (React, Vite), chạy ở cổng 5173
     .gitignore                             Danh sách file không đưa lên GitHub (do Vite tự tạo)
     .oxlintrc.json                         Cấu hình oxlint cho frontend
@@ -247,19 +264,23 @@ Do_An/                                     Thư mục gốc của đồ án
       api/
         ApiError.js                        Lớp lỗi thống nhất khi gọi máy chủ
         client.js                          Axios dùng chung: gọi /api, gửi kèm cookie, đổi lỗi
-        danhMuc.js                         Gọi API danh mục (quản trị và lấy tất cả)
+        chinhSach.js                       Gọi API trang Chính sách
+        dangKy.js                          Gọi API đăng ký
+        dangNhap.js                        Gọi API đăng nhập, xác nhận mã, gửi lại mã
+        dangXuat.js                        Gọi API đăng xuất
         hoSo.js                            Gọi API hồ sơ
-        khoaHoc.js                         Gọi API file tạm và đăng khóa
-        khung.js                           Gọi API cho khung trang (menu, cổng thanh toán, số chờ, chính sách)
-        taiKhoan.js                        Gọi API tài khoản (đăng ký, đăng nhập, quên mật khẩu...)
+        khungTrang.js                      Gọi API cho khung trang (người đang xem, menu, cổng thanh toán, số tròn)
+        quanTriDanhMuc.js                  Gọi API quản trị danh mục
+        quenMatKhau.js                     Gọi API quên và đặt lại mật khẩu
+        taoKhoaHoc.js                      Gọi API danh mục cho bước 1, file tạm và đăng khóa
       components/
         bieu_mau/
-          ONhap.jsx                        Một ô nhập có nhãn, chữ gợi ý, chữ lỗi đỏ
-          ONhap.css                        Kiểu của ô nhập
+          ONhapChung.jsx                   Một ô nhập có nhãn, chữ gợi ý, chữ lỗi đỏ (dùng ở trang tài khoản, hồ sơ, hộp danh mục)
+          ONhapChung.css                   Kiểu của ô nhập
         he_thong/
-          CanVaiTro.jsx                    Chặn trang theo vai trò (chuyển đăng nhập hoặc hiện 403)
-          CuonTrang.jsx                    Cuộn tới neo #ten-muc hoặc lên đầu trang khi chuyển trang
-          ErrorBoundary.jsx                Bắt lỗi nặng để web không bị trắng trang
+          BatLoiTrang.jsx                  Bắt lỗi nặng để web không bị trắng trang
+          ChanTheoVaiTro.jsx               Chặn trang theo vai trò (chuyển đăng nhập hoặc hiện 403)
+          TuCuonTrang.jsx                  Cuộn tới neo #ten-muc hoặc lên đầu trang khi chuyển trang
         hien_thi/
           AnhDaiDien.jsx                   Ảnh đại diện tròn hoặc chữ cái đầu
           NoiDungChinhSach.jsx             Dựng nội dung một điều chính sách thành đoạn, danh sách
@@ -318,10 +339,10 @@ Do_An/                                     Thư mục gốc của đồ án
             TrangHoSo.jsx                  Trang /ho-so, ghép các mục theo vai trò
             TrangHoSo.css                  Kiểu chung của các mục hồ sơ
             cac_phan/
-              HoSoThongTinCaNhan.jsx       Mục "Thông tin cá nhân" và đổi ảnh đại diện
-              HoSoDoiMatKhau.jsx           Mục "Đổi mật khẩu"
-              HoSoHopDong.jsx              Mục "Thông tin hợp đồng" của admin (chỉ xem)
-              HoSoQuanLyKhoaHoc.jsx        Mục "Quản lý khóa học" của người cung cấp (mới có nút tạo khóa)
+              MucThongTinCaNhan.jsx        Mục "Thông tin cá nhân" và đổi ảnh đại diện
+              MucDoiMatKhau.jsx            Mục "Đổi mật khẩu"
+              MucHopDong.jsx               Mục "Thông tin hợp đồng" của admin (chỉ xem)
+              MucQuanLyKhoaHoc.jsx         Mục "Quản lý khóa học" của người cung cấp (mới có nút tạo khóa)
           quen_mat_khau/
             TrangQuenMatKhau.jsx           Trang /quen-mat-khau
             TrangQuenMatKhau.css           Kiểu trang quên mật khẩu
@@ -336,13 +357,13 @@ Do_An/                                     Thư mục gốc của đồ án
             TrangTaoKhoaHoc.css            Kiểu của toàn bộ trang tạo khóa
             cac_phan/
               ThanhBuoc.jsx                Thanh "1. Thông tin khóa học", "2. Bài học"
-              BuocThongTin.jsx             Bước 1: thông tin khóa học
+              Buoc1ThongTinKhoaHoc.jsx     Bước 1: thông tin khóa học
               ChonAnhBia.jsx               Ô chọn ảnh bìa ở bước 1
-              BuocBaiHoc.jsx               Bước 2: danh sách bài, hộp xóa bài, hộp cam kết khi Đăng
+              Buoc2BaiHoc.jsx              Bước 2: danh sách bài, hộp xóa bài, hộp cam kết khi Đăng
               ManSoanBai.jsx               Màn thêm hoặc sửa một bài (trước đây tên TrangSoanBai.jsx)
               ChonFileBai.jsx              Ô chọn file video hoặc tài liệu, tải lên ngay
               SoanTracNghiem.jsx           Khu soạn câu hỏi trắc nghiệm
-              OTruong.jsx                  Một ô của form tạo khóa (nhãn, lỗi, gợi ý)
+              ONhapTaoKhoaHoc.jsx          Một ô của form tạo khóa (nhãn, lỗi, gợi ý)
         quan_tri/
           .gitkeep                         File rỗng giữ thư mục (nay không cần nữa)
           quan_tri_danh_muc/
@@ -367,7 +388,7 @@ Do_An/                                     Thư mục gốc của đồ án
         kiemTraDanhMuc.test.js             Kiểm thử vitest cho kiemTraDanhMuc.js
         kiemTraHoSo.js                     Kiểm trước các ô hồ sơ và đổi mật khẩu
         kiemTraHoSo.test.js                Kiểm thử vitest cho kiemTraHoSo.js
-        luotChoMa.js                       Nhớ Gmail và đếm ngược của lượt chờ nhập mã
+        thoiGianChoGuiLaiMa.js             Nhớ Gmail và đếm ngược của lượt chờ nhập mã
         phanTrang.js                       Tính các số trang và dòng "Hiển thị a-b trên N"
         phanTrang.test.js                  Kiểm thử vitest cho phanTrang.js
         soanKhoaHoc.js                     Hàm thuần của trang tạo khóa (kiểm, chèn, xóa bài...)
@@ -586,11 +607,11 @@ Thư mục này chứa cấu hình riêng cho GitHub. Bên trong chỉ có workf
 
 ## B3. Thư mục backend
 
-Thư mục backend là máy chủ của AVA, viết bằng Node.js với Express 5, chạy ở cổng 8000. Code được chia thành nhiều thư mục con theo vai trò, để một yêu cầu luôn đi theo một đường cố định:
+Thư mục backend là máy chủ của AVA, viết bằng Node.js với Express 5, chạy ở cổng 8000. Code được chia theo chức năng: mỗi chức năng một thư mục trong backend/chuc_nang, tên giống thư mục trang ở frontend/src/pages. Một yêu cầu luôn đi theo một đường cố định:
 
-route (địa chỉ nào) rồi middleware (kiểm đăng nhập, kiểm dữ liệu) rồi controller (nhận yêu cầu) rồi service (luật nghiệp vụ) rồi repository (câu SQL) rồi MySQL.
+chuc_nang/tatCaDuongDan.js rồi file .duongDan.js của chức năng (kèm middleware và luật trong file .kiemTra.js) rồi file .nhanYeuCau.js (nhận yêu cầu) rồi file .xuLy.js (luật nghiệp vụ) rồi repositories (câu SQL) rồi MySQL.
 
-Chia như vậy để mỗi file chỉ làm một việc: muốn biết luật nằm ở đâu thì mở services, muốn biết câu SQL thì mở repositories, muốn biết câu báo lỗi dưới ô thì mở validators.
+Chia như vậy để khi bị hỏi "chức năng X xử lý ở đâu" thì mở đúng thư mục mang tên chức năng đó; muốn biết câu SQL thì mở repositories, mỗi bảng một file.
 
 ### Các file nằm thẳng trong backend
 
@@ -639,10 +660,10 @@ Chia như vậy để mỗi file chỉ làm một việc: muốn biết luật n
   3. cors: chỉ cho CLIENT_ORIGIN gọi, có gửi kèm cookie.
   4. Đọc dữ liệu JSON: riêng đường /api/nguoi-cung-cap/khoa-hoc nhận tới 20MB (Phần 7), các đường khác tối đa 1MB.
   5. cookieParser: đọc cookie, ký cookie bằng COOKIE_SECRET.
-  6. checkOrigin: chống CSRF.
-  7. docPhien: đọc phiên đăng nhập ở mọi đường.
-  8. Gắn mọi route dưới /api.
-  9. notFound và errorHandler ở cuối: trả lỗi đúng mẫu.
+  6. checkOrigin (middleware/checkOrigin.js): chống CSRF.
+  7. docPhien (middleware/auth.js): đọc phiên đăng nhập ở mọi đường.
+  8. Gắn chuc_nang/tatCaDuongDan.js (mọi địa chỉ API) dưới /api.
+  9. notFound và errorHandler (middleware/errorHandler.js) ở cuối: trả lỗi đúng mẫu.
 - Không bật máy chủ ở file này để kiểm thử nạp được app.js mà không chiếm cổng.
 - Thuộc: khung dự án; Phần 7 thêm giới hạn 20MB.
 
@@ -652,7 +673,7 @@ Chia như vậy để mỗi file chỉ làm một việc: muốn biết luật n
   2. Chép file chính sách mặc định nếu chưa có.
   3. Thử kết nối MySQL, báo rõ nếu không kết nối được.
   4. Bật máy chủ ở cổng 8000, báo rõ nếu cổng đang bị dùng.
-  5. Việc chạy định kỳ: dọn file tạm quá 24 giờ, chạy ngay một lần lúc khởi động rồi mỗi giờ một lần (Phần 7, C13).
+  5. Việc chạy định kỳ: dọn file tạm quá 24 giờ (donFileTamQuaHan trong chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js), chạy ngay một lần lúc khởi động rồi mỗi giờ một lần (Phần 7, C13).
 - Chừa sẵn: việc chạy mỗi phút chuyển đơn quá 30 phút sang "Hết hạn" sẽ do Phần 13 thêm vào đây.
 - Thuộc: khung dự án; Phần 7.
 
@@ -660,6 +681,111 @@ Chia như vậy để mỗi file chỉ làm một việc: muốn biết luật n
 - Làm gì: đọc file .env đúng một lần, kiểm bằng Zod. Thiếu biến bắt buộc hoặc sai (ví dụ JWT_SECRET dưới 16 ký tự) thì in dòng nào sai rồi dừng. Gom mọi cấu hình vào một đối tượng config để các file khác dùng. Còn tính sẵn đường dẫn thư mục luu_tru, file chinh_sach.json đang dùng và file mặc định.
 - Có thêm hai biến chỉ dùng khi kiểm thử: DUONG_DAN_CHINH_SACH và THU_MUC_LUU_TRU (để kiểm thử không ghi đè file thật).
 - Thuộc: khung dự án; Phần 1 và Phần 7 thêm hai biến kiểm thử.
+
+### backend/chuc_nang (mỗi chức năng một thư mục)
+
+Đây là nơi quan trọng nhất khi bị hỏi "chức năng này xử lý ở đâu". Mỗi chức năng một thư mục, tên giống tên thư mục trang ở frontend/src/pages và thư mục thiết kế. Mỗi thư mục có tối đa 4 file, tên <tênChứcNăng>.<việc>.js:
+- .duongDan.js: các địa chỉ API của chức năng, viết đủ địa chỉ; cạnh mỗi địa chỉ có chú thích ai được gọi.
+- .kiemTra.js: bộ luật Zod kiểm dữ liệu gửi lên. Câu báo lỗi chép đúng nguyên văn đặc tả. Trang frontend có bản kiểm trước giống hệt luật (trong frontend/src/utils), nhưng máy chủ luôn kiểm lại (C6).
+- .nhanYeuCau.js: nhận yêu cầu, gọi phần luật, trả kết quả. Phần nhận file bằng multer cũng nằm ở đây. Không có câu SQL.
+- .xuLy.js: luật nghiệp vụ theo đặc tả. Không dùng req, res.
+
+Chức năng nào không cần file nào thì không có file đó. Trong file .nhanYeuCau.js và .xuLy.js, trước mỗi chức năng và mỗi bước lớn có khung tiêu đề "CHỨC NĂNG: ...", "BƯỚC <số>: ..." hoặc "DÙNG CHUNG: ..." kèm vài câu giải thích bằng lời thường.
+
+#### chuc_nang/tatCaDuongDan.js
+- Làm gì: gom file .duongDan.js của mọi chức năng (app.js gắn file này sau /api). Đặt sẵn việc chặn theo nhóm địa chỉ trước mọi chức năng: /quan-tri chỉ admin, /nguoi-cung-cap chỉ người cung cấp, /ho-so cần đăng nhập. Nhờ vậy cả địa chỉ gõ sai trong nhóm cũng bị chặn (chưa đăng nhập 401, sai vai trò 403).
+- Thuộc: khung dự án; mỗi phần gắn thêm chức năng của mình.
+
+#### chuc_nang/khung_trang
+- Đường API:
+  - GET /api/tai-khoan/toi: người đang xem trang là ai (khách trả { dang_nhap: false }; học viên kèm số khóa trong giỏ; người cung cấp kèm số thông báo chưa đọc).
+  - GET /api/danh-muc/menu: menu "Danh mục" ở đầu trang và chân trang.
+  - GET /api/cong-thanh-toan/mac-dinh: tên cổng thanh toán mặc định (ví dụ "VNPay") cho chân trang.
+  - GET /api/quan-tri/so-cho-xu-ly (chỉ admin): ba con số tròn ở menu khu quản trị.
+  - GET /api/kiem-tra-ket-noi: trả { "server": "ok", "database": "ok" } khi máy chủ chạy và kết nối được MySQL.
+- File: khungTrang.duongDan.js, khungTrang.nhanYeuCau.js (menu, cổng thanh toán, số tròn và kiểm tra kết nối chỉ đọc database nên gọi thẳng repositories), khungTrang.xuLy.js (thongTinNguoiXem, Phần 3 dùng lại sau khi đăng nhập).
+- Bảng: nguoi_dung, gio_hang, thong_bao, danh_muc, khoa_hoc, cong_thanh_toan, bao_cao_khoa_hoc, bao_cao_danh_gia, yeu_cau_rut_tien.
+- Thuộc: Phần 1 (C9); khung dự án (kiểm tra kết nối, C6).
+
+#### chuc_nang/chinh_sach
+- Đường API: GET /api/chinh-sach, công khai.
+- File: chinhSach.duongDan.js, chinhSach.nhanYeuCau.js, chinhSach.xuLy.js (docChinhSach đọc file chinh_sach.json, đánh số các điều 1, 2, 3 theo thứ tự vì file không lưu số).
+- Bảng: không, đọc file luu_tru/noi_dung/chinh_sach.json.
+- Thuộc: Phần 1. Chừa sẵn: Phần 24 (thêm, sửa, xóa điều) làm thư mục quan_tri_chinh_sach riêng.
+
+#### chuc_nang/dang_ky
+- Đường API: POST /api/tai-khoan/dang-ky (chỉ người chưa đăng nhập).
+- File:
+  - dangKy.kiemTra.js: oGmail, oMatKhau (Phần 3, 4, 5 dùng lại), schemaDangKy (tên 4 đến 30 chữ không dấu và số, Gmail đuôi @gmail.com, mật khẩu đúng 6 chữ số, nhập lại khớp, vai trò chỉ 2 hoặc 3, phải đồng ý).
+  - dangKy.nhanYeuCau.js: tạo xong trả 201.
+  - dangKy.xuLy.js: kiểm trùng tên, Gmail không phân biệt hoa thường; băm mật khẩu; tạo mã giới thiệu không trùng; thêm nguoi_dung và dòng hoc_vien hoặc nguoi_cung_cap trong một giao dịch.
+- Bảng: nguoi_dung, hoc_vien, nguoi_cung_cap.
+- Thuộc: Phần 2.
+
+#### chuc_nang/dang_nhap
+- Đường API (chỉ người chưa đăng nhập): POST /api/tai-khoan/dang-nhap, POST /api/tai-khoan/xac-nhan-dang-nhap, POST /api/tai-khoan/gui-lai-ma-dang-nhap.
+- File:
+  - dangNhap.kiemTra.js: schemaDangNhap, schemaXacNhanDangNhap (mã 6 chữ số).
+  - dangNhap.nhanYeuCau.js: lấy địa chỉ IP, đặt cookie phiên ava_phien khi đăng nhập xong, đặt cookie tạm ava_cho_xac_nhan khi cần nhập mã.
+  - dangNhap.xuLy.js: dangNhap làm đúng thứ tự mục 3.4 (các khung BƯỚC 2 đến BƯỚC 6: kiểm đang bị chặn, so mật khẩu, tài khoản bị khóa, học viên lần đầu thì lưu IP, học viên khác IP thì gửi mã qua Gmail, cuối cùng xóa số lần sai); xacNhanDangNhap (mã hết hạn, sai quá 5 lần, đúng thì lưu IP mới); guiLaiMaDangNhap (chưa đủ 60 giây thì 429); guiMaXacNhan.
+- Bảng: nguoi_dung, hoc_vien, xac_minh_ip, gio_hang, thong_bao.
+- Thuộc: Phần 3.
+
+#### chuc_nang/dang_xuat
+- Đường API: POST /api/tai-khoan/dang-xuat, ai cũng gọi được.
+- File: dangXuat.duongDan.js, dangXuat.nhanYeuCau.js (luôn xóa cookie phiên và trả 200, kể cả khi phiên đã hết). Không có luật, không đụng database nên không có file xuLy.
+- Thuộc: Phần 3.
+
+#### chuc_nang/quen_mat_khau
+- Đường API (chỉ người chưa đăng nhập): POST /api/tai-khoan/quen-mat-khau, POST /api/tai-khoan/gui-lai-ma-dat-lai, POST /api/tai-khoan/dat-lai-mat-khau.
+- File:
+  - quenMatKhau.kiemTra.js: schemaQuenMatKhau, schemaDatLaiMatKhau.
+  - quenMatKhau.nhanYeuCau.js: trả câu báo cho trang.
+  - quenMatKhau.xuLy.js: quenMatKhau (luôn trả cùng một câu dù Gmail có hay không, để người lạ không dò được), guiLaiMaDatLai, datLaiMatKhau (mã sai, hết hạn, sai 5 lần thì hủy mã; đúng thì đổi mật khẩu và gỡ tạm chặn đăng nhập).
+- Bảng: ma_dat_lai_mat_khau, nguoi_dung.
+- Thuộc: Phần 4.
+
+#### chuc_nang/ho_so
+- Đường API (cần đăng nhập, cả ba vai trò): GET /api/ho-so, PUT /api/ho-so, POST /api/ho-so/anh-dai-dien, POST /api/ho-so/doi-mat-khau.
+- File:
+  - hoSo.kiemTra.js: schemaCapNhatHoSo (họ tên 2 đến 100 ký tự chỉ chữ và dấu cách, Gmail, số điện thoại 10 số bắt đầu bằng 0, nghề nghiệp tối đa 100 ký tự, ngày sinh có thật từ 1900), schemaDoiMatKhau (ba ô, mật khẩu nhập lại phải khớp).
+  - hoSo.nhanYeuCau.js: nhanFileAnhDaiDien nhận ảnh bằng multer giữ trong bộ nhớ, ô gửi tên "anh", tối đa 2MB, lỗi đổi thành câu "Ảnh phải là jpg hoặc png, tối đa 2MB".
+  - hoSo.xuLy.js: xemHoSo (học viên thêm nghề nghiệp, ngày sinh; người cung cấp thêm cờ "đã đăng khóa"; admin thêm thông tin hợp đồng); capNhatHoSo (học viên đã có đơn thì không được để trống họ tên, số điện thoại; ngày sinh phải trước hôm nay; người cung cấp đã đăng khóa thì không đổi họ tên, số điện thoại; Gmail trùng thì 409); doiAnhDaiDien (kiểm loại thật jpg hoặc png, ghi file mới, cập nhật cột, xóa file cũ); doiMatKhau (sai mật khẩu hiện tại hoặc mật khẩu mới trùng cũ thì báo lỗi dưới ô).
+- Bảng: nguoi_dung, hoc_vien, quan_tri_vien, don_hang, khoa_hoc.
+- Thuộc: Phần 5.
+
+#### chuc_nang/lay_anh
+- Đường API: GET /api/anh/:thuMuc/:tenFile, công khai.
+- File: layAnh.duongDan.js, layAnh.nhanYeuCau.js (trả file ảnh trong luu_tru/anh_bia hoặc luu_tru/anh_dai_dien; chỉ nhận hai thư mục đó và tên file đúng mẫu uuid kèm đuôi .jpg hoặc .png, sai thì 404, chặn luôn kiểu "../" để đọc trộm file khác).
+- Bảng: không, chỉ đọc file.
+- Thuộc: Phần 5 (C12); Phần 7 dùng lại cho ảnh bìa.
+
+#### chuc_nang/quan_tri_danh_muc
+- Đường API (chỉ admin): GET /api/quan-tri/danh-muc?trang=, POST /api/quan-tri/danh-muc, POST /api/quan-tri/danh-muc/gop, PUT /api/quan-tri/danh-muc/:id, DELETE /api/quan-tri/danh-muc/:id.
+- File:
+  - quanTriDanhMuc.kiemTra.js: chuanHoaTenDanhMuc (bỏ khoảng trắng thừa, viết hoa chữ đầu mỗi từ, ví dụ "  luyện   thi IELTS " thành "Luyện Thi IELTS"), luật tên 2 đến 50 ký tự gồm chữ, số, dấu cách và + # . / -, schemaTenDanhMuc, schemaGopDanhMuc (ít nhất 2 id không trùng), schemaIdDanhMuc, schemaTrang. Phần 7 dùng lại luật tên khi chọn "Khác".
+  - quanTriDanhMuc.nhanYeuCau.js: danhSach, them, doiTen, xoa, gop.
+  - quanTriDanhMuc.xuLy.js: layTrang (20 dòng kèm tổng số); them (trùng tên thì 409 "Tên danh mục đã tồn tại"); doiTen (trong giao dịch, được đổi hoa thường của chính nó, không ghi lịch sử khóa học); xoa (chỉ xóa khi không còn khóa nào kể cả khóa đã xóa, còn thì 409 "Danh mục đang có N khóa học"); gop (trong một giao dịch: giữ hoặc tạo danh mục đích, chuyển khóa sang, ghi lịch sử "Quản trị viên gộp danh mục" cho từng khóa, xóa các danh mục nguồn).
+- Bảng: danh_muc, khoa_hoc, lich_su_khoa_hoc.
+- Thuộc: Phần 6.
+
+#### chuc_nang/tao_khoa_hoc
+- Đường API:
+  - GET /api/danh-muc (mọi người đã đăng nhập): mọi danh mục cho ô "Danh mục" ở bước 1 (Phần 6 mục 6.6).
+  - Chỉ người cung cấp: POST /api/nguoi-cung-cap/file-tam, DELETE /api/nguoi-cung-cap/file-tam, DELETE /api/nguoi-cung-cap/file-tam/:ma_file_tam, POST /api/nguoi-cung-cap/khoa-hoc (nhận dữ liệu tới 20MB, đặt ở app.js).
+- File:
+  - taoKhoaHoc.kiemTra.js: schemaDangKhoaHoc (thông tin bước 1: tên, mô tả, đúng một danh mục, giá 10.000đ đến 50.000.000đ, ba ô dài không bắt buộc, mã ảnh bìa; 3 đến 50 bài, số thứ tự liền nhau từ 1, bài số 1 không được là trắc nghiệm; bài trắc nghiệm 5 đến 50 câu, 4 lựa chọn, đáp án A B C D, thời gian 1 đến 180 phút; phải tích cam kết), schemaFileTam (các ô gửi kèm file), schemaMaFileTam, LOAI_FILE_TAM.
+  - taoKhoaHoc.nhanYeuCau.js: nhanFileGuiLen nhận file bằng multer ghi thẳng xuống luu_tru/tam/<id người cung cấp>/ (không giữ cả file trong bộ nhớ vì video tới 300MB), tên tạm "tai-<uuid>", lỗi đổi thành câu đúng loại file; xoaFileKhiLoi xóa file vừa nhận khi dữ liệu kèm file sai; luuFileTam, xoaMotFileTam, xoaTatCaFileTam, dangKhoaHoc, tatCaDanhMuc.
+  - taoKhoaHoc.xuLy.js, khu "CHỨC NĂNG: TẢI FILE KHI TẠO KHÓA": file tạm nằm ở luu_tru/tam/<id người cung cấp>/<uuid>.<đuôi>, kèm file mô tả <uuid>.json, mã file tạm chính là uuid. nhanFileTam kiểm lần lượt loại thật theo byte đầu, dung lượng, thời lượng video (1 giây đến 6 giờ), hạn mức 5GB (bài đã đăng cộng file tạm đang dùng trên trang), đủ 50 bài chưa, dấu vân tay SHA-256 trùng với bài trên AVA hoặc file khác trên trang chưa (409 "File này đã có trên AVA"); sai bước nào xóa file ngay. Có thêm docFileTam, xoaFileTam, xoaTatCaFileTam, donFileTamQuaHan (việc chạy mỗi giờ, xóa file tạm quá 24 giờ theo giờ của file), LUAT_LOAI_FILE.
+  - taoKhoaHoc.xuLy.js, khu "CHỨC NĂNG: ĐĂNG KHÓA HỌC": dangKhoaHoc (1. thiếu họ tên hoặc số điện thoại thì 400 THIEU_HO_SO; 2. đọc file tạm của từng bài và ảnh bìa, kiểm trùng dấu vân tay, trùng thì báo số thứ tự bài vi_tri_bai; 3. trong một giao dịch: lấy hoặc tạo danh mục, thêm khóa "Đang bán", thêm từng bài và câu trắc nghiệm, ghi một dòng lịch sử "Đăng khóa học", chuyển file từ chỗ tạm sang video, tai_lieu, anh_bia; lỗi giữa chừng thì trả file về chỗ tạm).
+- Bảng: nguoi_dung, danh_muc, khoa_hoc, bai_hoc, cau_hoi_bai_tap, lich_su_khoa_hoc.
+- Thuộc: Phần 7 (hạ tầng C13 dọn file tạm). Chừa sẵn: Phần 8 (quan_ly_khoa_hoc) dùng lại khu file tạm và luật kiểm khi sửa khóa.
+
+#### chuc_nang/tao_admin
+- Không có đường API; lệnh npm run seed (scripts/seed.js) và lệnh npm test (scripts/kiemThu.js) gọi tới.
+- File: taoAdmin.kiemTra.js (schemaAdmin kiểm tên đăng nhập, Gmail, mật khẩu 6 chữ số theo luật của file SQL), taoAdmin.xuLy.js (taoAdmin: trùng thì bỏ qua; tìm số CCCD mẫu và số hợp đồng mẫu kế tiếp chưa dùng, tự tăng từ admin thứ hai; thêm nguoi_dung và quan_tri_vien trong một giao dịch).
+- Bảng: nguoi_dung, quan_tri_vien.
+- Thuộc: khung dự án (C2).
 
 ### backend/constants (hằng số)
 
@@ -676,7 +802,7 @@ Thư mục chứa các giá trị cố định dùng ở nhiều nơi. Đặt ri
   - Tên danh mục 2 đến 50 ký tự (Phần 6).
   - Tạo khóa: video 300MB, tài liệu 20MB, ảnh bìa 2MB, hạn mức 5GB mỗi người cung cấp, 3 đến 50 bài, 5 đến 50 câu, 1 đến 180 phút, độ dài tên và nội dung, giới hạn 20MB cho đường đăng khóa (Phần 7).
   - Thời lượng video 1 giây đến 6 giờ, file tạm hết hạn sau 24 giờ.
-- Dùng ở: hầu hết services, validators, lib/boDem.js, repositories.
+- Dùng ở: hầu hết file .xuLy.js và .kiemTra.js trong chuc_nang, lib/boDem.js, repositories.
 
 #### constants/trangThai.js
 - Làm gì: các giá trị ENUM (danh sách giá trị cho phép của một cột) chép đúng từng chữ từ file SQL: trạng thái khóa học, bi_an_boi, loại bài học, đáp án A B C D, trạng thái đơn hàng, nguồn bán, nguồn đến của giao dịch, trạng thái rút tiền, loại thông báo, lý do và biện pháp của hai loại báo cáo, 19 hành động của lịch sử khóa học.
@@ -684,87 +810,7 @@ Thư mục chứa các giá trị cố định dùng ở nhiều nơi. Đặt ri
 
 #### constants/vaiTro.js
 - Làm gì: VAI_TRO = { ADMIN: 1, HOC_VIEN: 2, NGUOI_CUNG_CAP: 3 }, đúng cột nguoi_dung.vai_tro (C4).
-- Dùng ở: middleware/auth.js, các routes, services.
-
-### backend/controllers (bộ nhận yêu cầu)
-
-Mỗi file nhận yêu cầu của một nhóm chức năng, lấy dữ liệu đã kiểm, gọi service rồi trả kết quả. Không có câu SQL ở đây.
-
-#### controllers/.gitkeep
-- File rỗng, chỉ để Git giữ thư mục lúc còn trống. Nay thư mục đã có file nên không cần nữa.
-
-#### controllers/anhController.js
-- Đường API: GET /api/anh/:thuMuc/:tenFile.
-- Làm gì: trả file ảnh trong luu_tru/anh_bia hoặc luu_tru/anh_dai_dien. Chỉ nhận hai thư mục đó và tên file đúng mẫu uuid kèm đuôi .jpg hoặc .png; sai thì trả 404 (chặn luôn kiểu "../" để đọc trộm file khác).
-- Bảng: không đọc bảng nào, chỉ đọc file.
-- Thuộc: Phần 5 (C12); Phần 7 dùng lại cho ảnh bìa.
-
-#### controllers/chinhSachController.js
-- Đường API: GET /api/chinh-sach.
-- Làm gì: trả nội dung trang Chính sách (gọi services/chinhSachService.js).
-- Bảng: không, đọc file luu_tru/noi_dung/chinh_sach.json.
-- Thuộc: Phần 1.
-
-#### controllers/congThanhToanController.js
-- Đường API: GET /api/cong-thanh-toan/mac-dinh.
-- Làm gì: trả tên cổng thanh toán mặc định (ví dụ "VNPay") để chân trang hiện "Thanh toán an toàn qua VNPay".
-- Bảng: đọc cong_thanh_toan.
-- Thuộc: Phần 1.
-
-#### controllers/danhMucController.js
-- Đường API:
-  - GET /api/danh-muc/menu: menu "Danh mục" ở đầu trang và chân trang (Phần 1).
-  - GET /api/danh-muc: mọi danh mục cho người đã đăng nhập, dùng ở ô "Danh mục" khi tạo khóa (Phần 6, 7).
-  - GET /api/quan-tri/danh-muc?trang=: bảng quản trị 20 dòng mỗi trang (Phần 6).
-  - POST /api/quan-tri/danh-muc: thêm danh mục (Phần 6).
-  - PUT /api/quan-tri/danh-muc/:id: đổi tên (Phần 6).
-  - DELETE /api/quan-tri/danh-muc/:id: xóa (Phần 6).
-  - POST /api/quan-tri/danh-muc/gop: gộp nhiều danh mục (Phần 6).
-- Bảng: danh_muc, khoa_hoc, lich_su_khoa_hoc (khi gộp).
-- Thuộc: Phần 1 và Phần 6.
-
-#### controllers/fileTamController.js
-- Đường API:
-  - POST /api/nguoi-cung-cap/file-tam: nhận một file tạm (video, tài liệu hoặc ảnh bìa).
-  - DELETE /api/nguoi-cung-cap/file-tam/:ma_file_tam: xóa một file tạm.
-  - DELETE /api/nguoi-cung-cap/file-tam: xóa mọi file tạm của người đó.
-- Bảng: đọc bai_hoc và khoa_hoc (kiểm trùng file, tính hạn mức 5GB); file nằm ở luu_tru/tam.
-- Thuộc: Phần 7.
-
-#### controllers/hoSoController.js
-- Đường API:
-  - GET /api/ho-so: xem hồ sơ.
-  - PUT /api/ho-so: sửa thông tin cá nhân.
-  - POST /api/ho-so/anh-dai-dien: đổi ảnh đại diện.
-  - POST /api/ho-so/doi-mat-khau: đổi mật khẩu.
-- Bảng: nguoi_dung, hoc_vien, quan_tri_vien, don_hang, khoa_hoc.
-- Thuộc: Phần 5.
-
-#### controllers/khoaHocController.js
-- Đường API: POST /api/nguoi-cung-cap/khoa-hoc (đăng khóa mới).
-- Bảng: nguoi_dung, danh_muc, khoa_hoc, bai_hoc, cau_hoi_bai_tap, lich_su_khoa_hoc.
-- Thuộc: Phần 7. Chừa sẵn: Phần 8 thêm xem, sửa, ẩn, đăng lại, xóa khóa vào đây.
-
-#### controllers/quanTriController.js
-- Đường API: GET /api/quan-tri/so-cho-xu-ly.
-- Làm gì: trả ba con số tròn ở menu khu quản trị: số báo cáo khóa học chưa xử lý, số đánh giá đang có phiếu báo cáo chưa xử lý, số yêu cầu rút tiền "Chờ duyệt".
-- Bảng: bao_cao_khoa_hoc, bao_cao_danh_gia, yeu_cau_rut_tien.
-- Thuộc: Phần 1 (C9).
-
-#### controllers/taiKhoanController.js
-- Đường API:
-  - GET /api/tai-khoan/toi: người đang xem trang là ai (Phần 1).
-  - POST /api/tai-khoan/dang-ky (Phần 2).
-  - POST /api/tai-khoan/dang-nhap (Phần 3).
-  - POST /api/tai-khoan/xac-nhan-dang-nhap (Phần 3).
-  - POST /api/tai-khoan/gui-lai-ma-dang-nhap (Phần 3).
-  - POST /api/tai-khoan/dang-xuat (Phần 3).
-  - POST /api/tai-khoan/quen-mat-khau (Phần 4).
-  - POST /api/tai-khoan/gui-lai-ma-dat-lai (Phần 4).
-  - POST /api/tai-khoan/dat-lai-mat-khau (Phần 4).
-- Làm gì thêm: lấy địa chỉ IP, đặt cookie phiên ava_phien khi đăng nhập xong, đặt cookie tạm ava_cho_xac_nhan khi cần nhập mã, xóa cookie khi đăng xuất.
-- Bảng: nguoi_dung, hoc_vien, nguoi_cung_cap, xac_minh_ip, ma_dat_lai_mat_khau, gio_hang, thong_bao.
-- Thuộc: Phần 1 đến Phần 4.
+- Dùng ở: middleware/auth.js, chuc_nang/tatCaDuongDan.js, các file .xuLy.js.
 
 ### backend/database
 
@@ -775,7 +821,7 @@ Mỗi file nhận yêu cầu của một nhóm chức năng, lấy dữ liệu �
   - Giờ +07:00, mỗi kết nối mới chạy SET time_zone = '+07:00' (C10).
   - Cột ngày (DATE) trả về chuỗi yyyy-mm-dd để không lệch ngày.
 - Có hàm withTransaction: chạy nhiều câu SQL trong một giao dịch, lỗi thì hoàn tác hết.
-- Thuộc: khung dự án. Mọi repository dùng file này.
+- Thuộc: khung dự án. Mọi file trong repositories dùng file này.
 
 ### backend/du_lieu_mac_dinh
 
@@ -796,22 +842,26 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
   - ghiSaiDangNhap: ghi một lần sai, đủ 5 lần liên tiếp theo tên thì chặn tên 5 phút, đủ 20 lần trong 15 phút theo IP thì chặn IP 15 phút.
   - xoaSaiTheoTen: đăng nhập đúng hoặc đặt lại mật khẩu xong thì xóa số lần sai của tên.
   - conGuiDuocMa, ghiDaGuiMa: mỗi học viên gửi mã xác nhận đăng nhập tối đa 5 lần trong 1 giờ.
-- Dùng ở: services/taiKhoanService.js.
+- Dùng ở: dangNhap.xuLy.js, quenMatKhau.xuLy.js.
 - Thuộc: Phần 3 (hạ tầng C13); Phần 4 dùng lại xoaSaiTheoTen.
+
+#### lib/chuViet.js
+- Làm gì: bảng chữ cái a-z và chữ tiếng Việt có dấu (kể cả đ), hoa và thường. Dùng để kiểm họ tên (ho_so/hoSo.kiemTra.js, Phần 5) và tên danh mục (quan_tri_danh_muc/quanTriDanhMuc.kiemTra.js, Phần 6). Có bản giống hệt ở frontend/src/utils/chuViet.js.
+- Thuộc: Phần 5, 6.
 
 #### lib/diaChiIp.js
 - Làm gì: chuanHoaIp đổi "::1" và "::ffff:127.0.0.1" thành "127.0.0.1", bỏ "::ffff:" ở đầu IPv4; layIp lấy IP thật của yêu cầu (C4).
-- Dùng ở: middleware/auth.js, controllers/taiKhoanController.js, services/taiKhoanService.js.
+- Dùng ở: middleware/auth.js, dangNhap.nhanYeuCau.js, dangNhap.xuLy.js.
 - Thuộc: khung dự án.
 
 #### lib/email.js
 - Làm gì: guiEmail gửi thư qua Gmail bằng nodemailer. Khi kiểm thử (NODE_ENV=test) không gửi thật mà bỏ thư vào mảng hopThuGia để kiểm thử đọc mã. Thiếu GMAIL_USER hoặc GMAIL_APP_PASSWORD thì báo rõ thiếu dòng nào (C14).
-- Dùng ở: services/taiKhoanService.js (mã xác nhận đăng nhập, mã đặt lại mật khẩu).
+- Dùng ở: dangNhap.xuLy.js (mã xác nhận đăng nhập), quenMatKhau.xuLy.js (mã đặt lại mật khẩu).
 - Thuộc: Phần 3 (hạ tầng C14); Phần 4 dùng lại.
 
 #### lib/httpError.js
-- Làm gì: lớp HttpError (lỗi có mã HTTP, câu báo, mã lỗi, lỗi từng ô, trường thêm) và các hàm tắt loi400, loi401, loi403, loi404, loi409, loi413, loi429. Service gặp lỗi thì ném ra, errorHandler đổi thành JSON đúng mẫu { loi, ma, cac_o } (C6).
-- Dùng ở: hầu hết controllers, services, middleware.
+- Làm gì: lớp HttpError (lỗi có mã HTTP, câu báo, mã lỗi, lỗi từng ô, trường thêm) và các hàm tắt loi400, loi401, loi403, loi404, loi409, loi413, loi429. File .xuLy.js gặp lỗi thì ném ra, middleware/errorHandler.js đổi thành JSON đúng mẫu { loi, ma, cac_o } (C6).
+- Dùng ở: hầu hết file .nhanYeuCau.js, .xuLy.js và middleware.
 - Thuộc: khung dự án.
 
 #### lib/khoiDong.js
@@ -821,7 +871,7 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
 
 #### lib/loaiFile.js
 - Làm gì: nhận biết loại file thật bằng mấy byte đầu, không tin đuôi tên file (C12): JPG bắt đầu FF D8 FF, PNG bắt đầu 89 50 4E 47, PDF bắt đầu "%PDF-", MP4 có chữ "ftyp" ở byte thứ 4. loaiFileTrenDia chỉ đọc 8 byte đầu của file trên đĩa (video có thể tới 300MB).
-- Dùng ở: services/hoSoService.js (ảnh đại diện), services/fileTamService.js (video, tài liệu, ảnh bìa).
+- Dùng ở: hoSo.xuLy.js (ảnh đại diện), taoKhoaHoc.xuLy.js (video, tài liệu, ảnh bìa).
 - Thuộc: Phần 5 (hạ tầng C12); Phần 7 dùng lại.
 
 #### lib/logger.js
@@ -831,8 +881,13 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
 
 #### lib/maGioiThieu.js
 - Làm gì: sinhMaGioiThieu tạo mã 8 ký tự gồm chữ in hoa và số (ví dụ K7P2QX9M). Nơi gọi tự kiểm trùng.
-- Dùng ở: services/taiKhoanService.js (đăng ký), services/taoAdminService.js (seed), tests/troGiup.js.
+- Dùng ở: dangKy.xuLy.js (đăng ký), taoAdmin.xuLy.js (seed), tests/troGiup.js.
 - Thuộc: khung dự án; Phần 2 dùng khi đăng ký. Mã này sẽ dùng cho link giới thiệu ở Phần 11.
+
+#### lib/taoMa6So.js
+- Làm gì: taoMa6So tạo mã 6 chữ số ngẫu nhiên gửi qua Gmail.
+- Dùng ở: dangNhap.xuLy.js (mã xác nhận đăng nhập), quenMatKhau.xuLy.js (mã đặt lại mật khẩu).
+- Thuộc: Phần 3, 4.
 
 #### lib/token.js
 - Làm gì:
@@ -840,7 +895,7 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
   - docMaPhien: kiểm chữ ký, hết hạn thì trả null.
   - xoaPhien: xóa cookie khi đăng xuất hoặc bị đẩy ra.
   - datCookieChoXacNhan, docCookieChoXacNhan, xoaCookieChoXacNhan: cookie tạm ava_cho_xac_nhan có chữ ký, sống 10 phút, ghi id học viên và IP mới đang chờ nhập mã (Phần 3).
-- Dùng ở: middleware/auth.js, controllers/taiKhoanController.js, tests.
+- Dùng ở: middleware/auth.js, dangNhap.nhanYeuCau.js, dangXuat.nhanYeuCau.js, tests.
 - Thuộc: khung dự án; Phần 3 thêm cookie chờ xác nhận.
 
 ### backend/luu_tru
@@ -873,12 +928,12 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
 
 ### backend/repositories (câu SQL)
 
-Mỗi file chứa câu SQL của một bảng hoặc nhóm bảng. Mọi giá trị truyền qua dấu ? (chống chèn mã SQL, C6).
+Mỗi file chứa câu SQL của một bảng, tên file là <tên bảng>Repository.js; heThongRepository.js và quanTriRepository.js không thuộc riêng bảng nào. Mọi giá trị truyền qua dấu ? (chống chèn mã SQL, C6).
 
 #### repositories/baiHocRepository.js
 - Hàm: coMaBamDangDung (có bài nào đang dùng file cùng mã băm chưa, dựa vào cột ma_bam_dang_dung theo C3), dungLuongDaDung (tổng dung lượng bài đang tính vào hạn mức 5GB), them (thêm một bài), themCauHoi (thêm các câu trắc nghiệm của một bài).
 - Bảng: bai_hoc, cau_hoi_bai_tap, khoa_hoc.
-- Dùng ở: services/fileTamService.js, services/khoaHocService.js.
+- Dùng ở: chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js.
 - Thuộc: Phần 7. Chừa sẵn cho Phần 8, 14, 15.
 
 #### repositories/congThanhToanRepository.js
@@ -889,7 +944,7 @@ Mỗi file chứa câu SQL của một bảng hoặc nhóm bảng. Mọi giá tr
 #### repositories/danhMucRepository.js
 - Hàm: layMenu (danh mục có khóa "Đang bán" chưa xóa, kèm số khóa), layTatCa, layTrangQuanTri (một trang của bảng quản trị, đếm mọi khóa), demTatCa, timTheoTen (so không phân biệt hoa thường và dấu nhờ cách so của cột), khoaTheoIds (khóa dòng trong giao dịch), them, doiTen, xoaTheoIds.
 - Bảng: danh_muc, khoa_hoc.
-- Dùng ở: controllers/danhMucController.js, services/danhMucService.js, services/khoaHocService.js.
+- Dùng ở: khungTrang.nhanYeuCau.js (menu), taoKhoaHoc.nhanYeuCau.js (danh sách cho bước 1), quanTriDanhMuc.xuLy.js, taoKhoaHoc.xuLy.js.
 - Thuộc: Phần 1 (menu), Phần 6, Phần 7.
 
 #### repositories/donHangRepository.js
@@ -904,7 +959,7 @@ Mỗi file chứa câu SQL của một bảng hoặc nhóm bảng. Mọi giá tr
 
 #### repositories/heThongRepository.js
 - Hàm: kiemTraKetNoiCsdl (chạy SELECT 1 để thử kết nối), truocHomNay (ngày sinh có trước hôm nay theo đồng hồ MySQL không).
-- Dùng ở: server.js, routes/index.js, services/hoSoService.js.
+- Dùng ở: server.js, khungTrang.nhanYeuCau.js (kiểm tra kết nối), hoSo.xuLy.js (ngày sinh).
 - Thuộc: khung dự án; Phần 5 thêm truocHomNay.
 
 #### repositories/khoaHocRepository.js
@@ -915,7 +970,7 @@ Mỗi file chứa câu SQL của một bảng hoặc nhóm bảng. Mọi giá tr
 #### repositories/lichSuKhoaHocRepository.js
 - Hàm: ghiLichSu (thêm nhiều dòng lịch sử trong một câu; không bao giờ sửa hay xóa, C15).
 - Bảng: lich_su_khoa_hoc.
-- Dùng ở: services/danhMucService.js (gộp danh mục ghi "Quản trị viên gộp danh mục"), services/khoaHocService.js (đăng khóa ghi "Đăng khóa học").
+- Dùng ở: quanTriDanhMuc.xuLy.js (gộp danh mục ghi "Quản trị viên gộp danh mục"), taoKhoaHoc.xuLy.js (đăng khóa ghi "Đăng khóa học").
 - Thuộc: Phần 6, Phần 7.
 
 #### repositories/maDatLaiMatKhauRepository.js
@@ -950,48 +1005,6 @@ Mỗi file chứa câu SQL của một bảng hoặc nhóm bảng. Mọi giá tr
 - Bảng: xac_minh_ip, hoc_vien, nguoi_dung.
 - Thuộc: Phần 3.
 
-### backend/routes (bảng địa chỉ API)
-
-Mỗi file là một nhóm đường API, ghi rõ đường nào cần đăng nhập, vai trò nào, kiểm dữ liệu bằng bộ luật nào, rồi gọi hàm controller nào.
-
-#### routes/index.js
-- Làm gì: gắn các nhóm: /tai-khoan, /danh-muc, /cong-thanh-toan, /quan-tri, /chinh-sach, /ho-so, /anh, /nguoi-cung-cap (tất cả nằm dưới /api). Có sẵn đường GET /api/kiem-tra-ket-noi trả { "server": "ok", "database": "ok" }.
-- Thuộc: khung dự án; mỗi phần gắn thêm nhóm của mình.
-
-#### routes/anhRoutes.js
-- Đường: GET /api/anh/:thuMuc/:tenFile, công khai. Thuộc Phần 5.
-
-#### routes/chinhSachRoutes.js
-- Đường: GET /api/chinh-sach, công khai. Thuộc Phần 1. Chừa sẵn cho Phần 24 (thêm, sửa, xóa điều sẽ đặt ở nhóm quản trị).
-
-#### routes/congThanhToanRoutes.js
-- Đường: GET /api/cong-thanh-toan/mac-dinh, công khai. Thuộc Phần 1.
-
-#### routes/danhMucRoutes.js
-- Đường: GET /api/danh-muc/menu (công khai), GET /api/danh-muc (cần đăng nhập). Thuộc Phần 1 và 6.
-
-#### routes/hoSoRoutes.js
-- Đường: GET /api/ho-so, PUT /api/ho-so, POST /api/ho-so/anh-dai-dien, POST /api/ho-so/doi-mat-khau. Mọi đường cần đăng nhập, cả ba vai trò.
-- Có bộ nhận ảnh bằng multer giữ trong bộ nhớ, ô gửi tên "anh", tối đa 2MB, lỗi đổi thành câu "Ảnh phải là jpg hoặc png, tối đa 2MB".
-- Thuộc: Phần 5.
-
-#### routes/nguoiCungCapRoutes.js
-- Đường (chỉ người cung cấp): POST /api/nguoi-cung-cap/file-tam, DELETE /api/nguoi-cung-cap/file-tam, DELETE /api/nguoi-cung-cap/file-tam/:ma_file_tam, POST /api/nguoi-cung-cap/khoa-hoc.
-- Có bộ nhận file bằng multer ghi thẳng xuống luu_tru/tam/<id người cung cấp>/ (không giữ cả file trong bộ nhớ vì video tới 300MB), tên tạm "tai-<uuid>"; lỗi đổi thành câu đúng loại file; dữ liệu kèm file sai thì xóa file vừa nhận.
-- Thuộc: Phần 7. Chừa sẵn: Phần 8 (quản lý khóa), Phần 17 (ví, rút tiền), Phần 18 (thông báo) thêm đường vào đây.
-
-#### routes/quanTriDanhMucRoutes.js
-- Đường (chỉ admin, vì gắn trong quanTriRoutes): GET /, POST /, POST /gop, PUT /:id, DELETE /:id dưới /api/quan-tri/danh-muc.
-- Thuộc: Phần 6.
-
-#### routes/quanTriRoutes.js
-- Đường: mọi đường dưới /api/quan-tri chỉ admin dùng (canVaiTro ADMIN). Có GET /api/quan-tri/so-cho-xu-ly và gắn nhóm /danh-muc.
-- Thuộc: Phần 1, Phần 6. Chừa sẵn cho Phần 19 đến 24.
-
-#### routes/taiKhoanRoutes.js
-- Đường: GET /toi, POST /dang-ky, /dang-nhap, /xac-nhan-dang-nhap, /gui-lai-ma-dang-nhap, /dang-xuat, /quen-mat-khau, /gui-lai-ma-dat-lai, /dat-lai-mat-khau dưới /api/tai-khoan. Đăng ký, đăng nhập, quên mật khẩu chỉ cho khách (canChuaDangNhap).
-- Thuộc: Phần 1 đến 4.
-
 ### backend/scripts (lệnh chạy riêng)
 
 #### scripts/kiemThu.js
@@ -1006,71 +1019,6 @@ Mỗi file là một nhóm đường API, ghi rõ đường nào cần đăng nh
 #### scripts/seed.js
 - Làm gì: lệnh npm run seed. Kiểm ba dòng ADMIN_ trong .env, gọi taoAdmin. Đã có tài khoản trùng tên hoặc Gmail thì bỏ qua. Không in mật khẩu hay số CCCD.
 - Bảng: ghi nguoi_dung, quan_tri_vien.
-- Thuộc: khung dự án (C2).
-
-### backend/services (luật nghiệp vụ)
-
-Đây là nơi quan trọng nhất khi bị hỏi "luật này cài ở đâu".
-
-#### services/.gitkeep
-- File rỗng giữ thư mục, nay không cần nữa.
-
-#### services/chinhSachService.js
-- Hàm: docChinhSach đọc file chinh_sach.json, đánh số các điều 1, 2, 3 theo thứ tự (file không lưu số).
-- Thuộc: Phần 1. Chừa sẵn cho Phần 24 (ghi file).
-
-#### services/danhMucService.js
-- Hàm:
-  - layTrang: một trang 20 dòng kèm tổng số.
-  - them: trùng tên thì 409 "Tên danh mục đã tồn tại".
-  - doiTen: trong giao dịch; được đổi hoa thường của chính nó; không ghi lịch sử khóa học.
-  - xoa: chỉ xóa khi không còn khóa nào (kể cả khóa đã xóa), còn thì 409 "Danh mục đang có N khóa học".
-  - gop: trong một giao dịch, khóa các dòng; tên mới trùng một danh mục đang tích thì giữ danh mục đó, không thì tạo mới; chuyển khóa sang danh mục đích, ghi lịch sử "Quản trị viên gộp danh mục" cho từng khóa, xóa các danh mục nguồn.
-- Bảng: danh_muc, khoa_hoc, lich_su_khoa_hoc.
-- Thuộc: Phần 6.
-
-#### services/fileTamService.js
-- Làm gì: file tạm lúc tạo khóa nằm ở luu_tru/tam/<id người cung cấp>/<uuid>.<đuôi>, kèm file mô tả <uuid>.json. Mã file tạm chính là uuid.
-- Hàm:
-  - nhanFileTam: kiểm lần lượt loại thật theo byte đầu, dung lượng, thời lượng video (1 giây đến 6 giờ), hạn mức 5GB (bài đã đăng cộng file tạm đang dùng trên trang), đủ 50 bài chưa, dấu vân tay SHA-256 trùng với bài trên AVA hoặc file khác trên trang chưa (409 "File này đã có trên AVA"). Sai bước nào xóa file ngay. Đúng thì đổi tên và ghi file mô tả.
-  - docFileTam: đọc file mô tả của một file tạm thuộc chính người đó.
-  - xoaFileTam, xoaTatCaFileTam.
-  - donFileTamQuaHan: việc chạy mỗi giờ, xóa file tạm quá 24 giờ theo giờ của file.
-  - LUAT_LOAI_FILE: bảng luật từng loại (kiểu nhận, dung lượng tối đa, câu báo sai, thư mục chính thức).
-- Bảng: đọc bai_hoc, khoa_hoc.
-- Thuộc: Phần 7 (hạ tầng C13 dọn file tạm). Chừa sẵn: Phần 8 dùng lại khi sửa khóa.
-
-#### services/hoSoService.js
-- Hàm:
-  - xemHoSo: thông tin chung; học viên thêm nghề nghiệp, ngày sinh; người cung cấp thêm cờ "đã đăng khóa"; admin thêm thông tin hợp đồng.
-  - capNhatHoSo: học viên đã có đơn thì không được để trống họ tên, số điện thoại; ngày sinh phải trước hôm nay; người cung cấp đã đăng khóa thì không đổi họ tên, số điện thoại; Gmail trùng thì 409.
-  - doiAnhDaiDien: kiểm loại thật jpg hoặc png, ghi file mới, cập nhật cột, xóa file cũ.
-  - doiMatKhau: sai mật khẩu hiện tại hoặc mật khẩu mới trùng cũ thì báo lỗi dưới ô.
-- Bảng: nguoi_dung, hoc_vien, quan_tri_vien, don_hang, khoa_hoc.
-- Thuộc: Phần 5.
-
-#### services/khoaHocService.js
-- Hàm: dangKhoaHoc.
-  1. Người cung cấp chưa có họ tên hoặc số điện thoại thì 400 THIEU_HO_SO.
-  2. Đọc file tạm của từng bài và ảnh bìa, kiểm còn tồn tại, đúng người, đúng loại.
-  3. Kiểm trùng dấu vân tay với bài trên AVA và giữa các bài trong khóa, trùng thì báo số thứ tự bài (vi_tri_bai).
-  4. Trong một giao dịch: lấy hoặc tạo danh mục (chọn "Khác" thì tạo mới), thêm khóa "Đang bán", thêm từng bài, thêm câu trắc nghiệm, ghi một dòng lịch sử "Đăng khóa học", chuyển file từ chỗ tạm sang chỗ chính thức (video, tai_lieu, anh_bia).
-  5. Lỗi giữa chừng thì trả file về chỗ tạm.
-- Bảng: nguoi_dung, danh_muc, khoa_hoc, bai_hoc, cau_hoi_bai_tap, lich_su_khoa_hoc.
-- Thuộc: Phần 7. Chừa sẵn cho Phần 8.
-
-#### services/taiKhoanService.js
-- Hàm theo phần:
-  - Phần 1: thongTinNguoiXem (khách trả { dang_nhap: false }; học viên kèm số khóa trong giỏ; người cung cấp kèm số thông báo chưa đọc).
-  - Phần 2: dangKy (kiểm trùng tên, Gmail không phân biệt hoa thường; băm mật khẩu; tạo mã giới thiệu không trùng; thêm nguoi_dung và dòng hoc_vien hoặc nguoi_cung_cap trong một giao dịch).
-  - Phần 3: dangNhap (đúng thứ tự mục 3.4: kiểm đang bị chặn, so mật khẩu, tài khoản bị khóa, học viên lần đầu thì lưu IP, học viên khác IP thì gửi mã qua Gmail, cuối cùng xóa số lần sai), xacNhanDangNhap (mã hết hạn, sai quá 5 lần, đúng thì lưu IP mới), guiLaiMaDangNhap (chưa đủ 60 giây thì 429).
-  - Phần 4: quenMatKhau (luôn trả cùng một câu dù Gmail có hay không, để người lạ không dò được), guiLaiMaDatLai, datLaiMatKhau (mã sai, hết hạn, sai 5 lần thì hủy mã; đúng thì đổi mật khẩu và gỡ tạm chặn đăng nhập).
-- Bảng: nguoi_dung, hoc_vien, nguoi_cung_cap, xac_minh_ip, ma_dat_lai_mat_khau, gio_hang, thong_bao.
-- Thuộc: Phần 1 đến 4.
-
-#### services/taoAdminService.js
-- Hàm: taoAdmin. Kiểm tên đăng nhập, Gmail, mật khẩu 6 chữ số theo luật của file SQL; trùng thì bỏ qua; tìm số CCCD mẫu và số hợp đồng mẫu kế tiếp chưa dùng (tự tăng từ admin thứ hai); thêm nguoi_dung và quan_tri_vien trong một giao dịch.
-- Dùng ở: scripts/seed.js, scripts/kiemThu.js.
 - Thuộc: khung dự án (C2).
 
 ### backend/tests (kiểm thử backend)
@@ -1112,36 +1060,10 @@ Mỗi phần một file, tên trùng tên file danh sách trong docs/kiem_thu. M
 #### tests/phan_07_tao_khoa_hoc.test.js
 - Kiểm: P07-01 đến P07-22 và P07-30: tải file tạm hợp lệ, sai loại theo byte đầu, thời lượng ngoài khoảng, dung lượng tối đa, trùng file với bài trên AVA và với file tạm khác, bài đã xóa và khóa bị gỡ không còn chặn, hạn mức 5GB, đủ 50 bài, xóa file tạm, đăng khóa hợp lệ, thiếu họ tên hoặc số điện thoại, lỗi bước 1, số bài và bài số 1, bài trắc nghiệm sai, chưa tích cam kết, mã file tạm không hợp lệ, trùng file lúc đăng, danh mục "Khác", dữ liệu tới 20MB, phân quyền, họ tên bị khóa sau khi đăng khóa đầu, xóa file tạm quá 24 giờ. File mẫu tạo ngay trong bộ nhớ, không có file mẫu trong dự án.
 
-### backend/validators (bộ luật kiểm dữ liệu)
-
-Câu báo lỗi trong các file này chép đúng nguyên văn đặc tả. Trang frontend có bản kiểm trước giống hệt luật (trong frontend/src/utils), nhưng máy chủ luôn kiểm lại (C6).
-
-#### validators/.gitkeep
-- File rỗng giữ thư mục, nay không cần nữa.
-
-#### validators/chuViet.js
-- Làm gì: bảng chữ cái a-z và chữ tiếng Việt có dấu (kể cả đ), hoa và thường. Dùng để kiểm họ tên (Phần 5) và tên danh mục (Phần 6). Có bản giống hệt ở frontend/src/utils/chuViet.js.
-
-#### validators/danhMucValidator.js
-- Làm gì: chuanHoaTenDanhMuc (bỏ khoảng trắng thừa, viết hoa chữ đầu mỗi từ, ví dụ "  luyện   thi IELTS " thành "Luyện Thi IELTS"), luật tên 2 đến 50 ký tự gồm chữ, số, dấu cách và + # . / -, schemaTenDanhMuc, schemaGopDanhMuc (ít nhất 2 id không trùng), schemaIdDanhMuc, schemaTrang.
-- Thuộc: Phần 6; Phần 7 dùng lại khi chọn "Khác".
-
-#### validators/hoSoValidator.js
-- Làm gì: schemaCapNhatHoSo (họ tên 2 đến 100 ký tự chỉ chữ và dấu cách, Gmail, số điện thoại 10 số bắt đầu bằng 0, nghề nghiệp tối đa 100 ký tự, ngày sinh có thật từ 1900), schemaDoiMatKhau (ba ô, mật khẩu nhập lại phải khớp).
-- Thuộc: Phần 5.
-
-#### validators/khoaHocValidator.js
-- Làm gì: schemaDangKhoaHoc (thông tin bước 1: tên, mô tả, đúng một danh mục, giá 10.000đ đến 50.000.000đ, ba ô dài không bắt buộc, mã ảnh bìa; danh sách 3 đến 50 bài, số thứ tự liền nhau từ 1, bài số 1 không được là trắc nghiệm; bài trắc nghiệm 5 đến 50 câu, 4 lựa chọn, đáp án A B C D, thời gian 1 đến 180 phút; phải tích cam kết), schemaFileTam (các ô gửi kèm file), schemaMaFileTam, LOAI_FILE_TAM.
-- Thuộc: Phần 7. Chừa sẵn: Phần 8 dùng lại.
-
-#### validators/taiKhoanValidator.js
-- Làm gì: oGmail, oMatKhau (dùng lại ở Phần 5), schemaDangKy (tên 4 đến 30 chữ không dấu và số, Gmail đuôi @gmail.com, mật khẩu đúng 6 chữ số, nhập lại khớp, vai trò chỉ 2 hoặc 3, phải đồng ý), schemaDangNhap, schemaXacNhanDangNhap (mã 6 chữ số), schemaQuenMatKhau, schemaDatLaiMatKhau.
-- Thuộc: Phần 2, 3, 4.
-
 ## B4. Thư mục frontend
 
 Thư mục frontend là giao diện của AVA, viết bằng React 19, tạo bằng Vite, chạy ở cổng 5173. Code nằm trong src và chia theo công dụng:
-- api: mọi lời gọi máy chủ.
+- api: mọi lời gọi máy chủ, mỗi chức năng một file cùng tên thư mục chức năng ở backend (ví dụ api/dangNhap.js ứng với backend/chuc_nang/dang_nhap).
 - components: thành phần giao diện dùng chung từ hai nơi trở lên.
 - contexts và hooks: dữ liệu và cách xử lý dùng chung (người đang đăng nhập, ô thông báo nhỏ).
 - pages: các trang, chia theo vai trò (chung, quan_tri là admin, nguoi_cung_cap là người cung cấp, hoc_vien là học viên), bên trong chia tiếp theo đúng tên thư mục thiết kế. Trong mỗi thư mục trang, ngay bên ngoài chỉ có file trang chính (tên bắt đầu bằng "Trang") và file .css của nó; các file là một phần của trang nằm trong thư mục con cac_phan (luật ở Phần chung C2).
@@ -1160,7 +1082,7 @@ Chia như vậy để đầu trang, chân trang, khung hồ sơ, khung quản tr
 - Làm gì: cấu hình oxlint cho frontend: bật bộ luật "react" và "oxc", bỏ qua node_modules và dist; báo lỗi nếu dùng hook sai luật, nhắc khi một file .jsx xuất ra thứ khác ngoài component.
 
 #### frontend/CLAUDE.md
-- Làm gì: gom các quy tắc của Phần chung dành cho frontend: công nghệ, cấu trúc thư mục, cách chia components, khung dùng chung, giao diện, gọi máy chủ và lỗi, kiểm thử. Lưu ý: dòng nói "router/AppRouter.jsx hiện chỉ có trang 404 tạm" đã cũ.
+- Làm gì: gom các quy tắc của Phần chung dành cho frontend: công nghệ, cấu trúc thư mục, cách chia components, khung dùng chung, giao diện, gọi máy chủ và lỗi, kiểm thử.
 
 #### frontend/index.html
 - Làm gì: trang HTML duy nhất của web. Đặt ngôn ngữ tiếng Việt, nạp phông Be Vietnam Pro từ Google Fonts (cỡ 400, 500, 600, 800), có ô div id="root" để React vẽ vào, nạp file src/main.jsx.
@@ -1194,7 +1116,7 @@ Chia như vậy để đầu trang, chân trang, khung hồ sơ, khung quản tr
 - Thuộc: khung dự án.
 
 #### src/App.jsx
-- Làm gì: tạo bộ chuyển trang dạng createBrowserRouter (để dùng được useBlocker, hỏi lại khi rời trang ở Phần 7), rồi bọc toàn web theo thứ tự: CuonTrang, AuthProvider, ThongBaoProvider, ErrorBoundary, AppRouter.
+- Làm gì: tạo bộ chuyển trang dạng createBrowserRouter (để dùng được useBlocker, hỏi lại khi rời trang ở Phần 7), rồi bọc toàn web theo thứ tự: TuCuonTrang, AuthProvider, ThongBaoProvider, BatLoiTrang, AppRouter.
 - Thuộc: khung dự án; Phần 1 thêm ThongBaoProvider; Phần 7 đổi sang createBrowserRouter.
 
 ### frontend/src/api (gọi máy chủ)
@@ -1209,51 +1131,67 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Làm gì: tạo axios dùng chung với baseURL '/api' và withCredentials (gửi kèm cookie). Thành công thì trả thẳng dữ liệu. Lỗi thì đổi thành ApiError; lỗi 401 kèm TAI_KHOAN_BI_KHOA hoặc DANG_NHAP_NOI_KHAC thì gọi hàm xử lý "bị đẩy ra" do AuthProvider đăng ký (trừ khi lời gọi có boQuaBiDayRa). Không kết nối được thì câu "Không kết nối được máy chủ, vui lòng thử lại sau."
 - Thuộc: khung dự án; Phần 1 thêm xử lý bị đẩy ra.
 
-#### api/danhMuc.js
-- Hàm và đường API: layTrangDanhMuc (GET /api/quan-tri/danh-muc), themDanhMuc (POST), doiTenDanhMuc (PUT /:id), xoaDanhMuc (DELETE /:id), gopDanhMuc (POST /gop), layTatCaDanhMuc (GET /api/danh-muc).
-- Dùng ở: TrangQuanTriDanhMuc.jsx (Phần 6), TrangTaoKhoaHoc.jsx (Phần 7).
+#### api/chinhSach.js
+- Hàm và đường API: layChinhSach (GET /api/chinh-sach).
+- Dùng ở: TrangChinhSach.jsx (Phần 1). Cùng tên thư mục backend/chuc_nang/chinh_sach.
+
+#### api/dangKy.js
+- Hàm và đường API: dangKy (POST /api/tai-khoan/dang-ky).
+- Dùng ở: TrangDangKy.jsx (Phần 2). Cùng tên thư mục backend/chuc_nang/dang_ky.
+
+#### api/dangNhap.js
+- Hàm và đường API: dangNhap, xacNhanDangNhap, guiLaiMaDangNhap (POST dưới /api/tai-khoan). Đăng nhập tự xử lý lỗi bị khóa ngay trên trang (boQuaBiDayRa).
+- Dùng ở: TrangDangNhap.jsx, TrangXacNhanDangNhap.jsx (Phần 3). Cùng tên thư mục backend/chuc_nang/dang_nhap.
+
+#### api/dangXuat.js
+- Hàm và đường API: dangXuat (POST /api/tai-khoan/dang-xuat), tự xử lý lỗi bị khóa (boQuaBiDayRa).
+- Dùng ở: AuthProvider.jsx (Phần 3). Cùng tên thư mục backend/chuc_nang/dang_xuat.
 
 #### api/hoSo.js
 - Hàm và đường API: layHoSo (GET /api/ho-so), capNhatHoSo (PUT /api/ho-so), doiAnhDaiDien (POST /api/ho-so/anh-dai-dien, gửi file trong ô "anh"), doiMatKhau (POST /api/ho-so/doi-mat-khau).
-- Dùng ở: các file trong pages/chung/ho_so (Phần 5), TrangTaoKhoaHoc.jsx (Phần 7, kiểm thiếu họ tên).
+- Dùng ở: các file trong pages/chung/ho_so (Phần 5), TrangTaoKhoaHoc.jsx (Phần 7, kiểm thiếu họ tên). Cùng tên thư mục backend/chuc_nang/ho_so.
 
-#### api/khoaHoc.js
-- Hàm và đường API: guiFileTam (POST /api/nguoi-cung-cap/file-tam, có báo tiến độ phần trăm và nút hủy), xoaFileTam (DELETE /:ma), xoaTatCaFileTam (DELETE), dangKhoaHoc (POST /api/nguoi-cung-cap/khoa-hoc).
-- Dùng ở: các file trong pages/nguoi_cung_cap/tao_khoa_hoc (Phần 7).
+#### api/khungTrang.js
+- Hàm và đường API: layNguoiXem (GET /api/tai-khoan/toi), layMenuDanhMuc (GET /api/danh-muc/menu), layCongThanhToan (GET /api/cong-thanh-toan/mac-dinh), laySoChoXuLy (GET /api/quan-tri/so-cho-xu-ly).
+- Dùng ở: AuthProvider.jsx, KhungCongKhai.jsx, KhungQuanTri.jsx (Phần 1). Cùng tên thư mục backend/chuc_nang/khung_trang.
 
-#### api/khung.js
-- Hàm và đường API: layMenuDanhMuc (GET /api/danh-muc/menu), layCongThanhToan (GET /api/cong-thanh-toan/mac-dinh), laySoChoXuLy (GET /api/quan-tri/so-cho-xu-ly), layChinhSach (GET /api/chinh-sach).
-- Dùng ở: KhungCongKhai.jsx, KhungQuanTri.jsx, TrangChinhSach.jsx (Phần 1).
+#### api/quanTriDanhMuc.js
+- Hàm và đường API: layTrangDanhMuc (GET /api/quan-tri/danh-muc), themDanhMuc (POST), doiTenDanhMuc (PUT /:id), xoaDanhMuc (DELETE /:id), gopDanhMuc (POST /gop).
+- Dùng ở: TrangQuanTriDanhMuc.jsx (Phần 6). Cùng tên thư mục backend/chuc_nang/quan_tri_danh_muc.
 
-#### api/taiKhoan.js
-- Hàm và đường API: layNguoiXem (GET /toi), dangKy, dangNhap, xacNhanDangNhap, guiLaiMaDangNhap, dangXuat, quenMatKhau, guiLaiMaDatLai, datLaiMatKhau (POST dưới /api/tai-khoan). Đăng nhập và đăng xuất tự xử lý lỗi bị khóa ngay trên trang (boQuaBiDayRa).
-- Dùng ở: AuthProvider.jsx và các trang đăng ký, đăng nhập, quên mật khẩu (Phần 1 đến 4).
+#### api/quenMatKhau.js
+- Hàm và đường API: quenMatKhau, guiLaiMaDatLai, datLaiMatKhau (POST dưới /api/tai-khoan).
+- Dùng ở: TrangQuenMatKhau.jsx, TrangDatLaiMatKhau.jsx (Phần 4). Cùng tên thư mục backend/chuc_nang/quen_mat_khau.
+
+#### api/taoKhoaHoc.js
+- Hàm và đường API: layTatCaDanhMuc (GET /api/danh-muc), guiFileTam (POST /api/nguoi-cung-cap/file-tam, có báo tiến độ phần trăm và nút hủy), xoaFileTam (DELETE /:ma), xoaTatCaFileTam (DELETE), dangKhoaHoc (POST /api/nguoi-cung-cap/khoa-hoc).
+- Dùng ở: các file trong pages/nguoi_cung_cap/tao_khoa_hoc (Phần 7). Cùng tên thư mục backend/chuc_nang/tao_khoa_hoc.
 
 ### frontend/src/components (thành phần dùng chung)
 
-#### components/bieu_mau/ONhap.jsx và ONhap.css
+#### components/bieu_mau/ONhapChung.jsx và ONhapChung.css
 - Làm gì: một ô nhập gồm nhãn, ô, chữ gợi ý hoặc chữ lỗi đỏ bên dưới (lỗi thay chỗ gợi ý).
 - Dùng ở: trang đăng ký, đăng nhập, xác nhận đăng nhập, quên mật khẩu, đặt lại mật khẩu, mục thông tin cá nhân và đổi mật khẩu ở hồ sơ, hộp tên danh mục.
 - Thuộc: Phần 2 (tạo ra), Phần 3, 4, 5, 6 dùng lại.
 
-#### components/he_thong/CanVaiTro.jsx
+#### components/he_thong/ChanTheoVaiTro.jsx
 - Làm gì: bộ chặn theo vai trò (C5). Khách vào trang cần đăng nhập thì chuyển sang /dang-nhap?quay_lai=<đường đang mở>. Sai vai trò thì hiện trang 403 ngay tại đường đang mở. Có tùy chọn choKhach (khách vẫn xem được) và khungLoi (bọc trang 403 trong khung công khai, dùng cho khu quản trị).
 - Dùng ở: AppRouter.jsx cho /gio-hang, /nguoi-cung-cap/tao-khoa-hoc, /ho-so, /quan-tri.
 - Thuộc: Phần 1.
 
-#### components/he_thong/CuonTrang.jsx
+#### components/he_thong/TuCuonTrang.jsx
 - Làm gì: khi chuyển trang, địa chỉ có #ten-muc thì cuộn tới phần có id đó (ví dụ /chinh-sach#dieu-1, /ho-so#doi-mat-khau), không có thì cuộn lên đầu. Phần chưa hiện ngay thì thử lại vài lần. Bấm Quay lại của trình duyệt thì giữ vị trí cũ.
 - Dùng ở: App.jsx (một lần cho toàn web).
 - Thuộc: khung dự án; Phần 1 thêm cuộn tới neo.
 
-#### components/he_thong/ErrorBoundary.jsx
+#### components/he_thong/BatLoiTrang.jsx
 - Làm gì: bắt lỗi nặng khi vẽ trang, hiện "Có lỗi xảy ra" và nút "Tải lại trang" thay vì để cả web trắng.
 - Dùng ở: App.jsx.
 - Thuộc: khung dự án.
 
 #### components/hien_thi/AnhDaiDien.jsx
 - Làm gì: ảnh đại diện tròn, có ảnh thì hiện ảnh (lấy qua /api/anh), chưa có thì hiện chữ cái đầu in hoa của họ tên (họ tên trống thì của tên đăng nhập) (C9).
-- Dùng ở: DauTrang.jsx, DauTrangQuanTri.jsx, KhungHoSo.jsx, HoSoThongTinCaNhan.jsx.
+- Dùng ở: DauTrang.jsx, DauTrangQuanTri.jsx, KhungHoSo.jsx, MucThongTinCaNhan.jsx.
 - Thuộc: Phần 1; Phần 5 dùng thêm.
 
 #### components/hien_thi/NoiDungChinhSach.jsx và NoiDungChinhSach.css
@@ -1266,7 +1204,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 
 #### components/hop_thoai/HopThoai.jsx và HopThoai.css
 - Làm gì: hộp thoại dùng chung có lớp tối phủ trang, tiêu đề, nội dung, hàng nút. Bấm "Hủy", phím Esc hoặc bấm ra ngoài đều đóng (trừ khi đang gửi). Có kiểu "gon" cho các hộp của trang tạo khóa.
-- Dùng ở: TrangQuanTriDanhMuc.jsx, HopTenDanhMuc.jsx (Phần 6); TrangTaoKhoaHoc.jsx, BuocBaiHoc.jsx (Phần 7).
+- Dùng ở: TrangQuanTriDanhMuc.jsx, HopTenDanhMuc.jsx (Phần 6); TrangTaoKhoaHoc.jsx, Buoc2BaiHoc.jsx (Phần 7).
 
 #### components/khung_trang/ChanTrang.jsx và ChanTrang.css
 - Làm gì: chân trang chuẩn lấy từ màn Trang chủ (C9): logo, câu "Học từng bài, mỗi ngày tiến thêm một bước.", ba biểu tượng mạng xã hội; cột "Danh mục" (tối đa 5 danh mục nhiều khóa đang bán nhất); cột "Về chúng tôi" ("Về AVA" mở /chinh-sach#dieu-1, "Chính sách và điều khoản"); cột "Hỗ trợ" (avahotro@gmail.com); khối "Liên hệ hỗ trợ"; dòng cuối có năm hiện tại và "Thanh toán an toàn qua" tên cổng.
@@ -1291,7 +1229,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 
 #### components/khung_trang/KhungCongKhai.jsx và KhungCongKhai.css
 - Làm gì: khung đầu trang + nội dung + chân trang. Lúc mở thì gọi API lấy menu danh mục và tên cổng thanh toán (lỗi mạng thì để trống phần dữ liệu, trang vẫn dùng được). Dùng làm route cha (nội dung là Outlet) hoặc bọc trực tiếp.
-- Dùng ở: AppRouter.jsx (bọc /, /chinh-sach, /gio-hang, /nguoi-cung-cap/tao-khoa-hoc, trang 404), CanVaiTro.jsx (trang 403 ở khu quản trị), TrangHoSo.jsx (học viên, người cung cấp).
+- Dùng ở: AppRouter.jsx (bọc /, /chinh-sach, /gio-hang, /nguoi-cung-cap/tao-khoa-hoc, trang 404), ChanTheoVaiTro.jsx (trang 403 ở khu quản trị), TrangHoSo.jsx (học viên, người cung cấp).
 - Thuộc: Phần 1.
 
 #### components/khung_trang/KhungHoSo.jsx và KhungHoSo.css
@@ -1369,14 +1307,14 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 ##### pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx và TrangQuanTriDanhMuc.css
 - Trang: /quan-tri/danh-muc (trong khung quản trị).
 - Làm gì: bảng danh mục sắp theo tên, 20 dòng mỗi trang, mỗi dòng có tên, số khóa, nút sửa, xóa; nút "Thêm danh mục"; chế độ gộp (tích nhiều danh mục, giữ dấu tích qua các trang, rồi đặt tên mới). Xóa có hộp hỏi lại. Lỗi hiện bằng ô thông báo đỏ.
-- Gọi: api/danhMuc.js.
+- Gọi: api/quanTriDanhMuc.js.
 - Thành phần: HopThoai, PhanTrang, HopTenDanhMuc.
 - Thiết kế: thiet_ke/quan_tri_danh_muc/danh_muc.html, danh_muc_gop.html.
 - Thuộc: Phần 6.
 
 ##### pages/quan_tri/quan_tri_danh_muc/cac_phan/HopTenDanhMuc.jsx
 - Làm gì: hộp có một ô tên danh mục, dùng chung cho "Thêm danh mục", "Sửa tên danh mục" và "Gộp danh mục". Kiểm trước bằng utils/kiemTraDanhMuc.js; máy chủ báo trùng thì hiện chữ đỏ dưới ô.
-- Thành phần: HopThoai, ONhap.
+- Thành phần: HopThoai, ONhapChung.
 - Thuộc: Phần 6.
 
 #### pages/chung
@@ -1386,7 +1324,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 ##### pages/chung/chinh_sach_loi/TrangChinhSach.jsx và TrangChinhSach.css
 - Trang: /chinh-sach (có đầu trang, chân trang).
 - Làm gì: gọi GET /api/chinh-sach, hiện tiêu đề, ngày "Cập nhật lần cuối", mục lục các điều và từng điều có neo #dieu-<số>. Có nút "Lên đầu trang".
-- Gọi: api/khung.js (layChinhSach).
+- Gọi: api/chinhSach.js (layChinhSach).
 - Thành phần: NoiDungChinhSach; định dạng ngày bằng utils/dinhDang.js.
 - Thiết kế: thiet_ke/chinh_sach_loi/chinh_sach_dieu_khoan.html.
 - Thuộc: Phần 1.
@@ -1394,7 +1332,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 ##### pages/chung/chinh_sach_loi/TrangLoi.jsx và TrangLoi.css
 - Trang: hiện tại chỗ với mọi địa chỉ không tồn tại (404) hoặc khi sai vai trò (403).
 - Làm gì: số lỗi lớn, tiêu đề ("Bạn không có quyền truy cập" hoặc "Không tìm thấy trang"), câu giải thích và nút "Về trang chủ".
-- Dùng ở: AppRouter.jsx, CanVaiTro.jsx.
+- Dùng ở: AppRouter.jsx, ChanTheoVaiTro.jsx.
 - Thiết kế: thiet_ke/chinh_sach_loi/loi_403.html, loi_404.html.
 - Thuộc: Phần 1.
 
@@ -1402,24 +1340,24 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Trang: /dang-ky (khung tài khoản, không có chân trang).
 - Làm gì: form tên đăng nhập, Gmail, mật khẩu, nhập lại, chọn vai trò (Học viên hoặc Người cung cấp), ô đồng ý chính sách. Ô mật khẩu chỉ nhận chữ số, tối đa 6. Kiểm trước bằng utils/kiemTraDangKy.js, máy chủ báo lỗi thì hiện dưới đúng ô. Xong thì báo "Đăng ký thành công, vui lòng đăng nhập." và chuyển sang /dang-nhap. Người đã đăng nhập mở trang này thì về trang chủ.
 - Khác thiết kế theo đặc tả 2.3: ô đồng ý mặc định không tích, vai trò mặc định chưa chọn.
-- Gọi: api/taiKhoan.js (dangKy).
-- Thành phần: KhungTaiKhoan, ONhap.
+- Gọi: api/dangKy.js (dangKy).
+- Thành phần: KhungTaiKhoan, ONhapChung.
 - Thiết kế: thiet_ke/dang_ky/ (4 màn).
 - Thuộc: Phần 2.
 
 ##### pages/chung/dang_nhap/TrangDangNhap.jsx và TrangDangNhap.css
 - Trang: /dang-nhap, nhận ?quay_lai=<đường nội bộ> và ?tu=mua (khung tài khoản).
 - Làm gì: form tên đăng nhập và mật khẩu. Kiểm trước hai ô. Câu báo khi bị đẩy ra (tài khoản bị khóa, đăng nhập nơi khác) đến qua state.cauBao và hiện thành dòng đỏ phía trên nút. Có ?tu=mua thì hiện dòng vàng nhắc. Máy chủ trả can_xac_nhan thì chuyển sang /xac-nhan-dang-nhap; không thì chuyển sang trang theo utils/trangSauDangNhap.js. Có liên kết "Quên mật khẩu" và "Đăng ký".
-- Gọi: api/taiKhoan.js (dangNhap).
-- Thành phần: KhungTaiKhoan, DongBao, ONhap; utils/luotChoMa.js, utils/trangSauDangNhap.js.
+- Gọi: api/dangNhap.js (dangNhap).
+- Thành phần: KhungTaiKhoan, DongBao, ONhapChung; utils/thoiGianChoGuiLaiMa.js, utils/trangSauDangNhap.js.
 - Thiết kế: thiet_ke/dang_nhap/ (12 màn đăng nhập và từ nút Mua).
 - Thuộc: Phần 3.
 
 ##### pages/chung/dang_nhap/TrangXacNhanDangNhap.jsx và TrangXacNhanDangNhap.css
 - Trang: /xac-nhan-dang-nhap.
 - Làm gì: hiện Gmail đã che (ví dụ a***@gmail.com), ô nhập mã 6 số, nút xác nhận, nút "Gửi lại mã" có đếm ngược 60 giây. Gmail và mốc đếm ngược lấy từ state, không có thì lấy từ sessionStorage (tải lại trang vẫn còn), cả hai đều không có thì về /dang-nhap. Đúng mã thì vào trang như đăng nhập bình thường.
-- Gọi: api/taiKhoan.js (xacNhanDangNhap, guiLaiMaDangNhap).
-- Thành phần: KhungTaiKhoan, DongBao, ONhap; hooks/useDemNguoc.js; utils/luotChoMa.js.
+- Gọi: api/dangNhap.js (xacNhanDangNhap, guiLaiMaDangNhap).
+- Thành phần: KhungTaiKhoan, DongBao, ONhapChung; hooks/useDemNguoc.js; utils/thoiGianChoGuiLaiMa.js.
 - Thiết kế: thiet_ke/dang_nhap/xac_nhan_dang_nhap.html.
 - Thuộc: Phần 3.
 
@@ -1427,31 +1365,31 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Trang: /ho-so (cần đăng nhập, cả ba vai trò).
 - Làm gì: gọi GET /api/ho-so rồi ghép các mục theo vai trò trong KhungHoSo. Học viên và người cung cấp dùng khung công khai (có chân trang); admin dùng đầu trang "Quản trị" (không chân trang). TrangHoSo.css chứa kiểu chung của mọi mục hồ sơ.
 - Tạm: các mục của phần sau (Khóa học của tôi, Tiến độ học, Lịch sử đơn hàng; Ví, Rút tiền) mới có khung và tiêu đề, Phần 13, 14, 17 sẽ thay bằng mục thật.
-- Thành phần: KhungCongKhai, DauTrangQuanTri, KhungHoSo, HoSoThongTinCaNhan, HoSoDoiMatKhau, HoSoHopDong, HoSoQuanLyKhoaHoc.
+- Thành phần: KhungCongKhai, DauTrangQuanTri, KhungHoSo, MucThongTinCaNhan, MucDoiMatKhau, MucHopDong, MucQuanLyKhoaHoc.
 - Thiết kế: thiet_ke/ho_so/ (6 màn).
 - Thuộc: Phần 5.
 
-##### pages/chung/ho_so/cac_phan/HoSoThongTinCaNhan.jsx
+##### pages/chung/ho_so/cac_phan/MucThongTinCaNhan.jsx
 - Mục: /ho-so#thong-tin-ca-nhan.
 - Làm gì: thẻ ảnh đại diện có nút đổi ảnh (kiểm trước loại và cỡ 2MB, gửi lên ngay); các ô tên đăng nhập (chỉ xem), họ tên, Gmail, số điện thoại; học viên thêm nghề nghiệp, ngày sinh dạng dd/mm/yyyy. Người cung cấp đã đăng khóa thì ô họ tên, số điện thoại bị khóa. Nút "Lưu" và "Hủy". Lưu xong báo "Đã cập nhật thông tin" và cập nhật tên ở đầu trang.
 - Gọi: api/hoSo.js (capNhatHoSo, doiAnhDaiDien).
-- Thành phần: AnhDaiDien, ONhap; utils/kiemTraHoSo.js.
+- Thành phần: AnhDaiDien, ONhapChung; utils/kiemTraHoSo.js.
 - Thuộc: Phần 5.
 
-##### pages/chung/ho_so/cac_phan/HoSoDoiMatKhau.jsx
+##### pages/chung/ho_so/cac_phan/MucDoiMatKhau.jsx
 - Mục: /ho-so#doi-mat-khau.
 - Làm gì: ba ô mật khẩu hiện tại, mật khẩu mới, xác nhận; kiểm trước; xong báo "Đã đổi mật khẩu".
 - Gọi: api/hoSo.js (doiMatKhau).
-- Thành phần: ONhap; utils/kiemTraHoSo.js.
+- Thành phần: ONhapChung; utils/kiemTraHoSo.js.
 - Thuộc: Phần 5.
 
-##### pages/chung/ho_so/cac_phan/HoSoHopDong.jsx
+##### pages/chung/ho_so/cac_phan/MucHopDong.jsx
 - Mục: /ho-so#thong-tin-hop-dong (chỉ admin).
 - Làm gì: hiện số CCCD, ngày cấp, nơi cấp, số hợp đồng, ngày bắt đầu làm; chỉ xem, không sửa.
 - Dữ liệu từ GET /api/ho-so (bảng quan_tri_vien).
 - Thuộc: Phần 5.
 
-##### pages/chung/ho_so/cac_phan/HoSoQuanLyKhoaHoc.jsx
+##### pages/chung/ho_so/cac_phan/MucQuanLyKhoaHoc.jsx
 - Mục: /ho-so#quan-ly-khoa-hoc (chỉ người cung cấp).
 - Làm gì: nút "+ Tạo khóa học mới" mở /nguoi-cung-cap/tao-khoa-hoc; thiếu họ tên hoặc số điện thoại thì nút mờ kèm dòng nhắc.
 - Thuộc: Phần 7. Chừa sẵn: danh sách khóa của mình do Phần 8 làm.
@@ -1459,16 +1397,16 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 ##### pages/chung/quen_mat_khau/TrangQuenMatKhau.jsx và TrangQuenMatKhau.css
 - Trang: /quen-mat-khau (khung tài khoản).
 - Làm gì: ô Gmail, nút gửi mã. Gửi xong luôn chuyển sang /dat-lai-mat-khau kèm Gmail và đếm ngược (dù Gmail có tài khoản hay không).
-- Gọi: api/taiKhoan.js (quenMatKhau).
-- Thành phần: KhungTaiKhoan, ONhap; utils/luotChoMa.js.
+- Gọi: api/quenMatKhau.js (quenMatKhau).
+- Thành phần: KhungTaiKhoan, ONhapChung; utils/thoiGianChoGuiLaiMa.js.
 - Thiết kế: thiet_ke/quen_mat_khau/quen_mat_khau.html.
 - Thuộc: Phần 4.
 
 ##### pages/chung/quen_mat_khau/TrangDatLaiMatKhau.jsx và TrangDatLaiMatKhau.css
 - Trang: /dat-lai-mat-khau.
 - Làm gì: hiện dòng "Nếu Gmail này đã đăng ký, mã xác nhận đã được gửi", ô mã 6 số, mật khẩu mới, nhập lại, nút "Gửi lại mã" có đếm ngược, liên kết "Nhập lại Gmail". Xong báo "Đặt lại mật khẩu thành công, vui lòng đăng nhập" và về trang chủ. Không có Gmail trong state và sessionStorage thì về /quen-mat-khau.
-- Gọi: api/taiKhoan.js (datLaiMatKhau, guiLaiMaDatLai).
-- Thành phần: KhungTaiKhoan, DongBao, ONhap; hooks/useDemNguoc.js; utils/luotChoMa.js.
+- Gọi: api/quenMatKhau.js (datLaiMatKhau, guiLaiMaDatLai).
+- Thành phần: KhungTaiKhoan, DongBao, ONhapChung; hooks/useDemNguoc.js; utils/thoiGianChoGuiLaiMa.js.
 - Thiết kế: thiet_ke/quen_mat_khau/dat_lai_mat_khau.html.
 - Thuộc: Phần 4.
 
@@ -1483,8 +1421,8 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
   - Đang có dữ liệu mà rời trang thì hỏi lại.
   - Bấm "Đăng": gửi POST /api/nguoi-cung-cap/khoa-hoc; máy chủ báo trùng file hoặc file tạm không còn thì tô đỏ đúng bài; xong báo "Đã đăng khóa học" và về /ho-so#quan-ly-khoa-hoc.
   - TrangTaoKhoaHoc.css chứa kiểu của mọi thành phần trong thư mục này.
-- Gọi: api/hoSo.js, api/danhMuc.js, api/khoaHoc.js.
-- Thành phần: HopThoai, ThanhBuoc, BuocThongTin, BuocBaiHoc, ManSoanBai; hooks/useHoiKhiRoiTrang.js, useThongBao; utils/soanKhoaHoc.js.
+- Gọi: api/hoSo.js, api/taoKhoaHoc.js.
+- Thành phần: HopThoai, ThanhBuoc, Buoc1ThongTinKhoaHoc, Buoc2BaiHoc, ManSoanBai; hooks/useHoiKhiRoiTrang.js, useThongBao; utils/soanKhoaHoc.js.
 - Thiết kế: thiet_ke/tao_khoa_hoc/ (11 màn).
 - Thuộc: Phần 7.
 
@@ -1492,36 +1430,36 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Làm gì: thanh hai bước "1. Thông tin khóa học", "2. Bài học". Ở bước 1 thì bước 2 mờ kèm ổ khóa; ở bước 2 bấm bước 1 để quay lại.
 - Thiết kế: buoc_1.html, buoc_2_chua_du_3_bai.html. Thuộc: Phần 7.
 
-##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/BuocThongTin.jsx
+##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/Buoc1ThongTinKhoaHoc.jsx
 - Làm gì: bước 1: tên khóa, mô tả, danh mục (có "Khác" để gõ tên mới), giá bán (tự thêm dấu chấm ngăn nghìn), ảnh bìa, ba ô "Bạn sẽ học được gì", "Yêu cầu trước khi học", "Dành cho ai". Nút "Tiếp tục" kiểm bước 1 rồi sang bước 2; có lỗi thì cuộn tới ô lỗi đầu tiên.
-- Thành phần: OTruong, ChonAnhBia.
+- Thành phần: ONhapTaoKhoaHoc, ChonAnhBia.
 - Thiết kế: buoc_1.html, buoc_1_bao_loi.html. Thuộc: Phần 7.
 
 ##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ChonAnhBia.jsx
 - Làm gì: ô ảnh bìa: xem trước, tên file, dung lượng, "Chọn ảnh" hoặc "Đổi ảnh", "Xóa ảnh". Chọn ảnh là gửi lên máy chủ làm file tạm ngay (loại "Ảnh bìa").
-- Gọi: api/khoaHoc.js (guiFileTam, xoaFileTam). Thành phần: OTruong. Thuộc: Phần 7.
+- Gọi: api/taoKhoaHoc.js (guiFileTam, xoaFileTam). Thành phần: ONhapTaoKhoaHoc. Thuộc: Phần 7.
 
-##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/BuocBaiHoc.jsx
+##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/Buoc2BaiHoc.jsx
 - Làm gì: bước 2: danh sách bài theo số thứ tự (nhãn loại bài), nút thêm bài, sửa, xóa (hộp "Xóa bài học này?"), nút "Đăng" mở hộp cam kết. Bài bị máy chủ báo lỗi thì viền đỏ. Bấm "Xóa" ở bài 1 khi bài 2 là trắc nghiệm thì hiện dải đỏ (bài số 1 phải là video hoặc tài liệu).
 - Thành phần: HopThoai.
 - Thiết kế: buoc_2_chua_du_3_bai.html, buoc_2_hop_dang.html, thiet_ke/quan_ly_khoa_hoc/buoc_2_loi_bai_so_1.html. Thuộc: Phần 7.
 
 ##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ManSoanBai.jsx
 - Làm gì: màn "Thêm bài học" và "Sửa bài học": tên bài, số thứ tự, loại bài (Video, Tài liệu, Trắc nghiệm; khi sửa thì ô loại bài mờ), file hoặc khu soạn trắc nghiệm. "Lưu bài học" chỉ giữ bài trong trang rồi về bước 2; "Hủy" và "Quay lại" về bước 2 không lưu (file vừa tải bị xóa).
-- Thành phần: OTruong, ChonFileBai, SoanTracNghiem.
+- Thành phần: ONhapTaoKhoaHoc, ChonFileBai, SoanTracNghiem.
 - Thiết kế: them_bai_*.html. Thuộc: Phần 7.
 
 ##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ChonFileBai.jsx
 - Làm gì: ô "File video" hoặc "File tài liệu": kiểm trước ở trình duyệt (đuôi, dung lượng), video còn được phát thử trong thẻ video ẩn để đọc thời lượng và biết có phát được không; rồi gửi lên ngay, có thanh tiến độ và nút hủy. Hiện lỗi đúng câu: sai loại file, quá 300MB, không phát được, file đã có trên AVA.
-- Gọi: api/khoaHoc.js (guiFileTam, xoaFileTam). Thành phần: OTruong.
+- Gọi: api/taoKhoaHoc.js (guiFileTam, xoaFileTam). Thành phần: ONhapTaoKhoaHoc.
 - Thiết kế: them_bai_video.html, them_bai_video_qua_300mb.html, them_bai_video_khong_phat_duoc.html, them_bai_tai_lieu_sai_loai_file.html, them_bai_file_da_co.html. Thuộc: Phần 7.
 
 ##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/SoanTracNghiem.jsx
 - Làm gì: ô "Thời gian làm bài (phút)", các câu hỏi tự đánh số, mỗi câu bốn lựa chọn A, B, C, D và nút tròn chọn đáp án đúng, "+ Thêm câu hỏi" (tối đa 50), nút xóa một câu. Hiện lỗi dưới từng câu.
-- Thành phần: OTruong.
+- Thành phần: ONhapTaoKhoaHoc.
 - Thiết kế: them_bai_trac_nghiem.html, them_bai_trac_nghiem_bao_loi.html. Thuộc: Phần 7 (đợt 3).
 
-##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/OTruong.jsx
+##### pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ONhapTaoKhoaHoc.jsx
 - Làm gì: một ô của form tạo khóa: nhãn (kèm dấu * nếu bắt buộc và chữ nhỏ bên cạnh), ô nhập, chữ lỗi đỏ rồi chữ gợi ý.
 - Dùng ở: mọi file trong tao_khoa_hoc. Thuộc: Phần 7.
 
@@ -1553,7 +1491,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 Hàm thuần là hàm chỉ nhận vào và trả ra, không có giao diện, nên kiểm thử tự động được bằng vitest (C2).
 
 #### utils/chuViet.js
-- Bảng chữ tiếng Việt có dấu, giống hệt backend/validators/chuViet.js. Dùng ở kiemTraHoSo.js (Phần 5), kiemTraDanhMuc.js (Phần 6).
+- Bảng chữ tiếng Việt có dấu, giống hệt backend/lib/chuViet.js. Dùng ở kiemTraHoSo.js (Phần 5), kiemTraDanhMuc.js (Phần 6).
 
 #### utils/dinhDang.js và dinhDang.test.js
 - Hàm: dinhDangTien (1250000 thành "1.250.000đ"), dinhDangNgay ("12/10/2026"), dinhDangNgayGio ("21/11/2026 00:30"), dinhDangMaDon (AVA-yymmdd-nnnn), chuTrangThaiKhoaHoc, chuBienPhapBaoCaoKhoaHoc, chuBienPhapBaoCaoDanhGia, chuNguonDen (chữ hiển thị theo C11), layChuCaiDau, tenHienThi. Mọi ngày tính theo giờ Việt Nam.
@@ -1581,7 +1519,7 @@ Hàm thuần là hàm chỉ nhận vào và trả ra, không có giao diện, n�
 - Kiểm thử: đổi ngày qua lại, để trống được nhận, báo đúng câu từng ô, họ tên chỉ nhận chữ tiếng Việt, đổi mật khẩu.
 - Thuộc: Phần 5.
 
-#### utils/luotChoMa.js
+#### utils/thoiGianChoGuiLaiMa.js
 - Hàm: luuLuotCho, docLuotCho, xoaLuotCho. Nhớ Gmail và mốc hết đếm ngược "Gửi lại mã" trong sessionStorage (bộ nhớ của tab trình duyệt) để tải lại trang vẫn còn. Hai khóa riêng: ava_cho_xac_nhan (Phần 3) và ava_dat_lai_mat_khau (Phần 4).
 - Không có file kiểm thử (vì dùng sessionStorage của trình duyệt).
 - Thuộc: Phần 3, 4.
@@ -1640,6 +1578,9 @@ Thư mục chứa toàn bộ tài liệu chữ. Chia ba nhóm: dac_ta (đặc t�
 
 ### docs/ban_do_du_an.md
 - File bạn đang đọc.
+
+### docs/tra_cuu_chuc_nang.md
+- Làm gì: tra nhanh "chức năng X nằm ở đâu". Mỗi chức năng ghi thư mục trang ở frontend, file api, thư mục ở backend, và bảng 7 bước (trang, gọi máy chủ, địa chỉ API, kiểm dữ liệu, nhận yêu cầu, luật nghiệp vụ, đọc ghi database) kèm chữ để tìm bằng Ctrl+F.
 
 ### docs/dac_ta (đặc tả)
 
@@ -1753,11 +1694,11 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | File | Màn | Trang thật |
 | --- | --- | --- |
 | ho_so_hoc_vien.html | Hồ sơ học viên (có các mục Khóa học của tôi, Tiến độ, Lịch sử đơn) | TrangHoSo.jsx; các mục sau chưa làm (Phần 13, 14) |
-| ho_so_hoc_vien_bao_loi.html | Hồ sơ học viên báo lỗi ảnh, số điện thoại, để trống mật khẩu | HoSoThongTinCaNhan.jsx, HoSoDoiMatKhau.jsx |
-| ho_so_hoc_vien_loi_mat_khau.html | Lỗi mật khẩu sai định dạng, không khớp | HoSoDoiMatKhau.jsx |
-| ho_so_hoc_vien_da_luu.html | Đã lưu thông tin, mật khẩu mới trùng cũ | HoSoThongTinCaNhan.jsx, HoSoDoiMatKhau.jsx |
-| ho_so_nguoi_cung_cap.html | Hồ sơ người cung cấp (Quản lý khóa học, Ví, Rút tiền) | TrangHoSo.jsx, HoSoQuanLyKhoaHoc.jsx (Phần 7); danh sách khóa (Phần 8), ví (Phần 17) chưa làm |
-| ho_so_admin.html | Hồ sơ admin (có Thông tin hợp đồng) | TrangHoSo.jsx, HoSoHopDong.jsx |
+| ho_so_hoc_vien_bao_loi.html | Hồ sơ học viên báo lỗi ảnh, số điện thoại, để trống mật khẩu | MucThongTinCaNhan.jsx, MucDoiMatKhau.jsx |
+| ho_so_hoc_vien_loi_mat_khau.html | Lỗi mật khẩu sai định dạng, không khớp | MucDoiMatKhau.jsx |
+| ho_so_hoc_vien_da_luu.html | Đã lưu thông tin, mật khẩu mới trùng cũ | MucThongTinCaNhan.jsx, MucDoiMatKhau.jsx |
+| ho_so_nguoi_cung_cap.html | Hồ sơ người cung cấp (Quản lý khóa học, Ví, Rút tiền) | TrangHoSo.jsx, MucQuanLyKhoaHoc.jsx (Phần 7); danh sách khóa (Phần 8), ví (Phần 17) chưa làm |
+| ho_so_admin.html | Hồ sơ admin (có Thông tin hợp đồng) | TrangHoSo.jsx, MucHopDong.jsx |
 
 ### thiet_ke/quan_tri_danh_muc (Phần 6)
 | File | Màn | Trang thật |
@@ -1768,10 +1709,10 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 ### thiet_ke/tao_khoa_hoc (Phần 7)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| buoc_1.html | Tạo khóa bước 1 | BuocThongTin.jsx, ChonAnhBia.jsx, ThanhBuoc.jsx |
-| buoc_1_bao_loi.html | Bước 1 báo lỗi | BuocThongTin.jsx |
-| buoc_2_chua_du_3_bai.html | Bước 2 chưa đủ 3 bài | BuocBaiHoc.jsx |
-| buoc_2_hop_dang.html | Bước 2 hộp cam kết khi Đăng | BuocBaiHoc.jsx |
+| buoc_1.html | Tạo khóa bước 1 | Buoc1ThongTinKhoaHoc.jsx, ChonAnhBia.jsx, ThanhBuoc.jsx |
+| buoc_1_bao_loi.html | Bước 1 báo lỗi | Buoc1ThongTinKhoaHoc.jsx |
+| buoc_2_chua_du_3_bai.html | Bước 2 chưa đủ 3 bài | Buoc2BaiHoc.jsx |
+| buoc_2_hop_dang.html | Bước 2 hộp cam kết khi Đăng | Buoc2BaiHoc.jsx |
 | them_bai_video.html | Thêm bài video | ManSoanBai.jsx, ChonFileBai.jsx |
 | them_bai_tai_lieu_sai_loai_file.html | Thêm bài tài liệu, sai loại file | ChonFileBai.jsx |
 | them_bai_video_qua_300mb.html | Thêm bài video quá 300MB | ChonFileBai.jsx |
@@ -1790,7 +1731,7 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | buoc_1_bi_go_chi_xem.html | Bước 1, khóa bị gỡ, chỉ xem | Chưa làm |
 | buoc_2_dang_ban.html | Bước 2, khóa đang bán | Chưa làm |
 | buoc_2_con_3_bai.html | Bước 2, còn 3 bài | Chưa làm |
-| buoc_2_loi_bai_so_1.html | Bước 2, lỗi bài số 1 | Kiểu dải đỏ đã dùng ở BuocBaiHoc.jsx (Phần 7) |
+| buoc_2_loi_bai_so_1.html | Bước 2, lỗi bài số 1 | Kiểu dải đỏ đã dùng ở Buoc2BaiHoc.jsx (Phần 7) |
 | buoc_2_bi_go_chi_xem.html | Bước 2, khóa bị gỡ, chỉ xem | Chưa làm |
 | sua_bai_doi_bai_hoc_thu.html | Sửa bài, đổi bài học thử | Chưa làm |
 
@@ -1936,37 +1877,37 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 
 Mọi đường bắt đầu bằng /api. Cột "Ai dùng": Công khai là ai cũng gọi được (kể cả khách); Khách là chỉ người chưa đăng nhập; Đã đăng nhập là cả ba vai trò.
 
-| Đường | Ai dùng | Route | Controller | Service hoặc nơi xử lý | Phần |
+| Đường | Ai dùng | Thư mục chức năng (backend/chuc_nang) | Nhận yêu cầu (nhanYeuCau) | Luật hoặc nơi xử lý (xuLy) | Phần |
 | --- | --- | --- | --- | --- | --- |
-| GET /api/kiem-tra-ket-noi | Công khai | routes/index.js | (viết thẳng trong route) | heThongRepository | Khung |
-| GET /api/tai-khoan/toi | Công khai | taiKhoanRoutes.js | taiKhoanController.toi | taiKhoanService.thongTinNguoiXem | 1 |
-| POST /api/tai-khoan/dang-ky | Khách | taiKhoanRoutes.js | taiKhoanController.dangKy | taiKhoanService.dangKy | 2 |
-| POST /api/tai-khoan/dang-nhap | Khách | taiKhoanRoutes.js | taiKhoanController.dangNhap | taiKhoanService.dangNhap | 3 |
-| POST /api/tai-khoan/xac-nhan-dang-nhap | Khách | taiKhoanRoutes.js | taiKhoanController.xacNhanDangNhap | taiKhoanService.xacNhanDangNhap | 3 |
-| POST /api/tai-khoan/gui-lai-ma-dang-nhap | Khách | taiKhoanRoutes.js | taiKhoanController.guiLaiMaDangNhap | taiKhoanService.guiLaiMaDangNhap | 3 |
-| POST /api/tai-khoan/dang-xuat | Công khai | taiKhoanRoutes.js | taiKhoanController.dangXuat | (chỉ xóa cookie) | 3 |
-| POST /api/tai-khoan/quen-mat-khau | Khách | taiKhoanRoutes.js | taiKhoanController.quenMatKhau | taiKhoanService.quenMatKhau | 4 |
-| POST /api/tai-khoan/gui-lai-ma-dat-lai | Khách | taiKhoanRoutes.js | taiKhoanController.guiLaiMaDatLai | taiKhoanService.guiLaiMaDatLai | 4 |
-| POST /api/tai-khoan/dat-lai-mat-khau | Khách | taiKhoanRoutes.js | taiKhoanController.datLaiMatKhau | taiKhoanService.datLaiMatKhau | 4 |
-| GET /api/danh-muc/menu | Công khai | danhMucRoutes.js | danhMucController.menu | danhMucRepository.layMenu | 1 |
-| GET /api/danh-muc | Đã đăng nhập | danhMucRoutes.js | danhMucController.tatCa | danhMucRepository.layTatCa | 6, 7 |
-| GET /api/cong-thanh-toan/mac-dinh | Công khai | congThanhToanRoutes.js | congThanhToanController.macDinh | congThanhToanRepository | 1 |
-| GET /api/chinh-sach | Công khai | chinhSachRoutes.js | chinhSachController.xem | chinhSachService.docChinhSach | 1 |
-| GET /api/quan-tri/so-cho-xu-ly | Admin | quanTriRoutes.js | quanTriController.soChoXuLy | quanTriRepository.demChoXuLy | 1 |
-| GET /api/quan-tri/danh-muc | Admin | quanTriDanhMucRoutes.js | danhMucController.quanTriDanhSach | danhMucService.layTrang | 6 |
-| POST /api/quan-tri/danh-muc | Admin | quanTriDanhMucRoutes.js | danhMucController.quanTriThem | danhMucService.them | 6 |
-| PUT /api/quan-tri/danh-muc/:id | Admin | quanTriDanhMucRoutes.js | danhMucController.quanTriDoiTen | danhMucService.doiTen | 6 |
-| DELETE /api/quan-tri/danh-muc/:id | Admin | quanTriDanhMucRoutes.js | danhMucController.quanTriXoa | danhMucService.xoa | 6 |
-| POST /api/quan-tri/danh-muc/gop | Admin | quanTriDanhMucRoutes.js | danhMucController.quanTriGop | danhMucService.gop | 6 |
-| GET /api/ho-so | Đã đăng nhập | hoSoRoutes.js | hoSoController.xem | hoSoService.xemHoSo | 5 |
-| PUT /api/ho-so | Đã đăng nhập | hoSoRoutes.js | hoSoController.capNhat | hoSoService.capNhatHoSo | 5 |
-| POST /api/ho-so/anh-dai-dien | Đã đăng nhập | hoSoRoutes.js | hoSoController.doiAnhDaiDien | hoSoService.doiAnhDaiDien | 5 |
-| POST /api/ho-so/doi-mat-khau | Đã đăng nhập | hoSoRoutes.js | hoSoController.doiMatKhau | hoSoService.doiMatKhau | 5 |
-| GET /api/anh/:thuMuc/:tenFile | Công khai | anhRoutes.js | anhController.layAnh | (đọc file trong luu_tru) | 5 |
-| POST /api/nguoi-cung-cap/file-tam | Người cung cấp | nguoiCungCapRoutes.js | fileTamController.nhan | fileTamService.nhanFileTam | 7 |
-| DELETE /api/nguoi-cung-cap/file-tam/:ma_file_tam | Người cung cấp | nguoiCungCapRoutes.js | fileTamController.xoaMot | fileTamService.xoaFileTam | 7 |
-| DELETE /api/nguoi-cung-cap/file-tam | Người cung cấp | nguoiCungCapRoutes.js | fileTamController.xoaTatCa | fileTamService.xoaTatCaFileTam | 7 |
-| POST /api/nguoi-cung-cap/khoa-hoc | Người cung cấp | nguoiCungCapRoutes.js | khoaHocController.dang | khoaHocService.dangKhoaHoc | 7 |
+| GET /api/kiem-tra-ket-noi | Công khai | khung_trang | khungTrang.nhanYeuCau.kiemTraKetNoi | repositories/heThongRepository.js | Khung |
+| GET /api/tai-khoan/toi | Công khai | khung_trang | khungTrang.nhanYeuCau.nguoiDangXem | khungTrang.xuLy.thongTinNguoiXem | 1 |
+| POST /api/tai-khoan/dang-ky | Khách | dang_ky | dangKy.nhanYeuCau.dangKy | dangKy.xuLy.dangKy | 2 |
+| POST /api/tai-khoan/dang-nhap | Khách | dang_nhap | dangNhap.nhanYeuCau.dangNhap | dangNhap.xuLy.dangNhap | 3 |
+| POST /api/tai-khoan/xac-nhan-dang-nhap | Khách | dang_nhap | dangNhap.nhanYeuCau.xacNhanDangNhap | dangNhap.xuLy.xacNhanDangNhap | 3 |
+| POST /api/tai-khoan/gui-lai-ma-dang-nhap | Khách | dang_nhap | dangNhap.nhanYeuCau.guiLaiMaDangNhap | dangNhap.xuLy.guiLaiMaDangNhap | 3 |
+| POST /api/tai-khoan/dang-xuat | Công khai | dang_xuat | dangXuat.nhanYeuCau.dangXuat | (chỉ xóa cookie) | 3 |
+| POST /api/tai-khoan/quen-mat-khau | Khách | quen_mat_khau | quenMatKhau.nhanYeuCau.quenMatKhau | quenMatKhau.xuLy.quenMatKhau | 4 |
+| POST /api/tai-khoan/gui-lai-ma-dat-lai | Khách | quen_mat_khau | quenMatKhau.nhanYeuCau.guiLaiMaDatLai | quenMatKhau.xuLy.guiLaiMaDatLai | 4 |
+| POST /api/tai-khoan/dat-lai-mat-khau | Khách | quen_mat_khau | quenMatKhau.nhanYeuCau.datLaiMatKhau | quenMatKhau.xuLy.datLaiMatKhau | 4 |
+| GET /api/danh-muc/menu | Công khai | khung_trang | khungTrang.nhanYeuCau.menuDanhMuc | repositories/danhMucRepository.js layMenu | 1 |
+| GET /api/danh-muc | Đã đăng nhập | tao_khoa_hoc | taoKhoaHoc.nhanYeuCau.tatCaDanhMuc | repositories/danhMucRepository.js layTatCa | 6, 7 |
+| GET /api/cong-thanh-toan/mac-dinh | Công khai | khung_trang | khungTrang.nhanYeuCau.congThanhToanMacDinh | repositories/congThanhToanRepository.js | 1 |
+| GET /api/chinh-sach | Công khai | chinh_sach | chinhSach.nhanYeuCau.xem | chinhSach.xuLy.docChinhSach | 1 |
+| GET /api/quan-tri/so-cho-xu-ly | Admin | khung_trang | khungTrang.nhanYeuCau.soChoXuLy | repositories/quanTriRepository.js demChoXuLy | 1 |
+| GET /api/quan-tri/danh-muc | Admin | quan_tri_danh_muc | quanTriDanhMuc.nhanYeuCau.danhSach | quanTriDanhMuc.xuLy.layTrang | 6 |
+| POST /api/quan-tri/danh-muc | Admin | quan_tri_danh_muc | quanTriDanhMuc.nhanYeuCau.them | quanTriDanhMuc.xuLy.them | 6 |
+| PUT /api/quan-tri/danh-muc/:id | Admin | quan_tri_danh_muc | quanTriDanhMuc.nhanYeuCau.doiTen | quanTriDanhMuc.xuLy.doiTen | 6 |
+| DELETE /api/quan-tri/danh-muc/:id | Admin | quan_tri_danh_muc | quanTriDanhMuc.nhanYeuCau.xoa | quanTriDanhMuc.xuLy.xoa | 6 |
+| POST /api/quan-tri/danh-muc/gop | Admin | quan_tri_danh_muc | quanTriDanhMuc.nhanYeuCau.gop | quanTriDanhMuc.xuLy.gop | 6 |
+| GET /api/ho-so | Đã đăng nhập | ho_so | hoSo.nhanYeuCau.xem | hoSo.xuLy.xemHoSo | 5 |
+| PUT /api/ho-so | Đã đăng nhập | ho_so | hoSo.nhanYeuCau.capNhat | hoSo.xuLy.capNhatHoSo | 5 |
+| POST /api/ho-so/anh-dai-dien | Đã đăng nhập | ho_so | hoSo.nhanYeuCau.doiAnhDaiDien (nhận file: nhanFileAnhDaiDien) | hoSo.xuLy.doiAnhDaiDien | 5 |
+| POST /api/ho-so/doi-mat-khau | Đã đăng nhập | ho_so | hoSo.nhanYeuCau.doiMatKhau | hoSo.xuLy.doiMatKhau | 5 |
+| GET /api/anh/:thuMuc/:tenFile | Công khai | lay_anh | layAnh.nhanYeuCau.layAnh | (đọc file trong luu_tru) | 5 |
+| POST /api/nguoi-cung-cap/file-tam | Người cung cấp | tao_khoa_hoc | taoKhoaHoc.nhanYeuCau.luuFileTam (nhận file: nhanFileGuiLen) | taoKhoaHoc.xuLy.nhanFileTam | 7 |
+| DELETE /api/nguoi-cung-cap/file-tam/:ma_file_tam | Người cung cấp | tao_khoa_hoc | taoKhoaHoc.nhanYeuCau.xoaMotFileTam | taoKhoaHoc.xuLy.xoaFileTam | 7 |
+| DELETE /api/nguoi-cung-cap/file-tam | Người cung cấp | tao_khoa_hoc | taoKhoaHoc.nhanYeuCau.xoaTatCaFileTam | taoKhoaHoc.xuLy.xoaTatCaFileTam | 7 |
+| POST /api/nguoi-cung-cap/khoa-hoc | Người cung cấp | tao_khoa_hoc | taoKhoaHoc.nhanYeuCau.dangKhoaHoc | taoKhoaHoc.xuLy.dangKhoaHoc | 7 |
 
 ## Bảng tất cả địa chỉ trang đang có
 
@@ -1993,9 +1934,9 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 1. Khung trang dùng chung: đầu trang, chân trang, menu danh mục, ô thông báo nhỏ (Phần 1)
 - Trang người dùng thấy: mọi trang có đầu trang công khai (/, /chinh-sach, /ho-so của học viên và người cung cấp, /nguoi-cung-cap/tao-khoa-hoc, trang lỗi).
-- Thành phần giao diện: components/khung_trang/KhungCongKhai.jsx, DauTrang.jsx, ChanTrang.jsx, Logo.jsx; components/hien_thi/AnhDaiDien.jsx; contexts/ThongBaoProvider.jsx (ô thông báo nhỏ); components/he_thong/CuonTrang.jsx.
-- File frontend gọi máy chủ: api/khung.js (layMenuDanhMuc, layCongThanhToan), api/taiKhoan.js (layNguoiXem để biết đầu trang kiểu nào).
-- Đường API và file backend: GET /api/danh-muc/menu (danhMucRoutes, danhMucController.menu, danhMucRepository.layMenu); GET /api/cong-thanh-toan/mac-dinh (congThanhToanRoutes, congThanhToanController, congThanhToanRepository); GET /api/tai-khoan/toi (xem mục 4 bên dưới).
+- Thành phần giao diện: components/khung_trang/KhungCongKhai.jsx, DauTrang.jsx, ChanTrang.jsx, Logo.jsx; components/hien_thi/AnhDaiDien.jsx; contexts/ThongBaoProvider.jsx (ô thông báo nhỏ); components/he_thong/TuCuonTrang.jsx.
+- File frontend gọi máy chủ: api/khungTrang.js (layMenuDanhMuc, layCongThanhToan, và layNguoiXem để biết đầu trang kiểu nào).
+- Đường API và file backend: thư mục backend/chuc_nang/khung_trang. GET /api/danh-muc/menu (khungTrang.duongDan.js, khungTrang.nhanYeuCau.js menuDanhMuc, repositories/danhMucRepository.js layMenu); GET /api/cong-thanh-toan/mac-dinh (khungTrang.nhanYeuCau.js congThanhToanMacDinh, repositories/congThanhToanRepository.js); GET /api/tai-khoan/toi (xem mục 4 bên dưới).
 - Bảng database: danh_muc, khoa_hoc, cong_thanh_toan, gio_hang (số trên giỏ), thong_bao (số trên chuông).
 - Đặc tả: docs/dac_ta/phan_01_khung_trang_chinh_sach_loi.md, Phần chung C9.
 - Kiểm thử: docs/kiem_thu/phan_01_khung_trang_chinh_sach_loi.md; backend/tests/phan_01_khung_trang_chinh_sach_loi.test.js (P01-07, P01-08); frontend/src/utils/dinhDang.test.js.
@@ -2003,9 +1944,9 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 2. Khung khu quản trị và ba số tròn (Phần 1)
 - Trang người dùng thấy: mọi trang /quan-tri/... (admin).
-- Thành phần giao diện: components/khung_trang/KhungQuanTri.jsx, DauTrangQuanTri.jsx; components/he_thong/CanVaiTro.jsx (chặn người không phải admin).
-- File frontend gọi máy chủ: api/khung.js (laySoChoXuLy).
-- Đường API và file backend: GET /api/quan-tri/so-cho-xu-ly (quanTriRoutes.js, quanTriController.js, quanTriRepository.js).
+- Thành phần giao diện: components/khung_trang/KhungQuanTri.jsx, DauTrangQuanTri.jsx; components/he_thong/ChanTheoVaiTro.jsx (chặn người không phải admin).
+- File frontend gọi máy chủ: api/khungTrang.js (laySoChoXuLy).
+- Đường API và file backend: GET /api/quan-tri/so-cho-xu-ly (thư mục backend/chuc_nang/khung_trang: khungTrang.duongDan.js, khungTrang.nhanYeuCau.js soChoXuLy; repositories/quanTriRepository.js; chặn admin ở chuc_nang/tatCaDuongDan.js).
 - Bảng database: bao_cao_khoa_hoc, bao_cao_danh_gia, yeu_cau_rut_tien.
 - Đặc tả: phan_01, Phần chung C9.
 - Kiểm thử: P01-09 trong backend/tests/phan_01_khung_trang_chinh_sach_loi.test.js.
@@ -2013,9 +1954,9 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 3. Trang Chính sách và điều khoản (Phần 1)
 - Trang người dùng thấy: /chinh-sach, file frontend/src/pages/chung/chinh_sach_loi/TrangChinhSach.jsx.
-- Thành phần giao diện: KhungCongKhai, components/hien_thi/NoiDungChinhSach.jsx, CuonTrang (cuộn tới #dieu-N), utils/dungNoiDungChinhSach.js, utils/dinhDang.js.
-- File frontend gọi máy chủ: api/khung.js (layChinhSach).
-- Đường API và file backend: GET /api/chinh-sach (chinhSachRoutes.js, chinhSachController.js, services/chinhSachService.js). File nội dung: luu_tru/noi_dung/chinh_sach.json, chép từ du_lieu_mac_dinh/chinh_sach.json bởi lib/khoiDong.js lúc khởi động.
+- Thành phần giao diện: KhungCongKhai, components/hien_thi/NoiDungChinhSach.jsx, TuCuonTrang (cuộn tới #dieu-N), utils/dungNoiDungChinhSach.js, utils/dinhDang.js.
+- File frontend gọi máy chủ: api/chinhSach.js (layChinhSach).
+- Đường API và file backend: GET /api/chinh-sach (thư mục backend/chuc_nang/chinh_sach: chinhSach.duongDan.js, chinhSach.nhanYeuCau.js, chinhSach.xuLy.js). File nội dung: luu_tru/noi_dung/chinh_sach.json, chép từ du_lieu_mac_dinh/chinh_sach.json bởi lib/khoiDong.js lúc khởi động.
 - Bảng database: không dùng bảng nào.
 - Đặc tả: phan_01 mục 1.3, 1.4.
 - Kiểm thử: P01-10, P01-11 (backend); dungNoiDungChinhSach.test.js (frontend).
@@ -2024,25 +1965,25 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 ### 4. Biết ai đang xem trang và tự đẩy ra khi bị khóa hoặc đăng nhập nơi khác (Phần 1, C4)
 - Trang người dùng thấy: mọi trang. Khi bị đẩy ra thì về /dang-nhap với dòng đỏ "Tài khoản đã bị khóa. Lý do: ..." hoặc "Tài khoản của bạn vừa đăng nhập ở một địa chỉ mạng khác."
 - Thành phần giao diện: contexts/AuthProvider.jsx, hooks/useAuth.js.
-- File frontend gọi máy chủ: api/taiKhoan.js (layNguoiXem), api/client.js (bắt lỗi 401 TAI_KHOAN_BI_KHOA, DANG_NHAP_NOI_KHAC).
-- Đường API và file backend: GET /api/tai-khoan/toi (taiKhoanRoutes, taiKhoanController.toi, taiKhoanService.thongTinNguoiXem); middleware/auth.js docPhien chạy ở mọi đường; lib/token.js đọc cookie.
+- File frontend gọi máy chủ: api/khungTrang.js (layNguoiXem), api/client.js (bắt lỗi 401 TAI_KHOAN_BI_KHOA, DANG_NHAP_NOI_KHAC).
+- Đường API và file backend: GET /api/tai-khoan/toi (thư mục backend/chuc_nang/khung_trang: khungTrang.nhanYeuCau.js nguoiDangXem, khungTrang.xuLy.js thongTinNguoiXem); middleware/auth.js docPhien chạy ở mọi đường; lib/token.js đọc cookie.
 - Bảng database: nguoi_dung, hoc_vien, nguoi_cung_cap, quan_tri_vien, gio_hang, thong_bao.
 - Đặc tả: Phần chung C4; phan_01 mục 1.4.
 - Kiểm thử: P01-01 đến P01-05 (backend).
 
 ### 5. Chặn trang theo vai trò, trang 403 và 404 (Phần 1, C5)
 - Trang người dùng thấy: trang 403 hiện ngay tại địa chỉ đang mở khi sai vai trò; trang 404 với địa chỉ không có. File pages/chung/chinh_sach_loi/TrangLoi.jsx.
-- Thành phần giao diện: components/he_thong/CanVaiTro.jsx, router/AppRouter.jsx, KhungCongKhai.
-- Máy chủ: middleware/auth.js (canDangNhap, canChuaDangNhap, canVaiTro) chặn ở mọi đường; middleware/errorHandler.js (notFound).
+- Thành phần giao diện: components/he_thong/ChanTheoVaiTro.jsx, router/AppRouter.jsx, KhungCongKhai.
+- Máy chủ: middleware/auth.js (canDangNhap, canChuaDangNhap, canVaiTro) chặn ở mọi đường; chặn theo nhóm địa chỉ ở chuc_nang/tatCaDuongDan.js; middleware/errorHandler.js (notFound).
 - Đặc tả: Phần chung C5; phan_01.
 - Kiểm thử: các test phân quyền của từng phần (ví dụ P02-13, P06-10, P07-21); khung_kiem_tra_ket_noi.test.js (404 của API).
 - Thiết kế: thiet_ke/chinh_sach_loi/loi_403.html, loi_404.html.
 
 ### 6. Đăng ký (Phần 2)
 - Trang người dùng thấy: /dang-ky, file frontend/src/pages/chung/dang_ky/TrangDangKy.jsx.
-- Thành phần giao diện: components/khung_trang/KhungTaiKhoan.jsx, components/bieu_mau/ONhap.jsx, hooks/useThongBao.js; kiểm trước bằng utils/kiemTraDangKy.js.
-- File frontend gọi máy chủ: api/taiKhoan.js (dangKy).
-- Đường API và file backend: POST /api/tai-khoan/dang-ky (routes/taiKhoanRoutes.js, middleware canChuaDangNhap và validate với validators/taiKhoanValidator.js schemaDangKy, controllers/taiKhoanController.js dangKy, services/taiKhoanService.js dangKy, repositories/nguoiDungRepository.js, lib/maGioiThieu.js).
+- Thành phần giao diện: components/khung_trang/KhungTaiKhoan.jsx, components/bieu_mau/ONhapChung.jsx, hooks/useThongBao.js; kiểm trước bằng utils/kiemTraDangKy.js.
+- File frontend gọi máy chủ: api/dangKy.js (dangKy).
+- Đường API và file backend: POST /api/tai-khoan/dang-ky (thư mục backend/chuc_nang/dang_ky: dangKy.duongDan.js với canChuaDangNhap và validate, dangKy.kiemTra.js schemaDangKy, dangKy.nhanYeuCau.js, dangKy.xuLy.js; repositories/nguoiDungRepository.js; lib/maGioiThieu.js).
 - Bảng database: nguoi_dung, hoc_vien hoặc nguoi_cung_cap.
 - Đặc tả: docs/dac_ta/phan_02_dang_ky.md.
 - Kiểm thử: docs/kiem_thu/phan_02_dang_ky.md; backend/tests/phan_02_dang_ky.test.js; frontend/src/utils/kiemTraDangKy.test.js.
@@ -2050,9 +1991,9 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 7. Đăng nhập (Phần 3)
 - Trang người dùng thấy: /dang-nhap (kèm ?quay_lai= và ?tu=mua), file frontend/src/pages/chung/dang_nhap/TrangDangNhap.jsx.
-- Thành phần giao diện: KhungTaiKhoan, DongBao, ONhap; utils/trangSauDangNhap.js (chọn trang sau đăng nhập), utils/luotChoMa.js (khi phải nhập mã).
-- File frontend gọi máy chủ: api/taiKhoan.js (dangNhap).
-- Đường API và file backend: POST /api/tai-khoan/dang-nhap (taiKhoanRoutes.js, validators/taiKhoanValidator.js schemaDangNhap, taiKhoanController.dangNhap, taiKhoanService.dangNhap, lib/boDem.js, lib/token.js, lib/diaChiIp.js, repositories/nguoiDungRepository.js).
+- Thành phần giao diện: KhungTaiKhoan, DongBao, ONhapChung; utils/trangSauDangNhap.js (chọn trang sau đăng nhập), utils/thoiGianChoGuiLaiMa.js (khi phải nhập mã).
+- File frontend gọi máy chủ: api/dangNhap.js (dangNhap).
+- Đường API và file backend: POST /api/tai-khoan/dang-nhap (thư mục backend/chuc_nang/dang_nhap: dangNhap.duongDan.js, dangNhap.kiemTra.js schemaDangNhap, dangNhap.nhanYeuCau.js, dangNhap.xuLy.js; lib/boDem.js, lib/token.js, lib/diaChiIp.js; repositories/nguoiDungRepository.js).
 - Bảng database: nguoi_dung, hoc_vien (địa chỉ IP); gio_hang, thong_bao (đếm số cho đầu trang).
 - Đặc tả: docs/dac_ta/phan_03_dang_nhap.md mục 3.4 (thứ tự 6 bước), Phần chung C4, C13.
 - Kiểm thử: docs/kiem_thu/phan_03_dang_nhap.md; backend/tests/phan_03_dang_nhap.test.js (P03-01 đến P03-09, P03-19, P03-21); frontend/src/utils/trangSauDangNhap.test.js.
@@ -2060,9 +2001,9 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 8. Xác nhận đăng nhập từ địa chỉ mạng mới (Phần 3)
 - Trang người dùng thấy: /xac-nhan-dang-nhap, file frontend/src/pages/chung/dang_nhap/TrangXacNhanDangNhap.jsx.
-- Thành phần giao diện: KhungTaiKhoan, DongBao, ONhap; hooks/useDemNguoc.js; utils/luotChoMa.js; utils/trangSauDangNhap.js.
-- File frontend gọi máy chủ: api/taiKhoan.js (xacNhanDangNhap, guiLaiMaDangNhap).
-- Đường API và file backend: POST /api/tai-khoan/xac-nhan-dang-nhap và POST /api/tai-khoan/gui-lai-ma-dang-nhap (taiKhoanRoutes.js, taiKhoanController.js, taiKhoanService.js xacNhanDangNhap, guiLaiMaDangNhap, guiMaXacNhan; lib/token.js cookie ava_cho_xac_nhan; lib/email.js gửi mã; lib/boDem.js tối đa 5 lần một giờ; repositories/xacMinhIpRepository.js).
+- Thành phần giao diện: KhungTaiKhoan, DongBao, ONhapChung; hooks/useDemNguoc.js; utils/thoiGianChoGuiLaiMa.js; utils/trangSauDangNhap.js.
+- File frontend gọi máy chủ: api/dangNhap.js (xacNhanDangNhap, guiLaiMaDangNhap).
+- Đường API và file backend: POST /api/tai-khoan/xac-nhan-dang-nhap và POST /api/tai-khoan/gui-lai-ma-dang-nhap (thư mục backend/chuc_nang/dang_nhap: dangNhap.duongDan.js, dangNhap.nhanYeuCau.js, dangNhap.xuLy.js xacNhanDangNhap, guiLaiMaDangNhap, guiMaXacNhan; lib/token.js cookie ava_cho_xac_nhan; lib/email.js gửi mã; lib/taoMa6So.js; lib/boDem.js tối đa 5 lần một giờ; repositories/xacMinhIpRepository.js).
 - Bảng database: xac_minh_ip, hoc_vien, nguoi_dung.
 - Đặc tả: phan_03 mục 3.3 đến 3.5.
 - Kiểm thử: P03-10 đến P03-18 (backend).
@@ -2071,46 +2012,46 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 ### 9. Đăng xuất (Phần 3)
 - Trang người dùng thấy: nút "Đăng xuất" ở menu ảnh đại diện (DauTrang.jsx, DauTrangQuanTri.jsx) và ở khung hồ sơ (KhungHoSo.jsx). Đăng xuất xong về trang chủ.
 - Thành phần giao diện: contexts/AuthProvider.jsx (hàm dangXuat).
-- File frontend gọi máy chủ: api/taiKhoan.js (dangXuat).
-- Đường API và file backend: POST /api/tai-khoan/dang-xuat (taiKhoanRoutes.js, taiKhoanController.dangXuat, lib/token.js xoaPhien). Luôn trả 200 kể cả khi phiên đã hết.
+- File frontend gọi máy chủ: api/dangXuat.js (dangXuat).
+- Đường API và file backend: POST /api/tai-khoan/dang-xuat (thư mục backend/chuc_nang/dang_xuat: dangXuat.duongDan.js, dangXuat.nhanYeuCau.js; lib/token.js xoaPhien). Luôn trả 200 kể cả khi phiên đã hết.
 - Bảng database: không.
 - Đặc tả: phan_03 mục 3.3, 3.5.
 - Kiểm thử: P03-20.
 
 ### 10. Quên mật khẩu và đặt lại mật khẩu (Phần 4)
 - Trang người dùng thấy: /quen-mat-khau (TrangQuenMatKhau.jsx) rồi /dat-lai-mat-khau (TrangDatLaiMatKhau.jsx), trong frontend/src/pages/chung/quen_mat_khau.
-- Thành phần giao diện: KhungTaiKhoan, DongBao, ONhap; hooks/useDemNguoc.js; utils/luotChoMa.js; hooks/useThongBao.js.
-- File frontend gọi máy chủ: api/taiKhoan.js (quenMatKhau, guiLaiMaDatLai, datLaiMatKhau).
-- Đường API và file backend: POST /api/tai-khoan/quen-mat-khau, /gui-lai-ma-dat-lai, /dat-lai-mat-khau (taiKhoanRoutes.js, validators/taiKhoanValidator.js schemaQuenMatKhau và schemaDatLaiMatKhau, taiKhoanController.js, taiKhoanService.js guiMaDatLai, quenMatKhau, guiLaiMaDatLai, datLaiMatKhau; lib/email.js; lib/boDem.js gỡ tạm chặn; repositories/maDatLaiMatKhauRepository.js, nguoiDungRepository.js).
+- Thành phần giao diện: KhungTaiKhoan, DongBao, ONhapChung; hooks/useDemNguoc.js; utils/thoiGianChoGuiLaiMa.js; hooks/useThongBao.js.
+- File frontend gọi máy chủ: api/quenMatKhau.js (quenMatKhau, guiLaiMaDatLai, datLaiMatKhau).
+- Đường API và file backend: POST /api/tai-khoan/quen-mat-khau, /gui-lai-ma-dat-lai, /dat-lai-mat-khau (thư mục backend/chuc_nang/quen_mat_khau: quenMatKhau.duongDan.js, quenMatKhau.kiemTra.js schemaQuenMatKhau và schemaDatLaiMatKhau, quenMatKhau.nhanYeuCau.js, quenMatKhau.xuLy.js guiMaDatLai, quenMatKhau, guiLaiMaDatLai, datLaiMatKhau; lib/email.js; lib/taoMa6So.js; lib/boDem.js gỡ tạm chặn; repositories/maDatLaiMatKhauRepository.js, nguoiDungRepository.js).
 - Bảng database: ma_dat_lai_mat_khau, nguoi_dung.
 - Đặc tả: docs/dac_ta/phan_04_quen_mat_khau.md.
 - Kiểm thử: docs/kiem_thu/phan_04_quen_mat_khau.md; backend/tests/phan_04_quen_mat_khau.test.js.
 - Thiết kế: thiet_ke/quen_mat_khau/quen_mat_khau.html, dat_lai_mat_khau.html.
 
 ### 11. Hồ sơ cá nhân: xem, sửa thông tin, đổi ảnh đại diện (Phần 5)
-- Trang người dùng thấy: /ho-so và /ho-so#thong-tin-ca-nhan, file frontend/src/pages/chung/ho_so/TrangHoSo.jsx và cac_phan/HoSoThongTinCaNhan.jsx.
-- Thành phần giao diện: KhungCongKhai (học viên, người cung cấp) hoặc DauTrangQuanTri (admin), KhungHoSo, AnhDaiDien, ONhap, CanVaiTro; utils/kiemTraHoSo.js.
+- Trang người dùng thấy: /ho-so và /ho-so#thong-tin-ca-nhan, file frontend/src/pages/chung/ho_so/TrangHoSo.jsx và cac_phan/MucThongTinCaNhan.jsx.
+- Thành phần giao diện: KhungCongKhai (học viên, người cung cấp) hoặc DauTrangQuanTri (admin), KhungHoSo, AnhDaiDien, ONhapChung, ChanTheoVaiTro; utils/kiemTraHoSo.js.
 - File frontend gọi máy chủ: api/hoSo.js (layHoSo, capNhatHoSo, doiAnhDaiDien).
-- Đường API và file backend: GET /api/ho-so, PUT /api/ho-so, POST /api/ho-so/anh-dai-dien (routes/hoSoRoutes.js với multer nhận ảnh, validators/hoSoValidator.js, controllers/hoSoController.js, services/hoSoService.js, lib/loaiFile.js); ảnh lấy lại qua GET /api/anh/anh_dai_dien/<tên file> (anhRoutes.js, anhController.js).
+- Đường API và file backend: GET /api/ho-so, PUT /api/ho-so, POST /api/ho-so/anh-dai-dien (thư mục backend/chuc_nang/ho_so: hoSo.duongDan.js, hoSo.kiemTra.js, hoSo.nhanYeuCau.js có nhanFileAnhDaiDien nhận ảnh bằng multer, hoSo.xuLy.js; lib/loaiFile.js); ảnh lấy lại qua GET /api/anh/anh_dai_dien/<tên file> (thư mục backend/chuc_nang/lay_anh).
 - Bảng database: nguoi_dung, hoc_vien, don_hang (kiểm đã có đơn), khoa_hoc (kiểm đã đăng khóa), quan_tri_vien.
 - Đặc tả: docs/dac_ta/phan_05_ho_so.md, Phần chung C12.
 - Kiểm thử: docs/kiem_thu/phan_05_ho_so.md; backend/tests/phan_05_ho_so.test.js (P05-01 đến P05-10); frontend/src/utils/kiemTraHoSo.test.js.
 - Thiết kế: thiet_ke/ho_so/ho_so_hoc_vien.html, ho_so_hoc_vien_bao_loi.html, ho_so_hoc_vien_da_luu.html, ho_so_nguoi_cung_cap.html, ho_so_admin.html.
 
 ### 12. Đổi mật khẩu (Phần 5)
-- Trang người dùng thấy: /ho-so#doi-mat-khau, file frontend/src/pages/chung/ho_so/cac_phan/HoSoDoiMatKhau.jsx.
-- Thành phần giao diện: ONhap, hooks/useThongBao.js; utils/kiemTraHoSo.js (kiemTraDoiMatKhau).
+- Trang người dùng thấy: /ho-so#doi-mat-khau, file frontend/src/pages/chung/ho_so/cac_phan/MucDoiMatKhau.jsx.
+- Thành phần giao diện: ONhapChung, hooks/useThongBao.js; utils/kiemTraHoSo.js (kiemTraDoiMatKhau).
 - File frontend gọi máy chủ: api/hoSo.js (doiMatKhau).
-- Đường API và file backend: POST /api/ho-so/doi-mat-khau (hoSoRoutes.js, validators/hoSoValidator.js schemaDoiMatKhau, hoSoController.doiMatKhau, hoSoService.doiMatKhau, nguoiDungRepository layMatKhauDaBam và capNhatMatKhau).
+- Đường API và file backend: POST /api/ho-so/doi-mat-khau (thư mục backend/chuc_nang/ho_so: hoSo.kiemTra.js schemaDoiMatKhau, hoSo.nhanYeuCau.js doiMatKhau, hoSo.xuLy.js doiMatKhau; repositories/nguoiDungRepository.js layMatKhauDaBam và capNhatMatKhau).
 - Bảng database: nguoi_dung.
 - Đặc tả: phan_05 mục 5.3, 5.4.
 - Kiểm thử: P05-11, P05-12; kiemTraHoSo.test.js (test "Đổi mật khẩu").
 - Thiết kế: thiet_ke/ho_so/ho_so_hoc_vien_loi_mat_khau.html, ho_so_hoc_vien_da_luu.html, ho_so_hoc_vien_bao_loi.html.
 
 ### 13. Thông tin hợp đồng của admin (Phần 5)
-- Trang người dùng thấy: /ho-so#thong-tin-hop-dong (chỉ admin), file frontend/src/pages/chung/ho_so/cac_phan/HoSoHopDong.jsx.
+- Trang người dùng thấy: /ho-so#thong-tin-hop-dong (chỉ admin), file frontend/src/pages/chung/ho_so/cac_phan/MucHopDong.jsx.
 - File frontend gọi máy chủ: api/hoSo.js (layHoSo).
-- Đường API và file backend: GET /api/ho-so (hoSoService.xemHoSo, repositories/quanTriVienRepository.js docHopDong).
+- Đường API và file backend: GET /api/ho-so (backend/chuc_nang/ho_so/hoSo.xuLy.js xemHoSo, repositories/quanTriVienRepository.js docHopDong).
 - Bảng database: quan_tri_vien.
 - Đặc tả: phan_05 mục 5.3.
 - Kiểm thử: P05-01 (xem theo vai trò), P05-13 (admin không sửa được hợp đồng).
@@ -2118,28 +2059,28 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 14. Quản trị danh mục: xem, thêm, sửa tên, xóa, gộp (Phần 6)
 - Trang người dùng thấy: /quan-tri/danh-muc, file frontend/src/pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx.
-- Thành phần giao diện: KhungQuanTri, DauTrangQuanTri, CanVaiTro, HopThoai, PhanTrang, HopTenDanhMuc.jsx (dùng ONhap); utils/kiemTraDanhMuc.js, utils/phanTrang.js.
-- File frontend gọi máy chủ: api/danhMuc.js (layTrangDanhMuc, themDanhMuc, doiTenDanhMuc, xoaDanhMuc, gopDanhMuc).
-- Đường API và file backend: GET, POST /api/quan-tri/danh-muc; PUT, DELETE /api/quan-tri/danh-muc/:id; POST /api/quan-tri/danh-muc/gop (routes/quanTriRoutes.js chặn admin, routes/quanTriDanhMucRoutes.js, validators/danhMucValidator.js, controllers/danhMucController.js, services/danhMucService.js, repositories/danhMucRepository.js, khoaHocRepository.js, lichSuKhoaHocRepository.js).
+- Thành phần giao diện: KhungQuanTri, DauTrangQuanTri, ChanTheoVaiTro, HopThoai, PhanTrang, HopTenDanhMuc.jsx (dùng ONhapChung); utils/kiemTraDanhMuc.js, utils/phanTrang.js.
+- File frontend gọi máy chủ: api/quanTriDanhMuc.js (layTrangDanhMuc, themDanhMuc, doiTenDanhMuc, xoaDanhMuc, gopDanhMuc).
+- Đường API và file backend: GET, POST /api/quan-tri/danh-muc; PUT, DELETE /api/quan-tri/danh-muc/:id; POST /api/quan-tri/danh-muc/gop (chặn admin ở chuc_nang/tatCaDuongDan.js; thư mục backend/chuc_nang/quan_tri_danh_muc: quanTriDanhMuc.duongDan.js, quanTriDanhMuc.kiemTra.js, quanTriDanhMuc.nhanYeuCau.js, quanTriDanhMuc.xuLy.js; repositories/danhMucRepository.js, khoaHocRepository.js, lichSuKhoaHocRepository.js).
 - Bảng database: danh_muc, khoa_hoc, lich_su_khoa_hoc (khi gộp).
 - Đặc tả: docs/dac_ta/phan_06_quan_tri_danh_muc.md.
 - Kiểm thử: docs/kiem_thu/phan_06_quan_tri_danh_muc.md; backend/tests/phan_06_quan_tri_danh_muc.test.js; frontend/src/utils/kiemTraDanhMuc.test.js, phanTrang.test.js.
 - Thiết kế: thiet_ke/quan_tri_danh_muc/danh_muc.html, danh_muc_gop.html.
 
 ### 15. Danh sách danh mục cho người đã đăng nhập (Phần 6, dùng ở Phần 7)
-- Trang người dùng thấy: ô "Danh mục" ở bước 1 trang tạo khóa (BuocThongTin.jsx).
-- File frontend gọi máy chủ: api/danhMuc.js (layTatCaDanhMuc), gọi từ TrangTaoKhoaHoc.jsx.
-- Đường API và file backend: GET /api/danh-muc (danhMucRoutes.js với canDangNhap, danhMucController.tatCa, danhMucRepository.layTatCa).
+- Trang người dùng thấy: ô "Danh mục" ở bước 1 trang tạo khóa (Buoc1ThongTinKhoaHoc.jsx).
+- File frontend gọi máy chủ: api/taoKhoaHoc.js (layTatCaDanhMuc), gọi từ TrangTaoKhoaHoc.jsx.
+- Đường API và file backend: GET /api/danh-muc (thư mục backend/chuc_nang/tao_khoa_hoc: taoKhoaHoc.duongDan.js với canDangNhap, taoKhoaHoc.nhanYeuCau.js tatCaDanhMuc, repositories/danhMucRepository.js layTatCa).
 - Bảng database: danh_muc.
 - Đặc tả: phan_06 mục 6.6.
 - Kiểm thử: P06-11.
 
 ### 16. Tạo khóa học, bước 1: thông tin khóa và ảnh bìa (Phần 7)
-- Trang người dùng thấy: /nguoi-cung-cap/tao-khoa-hoc, bước 1. File frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx, cùng các file trong cac_phan: BuocThongTin.jsx, ChonAnhBia.jsx, ThanhBuoc.jsx, OTruong.jsx.
-- Thành phần giao diện: KhungCongKhai, CanVaiTro, HopThoai (hộp rời trang); hooks/useHoiKhiRoiTrang.js; utils/soanKhoaHoc.js, utils/kiemTraDanhMuc.js.
-- Lối vào: nút "+ Tạo khóa học mới" ở /ho-so#quan-ly-khoa-hoc (HoSoQuanLyKhoaHoc.jsx) hoặc mục "Tạo khóa học" trên đầu trang (DauTrang.jsx).
-- File frontend gọi máy chủ: api/hoSo.js (layHoSo, kiểm thiếu họ tên), api/danhMuc.js (layTatCaDanhMuc), api/khoaHoc.js (guiFileTam loại "Ảnh bìa", xoaFileTam, xoaTatCaFileTam khi mở trang).
-- Đường API và file backend: POST /api/nguoi-cung-cap/file-tam, DELETE /api/nguoi-cung-cap/file-tam/:ma_file_tam, DELETE /api/nguoi-cung-cap/file-tam (routes/nguoiCungCapRoutes.js, validators/khoaHocValidator.js schemaFileTam, controllers/fileTamController.js, services/fileTamService.js, lib/loaiFile.js).
+- Trang người dùng thấy: /nguoi-cung-cap/tao-khoa-hoc, bước 1. File frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx, cùng các file trong cac_phan: Buoc1ThongTinKhoaHoc.jsx, ChonAnhBia.jsx, ThanhBuoc.jsx, ONhapTaoKhoaHoc.jsx.
+- Thành phần giao diện: KhungCongKhai, ChanTheoVaiTro, HopThoai (hộp rời trang); hooks/useHoiKhiRoiTrang.js; utils/soanKhoaHoc.js, utils/kiemTraDanhMuc.js.
+- Lối vào: nút "+ Tạo khóa học mới" ở /ho-so#quan-ly-khoa-hoc (MucQuanLyKhoaHoc.jsx) hoặc mục "Tạo khóa học" trên đầu trang (DauTrang.jsx).
+- File frontend gọi máy chủ: api/hoSo.js (layHoSo, kiểm thiếu họ tên), api/taoKhoaHoc.js (layTatCaDanhMuc, guiFileTam loại "Ảnh bìa", xoaFileTam, xoaTatCaFileTam khi mở trang).
+- Đường API và file backend: POST /api/nguoi-cung-cap/file-tam, DELETE /api/nguoi-cung-cap/file-tam/:ma_file_tam, DELETE /api/nguoi-cung-cap/file-tam (thư mục backend/chuc_nang/tao_khoa_hoc: taoKhoaHoc.duongDan.js, taoKhoaHoc.kiemTra.js schemaFileTam, taoKhoaHoc.nhanYeuCau.js, taoKhoaHoc.xuLy.js khu tải file; lib/loaiFile.js).
 - Bảng database: không ghi bảng nào ở bước này (file tạm nằm trong luu_tru/tam).
 - Đặc tả: docs/dac_ta/phan_07_tao_khoa_hoc.md mục 7.3, 7.4, 7.5.
 - Kiểm thử: docs/kiem_thu/phan_07_tao_khoa_hoc.md; backend/tests/phan_07_tao_khoa_hoc.test.js (P07-01, P07-02, P07-10, P07-13); frontend/src/utils/soanKhoaHoc.test.js (bước 1, danh mục "Khác", ô giá).
@@ -2147,10 +2088,10 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Kế hoạch: docs/ke_hoach/phan_07_ke_hoach.md.
 
 ### 17. Tạo khóa học, bước 2 và thêm bài video, tài liệu (Phần 7)
-- Trang người dùng thấy: bước 2 và màn "Thêm bài học", "Sửa bài học" (cùng địa chỉ /nguoi-cung-cap/tao-khoa-hoc). File BuocBaiHoc.jsx, ManSoanBai.jsx, ChonFileBai.jsx.
-- Thành phần giao diện: HopThoai (hộp xóa bài), OTruong; utils/soanKhoaHoc.js (chèn, xóa, đổi số thứ tự bài; định dạng dung lượng, thời lượng).
-- File frontend gọi máy chủ: api/khoaHoc.js (guiFileTam loại "Video" hoặc "Tài liệu", có tiến độ và hủy; xoaFileTam).
-- Đường API và file backend: POST và DELETE /api/nguoi-cung-cap/file-tam (như mục 16); services/fileTamService.js kiểm loại thật, 300MB hoặc 20MB, thời lượng 1 giây đến 6 giờ, hạn mức 5GB, đủ 50 bài, trùng dấu vân tay; repositories/baiHocRepository.js (coMaBamDangDung, dungLuongDaDung).
+- Trang người dùng thấy: bước 2 và màn "Thêm bài học", "Sửa bài học" (cùng địa chỉ /nguoi-cung-cap/tao-khoa-hoc). File Buoc2BaiHoc.jsx, ManSoanBai.jsx, ChonFileBai.jsx.
+- Thành phần giao diện: HopThoai (hộp xóa bài), ONhapTaoKhoaHoc; utils/soanKhoaHoc.js (chèn, xóa, đổi số thứ tự bài; định dạng dung lượng, thời lượng).
+- File frontend gọi máy chủ: api/taoKhoaHoc.js (guiFileTam loại "Video" hoặc "Tài liệu", có tiến độ và hủy; xoaFileTam).
+- Đường API và file backend: POST và DELETE /api/nguoi-cung-cap/file-tam (như mục 16); taoKhoaHoc.xuLy.js kiểm loại thật, 300MB hoặc 20MB, thời lượng 1 giây đến 6 giờ, hạn mức 5GB, đủ 50 bài, trùng dấu vân tay; repositories/baiHocRepository.js (coMaBamDangDung, dungLuongDaDung).
 - Bảng database: đọc bai_hoc, khoa_hoc.
 - Đặc tả: phan_07 mục 7.3 đến 7.5, Phần chung C3, C12.
 - Kiểm thử: P07-01 đến P07-09 (backend); soanKhoaHoc.test.js (chèn, xóa, sửa bài, thời lượng, dung lượng).
@@ -2158,9 +2099,9 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 18. Soạn bài trắc nghiệm khi tạo khóa (Phần 7, đợt 3)
 - Trang người dùng thấy: màn thêm hoặc sửa bài, chọn loại "Trắc nghiệm". File frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/SoanTracNghiem.jsx (trong ManSoanBai.jsx).
-- Thành phần giao diện: OTruong; utils/soanKhoaHoc.js (kiemTraBai, taoCauMoi, CAC_LUA_CHON).
+- Thành phần giao diện: ONhapTaoKhoaHoc; utils/soanKhoaHoc.js (kiemTraBai, taoCauMoi, CAC_LUA_CHON).
 - File frontend gọi máy chủ: không gọi riêng; câu hỏi được gửi cùng lúc bấm "Đăng" (mục 19).
-- Đường API và file backend: POST /api/nguoi-cung-cap/khoa-hoc; luật trắc nghiệm ở validators/khoaHocValidator.js (5 đến 50 câu, 4 lựa chọn, đáp án A B C D, 1 đến 180 phút, bài số 1 không được là trắc nghiệm); ghi câu bằng baiHocRepository.themCauHoi.
+- Đường API và file backend: POST /api/nguoi-cung-cap/khoa-hoc; luật trắc nghiệm ở chuc_nang/tao_khoa_hoc/taoKhoaHoc.kiemTra.js (5 đến 50 câu, 4 lựa chọn, đáp án A B C D, 1 đến 180 phút, bài số 1 không được là trắc nghiệm); ghi câu bằng repositories/baiHocRepository.js themCauHoi.
 - Bảng database: bai_hoc (thoi_gian_lam_bai), cau_hoi_bai_tap.
 - Đặc tả: phan_07 mục 7.3, 7.4, 7.7.
 - Kiểm thử: P07-14, P07-15 (backend); soanKhoaHoc.test.js (bài trắc nghiệm hợp lệ, biên, thời gian, dưới 5 câu, lỗi từng câu, bài số 1).
@@ -2168,39 +2109,39 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Lưu ý: học viên làm bài trắc nghiệm là Phần 15, chưa làm.
 
 ### 19. Đăng khóa học (Phần 7)
-- Trang người dùng thấy: nút "Đăng" ở bước 2 mở hộp cam kết (BuocBaiHoc.jsx); xong báo "Đã đăng khóa học" và về /ho-so#quan-ly-khoa-hoc. Logic gửi ở TrangTaoKhoaHoc.jsx.
+- Trang người dùng thấy: nút "Đăng" ở bước 2 mở hộp cam kết (Buoc2BaiHoc.jsx); xong báo "Đã đăng khóa học" và về /ho-so#quan-ly-khoa-hoc. Logic gửi ở TrangTaoKhoaHoc.jsx.
 - Thành phần giao diện: HopThoai, hooks/useThongBao.js; utils/soanKhoaHoc.js (dựng dữ liệu gửi, đọc lỗi từ máy chủ).
-- File frontend gọi máy chủ: api/khoaHoc.js (dangKhoaHoc).
-- Đường API và file backend: POST /api/nguoi-cung-cap/khoa-hoc (app.js đặt giới hạn 20MB cho đường này; routes/nguoiCungCapRoutes.js; validators/khoaHocValidator.js schemaDangKhoaHoc; controllers/khoaHocController.js; services/khoaHocService.js dangKhoaHoc; services/fileTamService.js docFileTam; repositories/nguoiDungRepository.js, danhMucRepository.js, khoaHocRepository.js, baiHocRepository.js, lichSuKhoaHocRepository.js; database/db.js withTransaction).
+- File frontend gọi máy chủ: api/taoKhoaHoc.js (dangKhoaHoc).
+- Đường API và file backend: POST /api/nguoi-cung-cap/khoa-hoc (app.js đặt giới hạn 20MB cho đường này; thư mục backend/chuc_nang/tao_khoa_hoc: taoKhoaHoc.duongDan.js, taoKhoaHoc.kiemTra.js schemaDangKhoaHoc, taoKhoaHoc.nhanYeuCau.js dangKhoaHoc, taoKhoaHoc.xuLy.js dangKhoaHoc và docFileTam; repositories/nguoiDungRepository.js, danhMucRepository.js, khoaHocRepository.js, baiHocRepository.js, lichSuKhoaHocRepository.js; database/db.js withTransaction).
 - Bảng database: nguoi_dung (kiểm họ tên, số điện thoại), danh_muc (có thể tạo mới khi chọn "Khác"), khoa_hoc, bai_hoc, cau_hoi_bai_tap, lich_su_khoa_hoc. File chuyển từ luu_tru/tam sang luu_tru/video, tai_lieu, anh_bia.
 - Đặc tả: phan_07 mục 7.4 đến 7.7, Phần chung C3, C15.
 - Kiểm thử: P07-11 đến P07-22 (backend); soanKhoaHoc.test.js ("Dữ liệu gửi khi đăng").
 - Thiết kế: thiet_ke/tao_khoa_hoc/buoc_2_hop_dang.html.
-- Sau khi đăng, người cung cấp không đổi được họ tên, số điện thoại nữa (P07-22, kiểm ở hoSoService).
+- Sau khi đăng, người cung cấp không đổi được họ tên, số điện thoại nữa (P07-22, kiểm ở hoSo.xuLy.js).
 
 ### 20. Dọn file tạm quá 24 giờ (Phần 7, C13)
 - Người dùng không thấy; chạy ngầm trong máy chủ.
-- File backend: backend/server.js (hẹn giờ mỗi giờ, chạy luôn một lần lúc bật), services/fileTamService.js donFileTamQuaHan.
+- File backend: backend/server.js (hẹn giờ mỗi giờ, chạy luôn một lần lúc bật), chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js donFileTamQuaHan.
 - Bảng database: không, so theo giờ của file trên đĩa (ngoại lệ C10).
 - Đặc tả: Phần chung C13; phan_07.
 - Kiểm thử: P07-30.
 
 ### 21. Lấy ảnh bìa và ảnh đại diện (Phần 5, C12)
 - Trang người dùng thấy: mọi chỗ hiện ảnh đại diện (AnhDaiDien.jsx) và ảnh bìa xem trước. Đường dẫn ảnh do máy chủ trả sẵn dạng /api/anh/<thư mục>/<tên file>.
-- Đường API và file backend: GET /api/anh/:thuMuc/:tenFile (routes/anhRoutes.js, controllers/anhController.js).
+- Đường API và file backend: GET /api/anh/:thuMuc/:tenFile (thư mục backend/chuc_nang/lay_anh: layAnh.duongDan.js, layAnh.nhanYeuCau.js).
 - Bảng database: không.
 - Kiểm thử: P05-10.
 
 ### 22. Tạo tài khoản admin bằng lệnh npm run seed (khung dự án, C2)
 - Người dùng không thấy trang; chạy bằng lệnh trong thư mục backend.
-- File backend: scripts/seed.js, services/taoAdminService.js, repositories/nguoiDungRepository.js, quanTriVienRepository.js, lib/maGioiThieu.js, config.js (đọc ba dòng ADMIN_ trong .env).
+- File backend: scripts/seed.js, chuc_nang/tao_admin (taoAdmin.kiemTra.js, taoAdmin.xuLy.js), repositories/nguoiDungRepository.js, quanTriVienRepository.js, lib/maGioiThieu.js, config.js (đọc ba dòng ADMIN_ trong .env).
 - Bảng database: nguoi_dung, quan_tri_vien.
 - Đặc tả: Phần chung C2.
 - Kiểm thử: backend/tests/khung_seed.test.js.
 
 ### 23. Kiểm tra máy chủ còn chạy (khung dự án, C6)
 - Mở http://localhost:8000/api/kiem-tra-ket-noi thấy {"server":"ok","database":"ok"}.
-- File backend: routes/index.js, repositories/heThongRepository.js.
+- File backend: chuc_nang/khung_trang (khungTrang.duongDan.js, khungTrang.nhanYeuCau.js kiemTraKetNoi), repositories/heThongRepository.js.
 - Kiểm thử: backend/tests/khung_kiem_tra_ket_noi.test.js.
 
 ### 24. Chạy kiểm thử và tự kiểm tra trên GitHub (khung dự án, C2)
@@ -2214,9 +2155,9 @@ Giả sử một học viên mở http://localhost:5173/dang-nhap, gõ tên đă
 
 ### Phía trình duyệt (frontend)
 
-1. Trang hiện ra. Trình duyệt mở index.html, chạy src/main.jsx, rồi src/App.jsx. App.jsx bọc toàn web bằng AuthProvider (biết ai đang xem), ThongBaoProvider (ô thông báo nhỏ) và AppRouter. src/router/AppRouter.jsx thấy địa chỉ /dang-nhap nên hiện src/pages/chung/dang_nhap/TrangDangNhap.jsx, bọc trong khung hai cột components/khung_trang/KhungTaiKhoan.jsx. Hai ô nhập là components/bieu_mau/ONhap.jsx.
+1. Trang hiện ra. Trình duyệt mở index.html, chạy src/main.jsx, rồi src/App.jsx. App.jsx bọc toàn web bằng AuthProvider (biết ai đang xem), ThongBaoProvider (ô thông báo nhỏ) và AppRouter. src/router/AppRouter.jsx thấy địa chỉ /dang-nhap nên hiện src/pages/chung/dang_nhap/TrangDangNhap.jsx, bọc trong khung hai cột components/khung_trang/KhungTaiKhoan.jsx. Hai ô nhập là components/bieu_mau/ONhapChung.jsx.
 2. Bấm nút. Hàm guiDangNhap trong TrangDangNhap.jsx chạy. Nó kiểm trước hai ô bằng hàm kiemTraHaiO (để trống thì báo "Vui lòng nhập tên đăng nhập"; mật khẩu không đủ 6 chữ số thì báo "Mật khẩu phải gồm đúng 6 chữ số"). Có lỗi thì hiện chữ đỏ dưới ô và dừng, không gửi gì lên máy chủ.
-3. Gọi máy chủ. Hai ô đúng thì trang gọi hàm dangNhap trong src/api/taiKhoan.js. Hàm này dùng axios trong src/api/client.js gửi yêu cầu POST /api/tai-khoan/dang-nhap với nội dung { ten_dang_nhap, mat_khau }, có gửi kèm cookie (withCredentials).
+3. Gọi máy chủ. Hai ô đúng thì trang gọi hàm dangNhap trong src/api/dangNhap.js. Hàm này dùng axios trong src/api/client.js gửi yêu cầu POST /api/tai-khoan/dang-nhap với nội dung { ten_dang_nhap, mat_khau }, có gửi kèm cookie (withCredentials).
 4. Qua máy trung gian Vite. Trình duyệt gửi tới cổng 5173. frontend/vite.config.js có cấu hình proxy nên Vite chuyển yêu cầu sang http://localhost:8000 (backend) và gắn thêm địa chỉ IP thật của máy gửi (tiêu đề X-Forwarded-For).
 
 ### Phía máy chủ (backend)
@@ -2227,18 +2168,18 @@ Giả sử một học viên mở http://localhost:5173/dang-nhap, gõ tên đă
    - cookieParser đọc cookie.
    - middleware/checkOrigin.js: đây là POST nên kiểm tiêu đề Origin phải đúng bằng CLIENT_ORIGIN, sai thì trả 403.
    - middleware/auth.js docPhien: chưa có cookie ava_phien nên coi là khách (req.nguoiDung = null).
-6. Tìm đường. backend/routes/index.js chuyển /tai-khoan sang backend/routes/taiKhoanRoutes.js. Ở đó đường POST /dang-nhap đi qua:
+6. Tìm đường. backend/chuc_nang/tatCaDuongDan.js gom địa chỉ của mọi chức năng; địa chỉ POST /tai-khoan/dang-nhap nằm ở backend/chuc_nang/dang_nhap/dangNhap.duongDan.js. Ở đó yêu cầu đi qua:
    - canChuaDangNhap (middleware/auth.js): người đã đăng nhập thì trả 403.
-   - validate({ body: schemaDangNhap }) (middleware/validate.js với validators/taiKhoanValidator.js): kiểm lại hai ô ở máy chủ, bỏ khoảng trắng thừa ở tên. Sai thì trả 400 kèm cac_o.
-7. Bộ nhận yêu cầu. backend/controllers/taiKhoanController.js hàm dangNhap lấy IP bằng layIp (lib/diaChiIp.js, đổi "::1" thành "127.0.0.1") rồi gọi service.
-8. Luật nghiệp vụ. backend/services/taiKhoanService.js hàm dangNhap làm đúng thứ tự mục 3.4 của đặc tả Phần 3:
+   - validate({ body: schemaDangNhap }) (middleware/validate.js với dang_nhap/dangNhap.kiemTra.js): kiểm lại hai ô ở máy chủ, bỏ khoảng trắng thừa ở tên. Sai thì trả 400 kèm cac_o.
+7. Nhận yêu cầu. backend/chuc_nang/dang_nhap/dangNhap.nhanYeuCau.js hàm dangNhap lấy IP bằng layIp (lib/diaChiIp.js, đổi "::1" thành "127.0.0.1") rồi gọi phần luật.
+8. Luật nghiệp vụ. backend/chuc_nang/dang_nhap/dangNhap.xuLy.js hàm dangNhap làm đúng thứ tự mục 3.4 của đặc tả Phần 3 (mỗi bước có một khung tiêu đề BƯỚC trong file):
    - Bước 2: hỏi lib/boDem.js dangBiChan xem tên hoặc IP có đang bị tạm chặn không. Bị chặn thì trả 429 "Bạn đã nhập sai nhiều lần, vui lòng thử lại sau 5 phút".
    - Bước 3: gọi repositories/nguoiDungRepository.js timDeDangNhap. Hàm này chạy câu SQL SELECT trên bảng nguoi_dung nối bảng hoc_vien, tìm theo tên đăng nhập (không phân biệt hoa thường). Rồi so mật khẩu bằng bcrypt.compare với cột mat_khau_da_bam. Không có tài khoản thì vẫn so với một bản băm giả để thời gian trả lời như nhau. Sai thì boDem.ghiSaiDangNhap ghi một lần sai và trả 400 "Tên đăng nhập hoặc mật khẩu không đúng".
    - Bước 4: cột khoa = 1 thì trả 401 TAI_KHOAN_BI_KHOA kèm lý do.
-   - Bước 5 (chỉ học viên): chưa có hoc_vien.dia_chi_ip (lần đầu) thì lưu IP hiện tại bằng capNhatDiaChiIp (câu UPDATE bảng hoc_vien). Có IP rồi mà khác IP hiện tại thì gọi guiMaXacNhan: tạo mã 6 số, băm, ghi vào bảng xac_minh_ip (repositories/xacMinhIpRepository.js) và gửi Gmail bằng lib/email.js trong cùng một giao dịch (database/db.js withTransaction), rồi trả về "cần xác nhận".
-   - Bước 6: đăng nhập được thì boDem.xoaSaiTheoTen xóa số lần sai, rồi thongTinNguoiXem đọc lại người dùng (timTheoId) và đếm số khóa trong giỏ (repositories/gioHangRepository.js, bảng gio_hang).
+   - Bước 5 (chỉ học viên): chưa có hoc_vien.dia_chi_ip (lần đầu) thì lưu IP hiện tại bằng capNhatDiaChiIp (câu UPDATE bảng hoc_vien). Có IP rồi mà khác IP hiện tại thì gọi guiMaXacNhan: tạo mã 6 số (lib/taoMa6So.js), băm, ghi vào bảng xac_minh_ip (repositories/xacMinhIpRepository.js) và gửi Gmail bằng lib/email.js trong cùng một giao dịch (database/db.js withTransaction), rồi trả về "cần xác nhận".
+   - Bước 6: đăng nhập được thì boDem.xoaSaiTheoTen xóa số lần sai, rồi thongTinNguoiXem (chuc_nang/khung_trang/khungTrang.xuLy.js) đọc lại người dùng (timTheoId) và đếm số khóa trong giỏ (repositories/gioHangRepository.js, bảng gio_hang).
 9. Kết nối database. Mọi câu SQL ở bước 8 đi qua nhóm kết nối trong backend/database/db.js tới MySQL database ava (giờ +07:00). Tên bảng, tên cột đúng file database/AVA_CSDL_18-11.sql.
-10. Trả kết quả. Quay lại controller:
+10. Trả kết quả. Quay lại dangNhap.nhanYeuCau.js:
     - Trường hợp đăng nhập xong: datPhien trong lib/token.js tạo mã JWT (id, vai trò, IP đã xác nhận), cất vào cookie ava_phien (httpOnly, SameSite=Lax, hạn 7 ngày) rồi trả JSON thông tin người xem, ví dụ { dang_nhap: true, id, ten_dang_nhap, ho_ten, vai_tro: 2, anh_dai_dien, so_khoa_trong_gio }.
     - Trường hợp cần xác nhận: datCookieChoXacNhan đặt cookie tạm ava_cho_xac_nhan (có chữ ký, sống 10 phút) rồi trả { can_xac_nhan: true, gmail_che, giay_cho_gui_lai }.
     - Trường hợp lỗi ở bất kỳ bước nào: lỗi được ném ra, middleware/errorHandler.js (gắn cuối app.js) đổi thành JSON { loi, ma, cac_o } với đúng mã HTTP.
@@ -2248,11 +2189,11 @@ Giả sử một học viên mở http://localhost:5173/dang-nhap, gõ tên đă
 11. Đọc kết quả. Kết quả đi ngược qua Vite về trình duyệt. src/api/client.js: thành công thì trả thẳng dữ liệu; lỗi thì đổi thành ApiError (src/api/ApiError.js) có message, ma, cacO. Lời gọi đăng nhập có boQuaBiDayRa nên lỗi tài khoản bị khóa không làm chuyển trang mà để trang tự hiện.
 12. Trang xử lý. Trở lại TrangDangNhap.jsx:
     - Lỗi có cacO thì hiện chữ đỏ dưới đúng ô; lỗi chung (sai mật khẩu, bị chặn, bị khóa) thì hiện dòng đỏ phía trên nút (DongBao trong KhungTaiKhoan.jsx).
-    - Cần xác nhận thì lưu Gmail đã che và mốc đếm ngược bằng utils/luotChoMa.js rồi chuyển sang /xac-nhan-dang-nhap (TrangXacNhanDangNhap.jsx).
+    - Cần xác nhận thì lưu Gmail đã che và mốc đếm ngược bằng utils/thoiGianChoGuiLaiMa.js rồi chuyển sang /xac-nhan-dang-nhap (TrangXacNhanDangNhap.jsx).
     - Đăng nhập xong thì chọn trang tiếp bằng utils/trangSauDangNhap.js (có ?quay_lai hợp lệ thì về đó; học viên về trang chủ, người cung cấp về /ho-so#quan-ly-khoa-hoc, admin về /quan-tri/khoa-hoc) và gọi setNguoiDung của contexts/AuthProvider.jsx. Đầu trang (DauTrang.jsx) đọc người dùng mới qua useAuth nên đổi ngay từ "Đăng nhập, Đăng ký" sang ảnh đại diện và số khóa trong giỏ.
 13. Các yêu cầu sau. Từ giờ mỗi yêu cầu trình duyệt tự gửi kèm cookie ava_phien. middleware/auth.js docPhien đọc cookie đó ở mọi đường, đọc lại dòng nguoi_dung để biết người dùng là ai, và đẩy ra ngay nếu tài khoản bị khóa hoặc đã đăng nhập nơi khác.
 
-Tóm tắt đường đi: TrangDangNhap.jsx, api/taiKhoan.js, api/client.js, vite.config.js (proxy), app.js, checkOrigin.js, auth.js, routes/index.js, taiKhoanRoutes.js, validate.js với taiKhoanValidator.js, taiKhoanController.js, taiKhoanService.js (dùng boDem.js, email.js, token.js), nguoiDungRepository.js (và xacMinhIpRepository.js, gioHangRepository.js), db.js, MySQL (bảng nguoi_dung, hoc_vien, xac_minh_ip, gio_hang), rồi ngược lại qua errorHandler.js nếu lỗi, client.js, TrangDangNhap.jsx, AuthProvider.jsx, DauTrang.jsx.
+Tóm tắt đường đi: TrangDangNhap.jsx, api/dangNhap.js, api/client.js, vite.config.js (proxy), app.js, checkOrigin.js, auth.js, chuc_nang/tatCaDuongDan.js, dangNhap.duongDan.js, validate.js với dangNhap.kiemTra.js, dangNhap.nhanYeuCau.js, dangNhap.xuLy.js (dùng boDem.js, taoMa6So.js, email.js, token.js, khungTrang.xuLy.js), repositories/nguoiDungRepository.js (và xacMinhIpRepository.js, gioHangRepository.js), db.js, MySQL (bảng nguoi_dung, hoc_vien, xac_minh_ip, gio_hang), rồi ngược lại qua errorHandler.js nếu lỗi, client.js, TrangDangNhap.jsx, AuthProvider.jsx, DauTrang.jsx.
 
 ---
 
@@ -2262,14 +2203,11 @@ Chỉ liệt kê để bạn biết, chưa xóa và chưa sửa gì. Muốn xử
 
 ## 1. File .gitkeep không còn cần
 File .gitkeep là file rỗng chỉ để Git giữ một thư mục khi thư mục đó chưa có file nào. Các thư mục sau nay đã có file thật nên .gitkeep trong đó thừa (để lại cũng không ảnh hưởng gì):
-- backend/controllers/.gitkeep
-- backend/services/.gitkeep
-- backend/validators/.gitkeep
 - frontend/src/pages/quan_tri/.gitkeep
 - frontend/src/pages/chung/.gitkeep
 - frontend/src/pages/nguoi_cung_cap/.gitkeep
 
-Riêng frontend/src/pages/hoc_vien/.gitkeep vẫn cần vì thư mục hoc_vien còn trống. Các file .gitkeep trong backend/luu_tru cũng vẫn cần (để giữ 7 thư mục con trên GitHub).
+Ba file .gitkeep của backend/controllers, services, validators đã mất cùng các thư mục đó khi sắp xếp lại code ngày 29/11/2026. Riêng frontend/src/pages/hoc_vien/.gitkeep vẫn cần vì thư mục hoc_vien còn trống. Các file .gitkeep trong backend/luu_tru cũng vẫn cần (để giữ 7 thư mục con trên GitHub).
 
 ## 2. Tài liệu có câu đã cũ
 - README.md:
@@ -2277,17 +2215,17 @@ Riêng frontend/src/pages/hoc_vien/.gitkeep vẫn cần vì thư mục hoc_vien 
   - mục 9 ghi vào http://localhost:5173 thấy "trang 404 tạm";
   - mục 10 ghi "Lúc đầu có 5 kiểm thử của khung" và frontend "có 1 kiểm thử của khung".
   Nay đã có Phần 1 đến 7 nên các câu này không còn đúng.
-- frontend/CLAUDE.md mục 2: dòng "router/AppRouter.jsx ... hiện chỉ có trang 404 tạm, Phần 1 thay" và dòng dinhDang.js "Phần 1 thêm hàm định dạng ngày giờ, mã đơn..." đã cũ (Phần 1 đã làm xong).
+- frontend/CLAUDE.md mục 2: dòng dinhDang.js "Phần 1 thêm hàm định dạng ngày giờ, mã đơn..." đã cũ (Phần 1 đã làm xong).
 - Chú thích đầu frontend/src/utils/dinhDang.js ghi "Phần 1 thêm các hàm còn lại", cũng đã cũ.
 - Mục "Khung dự án đã có sẵn" trong CLAUDE.md gốc ghi "router/AppRouter.jsx (hiện chỉ có trang 404 tạm)". Đây là mô tả khung ban đầu nên có thể giữ, nhưng dễ gây hiểu nhầm khi đọc lúc này.
 
 ## 3. Trùng nhau (phần lớn là cố ý)
 - frontend/.gitignore trùng ý với .gitignore ở gốc (đều chặn node_modules, dist, file log, thư mục .vscode). File ở frontend do Vite tự tạo; giữ cũng không sao.
-- backend/validators/chuViet.js và frontend/src/utils/chuViet.js giống hệt nhau. Cố ý: máy chủ và trình duyệt không dùng chung file được, hai file có chú thích nhắc nhau.
+- backend/lib/chuViet.js và frontend/src/utils/chuViet.js giống hệt nhau. Cố ý: máy chủ và trình duyệt không dùng chung file được, hai file có chú thích nhắc nhau.
 - backend/constants/vaiTro.js và frontend/src/constants/vaiTro.js cùng các số vai trò. Cố ý, cùng lý do.
-- Các con số và câu báo của trang tạo khóa nằm ở cả backend (constants/nghiepVu.js, validators/khoaHocValidator.js, services/fileTamService.js) và frontend (utils/soanKhoaHoc.js). Cố ý để trang kiểm trước, máy chủ kiểm lại. Khi đặc tả đổi số thì phải sửa cả hai bên.
-- Câu "Ảnh phải là jpg hoặc png, tối đa 2MB" được viết ở hai chỗ ngay trong frontend: hằng ANH_SAI trong pages/chung/ho_so/cac_phan/HoSoThongTinCaNhan.jsx và trong utils/soanKhoaHoc.js. Có thể gom về một chỗ.
-- Câu "Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học." có ở backend/services/khoaHocService.js và frontend TrangTaoKhoaHoc.jsx (cố ý, hai bên).
+- Các con số và câu báo của trang tạo khóa nằm ở cả backend (constants/nghiepVu.js, chuc_nang/tao_khoa_hoc/taoKhoaHoc.kiemTra.js và taoKhoaHoc.xuLy.js) và frontend (utils/soanKhoaHoc.js). Cố ý để trang kiểm trước, máy chủ kiểm lại. Khi đặc tả đổi số thì phải sửa cả hai bên.
+- Câu "Ảnh phải là jpg hoặc png, tối đa 2MB" được viết ở hai chỗ ngay trong frontend: hằng ANH_SAI trong pages/chung/ho_so/cac_phan/MucThongTinCaNhan.jsx và trong utils/soanKhoaHoc.js. Có thể gom về một chỗ.
+- Câu "Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học." có ở backend/chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js và frontend TrangTaoKhoaHoc.jsx (cố ý, hai bên).
 
 ## 4. Chừa sẵn, chưa dùng tới (sẽ dùng ở phần sau)
 - Thư viện pdfjs-dist trong frontend/package.json: chưa dùng, dành cho trang học Phần 14.
@@ -2298,7 +2236,7 @@ Riêng frontend/src/pages/hoc_vien/.gitkeep vẫn cần vì thư mục hoc_vien 
 - backend/luu_tru/kho_luu_tru: thư mục đã tạo nhưng chưa có code ghi vào (Phần 8 giữ file cũ khi thay file, xóa bài).
 - backend/repositories/donHangRepository.js, gioHangRepository.js, thongBaoRepository.js mới có một hàm mỗi file.
 - frontend/src/pages/hoc_vien: thư mục trống.
-- Hộp "Rời trang?" (useHoiKhiRoiTrang.js), file tạm (fileTamService.js), validators/khoaHocValidator.js: Phần 8 sẽ dùng lại khi sửa khóa.
+- Hộp "Rời trang?" (useHoiKhiRoiTrang.js), khu file tạm trong taoKhoaHoc.xuLy.js, luật trong taoKhoaHoc.kiemTra.js: Phần 8 sẽ dùng lại khi sửa khóa.
 
 ## 5. Chỗ "tạm" đang có trong code (ghi chữ "tạm:" trong chú thích)
 - frontend/src/router/AppRouter.jsx: trang chủ (/) để trống phần giữa (chờ Phần 9); /gio-hang tạm hiện 404 (chờ Phần 12); 7 mục khu quản trị tạm chỉ có tiêu đề (chờ Phần 19 đến 24).

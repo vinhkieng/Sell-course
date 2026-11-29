@@ -4,10 +4,10 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../../hooks/useAuth.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
-import { quenMatKhau } from '../../../api/taiKhoan.js'
-import { luuLuotCho, LUOT_DAT_LAI_MAT_KHAU } from '../../../utils/luotChoMa.js'
+import { quenMatKhau } from '../../../api/quenMatKhau.js'
+import { luuLuotCho, LUOT_DAT_LAI_MAT_KHAU } from '../../../utils/thoiGianChoGuiLaiMa.js'
 import KhungTaiKhoan from '../../../components/khung_trang/KhungTaiKhoan.jsx'
-import ONhap from '../../../components/bieu_mau/ONhap.jsx'
+import ONhapChung from '../../../components/bieu_mau/ONhapChung.jsx'
 import './TrangQuenMatKhau.css'
 
 const GMAIL_SAI = 'Gmail không đúng định dạng. Ví dụ: ten@gmail.com'
@@ -50,7 +50,7 @@ function TrangQuenMatKhau() {
           <h1>Quên mật khẩu</h1>
           <p className="tk-the-mo-ta">Nhập Gmail đã đăng ký, chúng tôi sẽ gửi mã xác nhận</p>
         </div>
-        <ONhap
+        <ONhapChung
           nhan="Gmail"
           loi={loi}
           type="email"

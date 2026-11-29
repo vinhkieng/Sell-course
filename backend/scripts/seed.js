@@ -3,7 +3,8 @@
 // Script chỉ thêm dòng, không tạo hay sửa bảng. Không in mật khẩu hay số CCCD ra màn hình.
 import config from '../config.js';
 import pool from '../database/db.js';
-import { schemaAdmin, taoAdmin } from '../services/taoAdminService.js';
+import { schemaAdmin } from '../chuc_nang/tao_admin/taoAdmin.kiemTra.js';
+import { taoAdmin } from '../chuc_nang/tao_admin/taoAdmin.xuLy.js';
 
 async function main() {
   const kiemTra = schemaAdmin.safeParse(config.admin);

@@ -5,7 +5,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AuthContext } from './authContext.js'
-import { layNguoiXem, dangXuat as goiDangXuat } from '../api/taiKhoan.js'
+import { layNguoiXem } from '../api/khungTrang.js'
+import { dangXuat as goiDangXuat } from '../api/dangXuat.js'
 import { datXuLyBiDayRa } from '../api/client.js'
 
 export function AuthProvider({ children }) {

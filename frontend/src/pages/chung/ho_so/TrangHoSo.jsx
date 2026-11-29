@@ -9,10 +9,10 @@ import { VAI_TRO } from '../../../constants/vaiTro.js'
 import KhungCongKhai from '../../../components/khung_trang/KhungCongKhai.jsx'
 import DauTrangQuanTri from '../../../components/khung_trang/DauTrangQuanTri.jsx'
 import KhungHoSo from '../../../components/khung_trang/KhungHoSo.jsx'
-import HoSoThongTinCaNhan from './cac_phan/HoSoThongTinCaNhan.jsx'
-import HoSoDoiMatKhau from './cac_phan/HoSoDoiMatKhau.jsx'
-import HoSoHopDong from './cac_phan/HoSoHopDong.jsx'
-import HoSoQuanLyKhoaHoc from './cac_phan/HoSoQuanLyKhoaHoc.jsx'
+import MucThongTinCaNhan from './cac_phan/MucThongTinCaNhan.jsx'
+import MucDoiMatKhau from './cac_phan/MucDoiMatKhau.jsx'
+import MucHopDong from './cac_phan/MucHopDong.jsx'
+import MucQuanLyKhoaHoc from './cac_phan/MucQuanLyKhoaHoc.jsx'
 import './TrangHoSo.css'
 
 // tạm: các mục của phần sau mới có khung và tiêu đề; Phần 13, 14, 17 thay bằng mục thật
@@ -43,10 +43,10 @@ function TrangHoSo() {
     <KhungHoSo>
       {hoSo && (
         <>
-          <HoSoThongTinCaNhan hoSo={hoSo} setHoSo={setHoSo} />
-          {laAdmin && <HoSoHopDong hoSo={hoSo} />}
-          <HoSoDoiMatKhau />
-          {nguoiDung.vai_tro === VAI_TRO.NGUOI_CUNG_CAP && <HoSoQuanLyKhoaHoc hoSo={hoSo} />}
+          <MucThongTinCaNhan hoSo={hoSo} setHoSo={setHoSo} />
+          {laAdmin && <MucHopDong hoSo={hoSo} />}
+          <MucDoiMatKhau />
+          {nguoiDung.vai_tro === VAI_TRO.NGUOI_CUNG_CAP && <MucQuanLyKhoaHoc hoSo={hoSo} />}
           {MUC_PHAN_SAU[nguoiDung.vai_tro].map(([neo, tieuDe]) => (
             <section key={neo} id={neo} className="hop ho-so-muc">
               <h2>{tieuDe}</h2>

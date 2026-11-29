@@ -3,6 +3,7 @@
 - Đặc tả: docs/dac_ta/phan_07_tao_khoa_hoc.md. Danh sách kiểm thử: docs/kiem_thu/phan_07_tao_khoa_hoc.md.
 - File này ghi lại kế hoạch người dùng đã duyệt và toàn bộ câu trả lời, để các lần làm sau (đợt 2, đợt 3, Phần 8) làm đúng như đã chốt.
 - Mỗi đợt làm xong: chạy npm test, npm run lint ở backend và frontend, npm run build ở frontend, báo kết quả rồi dừng chờ người dùng. Chưa commit khi người dùng chưa bảo.
+- Ngày 29/11/2026 code được sắp xếp lại theo chức năng (backend/chuc_nang; hai thư mục repositories và middleware giữ tên cũ; frontend đổi tên một số file và tách api theo chức năng). Tên file trong kế hoạch này đã đổi theo tên mới.
 
 ## 1. Tình trạng
 
@@ -31,23 +32,23 @@ Sau đợt 2 chạy lại toàn bộ kiểm thử (cả backend và frontend) đ
 ### Đợt 1 (đã xong)
 
 Tạo mới:
-- backend/routes/nguoiCungCapRoutes.js: nhóm /api/nguoi-cung-cap, chỉ cho người cung cấp; nhận file bằng multer ghi thẳng xuống đĩa; dữ liệu kèm file sai thì xóa file vừa nhận. Phần 8 trở đi thêm đường vào đây.
-- backend/controllers/fileTamController.js: nhận và trả cho 3 đường file tạm.
-- backend/controllers/khoaHocController.js: nhận và trả cho đường đăng khóa.
-- backend/services/fileTamService.js: lưu file tạm, tính mã băm SHA-256 (đọc dần từng đoạn), kiểm trùng, kiểm hạn mức 5GB, đọc file mô tả, xóa file tạm, dọn file quá 24 giờ.
-- backend/services/khoaHocService.js: đăng khóa trong một giao dịch, chuyển file sang thư mục chính thức, lỗi thì trả file về chỗ tạm.
-- backend/validators/khoaHocValidator.js: khuôn kiểm bước 1, bài học, câu hỏi, các ô gửi kèm file tạm. Phần 8 dùng lại.
+- backend/chuc_nang/tao_khoa_hoc/taoKhoaHoc.duongDan.js: các địa chỉ /api/nguoi-cung-cap/file-tam và /api/nguoi-cung-cap/khoa-hoc, chỉ cho người cung cấp (chặn ở tatCaDuongDan.js).
+- backend/chuc_nang/tao_khoa_hoc/taoKhoaHoc.nhanYeuCau.js: nhận file bằng multer ghi thẳng xuống đĩa, dữ liệu kèm file sai thì xóa file vừa nhận; nhận và trả cho 3 đường file tạm.
+- backend/chuc_nang/tao_khoa_hoc/taoKhoaHoc.nhanYeuCau.js (cùng file trên): nhận và trả cho đường đăng khóa.
+- backend/chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js, khu "CHỨC NĂNG: TẢI FILE KHI TẠO KHÓA": lưu file tạm, tính mã băm SHA-256 (đọc dần từng đoạn), kiểm trùng, kiểm hạn mức 5GB, đọc file mô tả, xóa file tạm, dọn file quá 24 giờ.
+- backend/chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js, khu "CHỨC NĂNG: ĐĂNG KHÓA HỌC": đăng khóa trong một giao dịch, chuyển file sang thư mục chính thức, lỗi thì trả file về chỗ tạm.
+- backend/chuc_nang/tao_khoa_hoc/taoKhoaHoc.kiemTra.js: khuôn kiểm bước 1, bài học, câu hỏi, các ô gửi kèm file tạm. Phần 8 dùng lại.
 - backend/repositories/baiHocRepository.js: ghi bài, ghi câu hỏi, tìm bài trùng mã băm, cộng dung lượng tính hạn mức.
 - backend/tests/phan_07_tao_khoa_hoc.test.js: kiểm thử P07-01 đến P07-22 và P07-30.
 
 Sửa:
 - backend/app.js: riêng đường /api/nguoi-cung-cap/khoa-hoc nhận JSON tới 20MB (bộ đọc riêng gắn trước bộ đọc chung 1MB).
 - backend/server.js: việc chạy mỗi giờ dọn file tạm quá 24 giờ, chạy thêm một lần lúc khởi động.
-- backend/routes/index.js: gắn nhóm /nguoi-cung-cap.
+- backend/chuc_nang/tatCaDuongDan.js: gắn chức năng tao_khoa_hoc và chặn nhóm /nguoi-cung-cap cho người cung cấp.
 - backend/repositories/khoaHocRepository.js: thêm hàm ghi khóa mới.
 - backend/lib/loaiFile.js: thêm hàm loaiFileTrenDia (đọc 8 byte đầu của file trên đĩa).
 - backend/constants/nghiepVu.js: thêm các số của Phần 7.
-- backend/validators/danhMucValidator.js: thêm hàm laTenDanhMucDung dùng khi chọn "Khác".
+- backend/chuc_nang/quan_tri_danh_muc/quanTriDanhMuc.kiemTra.js: thêm hàm laTenDanhMucDung dùng khi chọn "Khác".
 - backend/config.js, backend/scripts/kiemThu.js: khi kiểm thử dùng thư mục lưu file riêng (THU_MUC_LUU_TRU, trong thư mục tạm của Windows, chạy xong thì xóa).
 - backend/CLAUDE.md: ghi hai ngoại lệ của C10 và biến THU_MUC_LUU_TRU.
 - docs/dac_ta/phan_00_chung.md và CLAUDE.md (giống hệt nhau): thêm ngoại lệ thứ hai ở C10.
@@ -58,33 +59,33 @@ Sửa:
 Tạo mới (trang đặt trong pages/nguoi_cung_cap/tao_khoa_hoc/ theo luật xếp thư mục của frontend/CLAUDE.md):
 - frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx + .css: trang /nguoi-cung-cap/tao-khoa-hoc. Giữ toàn bộ dữ liệu đang tạo; chuyển qua lại giữa bước 1, bước 2 và trang thêm hoặc sửa bài trên cùng một đường dẫn; mở trang thì gọi DELETE /api/nguoi-cung-cap/file-tam; thiếu họ tên hoặc số điện thoại thì chỉ hiện dòng nhắc và liên kết "Cập nhật hồ sơ".
 - frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ThanhBuoc.jsx: thanh "1. Thông tin khóa học", "2. Bài học".
-- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/BuocThongTin.jsx: bước 1.
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/Buoc1ThongTinKhoaHoc.jsx: bước 1.
 - frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ChonAnhBia.jsx: ảnh bìa (xem trước, tên file, dung lượng, "Đổi ảnh", "Xóa ảnh").
-- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/BuocBaiHoc.jsx: bước 2, hộp "Xóa bài học này?", hộp cam kết "Đăng", đánh dấu đỏ bài trùng file hoặc mất file tạm.
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/Buoc2BaiHoc.jsx: bước 2, hộp "Xóa bài học này?", hộp cam kết "Đăng", đánh dấu đỏ bài trùng file hoặc mất file tạm.
 - frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ManSoanBai.jsx (lúc lập kế hoạch tên là TrangSoanBai.jsx): màn "Thêm bài học" và "Sửa bài học".
 - frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ChonFileBai.jsx: chọn video hoặc PDF, phát thử video bằng thẻ video ẩn, thanh "Đang tải lên N%", "Hủy tải lên", "Chọn lại".
-- frontend/src/pages/chung/ho_so/cac_phan/HoSoQuanLyKhoaHoc.jsx: mục "Quản lý khóa học" ở hồ sơ (tiêu đề, nút "+ Tạo khóa học mới", mờ kèm dòng nhắc khi thiếu thông tin). Danh sách khóa để Phần 8 làm.
+- frontend/src/pages/chung/ho_so/cac_phan/MucQuanLyKhoaHoc.jsx: mục "Quản lý khóa học" ở hồ sơ (tiêu đề, nút "+ Tạo khóa học mới", mờ kèm dòng nhắc khi thiếu thông tin). Danh sách khóa để Phần 8 làm.
 - frontend/src/hooks/useHoiKhiRoiTrang.js: hỏi lại khi rời trang (đóng tab, tải lại, bấm liên kết trong web).
-- frontend/src/api/khoaHoc.js: gửi file tạm (có tiến độ, hủy giữa chừng), xóa file tạm, đăng khóa.
+- frontend/src/api/taoKhoaHoc.js: gửi file tạm (có tiến độ, hủy giữa chừng), xóa file tạm, đăng khóa.
 - frontend/src/utils/soanKhoaHoc.js + .test.js: hàm thuần kiểm bằng vitest (chèn, xóa, đổi số thứ tự bài; kiểm bước 1 và bài; định dạng thời lượng, dung lượng, giá).
 
 Sửa:
 - frontend/src/App.jsx: đổi sang createBrowserRouter để dùng được useBlocker (K1); AppRouter.jsx giữ nguyên các đường đã có.
 - frontend/src/router/AppRouter.jsx: thêm /nguoi-cung-cap/tao-khoa-hoc trong khung công khai (có chân trang), chỉ cho người cung cấp.
-- frontend/src/pages/chung/ho_so/TrangHoSo.jsx: dùng HoSoQuanLyKhoaHoc thay khung tạm.
-- frontend/src/components/HopThoai.jsx + .css: cho bỏ tiêu đề và đặt nút bên trái (K3, thuộc tính gon).
+- frontend/src/pages/chung/ho_so/TrangHoSo.jsx: dùng MucQuanLyKhoaHoc thay khung tạm.
+- frontend/src/components/hop_thoai/HopThoai.jsx + .css: cho bỏ tiêu đề và đặt nút bên trái (K3, thuộc tính gon).
 - frontend/src/contexts/AuthProvider.jsx: đăng xuất và bị đẩy ra (khóa tài khoản, đăng nhập nơi khác) chuyển trang kèm state.boQuaHoiRoiTrang để không hỏi "Rời trang?" (câu trả lời D3).
 - frontend/src/styles/variables.css: thêm các màu của thiet_ke/tao_khoa_hoc/.
 - docs/dac_ta/phan_07_tao_khoa_hoc.md mục 7.4: trang kiểm 10.000 ký tự khi bấm "Tiếp tục" (câu trả lời D4).
 
-Thêm so với danh sách trên: frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/OTruong.jsx (một ô của form: nhãn, ô, lỗi, gợi ý), dùng ở bước 1 và trang soạn bài. Kiểu của mọi thành phần trong thư mục này nằm chung ở TrangTaoKhoaHoc.css.
+Thêm so với danh sách trên: frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ONhapTaoKhoaHoc.jsx (một ô của form: nhãn, ô, lỗi, gợi ý), dùng ở bước 1 và trang soạn bài. Kiểu của mọi thành phần trong thư mục này nằm chung ở TrangTaoKhoaHoc.css.
 
 Dùng lại: ONhap, HopThoai, useThongBao, kiemTraTenDanhMuc và chuanHoaTenDanhMuc (lựa chọn "Khác"), lớp nút nut-dam và nut-vien, dinhDangTien, GET /api/danh-muc, GET /api/ho-so.
 
 ### Đợt 3 (đã xong)
 
 - frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/SoanTracNghiem.jsx (tạo mới): ô "Thời gian làm bài (phút)", khu soạn câu (nội dung, bốn lựa chọn A, B, C, D, nút tròn chọn đáp án đúng), câu tự đánh số, "+ Thêm câu hỏi" (tối đa 50), thùng rác xóa câu.
-- Sửa ManSoanBai.jsx (bật lựa chọn "Trắc nghiệm", giữ câu khi đổi loại, báo "Bài số 1..." dưới ô Số thứ tự), BuocBaiHoc.jsx (nhãn bài trắc nghiệm, dải đỏ khi xóa bài 1), TrangTaoKhoaHoc.jsx (không lưu bài làm trắc nghiệm lên số 1), TrangTaoKhoaHoc.css, styles/variables.css (màu khung câu), utils/soanKhoaHoc.js + .test.js (kiểm bài trắc nghiệm, luật bài số 1, chữ nhãn loại bài, dữ liệu gửi kèm câu hỏi).
+- Sửa ManSoanBai.jsx (bật lựa chọn "Trắc nghiệm", giữ câu khi đổi loại, báo "Bài số 1..." dưới ô Số thứ tự), Buoc2BaiHoc.jsx (nhãn bài trắc nghiệm, dải đỏ khi xóa bài 1), TrangTaoKhoaHoc.jsx (không lưu bài làm trắc nghiệm lên số 1), TrangTaoKhoaHoc.css, styles/variables.css (màu khung câu), utils/soanKhoaHoc.js + .test.js (kiểm bài trắc nghiệm, luật bài số 1, chữ nhãn loại bài, dữ liệu gửi kèm câu hỏi).
 
 ## 4. Các đường API (đã làm ở đợt 1)
 

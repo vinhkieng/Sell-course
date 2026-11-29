@@ -1,3 +1,4 @@
+// Hàm lấy người đang đăng nhập ở bất kỳ trang nào (hook của React).
 import { useContext } from 'react'
 import { AuthContext } from '../contexts/authContext.js'
 

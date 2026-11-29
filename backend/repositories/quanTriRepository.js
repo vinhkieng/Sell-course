@@ -1,8 +1,7 @@
-// Câu SQL dùng riêng cho khu quản trị.
+// Câu SQL đếm ba số tròn trên menu khu quản trị (Phần chung C9).
 import pool from '../database/db.js';
 import { TRANG_THAI_RUT_TIEN } from '../constants/trangThai.js';
 
-// Ba con số trên menu khu quản trị (Phần chung C9).
 // Báo cáo khóa học gom theo mục bị báo cáo (Phần 20 mục 20.3): mỗi phiếu chỉ có một trong hai
 // cột id_bai_hoc, id_khoa_hoc nên số mục chờ = số bài khác nhau + số khóa khác nhau.
 export async function demChoXuLy() {

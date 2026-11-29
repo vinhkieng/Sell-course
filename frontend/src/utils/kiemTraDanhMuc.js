@@ -1,5 +1,5 @@
 // Chuẩn hóa và kiểm tên danh mục ở trình duyệt, cùng luật và cùng câu với máy chủ
-// (backend/validators/danhMucValidator.js, Phần 6 mục 6.4, 6.8). Phần 7 dùng lại.
+// (backend/chuc_nang/quan_tri_danh_muc/quanTriDanhMuc.kiemTra.js, Phần 6 mục 6.4, 6.8). Phần 7 dùng lại.
 // Luật không trùng tên chỉ máy chủ kiểm.
 import { CHU_VIET } from './chuViet.js'
 

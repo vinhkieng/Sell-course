@@ -11,7 +11,7 @@ import {
   SO_CAU_TOI_DA,
   taoCauMoi,
 } from '../../../../utils/soanKhoaHoc.js'
-import OTruong from './OTruong.jsx'
+import ONhapTaoKhoaHoc from './ONhapTaoKhoaHoc.jsx'
 
 function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
   const doiCau = (khoa, o, giaTri) =>
@@ -19,7 +19,7 @@ function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
 
   return (
     <>
-      <OTruong
+      <ONhapTaoKhoaHoc
         nhan="Thời gian làm bài (phút)"
         htmlFor="tkh-thoi-gian"
         batBuoc
@@ -34,7 +34,7 @@ function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
           value={thoiGian}
           onChange={(e) => setThoiGian(e.target.value.replace(/\D/g, ''))}
         />
-      </OTruong>
+      </ONhapTaoKhoaHoc>
 
       <div className="tkh-cac-cau">
         <div className={loi.cau_hoi ? 'co-loi' : undefined}>
@@ -61,7 +61,7 @@ function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
                 </button>
               </div>
 
-              <OTruong nhan="Nội dung câu hỏi" htmlFor={`tkh-cau-${cau.khoa}`} batBuoc loi={loiCau.noi_dung}>
+              <ONhapTaoKhoaHoc nhan="Nội dung câu hỏi" htmlFor={`tkh-cau-${cau.khoa}`} batBuoc loi={loiCau.noi_dung}>
                 <textarea
                   id={`tkh-cau-${cau.khoa}`}
                   className="tkh-nhap"
@@ -70,7 +70,7 @@ function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
                   value={cau.noi_dung}
                   onChange={(e) => doiCau(cau.khoa, 'noi_dung', e.target.value)}
                 />
-              </OTruong>
+              </ONhapTaoKhoaHoc>
 
               <div className="tkh-lua-chon">
                 {CAC_LUA_CHON.map(([chu, o]) => (

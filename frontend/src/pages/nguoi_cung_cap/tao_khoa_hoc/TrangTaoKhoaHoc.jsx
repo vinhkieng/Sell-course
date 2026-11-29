@@ -7,8 +7,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useThongBao } from '../../../hooks/useThongBao.js'
 import { useHoiKhiRoiTrang } from '../../../hooks/useHoiKhiRoiTrang.js'
 import { layHoSo } from '../../../api/hoSo.js'
-import { layTatCaDanhMuc } from '../../../api/danhMuc.js'
-import { dangKhoaHoc, xoaFileTam, xoaTatCaFileTam } from '../../../api/khoaHoc.js'
+import { layTatCaDanhMuc, dangKhoaHoc, xoaFileTam, xoaTatCaFileTam } from '../../../api/taoKhoaHoc.js'
 import HopThoai from '../../../components/hop_thoai/HopThoai.jsx'
 import {
   BAI_1_SAI,
@@ -23,8 +22,8 @@ import {
   xoaBai,
 } from '../../../utils/soanKhoaHoc.js'
 import ThanhBuoc from './cac_phan/ThanhBuoc.jsx'
-import BuocThongTin from './cac_phan/BuocThongTin.jsx'
-import BuocBaiHoc from './cac_phan/BuocBaiHoc.jsx'
+import Buoc1ThongTinKhoaHoc from './cac_phan/Buoc1ThongTinKhoaHoc.jsx'
+import Buoc2BaiHoc from './cac_phan/Buoc2BaiHoc.jsx'
 import ManSoanBai from './cac_phan/ManSoanBai.jsx'
 import './TrangTaoKhoaHoc.css'
 
@@ -227,7 +226,7 @@ function TrangTaoKhoaHoc() {
       {buoc === 1 ? (
         <>
           <h1 className="tkh-tieu-de">Tạo khóa học mới</h1>
-          <BuocThongTin
+          <Buoc1ThongTinKhoaHoc
             thongTin={thongTin}
             doi={(ten, giaTri) => setThongTin((cu) => ({ ...cu, [ten]: giaTri }))}
             loi={loi1}
@@ -241,7 +240,7 @@ function TrangTaoKhoaHoc() {
           />
         </>
       ) : (
-        <BuocBaiHoc
+        <Buoc2BaiHoc
           tenKhoa={thongTin.ten_khoa_hoc.trim()}
           baiHoc={baiHoc}
           loiBai={loiBai}

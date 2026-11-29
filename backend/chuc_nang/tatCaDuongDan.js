@@ -1,0 +1,37 @@
+// Gom địa chỉ API của mọi chức năng vào một chỗ; app.js gắn file này sau /api.
+// Mỗi chức năng có file backend/chuc_nang/<tên>/<tênChứcNăng>.duongDan.js ghi đủ địa chỉ của nó.
+// Làm chức năng mới thì import file .duongDan.js của chức năng đó rồi thêm một dòng router.use ở cuối file này.
+import { Router } from 'express';
+import { canDangNhap, canVaiTro } from '../middleware/auth.js';
+import { VAI_TRO } from '../constants/vaiTro.js';
+import khungTrang from './khung_trang/khungTrang.duongDan.js';
+import chinhSach from './chinh_sach/chinhSach.duongDan.js';
+import dangKy from './dang_ky/dangKy.duongDan.js';
+import dangNhap from './dang_nhap/dangNhap.duongDan.js';
+import dangXuat from './dang_xuat/dangXuat.duongDan.js';
+import quenMatKhau from './quen_mat_khau/quenMatKhau.duongDan.js';
+import hoSo from './ho_so/hoSo.duongDan.js';
+import layAnh from './lay_anh/layAnh.duongDan.js';
+import quanTriDanhMuc from './quan_tri_danh_muc/quanTriDanhMuc.duongDan.js';
+import taoKhoaHoc from './tao_khoa_hoc/taoKhoaHoc.duongDan.js';
+
+const router = Router();
+
+// Chặn theo nhóm địa chỉ (Phần chung C5). Đặt trước mọi chức năng nên chặn cả địa chỉ gõ sai trong nhóm:
+// chưa đăng nhập thì 401, sai vai trò thì 403.
+router.use('/quan-tri', canVaiTro(VAI_TRO.ADMIN));
+router.use('/nguoi-cung-cap', canVaiTro(VAI_TRO.NGUOI_CUNG_CAP));
+router.use('/ho-so', canDangNhap);
+
+router.use(khungTrang);
+router.use(chinhSach);
+router.use(dangKy);
+router.use(dangNhap);
+router.use(dangXuat);
+router.use(quenMatKhau);
+router.use(hoSo);
+router.use(layAnh);
+router.use(quanTriDanhMuc);
+router.use(taoKhoaHoc);
+
+export default router;

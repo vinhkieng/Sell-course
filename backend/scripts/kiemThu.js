@@ -64,7 +64,7 @@ async function main() {
   await taoLaiDatabaseKiemThu();
 
   // Nạp sau khi đã đặt biến môi trường để config.js đọc đúng database ava_test
-  const { taoAdmin } = await import('../services/taoAdminService.js');
+  const { taoAdmin } = await import('../chuc_nang/tao_admin/taoAdmin.xuLy.js');
   const { default: pool } = await import('../database/db.js');
   await taoAdmin(ADMIN_KIEM_THU);
   const { taoThuMucLuuTru } = await import('../lib/khoiDong.js');

@@ -1,3 +1,4 @@
+/* Ô thông báo nhỏ góc dưới bên phải, tự tắt sau 5 giây (Phần chung C9) */
 .thong-bao-nho {
   position: fixed;
   right: 24px;

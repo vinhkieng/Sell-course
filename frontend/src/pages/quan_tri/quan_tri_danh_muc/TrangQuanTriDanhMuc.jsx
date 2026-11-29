@@ -3,7 +3,7 @@
 // Bảng sắp theo tên, 20 dòng mỗi trang; thêm, sửa tên, xóa (chỉ khi không còn khóa) và chế độ gộp.
 import { useCallback, useEffect, useState } from 'react'
 import { useThongBao } from '../../../hooks/useThongBao.js'
-import { layTrangDanhMuc, themDanhMuc, doiTenDanhMuc, xoaDanhMuc, gopDanhMuc } from '../../../api/danhMuc.js'
+import { layTrangDanhMuc, themDanhMuc, doiTenDanhMuc, xoaDanhMuc, gopDanhMuc } from '../../../api/quanTriDanhMuc.js'
 import HopThoai from '../../../components/hop_thoai/HopThoai.jsx'
 import PhanTrang from '../../../components/hien_thi/PhanTrang.jsx'
 import HopTenDanhMuc from './cac_phan/HopTenDanhMuc.jsx'

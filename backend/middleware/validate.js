@@ -1,4 +1,4 @@
-// Kiểm tra dữ liệu gửi lên bằng schema Zod trước khi tới controller (Phần chung C6).
+// Kiểm tra dữ liệu gửi lên bằng schema Zod trước khi tới phần nhận yêu cầu (file .nhanYeuCau.js) (Phần chung C6).
 // Lỗi trả 400 kèm cac_o { ten_o: "câu lỗi" } để frontend hiện dòng đỏ dưới đúng ô.
 // Trường lạ không có trong schema bị bỏ qua.
 import { loi400 } from '../lib/httpError.js';
@@ -12,7 +12,7 @@ function gomLoi(issues) {
   return cacO;
 }
 
-// Cách dùng trong route: validate({ body: schemaDangKy }) hoặc validate({ query: schemaLoc })
+// Cách dùng trong file .duongDan.js: validate({ body: schemaDangKy }) hoặc validate({ query: schemaLoc })
 // Dữ liệu đã kiểm tra nằm ở req.validated.body, req.validated.query, req.validated.params
 // Câu chung ở trường loi mặc định là câu dưới đây; phần chức năng có câu riêng thì truyền cauChung.
 export function validate(schemas, cauChung = 'Thông tin chưa hợp lệ, vui lòng kiểm tra lại.') {

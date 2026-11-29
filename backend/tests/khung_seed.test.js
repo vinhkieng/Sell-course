@@ -3,7 +3,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import pool from '../database/db.js';
-import { taoAdmin } from '../services/taoAdminService.js';
+import { taoAdmin } from '../chuc_nang/tao_admin/taoAdmin.xuLy.js';
 import { ADMIN_KIEM_THU } from './duLieuKiemThu.js';
 
 after(async () => {

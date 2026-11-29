@@ -15,26 +15,33 @@
 ## 2. Cấu trúc thư mục
 ```
 server.js          điểm khởi động: tạo thư mục luu_tru, chép chinh_sach.json mặc định, thử kết nối MySQL, bật máy chủ; việc chạy định kỳ (C13) đặt ở đây
-app.js             helmet, cors, đọc JSON (1MB), cookie, kiểm Origin, đọc phiên, routes, middleware lỗi; không bật máy chủ (để kiểm thử nạp được)
+app.js             helmet, cors, đọc JSON (1MB), cookie, kiểm Origin, đọc phiên, gắn chuc_nang/tatCaDuongDan.js sau /api, bộ xử lý lỗi; không bật máy chủ (để kiểm thử nạp được)
 config.js          đọc .env một lần, kiểm tra bằng Zod; mọi nơi lấy cấu hình từ đây
 database/db.js     nhóm kết nối mysql2 (giờ +07:00, cột DATE trả chuỗi yyyy-mm-dd) và withTransaction(congViec)
-routes/            index.js gom các nhóm route; mỗi nhóm chức năng một file route riêng rồi gắn vào index.js
-controllers/       nhận req, gọi service, trả res; không chứa câu SQL
-services/          logic nghiệp vụ theo đặc tả; không dùng req, res
-repositories/      toàn bộ câu SQL, mỗi bảng hoặc nhóm bảng một file
-validators/        các schema Zod, mỗi nhóm chức năng một file
-middleware/        auth.js (docPhien, canDangNhap, canVaiTro), validate.js, checkOrigin.js, errorHandler.js
-lib/               httpError.js, token.js (cookie ava_phien), diaChiIp.js, logger.js, maGioiThieu.js, khoiDong.js
+chuc_nang/         mỗi chức năng một thư mục, tên theo thư mục thiết kế (xem bên dưới)
+  tatCaDuongDan.js gom file .duongDan.js của mọi chức năng; chặn theo nhóm địa chỉ /quan-tri, /nguoi-cung-cap, /ho-so đặt ở đây
+repositories/      toàn bộ câu SQL, mỗi bảng một file <tên bảng>Repository.js (nguoiDungRepository.js, khoaHocRepository.js...); heThongRepository.js và quanTriRepository.js không thuộc riêng bảng nào
+middleware/        auth.js (docPhien, canDangNhap, canChuaDangNhap, canVaiTro), validate.js, checkOrigin.js, errorHandler.js (notFound, errorHandler)
+lib/               httpError.js, token.js (cookie ava_phien), diaChiIp.js, logger.js, maGioiThieu.js, taoMa6So.js, chuViet.js, email.js, boDem.js, loaiFile.js, khoiDong.js
 constants/         vaiTro.js, trangThai.js (ENUM chép đúng file SQL), nghiepVu.js (số chép đúng đặc tả)
 scripts/           seed.js, kiemThu.js
 du_lieu_mac_dinh/  chinh_sach.json mặc định (đưa lên GitHub)
 luu_tru/           file người dùng tải lên và chinh_sach.json đang dùng (không đưa lên GitHub, chỉ giữ 7 thư mục con)
 tests/             kiểm thử backend
 ```
-Luồng một yêu cầu: route, middleware, controller, service, repository, MySQL. File mới đặt đúng thư mục trên (ví dụ lib/email.js, lib/vnpay.js).
+- Mỗi thư mục chức năng backend/chuc_nang/<tên> có tối đa 4 file, tên <tênChứcNăng>.<việc>.js (dang_nhap thành dangNhap.xuLy.js); chức năng không cần file nào thì không tạo file đó:
+  - .duongDan.js: các địa chỉ API của chức năng, viết đủ địa chỉ (ví dụ router.post('/tai-khoan/dang-nhap', ...)); cạnh mỗi địa chỉ ghi chú ai được gọi.
+  - .kiemTra.js: các schema Zod kiểm dữ liệu gửi lên.
+  - .nhanYeuCau.js: nhận req, gọi xuLy, trả res; không chứa câu SQL. Phần nhận file bằng multer cũng đặt ở đây. Việc chỉ đọc database, không có luật (ví dụ menu danh mục) thì gọi thẳng repositories.
+  - .xuLy.js: luật nghiệp vụ theo đặc tả; không dùng req, res.
+- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, tao_admin (phần lệnh npm run seed dùng).
+- Chức năng mới: tạo backend/chuc_nang/<tên>, import file .duongDan.js vào tatCaDuongDan.js và thêm một dòng router.use. Một chức năng dùng lại phần của chức năng khác thì import thẳng từ thư mục kia (ví dụ ho_so lấy oGmail từ dang_ky/dangKy.kiemTra.js).
+- Trong file .xuLy.js và .nhanYeuCau.js, trước mỗi chức năng và mỗi bước lớn có khung tiêu đề (CHỨC NĂNG:, BƯỚC <số>:, DÙNG CHUNG:) như Phần chung C2. Biến trỏ tới file trong repositories đặt tên <tên bảng>Repo, ví dụ import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js'.
+
+Luồng một yêu cầu: tatCaDuongDan.js, file .duongDan.js của chức năng (kèm middleware và luật trong .kiemTra.js), .nhanYeuCau.js, .xuLy.js, repositories, MySQL.
 
 ## 3. Viết code
-- Luôn dùng async/await. Express 5 tự chuyển lỗi của hàm async về middleware lỗi, không cần bọc try/catch chỉ để gọi next(err).
+- Luôn dùng async/await. Express 5 tự chuyển lỗi của hàm async về bộ xử lý lỗi (middleware/errorHandler.js), không cần bọc try/catch chỉ để gọi next(err).
 - Chú thích bằng tiếng Việt, chỉ chú thích chỗ không hiển nhiên. Không để lại code thừa đã tắt.
 - Ghi nhật ký qua lib/logger.js. Không bao giờ ghi mật khẩu, mã phiên, mã 6 số, khóa VNPay, mật khẩu ứng dụng Gmail, số CCCD (C2). Riêng config.js và scripts/ được in thẳng bằng console.
 - Không đọc ghi file kiểu đồng bộ (readFileSync, writeFileSync) trong lúc xử lý yêu cầu.
@@ -52,8 +59,8 @@ Luồng một yêu cầu: route, middleware, controller, service, repository, My
 - docPhien chạy ở mọi đường (gắn trong app.js) và đặt req.nguoiDung (null là khách). Có sẵn id_hoc_vien, id_nguoi_cung_cap, id_quan_tri_vien, dia_chi_ip để dùng ở các bảng nghiệp vụ (C4).
 - Đường cần đăng nhập gắn canDangNhap; đường theo vai trò gắn canVaiTro(VAI_TRO.HOC_VIEN) chẳng hạn. Mọi đường đều kiểm tra, không dựa vào việc ẩn nút (C5).
 - Tạo phiên bằng datPhien(res, nguoiDung, ipDaXacNhan) trong lib/token.js; với học viên truyền địa chỉ IP đã chuẩn hóa (lib/diaChiIp.js, hàm layIp).
-- Mọi dữ liệu từ req.body, req.query, req.params qua validate({ body, query, params }) với schema Zod. Dữ liệu đã kiểm nằm ở req.validated. Câu báo lỗi trong schema đúng nguyên văn đặc tả. Zod 4: ô bị thiếu hẳn thì đặt câu cho cả trường hợp này, ví dụ z.string({ error: 'Vui lòng nhập tên đăng nhập' }).trim().min(1, 'Vui lòng nhập tên đăng nhập'). Chữ người dùng gõ thì trim trước khi kiểm, trừ mật khẩu.
-- Thao tác ghi dữ liệu (POST, PUT, PATCH, DELETE) chỉ nhận khi tiêu đề Origin đúng bằng CLIENT_ORIGIN (C6), checkOrigin đã làm sẵn.
+- Mọi dữ liệu từ req.body, req.query, req.params qua validate({ body, query, params }) (middleware/validate.js) với schema Zod. Dữ liệu đã kiểm nằm ở req.validated. Câu báo lỗi trong schema đúng nguyên văn đặc tả. Zod 4: ô bị thiếu hẳn thì đặt câu cho cả trường hợp này, ví dụ z.string({ error: 'Vui lòng nhập tên đăng nhập' }).trim().min(1, 'Vui lòng nhập tên đăng nhập'). Chữ người dùng gõ thì trim trước khi kiểm, trừ mật khẩu.
+- Thao tác ghi dữ liệu (POST, PUT, PATCH, DELETE) chỉ nhận khi tiêu đề Origin đúng bằng CLIENT_ORIGIN (C6), middleware/checkOrigin.js đã làm sẵn.
 
 ## 6. Kiểm thử (Phần chung C2)
 - npm test (scripts/kiemThu.js) làm lần lượt: đặt NODE_ENV=test, DB_NAME=ava_test, DUONG_DAN_CHINH_SACH trỏ tới một file tạm, THU_MUC_LUU_TRU trỏ tới một thư mục tạm (chạy xong thì xóa); xóa và tạo lại database ava_test từ file SQL; tạo admin kiểm thử (tests/duLieuKiemThu.js); chạy mọi file *.test.js trong tests, lần lượt từng file. Database ava không bị đụng tới.

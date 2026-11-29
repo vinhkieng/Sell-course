@@ -1,5 +1,5 @@
-/* Trang tạo khóa học và các phần của nó (ThanhBuoc, BuocThongTin, ChonAnhBia, BuocBaiHoc, ManSoanBai,
-   ChonFileBai, OTruong), theo thiet_ke/tao_khoa_hoc/ */
+/* Trang tạo khóa học và các phần của nó (ThanhBuoc, Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai,
+   ChonFileBai, ONhapTaoKhoaHoc), theo thiet_ke/tao_khoa_hoc/ */
 .tkh-trang {
   width: 100%;
   max-width: 760px;

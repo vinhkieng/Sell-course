@@ -3,7 +3,7 @@
 // (thiet_ke/quan_tri_danh_muc/). onGui(ten) do trang truyền vào: lỗi dưới ô thì ném lại để hộp hiện chữ đỏ.
 import { useId, useState } from 'react'
 import HopThoai from '../../../../components/hop_thoai/HopThoai.jsx'
-import ONhap from '../../../../components/bieu_mau/ONhap.jsx'
+import ONhapChung from '../../../../components/bieu_mau/ONhapChung.jsx'
 import { kiemTraTenDanhMuc } from '../../../../utils/kiemTraDanhMuc.js'
 
 function HopTenDanhMuc({ tieuDe, nhan, tenNut, giaTriDau = '', onGui, onDong }) {
@@ -43,7 +43,7 @@ function HopTenDanhMuc({ tieuDe, nhan, tenNut, giaTriDau = '', onGui, onDong }) 
       }
     >
       <form id={idForm} className="qtdm-o-ten" onSubmit={gui} noValidate>
-        <ONhap
+        <ONhapChung
           nhan={
             <span>
               {nhan}

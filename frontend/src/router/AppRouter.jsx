@@ -4,7 +4,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { VAI_TRO } from '../constants/vaiTro.js'
 import KhungCongKhai from '../components/khung_trang/KhungCongKhai.jsx'
 import KhungQuanTri from '../components/khung_trang/KhungQuanTri.jsx'
-import CanVaiTro from '../components/he_thong/CanVaiTro.jsx'
+import ChanTheoVaiTro from '../components/he_thong/ChanTheoVaiTro.jsx'
 import TrangLoi from '../pages/chung/chinh_sach_loi/TrangLoi.jsx'
 import TrangChinhSach from '../pages/chung/chinh_sach_loi/TrangChinhSach.jsx'
 import TrangDangKy from '../pages/chung/dang_ky/TrangDangKy.jsx'
@@ -38,17 +38,17 @@ function AppRouter() {
         <Route
           path="gio-hang"
           element={
-            <CanVaiTro vaiTro={[VAI_TRO.HOC_VIEN]} choKhach>
+            <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN]} choKhach>
               <TrangLoi ma={404} />
-            </CanVaiTro>
+            </ChanTheoVaiTro>
           }
         />
         <Route
           path="nguoi-cung-cap/tao-khoa-hoc"
           element={
-            <CanVaiTro vaiTro={[VAI_TRO.NGUOI_CUNG_CAP]}>
+            <ChanTheoVaiTro vaiTro={[VAI_TRO.NGUOI_CUNG_CAP]}>
               <TrangTaoKhoaHoc />
-            </CanVaiTro>
+            </ChanTheoVaiTro>
           }
         />
         <Route path="*" element={<TrangLoi ma={404} />} />
@@ -65,18 +65,18 @@ function AppRouter() {
       <Route
         path="ho-so"
         element={
-          <CanVaiTro vaiTro={[VAI_TRO.HOC_VIEN, VAI_TRO.NGUOI_CUNG_CAP, VAI_TRO.ADMIN]}>
+          <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN, VAI_TRO.NGUOI_CUNG_CAP, VAI_TRO.ADMIN]}>
             <TrangHoSo />
-          </CanVaiTro>
+          </ChanTheoVaiTro>
         }
       />
 
       <Route
         path="quan-tri"
         element={
-          <CanVaiTro vaiTro={[VAI_TRO.ADMIN]} khungLoi>
+          <ChanTheoVaiTro vaiTro={[VAI_TRO.ADMIN]} khungLoi>
             <KhungQuanTri />
-          </CanVaiTro>
+          </ChanTheoVaiTro>
         }
       >
         <Route index element={<Navigate to="khoa-hoc" replace />} />

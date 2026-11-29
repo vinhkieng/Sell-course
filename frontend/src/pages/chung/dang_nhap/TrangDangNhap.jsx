@@ -5,11 +5,11 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../../hooks/useAuth.js'
-import { dangNhap } from '../../../api/taiKhoan.js'
+import { dangNhap } from '../../../api/dangNhap.js'
 import { trangSauDangNhap } from '../../../utils/trangSauDangNhap.js'
-import { luuLuotCho, LUOT_XAC_NHAN_DANG_NHAP } from '../../../utils/luotChoMa.js'
+import { luuLuotCho, LUOT_XAC_NHAN_DANG_NHAP } from '../../../utils/thoiGianChoGuiLaiMa.js'
 import KhungTaiKhoan, { DongBao } from '../../../components/khung_trang/KhungTaiKhoan.jsx'
-import ONhap from '../../../components/bieu_mau/ONhap.jsx'
+import ONhapChung from '../../../components/bieu_mau/ONhapChung.jsx'
 import './TrangDangNhap.css'
 
 // Kiểm trước hai ô (Phần 3 mục 3.4 bước 1, 3.7)
@@ -72,7 +72,7 @@ function TrangDangNhap() {
         </div>
         {thamSo.get('tu') === 'mua' && <DongBao loai="nhac">Vui lòng đăng nhập để mua khóa học</DongBao>}
 
-        <ONhap
+        <ONhapChung
           nhan="Tên đăng nhập"
           loi={loi.ten_dang_nhap}
           type="text"
@@ -82,7 +82,7 @@ function TrangDangNhap() {
           value={form.ten_dang_nhap}
           onChange={(e) => doi('ten_dang_nhap', e.target.value)}
         />
-        <ONhap
+        <ONhapChung
           nhan="Mật khẩu"
           loi={loi.mat_khau}
           type="password"

@@ -1,3 +1,4 @@
+// Hàm đếm ngược số giây còn phải chờ, dùng cho nút "Gửi lại mã" (hook của React).
 import { useEffect, useState } from 'react'
 
 // Đếm ngược tới mốc hetLuc (mili giây, theo Date.now()): trả số giây còn lại, cập nhật mỗi giây.

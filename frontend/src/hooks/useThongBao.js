@@ -1,3 +1,4 @@
+// Hàm hiện ô thông báo nhỏ góc dưới bên phải ở bất kỳ trang nào (hook của React).
 import { useContext } from 'react'
 import { ThongBaoContext } from '../contexts/thongBaoContext.js'
 

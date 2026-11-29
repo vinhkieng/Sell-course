@@ -1,5 +1,5 @@
 // Hàm thuần của trang tạo khóa học (Phần 7 mục 7.3, 7.4, 7.7): kiểm bước 1 và bài, chèn, xóa, đổi số thứ tự bài,
-// định dạng thời lượng, dung lượng, giá. Số và câu lấy đúng đặc tả, giống backend/validators/khoaHocValidator.js.
+// định dạng thời lượng, dung lượng, giá. Số và câu lấy đúng đặc tả, giống backend/chuc_nang/tao_khoa_hoc/taoKhoaHoc.kiemTra.js.
 import { chuanHoaTenDanhMuc, kiemTraTenDanhMuc } from './kiemTraDanhMuc.js'
 
 export const LOAI_BAI = Object.freeze({ VIDEO: 'Video', TAI_LIEU: 'Tài liệu', TRAC_NGHIEM: 'Trắc nghiệm' })

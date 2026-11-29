@@ -69,7 +69,7 @@ function ChanTrang({ danhMuc, tenCong }) {
         </div>
         <div className="ct-cuoi">
           <span>© {NAM_HIEN_TAI} AVA. Bảo lưu mọi quyền.</span>
-          
+          {tenCong && <span>Thanh toán an toàn qua {tenCong}</span>}
         </div>
       </div>
     </footer>

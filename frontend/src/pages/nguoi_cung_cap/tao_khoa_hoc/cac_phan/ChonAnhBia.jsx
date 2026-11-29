@@ -4,9 +4,9 @@
 // anhBia: null hoặc { ten_file, dung_luong, xemTruoc (đường dẫn ảnh trong trình duyệt), ma_file_tam, dangTai }.
 // anhBia nằm ở trang cha để còn giữ khi sang bước 2.
 import { useRef } from 'react'
-import { guiFileTam, xoaFileTam } from '../../../../api/khoaHoc.js'
+import { guiFileTam, xoaFileTam } from '../../../../api/taoKhoaHoc.js'
 import { ANH_BIA_TOI_DA_BYTE, ANH_SAI, LOAI_ANH_BIA, dinhDangDungLuong } from '../../../../utils/soanKhoaHoc.js'
-import OTruong from './OTruong.jsx'
+import ONhapTaoKhoaHoc from './ONhapTaoKhoaHoc.jsx'
 
 // Bỏ ảnh cũ: xóa file tạm trên máy chủ và đường dẫn xem trước trong trình duyệt
 function boAnhBia(anh) {
@@ -54,7 +54,7 @@ function ChonAnhBia({ anhBia, setAnhBia, loi, datLoi }) {
   }
 
   return (
-    <OTruong nhan="Ảnh bìa" phu="Không bắt buộc" loi={loi}>
+    <ONhapTaoKhoaHoc nhan="Ảnh bìa" phu="Không bắt buộc" loi={loi}>
       <div className="tkh-tha">
         {anhBia?.xemTruoc ? (
           <img className="tkh-xem-truoc" src={anhBia.xemTruoc} alt="Ảnh bìa xem trước" />
@@ -80,7 +80,7 @@ function ChonAnhBia({ anhBia, setAnhBia, loi, datLoi }) {
           <span className="tkh-goi-y">Định dạng JPG hoặc PNG, tối đa 2 MB.</span>
         </div>
       </div>
-    </OTruong>
+    </ONhapTaoKhoaHoc>
   )
 }
 

@@ -1,5 +1,5 @@
 // Khung trang hồ sơ (Phần chung C2, Phần 5 mục 5.3): tiêu đề "Hồ sơ cá nhân", menu trái theo vai trò, các mục bên phải.
-// Bấm một mục thì CuonTrang cuộn tới neo (Phần chung C7). Mục được tô là mục ứng với neo đang mở,
+// Bấm một mục thì TuCuonTrang cuộn tới neo (Phần chung C7). Mục được tô là mục ứng với neo đang mở,
 // không có neo thì "Thông tin cá nhân". Theo thiet_ke/ho_so/.
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'

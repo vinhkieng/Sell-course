@@ -1,4 +1,4 @@
-// Trang hồ sơ (Phần 5 mục 5.5)
+// Gọi máy chủ cho trang hồ sơ (Phần 5 mục 5.5), cùng tên thư mục backend/chuc_nang/ho_so.
 import client from './client.js'
 
 export const layHoSo = () => client.get('/ho-so')

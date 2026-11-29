@@ -1,4 +1,4 @@
-// Tạo ứng dụng Express: gắn các lớp bảo vệ, đọc dữ liệu, đọc phiên, routes, rồi middleware lỗi ở cuối.
+// Tạo ứng dụng Express: gắn các lớp bảo vệ, đọc dữ liệu, đọc phiên, các địa chỉ API (chuc_nang/tatCaDuongDan.js), rồi bộ xử lý lỗi ở cuối.
 // File này không bật máy chủ và không chạy việc định kỳ, để kiểm thử nạp app.js mà không kéo theo
 // (máy chủ bật ở server.js).
 import express from 'express';
@@ -7,7 +7,7 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import config from './config.js';
 import { DU_LIEU_DANG_KHOA_TOI_DA } from './constants/nghiepVu.js';
-import routes from './routes/index.js';
+import tatCaDuongDan from './chuc_nang/tatCaDuongDan.js';
 import { checkOrigin } from './middleware/checkOrigin.js';
 import { docPhien } from './middleware/auth.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
@@ -31,7 +31,7 @@ app.use(checkOrigin);
 // Đọc phiên ở mọi đường có gửi kèm cookie ava_phien, kể cả đường công khai (Phần chung C4)
 app.use(docPhien);
 
-app.use('/api', routes);
+app.use('/api', tatCaDuongDan);
 
 app.use(notFound);
 app.use(errorHandler);

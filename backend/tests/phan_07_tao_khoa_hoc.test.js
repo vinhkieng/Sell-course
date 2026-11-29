@@ -15,7 +15,7 @@ import pool from '../database/db.js';
 import config from '../config.js';
 import { VAI_TRO } from '../constants/vaiTro.js';
 import { TRANG_THAI_KHOA_HOC, LOAI_BAI_HOC, HANH_DONG_LICH_SU } from '../constants/trangThai.js';
-import { donFileTamQuaHan, thuMucTam } from '../services/fileTamService.js';
+import { donFileTamQuaHan, thuMucTam } from '../chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js';
 import { ORIGIN_HOP_LE } from './duLieuKiemThu.js';
 import { taoNguoiDung, cookieAdmin, taoDanhMuc, taoKhoaHoc } from './troGiup.js';
 

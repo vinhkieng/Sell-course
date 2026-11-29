@@ -1,5 +1,5 @@
-// Lỗi có mã trạng thái HTTP. Controller và service gặp lỗi thì throw lớp này,
-// middleware lỗi ở cuối app.js trả về đúng mẫu của Phần chung C6:
+// Lỗi có mã trạng thái HTTP. File .nhanYeuCau.js và .xuLy.js gặp lỗi thì throw lớp này,
+// bộ xử lý lỗi ở cuối app.js (middleware/errorHandler.js) trả về đúng mẫu của Phần chung C6:
 // { "loi": "câu thông báo", "ma": "MA_LOI_NEU_CO", "cac_o": { "ten_o": "câu lỗi dưới ô" } }
 // Chỗ nào phần chức năng cần trả thêm thông tin thì truyền vào them, ví dụ { vi_tri_bai: 3 },
 // các trường này đứng cùng cấp với loi, ma, cac_o.

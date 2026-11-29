@@ -7,9 +7,9 @@
 // onLuu(bai, soThuTu) trả câu lỗi khi bài trắc nghiệm bị đưa lên số 1, '' khi đã lưu.
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { xoaFileTam } from '../../../../api/khoaHoc.js'
+import { xoaFileTam } from '../../../../api/taoKhoaHoc.js'
 import { LOAI_BAI, TEN_TOI_DA, kiemTraBai, taoCauMoi } from '../../../../utils/soanKhoaHoc.js'
-import OTruong from './OTruong.jsx'
+import ONhapTaoKhoaHoc from './ONhapTaoKhoaHoc.jsx'
 import ChonFileBai from './ChonFileBai.jsx'
 import SoanTracNghiem from './SoanTracNghiem.jsx'
 
@@ -104,7 +104,7 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
 
       <div className="hop tkh-hop">
         <div className="tkh-form">
-          <OTruong nhan="Tên bài" htmlFor="tkh-ten-bai" batBuoc loi={loi.ten_bai_hoc}>
+          <ONhapTaoKhoaHoc nhan="Tên bài" htmlFor="tkh-ten-bai" batBuoc loi={loi.ten_bai_hoc}>
             <input
               id="tkh-ten-bai"
               className="tkh-nhap"
@@ -113,9 +113,9 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
               value={ten}
               onChange={(e) => setTen(e.target.value)}
             />
-          </OTruong>
+          </ONhapTaoKhoaHoc>
 
-          <OTruong
+          <ONhapTaoKhoaHoc
             nhan="Số thứ tự"
             htmlFor="tkh-so-thu-tu"
             batBuoc
@@ -130,9 +130,9 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
               value={soThuTu}
               onChange={(e) => setSoThuTu(e.target.value.replace(/\D/g, ''))}
             />
-          </OTruong>
+          </ONhapTaoKhoaHoc>
 
-          <OTruong
+          <ONhapTaoKhoaHoc
             nhan="Loại bài"
             batBuoc
             goiY="Mỗi bài chỉ có một nội dung: một video, một file hoặc một bài trắc nghiệm."
@@ -156,7 +156,7 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
                 </label>
               ))}
             </div>
-          </OTruong>
+          </ONhapTaoKhoaHoc>
 
           {loai === LOAI_BAI.TRAC_NGHIEM ? (
             <SoanTracNghiem

@@ -6,11 +6,11 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../../hooks/useAuth.js'
 import { useDemNguoc } from '../../../hooks/useDemNguoc.js'
-import { xacNhanDangNhap, guiLaiMaDangNhap } from '../../../api/taiKhoan.js'
+import { xacNhanDangNhap, guiLaiMaDangNhap } from '../../../api/dangNhap.js'
 import { trangSauDangNhap } from '../../../utils/trangSauDangNhap.js'
-import { docLuotCho, luuLuotCho, xoaLuotCho, LUOT_XAC_NHAN_DANG_NHAP as KHOA } from '../../../utils/luotChoMa.js'
+import { docLuotCho, luuLuotCho, xoaLuotCho, LUOT_XAC_NHAN_DANG_NHAP as KHOA } from '../../../utils/thoiGianChoGuiLaiMa.js'
 import KhungTaiKhoan, { DongBao } from '../../../components/khung_trang/KhungTaiKhoan.jsx'
-import ONhap from '../../../components/bieu_mau/ONhap.jsx'
+import ONhapChung from '../../../components/bieu_mau/ONhapChung.jsx'
 import './TrangXacNhanDangNhap.css'
 
 function TrangXacNhanDangNhap() {
@@ -78,7 +78,7 @@ function TrangXacNhanDangNhap() {
           </p>
         </div>
 
-        <ONhap
+        <ONhapChung
           nhan={
             <span>
               Mã xác nhận<i className="txn-bat-buoc">*</i>

@@ -5,11 +5,11 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../../hooks/useAuth.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
-import { dangKy } from '../../../api/taiKhoan.js'
+import { dangKy } from '../../../api/dangKy.js'
 import { kiemTraDangKy } from '../../../utils/kiemTraDangKy.js'
 import { VAI_TRO } from '../../../constants/vaiTro.js'
 import KhungTaiKhoan from '../../../components/khung_trang/KhungTaiKhoan.jsx'
-import ONhap from '../../../components/bieu_mau/ONhap.jsx'
+import ONhapChung from '../../../components/bieu_mau/ONhapChung.jsx'
 import './TrangDangKy.css'
 
 const CHON_VAI_TRO = [
@@ -72,7 +72,7 @@ function TrangDangKy() {
           <p className="tk-the-mo-ta">Điền thông tin bên dưới để bắt đầu học.</p>
         </div>
 
-        <ONhap
+        <ONhapChung
           nhan="Tên đăng nhập"
           loi={loi.ten_dang_nhap}
           goiY="4 đến 30 ký tự, chỉ gồm chữ không dấu và số, không có khoảng trắng, dấu hay ký tự đặc biệt"
@@ -84,7 +84,7 @@ function TrangDangKy() {
           value={form.ten_dang_nhap}
           onChange={(e) => doi('ten_dang_nhap', e.target.value)}
         />
-        <ONhap
+        <ONhapChung
           nhan="Gmail"
           loi={loi.gmail}
           type="email"
@@ -93,7 +93,7 @@ function TrangDangKy() {
           value={form.gmail}
           onChange={(e) => doi('gmail', e.target.value)}
         />
-        <ONhap
+        <ONhapChung
           nhan="Mật khẩu"
           loi={loi.mat_khau}
           goiY="Mật khẩu gồm 6 chữ số"
@@ -104,7 +104,7 @@ function TrangDangKy() {
           value={form.mat_khau}
           onChange={(e) => doi('mat_khau', chiChuSo(e.target.value))}
         />
-        <ONhap
+        <ONhapChung
           nhan="Xác nhận mật khẩu"
           loi={loi.xac_nhan_mat_khau}
           type="password"

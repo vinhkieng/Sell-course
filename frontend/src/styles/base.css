@@ -179,7 +179,7 @@ img {
   object-fit: cover;
 }
 
-/* Thông báo của bộ bắt lỗi (components/he_thong/ErrorBoundary.jsx) */
+/* Thông báo của bộ bắt lỗi (components/he_thong/BatLoiTrang.jsx) */
 .trang-bao-loi {
   padding-top: 48px;
   padding-bottom: 48px;

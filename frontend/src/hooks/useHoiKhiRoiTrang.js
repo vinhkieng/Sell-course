@@ -1,3 +1,4 @@
+// Hàm hỏi lại trước khi rời trang khi còn dữ liệu chưa lưu (hook của React).
 import { useEffect } from 'react'
 import { useBlocker } from 'react-router-dom'
 

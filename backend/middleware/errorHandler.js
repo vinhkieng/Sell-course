@@ -1,4 +1,4 @@
-// Middleware lỗi duy nhất, gắn cuối app.js. Mọi lỗi trả về cùng một mẫu (Phần chung C6):
+// Bộ xử lý lỗi duy nhất, gắn cuối app.js. Mọi lỗi trả về cùng một mẫu (Phần chung C6):
 // { "loi": "câu thông báo", "ma": "MA_LOI_NEU_CO", "cac_o": { "ten_o": "câu lỗi" } }
 import multer from 'multer';
 import { HttpError } from '../lib/httpError.js';

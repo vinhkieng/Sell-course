@@ -13,8 +13,8 @@ import TrangXacNhanDangNhap from '../pages/chung/dang_nhap/TrangXacNhanDangNhap.
 import TrangQuenMatKhau from '../pages/chung/quen_mat_khau/TrangQuenMatKhau.jsx'
 import TrangDatLaiMatKhau from '../pages/chung/quen_mat_khau/TrangDatLaiMatKhau.jsx'
 import TrangHoSo from '../pages/chung/ho_so/TrangHoSo.jsx'
-import TrangQuanTriDanhMuc from '../pages/admin/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx'
-import TrangTaoKhoaHoc from '../pages/provider/tao_khoa_hoc/TrangTaoKhoaHoc.jsx'
+import TrangQuanTriDanhMuc from '../pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx'
+import TrangTaoKhoaHoc from '../pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx'
 
 // tạm: các trang khu quản trị chưa làm mới có tiêu đề như thiết kế; Phần 19-24 thay bằng trang thật
 const TRANG_QUAN_TRI = [

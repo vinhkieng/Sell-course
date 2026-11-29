@@ -1,3 +1,4 @@
+// Phần của trang Tạo khóa học mới: bước 1, các ô thông tin khóa học
 // Bước 1 "Thông tin khóa học" (mục 7.3, thiet_ke/tao_khoa_hoc/buoc_1.html, buoc_1_bao_loi.html).
 // Dữ liệu và lỗi nằm ở trang cha (TrangTaoKhoaHoc) để còn giữ khi sang bước 2 rồi quay lại.
 // lanBaoLoi tăng mỗi lần trang cha báo lỗi: cuộn tới ô lỗi đầu tiên.
@@ -9,7 +10,7 @@ import {
   dinhDangGiaKhiGo,
   laTrungDanhMuc,
   soKyTu,
-} from '../../../utils/soanKhoaHoc.js'
+} from '../../../../utils/soanKhoaHoc.js'
 import OTruong from './OTruong.jsx'
 import ChonAnhBia from './ChonAnhBia.jsx'
 

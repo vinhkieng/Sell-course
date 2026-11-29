@@ -1,3 +1,4 @@
+// Trang Xác nhận đăng nhập, địa chỉ /xac-nhan-dang-nhap
 // Trang "Xác nhận đăng nhập" /xac-nhan-dang-nhap (Phần 3 mục 3.3), theo thiet_ke/dang_nhap/xac_nhan_dang_nhap.html.
 // Gmail đã che và thời điểm hết đếm ngược lấy từ state của bộ chuyển trang, không có thì từ sessionStorage;
 // cả hai đều không có thì về /dang-nhap. Giữ nguyên ?quay_lai và ?tu=mua để dùng sau khi xác nhận xong.

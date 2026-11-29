@@ -1,3 +1,4 @@
+// Phần của trang Tạo khóa học mới: một ô nhập kèm nhãn, chữ lỗi và chữ gợi ý (dùng ở bước 1 và màn thêm bài)
 // Một ô của form tạo khóa (.fd trong thiet_ke/tao_khoa_hoc/): nhãn (kèm dấu * và chữ nhỏ bên cạnh),
 // ô nhập, chữ lỗi đỏ rồi chữ gợi ý bên dưới. Kiểu ở TrangTaoKhoaHoc.css.
 function OTruong({ nhan, htmlFor, batBuoc = false, phu, loi, goiY, children }) {

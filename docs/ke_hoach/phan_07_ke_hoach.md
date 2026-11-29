@@ -55,15 +55,15 @@ Sửa:
 
 ### Đợt 2 (đã xong)
 
-Tạo mới (trang đặt trong pages/provider/tao_khoa_hoc/ theo luật xếp thư mục của frontend/CLAUDE.md):
-- frontend/src/pages/provider/tao_khoa_hoc/TrangTaoKhoaHoc.jsx + .css: trang /nguoi-cung-cap/tao-khoa-hoc. Giữ toàn bộ dữ liệu đang tạo; chuyển qua lại giữa bước 1, bước 2 và trang thêm hoặc sửa bài trên cùng một đường dẫn; mở trang thì gọi DELETE /api/nguoi-cung-cap/file-tam; thiếu họ tên hoặc số điện thoại thì chỉ hiện dòng nhắc và liên kết "Cập nhật hồ sơ".
-- frontend/src/pages/provider/tao_khoa_hoc/ThanhBuoc.jsx: thanh "1. Thông tin khóa học", "2. Bài học".
-- frontend/src/pages/provider/tao_khoa_hoc/BuocThongTin.jsx: bước 1.
-- frontend/src/pages/provider/tao_khoa_hoc/ChonAnhBia.jsx: ảnh bìa (xem trước, tên file, dung lượng, "Đổi ảnh", "Xóa ảnh").
-- frontend/src/pages/provider/tao_khoa_hoc/BuocBaiHoc.jsx: bước 2, hộp "Xóa bài học này?", hộp cam kết "Đăng", đánh dấu đỏ bài trùng file hoặc mất file tạm.
-- frontend/src/pages/provider/tao_khoa_hoc/TrangSoanBai.jsx: trang "Thêm bài học" và "Sửa bài học".
-- frontend/src/pages/provider/tao_khoa_hoc/ChonFileBai.jsx: chọn video hoặc PDF, phát thử video bằng thẻ video ẩn, thanh "Đang tải lên N%", "Hủy tải lên", "Chọn lại".
-- frontend/src/pages/chung/ho_so/HoSoQuanLyKhoaHoc.jsx: mục "Quản lý khóa học" ở hồ sơ (tiêu đề, nút "+ Tạo khóa học mới", mờ kèm dòng nhắc khi thiếu thông tin). Danh sách khóa để Phần 8 làm.
+Tạo mới (trang đặt trong pages/nguoi_cung_cap/tao_khoa_hoc/ theo luật xếp thư mục của frontend/CLAUDE.md):
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx + .css: trang /nguoi-cung-cap/tao-khoa-hoc. Giữ toàn bộ dữ liệu đang tạo; chuyển qua lại giữa bước 1, bước 2 và trang thêm hoặc sửa bài trên cùng một đường dẫn; mở trang thì gọi DELETE /api/nguoi-cung-cap/file-tam; thiếu họ tên hoặc số điện thoại thì chỉ hiện dòng nhắc và liên kết "Cập nhật hồ sơ".
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ThanhBuoc.jsx: thanh "1. Thông tin khóa học", "2. Bài học".
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/BuocThongTin.jsx: bước 1.
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ChonAnhBia.jsx: ảnh bìa (xem trước, tên file, dung lượng, "Đổi ảnh", "Xóa ảnh").
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/BuocBaiHoc.jsx: bước 2, hộp "Xóa bài học này?", hộp cam kết "Đăng", đánh dấu đỏ bài trùng file hoặc mất file tạm.
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ManSoanBai.jsx (lúc lập kế hoạch tên là TrangSoanBai.jsx): màn "Thêm bài học" và "Sửa bài học".
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/ChonFileBai.jsx: chọn video hoặc PDF, phát thử video bằng thẻ video ẩn, thanh "Đang tải lên N%", "Hủy tải lên", "Chọn lại".
+- frontend/src/pages/chung/ho_so/cac_phan/HoSoQuanLyKhoaHoc.jsx: mục "Quản lý khóa học" ở hồ sơ (tiêu đề, nút "+ Tạo khóa học mới", mờ kèm dòng nhắc khi thiếu thông tin). Danh sách khóa để Phần 8 làm.
 - frontend/src/hooks/useHoiKhiRoiTrang.js: hỏi lại khi rời trang (đóng tab, tải lại, bấm liên kết trong web).
 - frontend/src/api/khoaHoc.js: gửi file tạm (có tiến độ, hủy giữa chừng), xóa file tạm, đăng khóa.
 - frontend/src/utils/soanKhoaHoc.js + .test.js: hàm thuần kiểm bằng vitest (chèn, xóa, đổi số thứ tự bài; kiểm bước 1 và bài; định dạng thời lượng, dung lượng, giá).
@@ -77,14 +77,14 @@ Sửa:
 - frontend/src/styles/variables.css: thêm các màu của thiet_ke/tao_khoa_hoc/.
 - docs/dac_ta/phan_07_tao_khoa_hoc.md mục 7.4: trang kiểm 10.000 ký tự khi bấm "Tiếp tục" (câu trả lời D4).
 
-Thêm so với danh sách trên: frontend/src/pages/provider/tao_khoa_hoc/OTruong.jsx (một ô của form: nhãn, ô, lỗi, gợi ý), dùng ở bước 1 và trang soạn bài. Kiểu của mọi thành phần trong thư mục này nằm chung ở TrangTaoKhoaHoc.css.
+Thêm so với danh sách trên: frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/OTruong.jsx (một ô của form: nhãn, ô, lỗi, gợi ý), dùng ở bước 1 và trang soạn bài. Kiểu của mọi thành phần trong thư mục này nằm chung ở TrangTaoKhoaHoc.css.
 
 Dùng lại: ONhap, HopThoai, useThongBao, kiemTraTenDanhMuc và chuanHoaTenDanhMuc (lựa chọn "Khác"), lớp nút nut-dam và nut-vien, dinhDangTien, GET /api/danh-muc, GET /api/ho-so.
 
 ### Đợt 3 (đã xong)
 
-- frontend/src/pages/provider/tao_khoa_hoc/SoanTracNghiem.jsx (tạo mới): ô "Thời gian làm bài (phút)", khu soạn câu (nội dung, bốn lựa chọn A, B, C, D, nút tròn chọn đáp án đúng), câu tự đánh số, "+ Thêm câu hỏi" (tối đa 50), thùng rác xóa câu.
-- Sửa TrangSoanBai.jsx (bật lựa chọn "Trắc nghiệm", giữ câu khi đổi loại, báo "Bài số 1..." dưới ô Số thứ tự), BuocBaiHoc.jsx (nhãn bài trắc nghiệm, dải đỏ khi xóa bài 1), TrangTaoKhoaHoc.jsx (không lưu bài làm trắc nghiệm lên số 1), TrangTaoKhoaHoc.css, styles/variables.css (màu khung câu), utils/soanKhoaHoc.js + .test.js (kiểm bài trắc nghiệm, luật bài số 1, chữ nhãn loại bài, dữ liệu gửi kèm câu hỏi).
+- frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/SoanTracNghiem.jsx (tạo mới): ô "Thời gian làm bài (phút)", khu soạn câu (nội dung, bốn lựa chọn A, B, C, D, nút tròn chọn đáp án đúng), câu tự đánh số, "+ Thêm câu hỏi" (tối đa 50), thùng rác xóa câu.
+- Sửa ManSoanBai.jsx (bật lựa chọn "Trắc nghiệm", giữ câu khi đổi loại, báo "Bài số 1..." dưới ô Số thứ tự), BuocBaiHoc.jsx (nhãn bài trắc nghiệm, dải đỏ khi xóa bài 1), TrangTaoKhoaHoc.jsx (không lưu bài làm trắc nghiệm lên số 1), TrangTaoKhoaHoc.css, styles/variables.css (màu khung câu), utils/soanKhoaHoc.js + .test.js (kiểm bài trắc nghiệm, luật bài số 1, chữ nhãn loại bài, dữ liệu gửi kèm câu hỏi).
 
 ## 4. Các đường API (đã làm ở đợt 1)
 
@@ -178,7 +178,7 @@ Dùng lại: GET /api/danh-muc (Phần 6), GET /api/ho-so (Phần 5). Trường 
 - K4. Dọn file tạm quá 24 giờ so theo giờ ghi file trên máy chủ; đã thêm ngoại lệ thứ hai vào C10 (phan_00_chung.md và CLAUDE.md giống hệt nhau) và backend/CLAUDE.md.
 - K5. Mã lỗi khi gửi file tạm: 400 (riêng vượt giới hạn nhận của máy chủ là 413), trùng file 409; câu lỗi ở loi và cac_o.file; ma_file_tam_dang_dung gửi dạng chuỗi JSON.
 - K6. Trường id_bai_hoc_dang_thay (câu "File giống hệt file hiện tại") để Phần 8 làm cùng chức năng thay file.
-- K7. Phần 7 đặt file trang trong pages/provider/tao_khoa_hoc/. Tới Phần 8, các thành phần dùng chung hai nơi (bước 1, bước 2, trang soạn bài) chuyển sang components/khoa_hoc/; ghi việc chuyển vào kế hoạch Phần 8.
+- K7. Phần 7 đặt file trang trong pages/nguoi_cung_cap/tao_khoa_hoc/. Tới Phần 8, các thành phần dùng chung hai nơi (bước 1, bước 2, trang soạn bài) chuyển sang components/khoa_hoc/; ghi việc chuyển vào kế hoạch Phần 8.
 - K8. multer ghi thẳng file xuống thư mục tạm của người đó, giới hạn 314.572.800 byte; ảnh bìa và PDF kiểm dung lượng riêng sau khi nhận; loại file kiểm bằng 8 byte đầu, mã băm tính bằng cách đọc dần từng đoạn.
 
 ## 7. Kiểm thử

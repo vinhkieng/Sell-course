@@ -1,3 +1,4 @@
+// Phần của trang Tạo khóa học mới: bước 2, danh sách bài học và nút Đăng
 // Bước 2 "Bài học" (mục 7.3; thiet_ke/tao_khoa_hoc/buoc_2_chua_du_3_bai.html, buoc_2_hop_dang.html):
 // danh sách bài theo số thứ tự, hộp "Xóa bài học này?", hộp cam kết khi bấm "Đăng".
 // loiBai: { [khoa của bài]: câu lỗi } khi máy chủ báo trùng file hoặc file tạm không còn: bài đó viền đỏ.
@@ -5,7 +6,7 @@
 // Bấm "Xóa" ở bài 1 khi bài 2 là trắc nghiệm: không mở hộp xóa, hiện dải đỏ và viền đỏ bài 1
 // (như thiet_ke/quan_ly_khoa_hoc/buoc_2_loi_bai_so_1.html); bấm việc khác ở bước 2 hoặc rời bước 2 thì mất.
 import { useEffect, useState } from 'react'
-import HopThoai from '../../../components/hop_thoai/HopThoai.jsx'
+import HopThoai from '../../../../components/hop_thoai/HopThoai.jsx'
 import {
   BAI_1_SAI,
   LOAI_BAI,
@@ -13,7 +14,7 @@ import {
   bai1LaTracNghiem,
   chuLoaiBai,
   xoaBai,
-} from '../../../utils/soanKhoaHoc.js'
+} from '../../../../utils/soanKhoaHoc.js'
 
 const CAM_KET =
   'Tôi cam kết có quyền sử dụng toàn bộ video, tài liệu và hình ảnh trong khóa học này, và chịu trách nhiệm nếu vi phạm bản quyền.'

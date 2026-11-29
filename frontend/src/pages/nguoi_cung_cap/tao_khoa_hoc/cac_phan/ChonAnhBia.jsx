@@ -1,10 +1,11 @@
+// Phần của trang Tạo khóa học mới: ô Ảnh bìa ở bước 1
 // Ô "Ảnh bìa" ở bước 1 (thiet_ke/tao_khoa_hoc/buoc_1.html, buoc_1_bao_loi.html): xem trước, tên file, dung lượng,
 // "Chọn ảnh" / "Đổi ảnh", "Xóa ảnh". Chọn là gửi lên máy chủ làm file tạm ngay (mục 7.4).
 // anhBia: null hoặc { ten_file, dung_luong, xemTruoc (đường dẫn ảnh trong trình duyệt), ma_file_tam, dangTai }.
 // anhBia nằm ở trang cha để còn giữ khi sang bước 2.
 import { useRef } from 'react'
-import { guiFileTam, xoaFileTam } from '../../../api/khoaHoc.js'
-import { ANH_BIA_TOI_DA_BYTE, ANH_SAI, LOAI_ANH_BIA, dinhDangDungLuong } from '../../../utils/soanKhoaHoc.js'
+import { guiFileTam, xoaFileTam } from '../../../../api/khoaHoc.js'
+import { ANH_BIA_TOI_DA_BYTE, ANH_SAI, LOAI_ANH_BIA, dinhDangDungLuong } from '../../../../utils/soanKhoaHoc.js'
 import OTruong from './OTruong.jsx'
 
 // Bỏ ảnh cũ: xóa file tạm trên máy chủ và đường dẫn xem trước trong trình duyệt

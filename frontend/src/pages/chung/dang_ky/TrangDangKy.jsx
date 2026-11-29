@@ -1,3 +1,4 @@
+// Trang Tạo tài khoản, địa chỉ /dang-ky
 // Trang đăng ký /dang-ky (Phần 2), theo thiet_ke/dang_ky/.
 // Khác thiết kế theo đặc tả 2.3: ô đồng ý mặc định không tích, vai trò mặc định chưa chọn.
 import { useState } from 'react'

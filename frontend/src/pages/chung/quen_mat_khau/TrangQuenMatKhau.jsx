@@ -1,3 +1,4 @@
+// Trang Quên mật khẩu, địa chỉ /quen-mat-khau
 // Trang quên mật khẩu /quen-mat-khau (Phần 4 mục 4.3), theo thiet_ke/quen_mat_khau/quen_mat_khau.html.
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'

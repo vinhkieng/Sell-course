@@ -1,18 +1,19 @@
+// Phần của trang Hồ sơ cá nhân: mục Thông tin cá nhân (ảnh đại diện, họ tên, Gmail, số điện thoại)
 // Mục "Thông tin cá nhân" của trang hồ sơ (Phần 5 mục 5.3, 5.4). Kiểu ở TrangHoSo.css.
 import { useRef, useState } from 'react'
-import { useAuth } from '../../../hooks/useAuth.js'
-import { useThongBao } from '../../../hooks/useThongBao.js'
-import { capNhatHoSo, doiAnhDaiDien } from '../../../api/hoSo.js'
-import { VAI_TRO } from '../../../constants/vaiTro.js'
+import { useAuth } from '../../../../hooks/useAuth.js'
+import { useThongBao } from '../../../../hooks/useThongBao.js'
+import { capNhatHoSo, doiAnhDaiDien } from '../../../../api/hoSo.js'
+import { VAI_TRO } from '../../../../constants/vaiTro.js'
 import {
   chuanHoaHoTen,
   homQua,
   kiemTraThongTin,
   ngayHienThiSangLuu,
   ngayLuuSangHienThi,
-} from '../../../utils/kiemTraHoSo.js'
-import AnhDaiDien from '../../../components/hien_thi/AnhDaiDien.jsx'
-import ONhap from '../../../components/bieu_mau/ONhap.jsx'
+} from '../../../../utils/kiemTraHoSo.js'
+import AnhDaiDien from '../../../../components/hien_thi/AnhDaiDien.jsx'
+import ONhap from '../../../../components/bieu_mau/ONhap.jsx'
 
 const ANH_SAI = 'Ảnh phải là jpg hoặc png, tối đa 2MB'
 

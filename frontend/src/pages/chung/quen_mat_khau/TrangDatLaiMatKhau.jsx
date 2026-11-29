@@ -1,3 +1,4 @@
+// Trang Đặt lại mật khẩu, địa chỉ /dat-lai-mat-khau
 // Trang đặt lại mật khẩu /dat-lai-mat-khau (Phần 4 mục 4.3), theo thiet_ke/quen_mat_khau/dat_lai_mat_khau.html.
 // Gmail đã nhập và thời điểm hết đếm ngược lấy từ state của bộ chuyển trang, không có thì từ sessionStorage;
 // cả hai đều không có thì về /quen-mat-khau.

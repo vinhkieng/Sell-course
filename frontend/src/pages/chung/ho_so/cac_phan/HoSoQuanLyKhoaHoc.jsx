@@ -1,3 +1,4 @@
+// Phần của trang Hồ sơ cá nhân: mục Quản lý khóa học (chỉ người cung cấp thấy)
 // Mục "Quản lý khóa học" ở hồ sơ người cung cấp (Phần 7 mục 7.3, thiet_ke/ho_so/ho_so_nguoi_cung_cap.html).
 // Thiếu họ tên hoặc số điện thoại thì nút "+ Tạo khóa học mới" mờ kèm dòng nhắc. Danh sách khóa do Phần 8 làm.
 import { Link } from 'react-router-dom'

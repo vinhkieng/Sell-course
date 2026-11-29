@@ -1,7 +1,8 @@
-// Phần soạn bài trắc nghiệm ở trang thêm hoặc sửa bài (mục 7.3, 7.4; thiet_ke/tao_khoa_hoc/them_bai_trac_nghiem.html,
+// Phần của trang Tạo khóa học mới: khu soạn câu hỏi trắc nghiệm ở màn thêm bài
+// Phần soạn bài trắc nghiệm ở màn thêm hoặc sửa bài (mục 7.3, 7.4; thiet_ke/tao_khoa_hoc/them_bai_trac_nghiem.html,
 // them_bai_trac_nghiem_bao_loi.html): ô "Thời gian làm bài (phút)", các câu tự đánh số theo lúc thêm,
 // bốn lựa chọn A, B, C, D và nút tròn chọn đáp án đúng, "+ Thêm câu hỏi" (tối đa 50), thùng rác xóa một câu.
-// Dữ liệu nằm ở TrangSoanBai để còn giữ khi đổi qua loại bài khác rồi đổi lại.
+// Dữ liệu nằm ở ManSoanBai để còn giữ khi đổi qua loại bài khác rồi đổi lại.
 // loi: kết quả kiemTraBai (utils/soanKhoaHoc.js).
 import {
   CAC_LUA_CHON,
@@ -9,7 +10,7 @@ import {
   LUA_CHON_TOI_DA,
   SO_CAU_TOI_DA,
   taoCauMoi,
-} from '../../../utils/soanKhoaHoc.js'
+} from '../../../../utils/soanKhoaHoc.js'
 import OTruong from './OTruong.jsx'
 
 function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {

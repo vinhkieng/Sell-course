@@ -19,14 +19,19 @@ api/ApiError.js       lỗi: status, message (câu loi), ma, cacO ({ ten_o: câu
 contexts/, hooks/     authContext.js, AuthProvider.jsx (nguoiDung, null là khách), useAuth.js
 components/           thành phần dùng chung từ hai nơi trở lên, chia thư mục con theo công dụng (xem luật bên dưới)
 router/AppRouter.jsx  khai báo đường dẫn (C7); hiện chỉ có trang 404 tạm, Phần 1 thay
-pages/                chung/ (dùng chung nhiều vai trò), student/, provider/, admin/; trang ai cũng vào được (công khai, tài khoản, trang lỗi) đặt trong pages/chung/; mỗi vai trò chia tiếp thư mục con theo thiet_ke/
+pages/                chung/ (dùng chung nhiều vai trò), hoc_vien/, nguoi_cung_cap/, quan_tri/; trang ai cũng vào được (công khai, tài khoản, trang lỗi) đặt trong pages/chung/; mỗi vai trò chia tiếp thư mục con theo thiet_ke/
 utils/dinhDang.js     hàm định dạng (C10): dinhDangTien, dinhDangNgay; Phần 1 thêm hàm định dạng ngày giờ, mã đơn, chữ trạng thái (Phần 1 mục 1.1); các hàm khác phần nào dùng thì phần đó thêm
 constants/vaiTro.js   VAI_TRO (1 admin, 2 học viên, 3 người cung cấp)
 styles/               variables.css (màu, phông theo thiết kế), base.css (CSS chung)
 ```
-- Mỗi file một component, tên file trùng tên component. Phần chỉ một trang dùng thì để cạnh trang đó.
+- Mỗi file một component, tên file trùng tên component. Phần chỉ một trang dùng thì để trong thư mục cac_phan của trang đó (xem luật thư mục trang bên dưới).
 - components/ chia theo công dụng, tên thư mục con viết thường không dấu nối bằng gạch dưới: khung_trang/ (khung bao trang, đầu trang, chân trang, logo), bieu_mau/ (ô nhập, phần của biểu mẫu), hop_thoai/ (hộp thoại, thông báo bật lên), hien_thi/ (chỉ để hiện dữ liệu), he_thong/ (chạy ngầm, không có giao diện riêng, ví dụ ErrorBoundary, CanVaiTro, CuonTrang). Thành phần mới đặt vào thư mục con đúng công dụng; .jsx và .css của cùng thành phần nằm chung thư mục. Các thành phần dùng chung cho khóa học ở Phần 8 đặt trong components/khoa_hoc/.
-- Trang mới đặt trong pages/<vai trò>/<tên thư mục thiết kế>/, tên thư mục con trùng tên thư mục thiết kế tương ứng trong ../thiet_ke (ví dụ pages/chung/dang_nhap/ chứa TrangDangNhap và TrangXacNhanDangNhap). File .jsx và .css của trang đặt cùng thư mục. Các mục của trang hồ sơ ở phần sau (Phần 8, 13, 14, 17) đặt trong pages/chung/ho_so/.
+- Trang mới đặt trong pages/<vai trò>/<tên thư mục thiết kế>/ (vai trò là chung, hoc_vien, nguoi_cung_cap hoặc quan_tri), tên thư mục con trùng tên thư mục thiết kế tương ứng trong ../thiet_ke (ví dụ pages/chung/dang_nhap/ chứa TrangDangNhap và TrangXacNhanDangNhap). File .jsx và .css của trang đặt cùng thư mục. Các mục của trang hồ sơ ở phần sau (Phần 8, 13, 14, 17) đặt trong pages/chung/ho_so/cac_phan/.
+- Luật thư mục trang (Phần chung C2):
+  - Ngay trong thư mục trang chỉ để file trang chính (tên bắt đầu bằng "Trang", là file router/AppRouter.jsx gọi tới) và file .css của nó. Thư mục có nhiều trang chính (ví dụ chinh_sach_loi có TrangChinhSach và TrangLoi) thì để tất cả trang chính bên ngoài.
+  - Các file là một phần của trang (mảnh giao diện, hộp thoại, mục) đặt trong thư mục con cac_phan, ví dụ pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/BuocThongTin.jsx. Thư mục trang chưa có file phần thì không tạo cac_phan.
+  - Chỉ file trang chính được đặt tên bắt đầu bằng "Trang"; file phần không có địa chỉ riêng thì đặt tên khác (ví dụ ManSoanBai.jsx, HopTenDanhMuc.jsx).
+  - Dòng đầu mỗi file .jsx trong pages là một câu chú thích tiếng Việt: trang chính ghi "Trang <tên trang>, địa chỉ <địa chỉ>", file phần ghi "Phần của trang <tên trang>: <khu nào trên màn hình>". Tên trang lấy theo tiêu đề lớn trên màn hình. Chú thích cũ (mục đặc tả, màn thiết kế) để ở các dòng bên dưới.
 - Một màn thiết kế thường chỉ vẽ một trạng thái; trang thật là một trang duy nhất, hiện trạng thái tương ứng tùy dữ liệu và người xem (C8).
 
 ## 3. Khung dùng chung chỉ viết một lần (Phần chung C2, C9)

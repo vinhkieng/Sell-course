@@ -1,5 +1,6 @@
+// Phần của trang Hồ sơ cá nhân: mục Thông tin hợp đồng (chỉ admin thấy)
 // Mục "Thông tin hợp đồng" của hồ sơ admin, chỉ xem (Phần 5 mục 5.3). Kiểu ở TrangHoSo.css.
-import { dinhDangNgay } from '../../../utils/dinhDang.js'
+import { dinhDangNgay } from '../../../../utils/dinhDang.js'
 
 function HoSoHopDong({ hoSo }) {
   const cacDong = [

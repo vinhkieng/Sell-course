@@ -1,4 +1,5 @@
-// Trang /nguoi-cung-cap/tao-khoa-hoc (Phần 7, thiet_ke/tao_khoa_hoc/). Bước 1, bước 2 và trang thêm hoặc sửa bài
+// Trang Tạo khóa học mới, địa chỉ /nguoi-cung-cap/tao-khoa-hoc
+// Trang /nguoi-cung-cap/tao-khoa-hoc (Phần 7, thiet_ke/tao_khoa_hoc/). Bước 1, bước 2 và màn thêm hoặc sửa bài
 // dùng chung một đường dẫn; toàn bộ dữ liệu đang tạo chỉ nằm trong trang cho tới khi bấm "Đăng" (mục 7.3).
 // Mở trang thì xóa mọi file tạm cũ của người này (mục 7.5). Đang có dữ liệu mà rời trang thì hỏi lại (T2, T4).
 import { useEffect, useState } from 'react'
@@ -21,10 +22,10 @@ import {
   taoDuLieuDang,
   xoaBai,
 } from '../../../utils/soanKhoaHoc.js'
-import ThanhBuoc from './ThanhBuoc.jsx'
-import BuocThongTin from './BuocThongTin.jsx'
-import BuocBaiHoc from './BuocBaiHoc.jsx'
-import TrangSoanBai from './TrangSoanBai.jsx'
+import ThanhBuoc from './cac_phan/ThanhBuoc.jsx'
+import BuocThongTin from './cac_phan/BuocThongTin.jsx'
+import BuocBaiHoc from './cac_phan/BuocBaiHoc.jsx'
+import ManSoanBai from './cac_phan/ManSoanBai.jsx'
 import './TrangTaoKhoaHoc.css'
 
 const THIEU_HO_SO = 'Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học.'
@@ -76,7 +77,7 @@ function TrangTaoKhoaHoc() {
     Object.values(thongTin).some((giaTri) => giaTri !== '')
   const chanRoiTrang = useHoiKhiRoiTrang(coDuLieu)
 
-  // Đổi bước hoặc mở trang soạn bài: về đầu trang (cùng đường dẫn nên bộ cuộn trang không tự làm)
+  // Đổi bước hoặc mở màn soạn bài: về đầu trang (cùng đường dẫn nên bộ cuộn trang không tự làm)
   function chuyen(buocMoi, soanMoi = null) {
     setBuoc(buocMoi)
     setSoan(soanMoi)
@@ -95,7 +96,7 @@ function TrangTaoKhoaHoc() {
     if (Object.keys(loi).length === 0) chuyen(2)
   }
 
-  // Lưu bài từ trang soạn bài. Bài trắc nghiệm mà lên số 1 thì không lưu, trả câu lỗi để báo dưới ô Số thứ tự.
+  // Lưu bài từ màn soạn bài. Bài trắc nghiệm mà lên số 1 thì không lưu, trả câu lỗi để báo dưới ô Số thứ tự.
   function luuBai(bai, soThuTu) {
     const cu = soan.bai
     const dsMoi = cu ? suaBai(baiHoc, bai, soThuTu) : chenBai(baiHoc, bai, soThuTu)
@@ -193,7 +194,7 @@ function TrangTaoKhoaHoc() {
     const dangSua = soan.bai
     return (
       <>
-        <TrangSoanBai
+        <ManSoanBai
           baiDau={dangSua}
           soThuTuDau={dangSua ? baiHoc.findIndex((b) => b.khoa === dangSua.khoa) + 1 : baiHoc.length + 1}
           tenKhoa={thongTin.ten_khoa_hoc.trim()}

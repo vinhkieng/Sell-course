@@ -1,3 +1,4 @@
+// Phần của trang Tạo khóa học mới: thanh hai bước ở đầu trang
 // Thanh hai bước ở đầu trang tạo khóa (thiet_ke/tao_khoa_hoc/buoc_1.html, buoc_2_chua_du_3_bai.html).
 // Ở bước 1, "2. Bài học" mờ kèm ổ khóa (phải bấm "Tiếp tục" để kiểm bước 1); ở bước 2 bấm "1. Thông tin khóa học" để quay lại.
 function ThanhBuoc({ buoc, onVeBuoc1 }) {

@@ -1,3 +1,4 @@
+// Trang Lỗi 403 và 404, địa chỉ: mọi địa chỉ không tồn tại (404), hoặc ngay tại địa chỉ người xem không đủ quyền (403)
 // Trang lỗi 403 và 404 (Phần 1 mục 1.3), theo thiet_ke/chinh_sach_loi/loi_403.html, loi_404.html
 import { Link } from 'react-router-dom'
 import './TrangLoi.css'

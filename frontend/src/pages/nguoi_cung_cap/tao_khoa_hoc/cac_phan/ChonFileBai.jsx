@@ -1,10 +1,11 @@
-// Ô "File video" / "File tài liệu" ở trang thêm hoặc sửa bài (mục 7.3; thiet_ke/tao_khoa_hoc/them_bai_video.html
+// Phần của trang Tạo khóa học mới: ô chọn file video hoặc tài liệu ở màn thêm bài
+// Ô "File video" / "File tài liệu" ở màn thêm hoặc sửa bài (mục 7.3; thiet_ke/tao_khoa_hoc/them_bai_video.html
 // và các màn báo lỗi). Chọn file thì kiểm trước ở trình duyệt (video còn phát thử bằng thẻ video ẩn), rồi gửi lên ngay.
 // file (ở trang cha): null, hoặc { trangThai: 'dang-tai' | 'xong' | 'loi', ten_file, dung_luong, tienDo, loi,
 // ma_file_tam, thoi_luong }. maGoc: mã file của bài đang sửa, không xóa file này khi chọn file khác
 // (trang cha xóa lúc bấm "Lưu bài học").
 import { useEffect, useRef } from 'react'
-import { guiFileTam, xoaFileTam } from '../../../api/khoaHoc.js'
+import { guiFileTam, xoaFileTam } from '../../../../api/khoaHoc.js'
 import {
   KHONG_PHAT_DUOC,
   LOAI_BAI,
@@ -15,7 +16,7 @@ import {
   VIDEO_SAI,
   VIDEO_TOI_DA_BYTE,
   dinhDangDungLuong,
-} from '../../../utils/soanKhoaHoc.js'
+} from '../../../../utils/soanKhoaHoc.js'
 import OTruong from './OTruong.jsx'
 
 const THEO_LOAI = {
@@ -71,7 +72,7 @@ function ChonFileBai({ loai, file, setFile, maGoc, soBaiHienCo, maDangDung }) {
   const lanChon = useRef(0) // tăng khi chọn file khác, "Hủy tải lên" hoặc rời trang: bỏ việc đang làm dở
   const luat = THEO_LOAI[loai]
 
-  // Rời trang soạn bài (Hủy, Lưu, đổi loại bài) khi đang phát thử hoặc đang gửi thì dừng
+  // Rời màn soạn bài (Hủy, Lưu, đổi loại bài) khi đang phát thử hoặc đang gửi thì dừng
   useEffect(
     () => () => {
       lanChon.current += 1

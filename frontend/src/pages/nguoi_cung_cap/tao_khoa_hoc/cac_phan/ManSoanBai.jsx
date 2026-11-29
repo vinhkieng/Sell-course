@@ -1,4 +1,5 @@
-// Trang "Thêm bài học" và "Sửa bài học" lúc đang tạo khóa (mục 7.3; thiet_ke/tao_khoa_hoc/them_bai_*.html).
+// Phần của trang Tạo khóa học mới: màn Thêm bài học và Sửa bài học
+// Màn "Thêm bài học" và "Sửa bài học" lúc đang tạo khóa (mục 7.3; thiet_ke/tao_khoa_hoc/them_bai_*.html).
 // Nằm trong trang tạo khóa, cùng đường dẫn. "Lưu bài học" chỉ giữ bài trong trang rồi về bước 2;
 // "Hủy" và "Quay lại" về bước 2 không lưu (file vừa tải bị xóa). Sửa bài: ô "Loại bài" mờ (kế hoạch N4).
 // baiDau: null khi thêm; khi sửa là { khoa, ten_bai_hoc, loai, file (null khi là trắc nghiệm hoặc file tạm không còn),
@@ -6,8 +7,8 @@
 // onLuu(bai, soThuTu) trả câu lỗi khi bài trắc nghiệm bị đưa lên số 1, '' khi đã lưu.
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { xoaFileTam } from '../../../api/khoaHoc.js'
-import { LOAI_BAI, TEN_TOI_DA, kiemTraBai, taoCauMoi } from '../../../utils/soanKhoaHoc.js'
+import { xoaFileTam } from '../../../../api/khoaHoc.js'
+import { LOAI_BAI, TEN_TOI_DA, kiemTraBai, taoCauMoi } from '../../../../utils/soanKhoaHoc.js'
 import OTruong from './OTruong.jsx'
 import ChonFileBai from './ChonFileBai.jsx'
 import SoanTracNghiem from './SoanTracNghiem.jsx'
@@ -20,7 +21,7 @@ const CAC_LOAI = [
   [LOAI_BAI.TRAC_NGHIEM, <><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1.5" /><circle cx="4.5" cy="12" r="1.5" /><circle cx="4.5" cy="18" r="1.5" /></>],
 ]
 
-function TrangSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLuu, onHuy }) {
+function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLuu, onHuy }) {
   const laSua = Boolean(baiDau)
   const maGoc = baiDau?.file?.ma_file_tam ?? null
   const [ten, setTen] = useState(baiDau?.ten_bai_hoc ?? '')
@@ -194,4 +195,4 @@ function TrangSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, on
   )
 }
 
-export default TrangSoanBai
+export default ManSoanBai

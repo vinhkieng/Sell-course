@@ -1,3 +1,4 @@
+// Trang Danh mục (khu quản trị), địa chỉ /quan-tri/danh-muc
 // Trang /quan-tri/danh-muc (Phần 6), theo thiet_ke/quan_tri_danh_muc/danh_muc.html và danh_muc_gop.html.
 // Bảng sắp theo tên, 20 dòng mỗi trang; thêm, sửa tên, xóa (chỉ khi không còn khóa) và chế độ gộp.
 import { useCallback, useEffect, useState } from 'react'
@@ -5,7 +6,7 @@ import { useThongBao } from '../../../hooks/useThongBao.js'
 import { layTrangDanhMuc, themDanhMuc, doiTenDanhMuc, xoaDanhMuc, gopDanhMuc } from '../../../api/danhMuc.js'
 import HopThoai from '../../../components/hop_thoai/HopThoai.jsx'
 import PhanTrang from '../../../components/hien_thi/PhanTrang.jsx'
-import HopTenDanhMuc from './HopTenDanhMuc.jsx'
+import HopTenDanhMuc from './cac_phan/HopTenDanhMuc.jsx'
 import './TrangQuanTriDanhMuc.css'
 
 const SO_DONG_MOI_TRANG = 20 // Phần chung C16

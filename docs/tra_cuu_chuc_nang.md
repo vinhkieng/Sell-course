@@ -1,0 +1,443 @@
+# Tra cứu chức năng: chức năng X nằm ở file nào
+
+File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
+Có 19 chức năng đã làm (Phần 1 đến Phần 7), xếp theo thứ tự người dùng gặp.
+
+## 7 bước nghĩa là gì (so sánh với đi rút tiền ở ngân hàng)
+
+Hãy hình dung website như một ngân hàng:
+- Quầy giao dịch là frontend (thư mục frontend): nơi khách nhìn thấy và điền giấy tờ.
+- Phòng phía sau là backend (thư mục backend): nơi nhân viên xử lý giấy tờ.
+- Sổ sách là database (cơ sở dữ liệu MySQL): nơi ghi lại mọi thứ.
+
+Một lần bấm nút trên trang đi qua 7 bước:
+
+| Bước | Ở ngân hàng | Ở website |
+|---|---|---|
+| 1. Trang nhìn thấy | Quầy giao dịch, tờ giấy khách điền | Trang có ô nhập và nút bấm |
+| 2. Gửi lên máy chủ | Nhân viên quầy chuyển tờ giấy vào phòng trong | File trong frontend > src > api gửi dữ liệu lên máy chủ |
+| 3. Chuyển đúng chỗ (routes) | Người gác cửa xem giấy gì thì đưa tới đúng bàn, ai không đủ quyền thì không cho vào | File trong backend > routes |
+| 4. Kiểm dữ liệu (validators) | Người soát giấy: điền đủ chưa, viết đúng mẫu chưa | File trong backend > validators |
+| 5. Nhận việc (controllers) | Nhân viên nhận giấy, giao cho đúng người làm, rồi đưa kết quả ra quầy | File trong backend > controllers |
+| 6. Luật nghiệp vụ (services) | Người quyết định theo quy định: được rút không, rút bao nhiêu | File trong backend > services |
+| 7. Đọc ghi database (repositories) | Người giữ sổ: chỉ đọc sổ và ghi sổ | File trong backend > repositories |
+
+Mẹo trong Visual Studio Code:
+- Bấm Ctrl+P rồi gõ tên file (ví dụ TrangDangNhap) để mở nhanh file đó.
+- Mở file xong, bấm Ctrl+F rồi dán chữ ở cột "Tìm trong file bằng Ctrl+F" để nhảy tới đúng chỗ.
+- Bấm Ctrl+Shift+F rồi dán một câu ở dòng "Chữ trên trang" để tìm câu đó trong cả dự án.
+
+Ngoài 7 bước, mọi lần gửi lên máy chủ còn đi qua file auth.js (backend > middleware): file này xem người gửi đã đăng nhập chưa, có bị khóa tài khoản không, có đúng vai trò không.
+
+---
+
+## Đăng ký
+- Người dùng làm gì: Gõ tên đăng nhập, Gmail, mật khẩu, chọn vai trò, tích đồng ý chính sách rồi bấm nút Đăng ký.
+- Địa chỉ trang: /dang-ky
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Tạo tài khoản", "Đăng ký thành công, vui lòng đăng nhập.", "Tên đăng nhập đã được sử dụng"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangDangKy.jsx | frontend > src > pages > chung > dang_ky | `async function guiDangKy` | Vẽ trang đăng ký và gửi các ô đã điền khi bấm nút Đăng ký. |
+| 2. Gửi lên máy chủ | taiKhoan.js | frontend > src > api | `export const dangKy` | Gửi thông tin đăng ký lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | taiKhoanRoutes.js | backend > routes | `router.post('/dang-ky'` | Đưa yêu cầu đăng ký tới đúng chỗ xử lý, chỉ nhận người chưa đăng nhập. |
+| 4. Kiểm dữ liệu (validators) | taiKhoanValidator.js | backend > validators | `export const schemaDangKy` | Kiểm tên đăng nhập, Gmail, mật khẩu 6 chữ số, nhập lại mật khẩu, vai trò và ô đồng ý. |
+| 5. Nhận việc (controllers) | taiKhoanController.js | backend > controllers | `export async function dangKy` | Nhận yêu cầu, giao cho phần luật, xong thì báo tạo thành công. |
+| 6. Luật nghiệp vụ (services) | taiKhoanService.js | backend > services | `export async function dangKy` | Chặn tên hoặc Gmail đã có người dùng, cất mật khẩu dạng đã mã hóa, tạo mã giới thiệu, tạo tài khoản. |
+| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function themNguoiDung` | Ghi dòng người dùng mới, rồi ghi thêm dòng học viên hoặc người cung cấp. |
+
+- File phụ: kiemTraDangKy.js (frontend > src > utils) kiểm các ô ngay trên trang trước khi gửi, tìm `export function kiemTraDangKy`.
+- File phụ: maGioiThieu.js (backend > lib) tạo mã giới thiệu 8 ký tự, tìm `sinhMaGioiThieu`.
+- Bảng database dùng:
+  - nguoi_dung: lưu tài khoản (tên đăng nhập, Gmail, mật khẩu đã mã hóa, vai trò).
+  - hoc_vien: lưu thông tin riêng của học viên.
+  - nguoi_cung_cap: lưu thông tin riêng của người cung cấp.
+
+## Đăng nhập
+- Người dùng làm gì: Gõ tên đăng nhập, mật khẩu rồi bấm nút Đăng nhập.
+- Địa chỉ trang: /dang-nhap
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Nhập tên đăng nhập và mật khẩu để vào học.", "Tên đăng nhập hoặc mật khẩu không đúng", "Quên mật khẩu?"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangDangNhap.jsx | frontend > src > pages > chung > dang_nhap | `async function guiDangNhap` | Vẽ trang đăng nhập, gửi hai ô lên, rồi mở trang tiếp theo hoặc trang nhập mã. |
+| 2. Gửi lên máy chủ | taiKhoan.js | frontend > src > api | `export const dangNhap` | Gửi tên đăng nhập và mật khẩu lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | taiKhoanRoutes.js | backend > routes | `router.post('/dang-nhap'` | Đưa yêu cầu đăng nhập tới đúng chỗ xử lý, chỉ nhận người chưa đăng nhập. |
+| 4. Kiểm dữ liệu (validators) | taiKhoanValidator.js | backend > validators | `export const schemaDangNhap` | Kiểm đã gõ tên đăng nhập chưa và mật khẩu có đúng 6 chữ số không. |
+| 5. Nhận việc (controllers) | taiKhoanController.js | backend > controllers | `export async function dangNhap` | Nhận yêu cầu, giao cho phần luật, rồi cấp thẻ đăng nhập (cookie) hoặc báo cần nhập mã. |
+| 6. Luật nghiệp vụ (services) | taiKhoanService.js | backend > services | `export async function dangNhap` | Chặn khi sai quá nhiều lần, so mật khẩu, báo tài khoản bị khóa, gửi mã khi học viên dùng địa chỉ mạng mới. |
+| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function timDeDangNhap` | Tìm tài khoản theo tên đăng nhập; lần đầu đăng nhập của học viên thì ghi địa chỉ mạng (`capNhatDiaChiIp`). |
+
+- File phụ: boDem.js (backend > lib) đếm số lần nhập sai để tạm chặn, tìm `export function ghiSaiDangNhap`.
+- File phụ: token.js (backend > lib) tạo thẻ đăng nhập cất trong trình duyệt, tìm `export function datPhien`.
+- File phụ: trangSauDangNhap.js (frontend > src > utils) chọn trang mở ra sau khi đăng nhập, tìm `export function trangSauDangNhap`.
+- Bảng database dùng:
+  - nguoi_dung: lưu tài khoản, mật khẩu đã mã hóa, tài khoản có bị khóa không.
+  - hoc_vien: lưu địa chỉ mạng học viên đã xác nhận.
+
+## Xác nhận đăng nhập bằng mã
+- Người dùng làm gì: Học viên đăng nhập từ địa chỉ mạng mới thì mở Gmail lấy mã 6 chữ số, gõ vào ô rồi bấm nút Xác nhận (hoặc bấm Gửi lại mã).
+- Địa chỉ trang: /xac-nhan-dang-nhap
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Bạn đang đăng nhập từ một địa chỉ mạng mới.", "Mã xác nhận không đúng.", "Mã đã hết hạn, vui lòng bấm Gửi lại mã."
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangXacNhanDangNhap.jsx | frontend > src > pages > chung > dang_nhap | `async function guiMa` (gửi lại mã: `async function guiLai`) | Vẽ trang nhập mã, đếm ngược thời gian chờ gửi lại, gửi mã đã gõ lên máy chủ. |
+| 2. Gửi lên máy chủ | taiKhoan.js | frontend > src > api | `export const xacNhanDangNhap` (gửi lại mã: `export const guiLaiMaDangNhap`) | Gửi mã 6 chữ số lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | taiKhoanRoutes.js | backend > routes | `'/xac-nhan-dang-nhap'` (gửi lại mã: `'/gui-lai-ma-dang-nhap'`) | Đưa yêu cầu nhập mã tới đúng chỗ xử lý. |
+| 4. Kiểm dữ liệu (validators) | taiKhoanValidator.js | backend > validators | `export const schemaXacNhanDangNhap` | Kiểm mã có đúng 6 chữ số không. |
+| 5. Nhận việc (controllers) | taiKhoanController.js | backend > controllers | `export async function xacNhanDangNhap` | Nhận mã, giao cho phần luật, đúng thì cấp thẻ đăng nhập. |
+| 6. Luật nghiệp vụ (services) | taiKhoanService.js | backend > services | `export async function xacNhanDangNhap` (tạo và gửi mã: `async function guiMaXacNhan`) | So mã, đếm số lần nhập sai, báo mã hết hạn, đúng thì ghi nhận địa chỉ mạng mới. |
+| 7. Đọc ghi database (repositories) | xacMinhIpRepository.js | backend > repositories | `export async function timTheoHocVien` | Đọc mã đang chờ của học viên, ghi số lần nhập sai, xóa mã khi đã dùng xong. |
+
+- File phụ: email.js (backend > lib) gửi thư có mã tới Gmail, tìm `export async function guiEmail`.
+- File phụ: boDem.js (backend > lib) giới hạn số lần gửi mã trong 1 giờ, tìm `export function conGuiDuocMa`.
+- File phụ: luotChoMa.js (frontend > src > utils) nhớ Gmail đã che và thời gian chờ gửi lại khi tải lại trang, tìm `export function luuLuotCho`.
+- Bảng database dùng:
+  - xac_minh_ip: lưu mã xác nhận đã mã hóa, địa chỉ mạng mới, thời điểm gửi, số lần nhập sai.
+  - hoc_vien: lưu địa chỉ mạng sau khi xác nhận xong.
+
+## Đăng xuất
+- Người dùng làm gì: Bấm ảnh đại diện trên đầu trang (hoặc menu bên trái trang hồ sơ) rồi bấm Đăng xuất.
+- Địa chỉ trang: Không có trang riêng; nút nằm trên đầu trang của mọi trang và ở khung trang hồ sơ, bấm xong về trang chủ /.
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Đăng xuất" (nút này chỉ có đúng một chữ, không có câu báo).
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | DauTrang.jsx | frontend > src > components > khung_trang | `onClick={dangXuat}` | Vẽ nút Đăng xuất trong menu ảnh đại diện trên đầu trang. |
+| 2. Gửi lên máy chủ | taiKhoan.js | frontend > src > api | `export const dangXuat` | Báo máy chủ hủy thẻ đăng nhập. |
+| 3. Chuyển đúng chỗ (routes) | taiKhoanRoutes.js | backend > routes | `router.post('/dang-xuat'` | Đưa yêu cầu đăng xuất tới đúng chỗ xử lý. |
+| 4. Kiểm dữ liệu (validators) | Không có | Không có | Không có | Đăng xuất không gửi ô nào lên nên không có gì để kiểm. |
+| 5. Nhận việc (controllers) | taiKhoanController.js | backend > controllers | `export async function dangXuat` | Xóa thẻ đăng nhập trong trình duyệt và báo xong. |
+| 6. Luật nghiệp vụ (services) | Không có | Không có | Không có | Đăng xuất không có luật gì, chỉ xóa thẻ đăng nhập nên làm luôn ở bước 5. |
+| 7. Đọc ghi database (repositories) | Không có | Không có | Không có | Đăng xuất không đụng database, vì thẻ đăng nhập chỉ nằm trong trình duyệt. |
+
+- File phụ: AuthProvider.jsx (frontend > src > contexts) là chỗ nút gọi tới: gửi yêu cầu đăng xuất rồi đưa về trang chủ, tìm `const dangXuat = useCallback`.
+- File phụ: nút Đăng xuất còn nằm ở DauTrangQuanTri.jsx (đầu trang khu quản trị) và KhungHoSo.jsx (menu trái trang hồ sơ), cùng thư mục frontend > src > components > khung_trang, tìm `onClick={dangXuat}`.
+- File phụ: token.js (backend > lib) xóa thẻ đăng nhập, tìm `export function xoaPhien`.
+- Bảng database dùng: Không có.
+
+## Quên mật khẩu
+- Người dùng làm gì: Gõ Gmail đã đăng ký rồi bấm Gửi mã; sang trang sau gõ mã 6 chữ số, mật khẩu mới, nhập lại mật khẩu mới rồi bấm Đặt lại mật khẩu.
+- Địa chỉ trang: /quen-mat-khau (gõ Gmail) và /dat-lai-mat-khau (gõ mã và mật khẩu mới)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Nhập Gmail đã đăng ký, chúng tôi sẽ gửi mã xác nhận", "Mã xác nhận không đúng hoặc đã hết hạn", "Đặt lại mật khẩu thành công, vui lòng đăng nhập"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangQuenMatKhau.jsx và TrangDatLaiMatKhau.jsx | frontend > src > pages > chung > quen_mat_khau | `async function guiMa` (trang gõ Gmail); `async function guiDatLai` và `async function guiLai` (trang đặt lại) | Trang thứ nhất gửi Gmail để nhận mã; trang thứ hai gửi mã kèm mật khẩu mới, hoặc xin gửi lại mã. |
+| 2. Gửi lên máy chủ | taiKhoan.js | frontend > src > api | `export const quenMatKhau`, `export const datLaiMatKhau`, `export const guiLaiMaDatLai` | Gửi Gmail, hoặc mã kèm mật khẩu mới, lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | taiKhoanRoutes.js | backend > routes | `'/quen-mat-khau'`, `'/dat-lai-mat-khau'`, `'/gui-lai-ma-dat-lai'` | Đưa từng yêu cầu tới đúng chỗ xử lý, chỉ nhận người chưa đăng nhập. |
+| 4. Kiểm dữ liệu (validators) | taiKhoanValidator.js | backend > validators | `export const schemaQuenMatKhau` và `export const schemaDatLaiMatKhau` | Kiểm Gmail đúng mẫu, mã đủ 6 chữ số, mật khẩu mới 6 chữ số, nhập lại có khớp không. |
+| 5. Nhận việc (controllers) | taiKhoanController.js | backend > controllers | `export async function quenMatKhau`, `export async function datLaiMatKhau` | Nhận yêu cầu, giao cho phần luật, rồi trả câu báo cho trang. |
+| 6. Luật nghiệp vụ (services) | taiKhoanService.js | backend > services | `async function guiMaDatLai` và `export async function datLaiMatKhau` | Tạo mã và gửi thư (chờ 60 giây mới gửi lại được), so mã, đếm số lần sai, đổi mật khẩu, gỡ tạm chặn đăng nhập. |
+| 7. Đọc ghi database (repositories) | maDatLaiMatKhauRepository.js | backend > repositories | `export async function themMa` và `export async function khoaMaMoiNhatChuaDung` | Ghi mã mới, đọc mã mới nhất, ghi số lần sai, đánh dấu mã đã dùng. |
+
+- File phụ: nguoiDungRepository.js (backend > repositories) tìm tài khoản theo Gmail và ghi mật khẩu mới, tìm `export async function timTheoGmail` và `export async function capNhatMatKhau`.
+- File phụ: email.js (backend > lib) gửi thư có mã, tìm `export async function guiEmail`.
+- File phụ: luotChoMa.js (frontend > src > utils) nhớ Gmail đã gõ để trang đặt lại dùng tiếp, tìm `export function luuLuotCho`.
+- Bảng database dùng:
+  - ma_dat_lai_mat_khau: lưu mã đặt lại đã mã hóa, thời điểm gửi, số lần nhập sai, mã đã dùng chưa.
+  - nguoi_dung: lưu mật khẩu mới.
+
+## Hồ sơ cá nhân
+- Người dùng làm gì: Mở trang hồ sơ, sửa họ tên, Gmail, số điện thoại (học viên có thêm nghề nghiệp, ngày sinh) rồi bấm nút Lưu thay đổi.
+- Địa chỉ trang: /ho-so (mục #thong-tin-ca-nhan)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Thông tin cá nhân", "Đã cập nhật thông tin", "Bạn đã có đơn hàng nên cần giữ họ tên và số điện thoại."
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | HoSoThongTinCaNhan.jsx | frontend > src > pages > chung > ho_so > cac_phan | `async function luu` | Vẽ mục Thông tin cá nhân và gửi các ô đã sửa khi bấm Lưu thay đổi. |
+| 2. Gửi lên máy chủ | hoSo.js | frontend > src > api | `export const capNhatHoSo` | Gửi thông tin đã sửa lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | hoSoRoutes.js | backend > routes | `router.put('/'` | Đưa yêu cầu sửa hồ sơ tới đúng chỗ xử lý, chỉ nhận người đã đăng nhập. |
+| 4. Kiểm dữ liệu (validators) | hoSoValidator.js | backend > validators | `export const schemaCapNhatHoSo` | Kiểm họ tên, Gmail, số điện thoại 10 chữ số, nghề nghiệp, ngày sinh có thật. |
+| 5. Nhận việc (controllers) | hoSoController.js | backend > controllers | `export async function capNhat` | Nhận yêu cầu, giao cho phần luật, trả lại hồ sơ mới. |
+| 6. Luật nghiệp vụ (services) | hoSoService.js | backend > services | `export async function capNhatHoSo` | Không cho xóa trống họ tên, số điện thoại khi đã có đơn hàng hoặc đã đăng khóa, chặn Gmail trùng người khác. |
+| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function capNhatThongTin` (học viên thêm `export async function capNhatHocVien`) | Ghi họ tên, Gmail, số điện thoại; học viên ghi thêm nghề nghiệp, ngày sinh. |
+
+- File phụ: TrangHoSo.jsx (frontend > src > pages > chung > ho_so) mở trang và đọc hồ sơ từ máy chủ, tìm `layHoSo().then`; phía máy chủ đi qua `router.get('/'` (hoSoRoutes.js), `export async function xem` (hoSoController.js), `export async function xemHoSo` (hoSoService.js).
+- File phụ: kiemTraHoSo.js (frontend > src > utils) kiểm các ô ngay trên trang trước khi gửi, tìm `export function kiemTraThongTin`.
+- File phụ: donHangRepository.js (xem học viên có đơn chưa, tìm `hocVienCoDonHang`) và khoaHocRepository.js (xem người cung cấp đã đăng khóa chưa, tìm `nguoiCungCapDaDangKhoa`), cùng thư mục backend > repositories.
+- Bảng database dùng:
+  - nguoi_dung: lưu họ tên, Gmail, số điện thoại.
+  - hoc_vien: lưu nghề nghiệp, ngày sinh của học viên.
+  - don_hang: chỉ đọc, để biết học viên đã có đơn hàng chưa.
+  - khoa_hoc: chỉ đọc, để biết người cung cấp đã đăng khóa chưa.
+
+## Đổi ảnh đại diện
+- Người dùng làm gì: Ở mục Thông tin cá nhân, bấm nút Đổi ảnh rồi chọn một ảnh JPG hoặc PNG trong máy.
+- Địa chỉ trang: /ho-so (mục #thong-tin-ca-nhan)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Đổi ảnh", "JPG hoặc PNG, tối đa 2 MB", "Ảnh phải là jpg hoặc png, tối đa 2MB"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | HoSoThongTinCaNhan.jsx | frontend > src > pages > chung > ho_so > cac_phan | `async function chonAnh` | Mở hộp chọn ảnh, kiểm sơ bộ rồi gửi ảnh lên, xong thì thay ảnh mới. |
+| 2. Gửi lên máy chủ | hoSo.js | frontend > src > api | `export function doiAnhDaiDien` | Gửi file ảnh lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | hoSoRoutes.js | backend > routes | `router.post('/anh-dai-dien'` | Nhận file ảnh, chặn ảnh quá 2MB, rồi đưa tới đúng chỗ xử lý. |
+| 4. Kiểm dữ liệu (validators) | Không có | Không có | Không có | Ảnh là file chứ không phải ô chữ, nên kiểm cỡ ảnh ở bước 3 (hàm `function nhanAnhDaiDien`) và kiểm loại ảnh ở bước 6. |
+| 5. Nhận việc (controllers) | hoSoController.js | backend > controllers | `export async function doiAnhDaiDien` | Nhận ảnh, giao cho phần luật, trả lại đường dẫn ảnh mới. |
+| 6. Luật nghiệp vụ (services) | hoSoService.js | backend > services | `export async function doiAnhDaiDien` | Kiểm ảnh thật là JPG hoặc PNG, cất ảnh với tên ngẫu nhiên, xóa ảnh cũ. |
+| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function capNhatAnhDaiDien` | Ghi đường dẫn ảnh mới vào tài khoản. |
+
+- File phụ: loaiFile.js (backend > lib) đọc mấy byte đầu file để biết thật sự là ảnh gì, tìm `export function loaiFile`.
+- File phụ: anhController.js (backend > controllers) trả ảnh ra cho trình duyệt hiện, tìm `export function layAnh`.
+- File ảnh nằm ở thư mục backend > luu_tru > anh_dai_dien.
+- Bảng database dùng:
+  - nguoi_dung: lưu đường dẫn ảnh đại diện (cột anh_dai_dien).
+
+## Đổi mật khẩu
+- Người dùng làm gì: Ở trang hồ sơ, gõ mật khẩu hiện tại, mật khẩu mới, xác nhận mật khẩu mới rồi bấm nút Đổi mật khẩu.
+- Địa chỉ trang: /ho-so (mục #doi-mat-khau)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Xác nhận mật khẩu mới", "Đã đổi mật khẩu", "Mật khẩu hiện tại không đúng"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | HoSoDoiMatKhau.jsx | frontend > src > pages > chung > ho_so > cac_phan | `async function gui` | Vẽ mục Đổi mật khẩu và gửi ba ô khi bấm nút. |
+| 2. Gửi lên máy chủ | hoSo.js | frontend > src > api | `export const doiMatKhau` | Gửi mật khẩu cũ và mới lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | hoSoRoutes.js | backend > routes | `router.post('/doi-mat-khau'` | Đưa yêu cầu đổi mật khẩu tới đúng chỗ xử lý, chỉ nhận người đã đăng nhập. |
+| 4. Kiểm dữ liệu (validators) | hoSoValidator.js | backend > validators | `export const schemaDoiMatKhau` | Kiểm đã gõ đủ ba ô, mật khẩu mới 6 chữ số, nhập lại có khớp không. |
+| 5. Nhận việc (controllers) | hoSoController.js | backend > controllers | `export async function doiMatKhau` | Nhận yêu cầu, giao cho phần luật, xong thì báo thành công. |
+| 6. Luật nghiệp vụ (services) | hoSoService.js | backend > services | `export async function doiMatKhau` | So mật khẩu hiện tại, chặn mật khẩu mới trùng mật khẩu cũ, cất mật khẩu mới đã mã hóa. |
+| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function layMatKhauDaBam` và `export async function capNhatMatKhau` | Đọc mật khẩu cũ đã mã hóa và ghi mật khẩu mới. |
+
+- File phụ: kiemTraHoSo.js (frontend > src > utils) kiểm ba ô ngay trên trang trước khi gửi, tìm `export function kiemTraDoiMatKhau`.
+- Bảng database dùng:
+  - nguoi_dung: lưu mật khẩu đã mã hóa.
+
+## Thông tin hợp đồng admin
+- Người dùng làm gì: Admin mở trang hồ sơ để xem số CCCD, ngày cấp, nơi cấp, số hợp đồng, ngày bắt đầu làm (chỉ xem, không sửa).
+- Địa chỉ trang: /ho-so (mục #thong-tin-hop-dong, chỉ admin thấy)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Thông tin hợp đồng", "Ngày bắt đầu làm", "Số hợp đồng"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | HoSoHopDong.jsx | frontend > src > pages > chung > ho_so > cac_phan | `Thông tin hợp đồng` | Vẽ bảng thông tin hợp đồng của admin. |
+| 2. Gửi lên máy chủ | hoSo.js | frontend > src > api | `export const layHoSo` | Xin máy chủ hồ sơ của người đang đăng nhập (gọi từ TrangHoSo.jsx khi mở trang). |
+| 3. Chuyển đúng chỗ (routes) | hoSoRoutes.js | backend > routes | `router.get('/'` | Đưa yêu cầu xem hồ sơ tới đúng chỗ xử lý, chỉ nhận người đã đăng nhập. |
+| 4. Kiểm dữ liệu (validators) | Không có | Không có | Không có | Chỉ xem, không gửi ô nào lên nên không có gì để kiểm. |
+| 5. Nhận việc (controllers) | hoSoController.js | backend > controllers | `export async function xem` | Nhận yêu cầu, giao cho phần luật, trả hồ sơ ra trang. |
+| 6. Luật nghiệp vụ (services) | hoSoService.js | backend > services | `export async function xemHoSo` | Gom hồ sơ theo vai trò; là admin thì lấy thêm thông tin hợp đồng của chính admin đó. |
+| 7. Đọc ghi database (repositories) | quanTriVienRepository.js | backend > repositories | `export async function docHopDong` | Đọc thông tin hợp đồng của admin. |
+
+- File phụ: TrangHoSo.jsx (frontend > src > pages > chung > ho_so) chỉ hiện mục này khi người xem là admin, tìm `{laAdmin && <HoSoHopDong`.
+- Bảng database dùng:
+  - quan_tri_vien: lưu số CCCD, ngày cấp, nơi cấp, số hợp đồng, ngày bắt đầu làm của admin.
+
+## Quản trị danh mục: thêm danh mục
+- Người dùng làm gì: Admin bấm nút "+ Thêm danh mục", gõ tên rồi bấm Thêm.
+- Địa chỉ trang: /quan-tri/danh-muc
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "+ Thêm danh mục", "Đã thêm danh mục", "Tên danh mục đã tồn tại"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangQuanTriDanhMuc.jsx | frontend > src > pages > quan_tri > quan_tri_danh_muc | `themDanhMuc(ten)` | Vẽ bảng danh mục, mở hộp Thêm danh mục và gửi tên đã gõ. |
+| 2. Gửi lên máy chủ | danhMuc.js | frontend > src > api | `export const themDanhMuc` | Gửi tên danh mục mới lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | quanTriDanhMucRoutes.js | backend > routes | `router.post('/'` | Đưa yêu cầu thêm tới đúng chỗ xử lý (chỉ admin vào được, chặn ở quanTriRoutes.js). |
+| 4. Kiểm dữ liệu (validators) | danhMucValidator.js | backend > validators | `export const schemaTenDanhMuc` | Sửa tên cho gọn (bỏ khoảng trắng thừa, viết hoa chữ đầu mỗi từ) rồi kiểm tên dài 2 đến 50 ký tự, đúng các ký tự cho phép. |
+| 5. Nhận việc (controllers) | danhMucController.js | backend > controllers | `export async function quanTriThem` | Nhận yêu cầu, giao cho phần luật, trả danh mục vừa tạo. |
+| 6. Luật nghiệp vụ (services) | danhMucService.js | backend > services | `export async function them(` | Chặn tên trùng danh mục đã có (không phân biệt hoa thường, có dấu hay không), rồi thêm. |
+| 7. Đọc ghi database (repositories) | danhMucRepository.js | backend > repositories | `export async function timTheoTen` và `export async function them(` | Tìm danh mục cùng tên và ghi danh mục mới. |
+
+- File phụ: HopTenDanhMuc.jsx (thư mục cac_phan, cạnh file trang) là hộp có một ô tên, dùng chung cho thêm, sửa tên và gộp, tìm `async function gui`.
+- File phụ: kiemTraDanhMuc.js (frontend > src > utils) kiểm tên ngay trên trang trước khi gửi, tìm `export const kiemTraTenDanhMuc`.
+- Bảng danh mục khi mở trang lấy từ máy chủ qua `export const layTrangDanhMuc` (danhMuc.js), `router.get('/'` (quanTriDanhMucRoutes.js), `export async function quanTriDanhSach` (danhMucController.js), `export async function layTrang` (danhMucService.js), `export async function layTrangQuanTri` (danhMucRepository.js).
+- Bảng database dùng:
+  - danh_muc: lưu tên các danh mục khóa học.
+
+## Quản trị danh mục: sửa tên danh mục
+- Người dùng làm gì: Admin bấm nút "Sửa tên" ở một dòng, gõ tên mới rồi bấm Lưu.
+- Địa chỉ trang: /quan-tri/danh-muc
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Sửa tên danh mục", "Đã đổi tên danh mục", "Danh mục không còn tồn tại."
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangQuanTriDanhMuc.jsx | frontend > src > pages > quan_tri > quan_tri_danh_muc | `doiTenDanhMuc(hop.danhMuc.id` | Mở hộp Sửa tên danh mục có sẵn tên cũ và gửi tên mới. |
+| 2. Gửi lên máy chủ | danhMuc.js | frontend > src > api | `export const doiTenDanhMuc` | Gửi số thứ tự của danh mục và tên mới lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | quanTriDanhMucRoutes.js | backend > routes | `router.put('/:id'` | Đưa yêu cầu sửa tên tới đúng chỗ xử lý (chỉ admin). |
+| 4. Kiểm dữ liệu (validators) | danhMucValidator.js | backend > validators | `export const schemaTenDanhMuc` và `export const schemaIdDanhMuc` | Sửa tên cho gọn rồi kiểm luật đặt tên, kiểm số thứ tự danh mục là số hợp lệ. |
+| 5. Nhận việc (controllers) | danhMucController.js | backend > controllers | `export async function quanTriDoiTen` | Nhận yêu cầu, giao cho phần luật, trả danh mục sau khi đổi tên. |
+| 6. Luật nghiệp vụ (services) | danhMucService.js | backend > services | `export async function doiTen` | Báo khi danh mục đã bị xóa, chặn tên trùng danh mục khác, rồi đổi tên (không ghi lịch sử khóa học). |
+| 7. Đọc ghi database (repositories) | danhMucRepository.js | backend > repositories | `export async function doiTen` | Ghi tên mới cho danh mục. |
+
+- File phụ: HopTenDanhMuc.jsx và kiemTraDanhMuc.js, giống mục "thêm danh mục".
+- Bảng database dùng:
+  - danh_muc: lưu tên các danh mục khóa học.
+
+## Quản trị danh mục: xóa danh mục
+- Người dùng làm gì: Admin bấm nút "Xóa" ở dòng danh mục chưa có khóa nào, rồi bấm "Xóa danh mục" trong hộp hỏi lại.
+- Địa chỉ trang: /quan-tri/danh-muc
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Xóa danh mục này?", "Đã xóa danh mục", "Danh mục đang có"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangQuanTriDanhMuc.jsx | frontend > src > pages > quan_tri > quan_tri_danh_muc | `async function xacNhanXoa` | Mở hộp "Xóa danh mục này?" và gửi yêu cầu xóa khi bấm nút đỏ; danh mục còn khóa thì nút Xóa mờ. |
+| 2. Gửi lên máy chủ | danhMuc.js | frontend > src > api | `export const xoaDanhMuc` | Gửi yêu cầu xóa một danh mục lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | quanTriDanhMucRoutes.js | backend > routes | `router.delete('/:id'` | Đưa yêu cầu xóa tới đúng chỗ xử lý (chỉ admin). |
+| 4. Kiểm dữ liệu (validators) | danhMucValidator.js | backend > validators | `export const schemaIdDanhMuc` | Kiểm số thứ tự danh mục là số hợp lệ. |
+| 5. Nhận việc (controllers) | danhMucController.js | backend > controllers | `export async function quanTriXoa` | Nhận yêu cầu, giao cho phần luật, xong thì báo thành công. |
+| 6. Luật nghiệp vụ (services) | danhMucService.js | backend > services | `export async function xoa(` | Chỉ cho xóa khi danh mục không còn khóa nào (kể cả khóa đã xóa), còn khóa thì báo số khóa. |
+| 7. Đọc ghi database (repositories) | danhMucRepository.js | backend > repositories | `export async function xoaTheoIds` | Xóa dòng danh mục. |
+
+- File phụ: khoaHocRepository.js (backend > repositories) đếm số khóa trong danh mục, tìm `export async function demTheoDanhMuc`.
+- File phụ: HopThoai.jsx (frontend > src > components > hop_thoai) là khung hộp hỏi lại dùng chung.
+- Bảng database dùng:
+  - danh_muc: lưu tên các danh mục khóa học.
+  - khoa_hoc: chỉ đọc, để đếm số khóa còn trong danh mục.
+
+## Quản trị danh mục: gộp danh mục
+- Người dùng làm gì: Admin bấm nút "Gộp", tích từ 2 danh mục trở lên, bấm "Gộp" lần nữa, gõ tên danh mục mới rồi bấm Gộp trong hộp.
+- Địa chỉ trang: /quan-tri/danh-muc
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Gộp danh mục", "Tên danh mục mới", "Đã gộp danh mục"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangQuanTriDanhMuc.jsx | frontend > src > pages > quan_tri > quan_tri_danh_muc | `gopDanhMuc([...daChon]` | Hiện ô tích ở từng dòng, mở hộp Gộp danh mục và gửi các danh mục đã tích kèm tên mới. |
+| 2. Gửi lên máy chủ | danhMuc.js | frontend > src > api | `export const gopDanhMuc` | Gửi danh sách danh mục cần gộp và tên mới lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | quanTriDanhMucRoutes.js | backend > routes | `router.post('/gop'` | Đưa yêu cầu gộp tới đúng chỗ xử lý (chỉ admin). |
+| 4. Kiểm dữ liệu (validators) | danhMucValidator.js | backend > validators | `export const schemaGopDanhMuc` | Kiểm có ít nhất 2 danh mục, không lặp, và tên mới đúng luật đặt tên. |
+| 5. Nhận việc (controllers) | danhMucController.js | backend > controllers | `export async function quanTriGop` | Nhận yêu cầu, giao cho phần luật kèm admin đang làm, trả danh mục sau khi gộp. |
+| 6. Luật nghiệp vụ (services) | danhMucService.js | backend > services | `export async function gop` | Làm trọn một lượt: tạo hoặc giữ danh mục đích, chuyển các khóa sang, ghi lịch sử cho từng khóa bị chuyển, xóa các danh mục cũ. |
+| 7. Đọc ghi database (repositories) | danhMucRepository.js | backend > repositories | `export async function khoaTheoIds` | Giữ chặt các danh mục đang gộp để người khác không sửa cùng lúc, rồi thêm, đổi tên, xóa danh mục. |
+
+- File phụ: khoaHocRepository.js (backend > repositories) chuyển khóa sang danh mục mới, tìm `export async function chuyenDanhMuc`.
+- File phụ: lichSuKhoaHocRepository.js (backend > repositories) ghi lịch sử thay đổi của khóa, tìm `export async function ghiLichSu`.
+- Bảng database dùng:
+  - danh_muc: lưu tên các danh mục khóa học.
+  - khoa_hoc: đổi danh mục của các khóa bị gộp.
+  - lich_su_khoa_hoc: ghi mỗi khóa đã đổi từ danh mục nào sang danh mục nào.
+
+## Tạo khóa học bước 1
+- Người dùng làm gì: Người cung cấp gõ tên khóa, mô tả, chọn danh mục, gõ giá bán, chọn ảnh bìa (không bắt buộc) rồi bấm Tiếp tục.
+- Địa chỉ trang: /nguoi-cung-cap/tao-khoa-hoc
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "1. Thông tin khóa học", "Bạn nhận 60% giá bán, hoặc 90% khi học viên mua qua link giới thiệu của bạn.", "Giá bán phải từ 10.000đ đến 50.000.000đ"
+
+Lưu ý: bấm Tiếp tục chưa gửi gì lên máy chủ, các ô chữ chỉ được giữ trên trang tới lúc bấm Đăng (xem mục "Đăng khóa học"). Việc duy nhất ở bước 1 có gửi lên máy chủ là chọn ảnh bìa, nên bảng dưới đây đi theo đường của ảnh bìa.
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | BuocThongTin.jsx và ChonAnhBia.jsx | frontend > src > pages > nguoi_cung_cap > tao_khoa_hoc > cac_phan | `Tiếp tục` (BuocThongTin.jsx); `await guiFileTam({ loai: LOAI_ANH_BIA` (ChonAnhBia.jsx) | BuocThongTin.jsx vẽ các ô của bước 1; ChonAnhBia.jsx vẽ ô ảnh bìa và gửi ảnh lên ngay khi chọn. |
+| 2. Gửi lên máy chủ | khoaHoc.js | frontend > src > api | `export function guiFileTam` | Gửi file ảnh bìa lên máy chủ, có báo phần trăm đã tải. |
+| 3. Chuyển đúng chỗ (routes) | nguoiCungCapRoutes.js | backend > routes | `router.post('/file-tam'` | Nhận file cất vào thư mục tạm của người này, chỉ người cung cấp dùng được. |
+| 4. Kiểm dữ liệu (validators) | khoaHocValidator.js | backend > validators | `export const schemaFileTam` | Kiểm loại file gửi kèm (video, tài liệu hay ảnh bìa) và các ô đi cùng file. |
+| 5. Nhận việc (controllers) | fileTamController.js | backend > controllers | `export async function nhan` | Nhận file, giao cho phần luật, trả mã file tạm cho trang. |
+| 6. Luật nghiệp vụ (services) | fileTamService.js | backend > services | `export async function nhanFileTam` | Kiểm ảnh thật là JPG hoặc PNG và không quá 2MB, sai thì xóa ngay, đúng thì đặt tên và ghi file mô tả kèm theo. |
+| 7. Đọc ghi database (repositories) | Không có | Không có | Không có | Ảnh bìa lúc này chỉ nằm trong thư mục tạm backend > luu_tru > tam, chưa ghi vào database. |
+
+- File phụ: TrangTaoKhoaHoc.jsx (frontend > src > pages > nguoi_cung_cap > tao_khoa_hoc) là trang mẹ giữ mọi dữ liệu; bấm Tiếp tục chạy `function tiepTuc`.
+- File phụ: soanKhoaHoc.js (frontend > src > utils) kiểm các ô của bước 1 ngay trên trang, tìm `export function kiemTraBuoc1`.
+- File phụ: khi mở trang, danh sách danh mục trong ô chọn lấy qua `export const layTatCaDanhMuc` (frontend > src > api > danhMuc.js), `router.get('/', canDangNhap` (backend > routes > danhMucRoutes.js), `export async function tatCa` (backend > controllers > danhMucController.js), `export async function layTatCa` (backend > repositories > danhMucRepository.js).
+- File phụ: mở trang cũng xóa hết file tạm cũ của người này, tìm `export async function xoaTatCaFileTam` trong fileTamService.js.
+- Bảng database dùng: Không có ở lúc bấm Tiếp tục (chỉ đọc danh_muc để hiện ô chọn danh mục).
+
+## Thêm bài video hoặc tài liệu
+- Người dùng làm gì: Ở bước 2 bấm "+ Thêm bài học", gõ tên bài, chọn loại Video hoặc Tài liệu, chọn file trong máy rồi bấm Lưu bài học.
+- Địa chỉ trang: /nguoi-cung-cap/tao-khoa-hoc (trang thêm bài nằm chung đường dẫn với trang tạo khóa)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "File phải là video .mp4 và không quá 300MB", "File này đã có trên AVA", "Hủy tải lên"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | ChonFileBai.jsx | frontend > src > pages > nguoi_cung_cap > tao_khoa_hoc > cac_phan | `const kq = await guiFileTam({` | Vẽ ô chọn file, kiểm sơ bộ, phát thử video để đo thời lượng, rồi gửi file lên ngay. |
+| 2. Gửi lên máy chủ | khoaHoc.js | frontend > src > api | `export function guiFileTam` | Gửi file video hoặc PDF lên máy chủ, có báo phần trăm đã tải và cho hủy giữa chừng. |
+| 3. Chuyển đúng chỗ (routes) | nguoiCungCapRoutes.js | backend > routes | `router.post('/file-tam'` | Nhận file cất vào thư mục tạm của người này, chặn file quá 300MB, chỉ người cung cấp dùng được. |
+| 4. Kiểm dữ liệu (validators) | khoaHocValidator.js | backend > validators | `export const schemaFileTam` | Kiểm loại bài, thời lượng, số bài đang có và danh sách file đang dùng trên trang. |
+| 5. Nhận việc (controllers) | fileTamController.js | backend > controllers | `export async function nhan` | Nhận file, giao cho phần luật, trả mã file tạm cho trang. |
+| 6. Luật nghiệp vụ (services) | fileTamService.js | backend > services | `export async function nhanFileTam` | Kiểm đúng MP4 hoặc PDF, dung lượng, video dài 1 giây đến 6 giờ, tổng không quá 5GB, không quá 50 bài, file chưa có trên AVA. |
+| 7. Đọc ghi database (repositories) | baiHocRepository.js | backend > repositories | `export async function coMaBamDangDung` và `export async function dungLuongDaDung` | Chỉ đọc: xem file đã có ở bài nào khác chưa, và người này đã dùng bao nhiêu dung lượng. |
+
+- File phụ: ManSoanBai.jsx (cùng thư mục cac_phan) là màn Thêm bài học; bấm Lưu bài học chạy `function luu`, chỉ giữ bài trên trang rồi về bước 2, chưa gửi lên máy chủ.
+- File phụ: loaiFile.js (backend > lib) đọc mấy byte đầu file để biết thật sự là MP4 hay PDF, tìm `export async function loaiFileTrenDia`.
+- File phụ: bấm "Hủy tải lên" hoặc xóa bài thì xóa file tạm qua `export const xoaFileTam` (khoaHoc.js), `router.delete('/file-tam/:ma_file_tam'` (nguoiCungCapRoutes.js), `export async function xoaMot` (fileTamController.js), `export async function xoaFileTam` (fileTamService.js).
+- File tạm nằm ở thư mục backend > luu_tru > tam; quá 24 giờ thì tự bị dọn (`export async function donFileTamQuaHan` trong fileTamService.js).
+- Bảng database dùng:
+  - bai_hoc: chỉ đọc, để kiểm file trùng và tính dung lượng đã dùng.
+
+## Soạn bài trắc nghiệm
+- Người dùng làm gì: Ở trang thêm bài chọn loại Trắc nghiệm, gõ thời gian làm bài, gõ từng câu hỏi với 4 lựa chọn, chọn nút tròn ở đáp án đúng, bấm "+ Thêm câu hỏi" để thêm câu, rồi bấm Lưu bài học.
+- Địa chỉ trang: /nguoi-cung-cap/tao-khoa-hoc (trang thêm bài nằm chung đường dẫn với trang tạo khóa)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "+ Thêm câu hỏi", "Chọn nút tròn ở lựa chọn đúng.", "Bài trắc nghiệm cần ít nhất 5 câu."
+
+Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi được gửi cùng cả khóa khi bấm Đăng, nên từ bước 2 trở đi bảng dưới đây ghi chỗ máy chủ xử lý câu hỏi lúc Đăng.
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | SoanTracNghiem.jsx | frontend > src > pages > nguoi_cung_cap > tao_khoa_hoc > cac_phan | `+ Thêm câu hỏi` | Vẽ ô thời gian làm bài, từng câu hỏi với 4 lựa chọn, nút tròn chọn đáp án và nút xóa câu. |
+| 2. Gửi lên máy chủ | khoaHoc.js | frontend > src > api | `export const dangKhoaHoc` | Gửi câu hỏi lên máy chủ cùng cả khóa, chỉ khi bấm Đăng. |
+| 3. Chuyển đúng chỗ (routes) | nguoiCungCapRoutes.js | backend > routes | `router.post('/khoa-hoc'` | Đưa cả khóa (kèm câu hỏi) tới đúng chỗ xử lý, chỉ người cung cấp dùng được. |
+| 4. Kiểm dữ liệu (validators) | khoaHocValidator.js | backend > validators | `const schemaCauHoi` | Kiểm mỗi câu có nội dung, đủ 4 lựa chọn, có đáp án đúng; bài có 5 đến 50 câu, thời gian 1 đến 180 phút. |
+| 5. Nhận việc (controllers) | khoaHocController.js | backend > controllers | `export async function dang` | Nhận cả khóa, giao cho phần luật, trả số thứ tự của khóa mới. |
+| 6. Luật nghiệp vụ (services) | khoaHocService.js | backend > services | `themCauHoi(idBai` | Ghi bài trắc nghiệm rồi ghi các câu hỏi của bài đó, cùng một lượt với cả khóa. |
+| 7. Đọc ghi database (repositories) | baiHocRepository.js | backend > repositories | `export async function themCauHoi` | Ghi các câu hỏi của một bài trắc nghiệm. |
+
+- File phụ: ManSoanBai.jsx (cùng thư mục cac_phan) là màn Thêm bài học chứa phần soạn trắc nghiệm; bấm Lưu bài học chạy `function luu`.
+- File phụ: soanKhoaHoc.js (frontend > src > utils) kiểm bài ngay trên trang trước khi lưu, tìm `export function kiemTraBai`.
+- Bảng database dùng:
+  - bai_hoc: lưu bài trắc nghiệm (tên bài, thời gian làm bài).
+  - cau_hoi_bai_tap: lưu từng câu hỏi, 4 lựa chọn và đáp án đúng.
+
+## Đăng khóa học
+- Người dùng làm gì: Ở bước 2 (đã có ít nhất 3 bài) bấm nút Đăng, tích ô cam kết bản quyền rồi bấm Đăng trong hộp.
+- Địa chỉ trang: /nguoi-cung-cap/tao-khoa-hoc (đăng xong chuyển sang /ho-so#quan-ly-khoa-hoc)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Tôi cam kết có quyền sử dụng toàn bộ video, tài liệu và hình ảnh trong khóa học này", "Đã đăng khóa học", "Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học."
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangTaoKhoaHoc.jsx | frontend > src > pages > nguoi_cung_cap > tao_khoa_hoc | `async function dang` | Gom thông tin khóa, ảnh bìa và các bài rồi gửi lên; lỗi thì tô đỏ đúng bài hoặc đúng ô. |
+| 2. Gửi lên máy chủ | khoaHoc.js | frontend > src > api | `export const dangKhoaHoc` | Gửi cả khóa học lên máy chủ. |
+| 3. Chuyển đúng chỗ (routes) | nguoiCungCapRoutes.js | backend > routes | `router.post('/khoa-hoc'` | Đưa yêu cầu đăng khóa tới đúng chỗ xử lý, chỉ người cung cấp dùng được. |
+| 4. Kiểm dữ liệu (validators) | khoaHocValidator.js | backend > validators | `export const schemaDangKhoaHoc` | Kiểm thông tin khóa, giá bán, danh mục, từ 3 đến 50 bài, số thứ tự liền nhau, bài 1 không phải trắc nghiệm, đã tích cam kết. |
+| 5. Nhận việc (controllers) | khoaHocController.js | backend > controllers | `export async function dang` | Nhận yêu cầu, giao cho phần luật, trả số thứ tự của khóa mới. |
+| 6. Luật nghiệp vụ (services) | khoaHocService.js | backend > services | `export async function dangKhoaHoc` | Bắt có họ tên và số điện thoại, kiểm file tạm còn và không trùng, ghi khóa và các bài trong một lượt, chuyển file sang chỗ chính thức, ghi lịch sử. |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function them(` | Ghi dòng khóa học mới. |
+
+- File phụ: BuocBaiHoc.jsx (thư mục cac_phan, cạnh file trang) vẽ danh sách bài, nút Đăng và hộp cam kết, tìm `async function dang`.
+- File phụ: soanKhoaHoc.js (frontend > src > utils) gom dữ liệu trên trang thành đúng mẫu gửi lên, tìm `export function taoDuLieuDang`.
+- File phụ: baiHocRepository.js (backend > repositories) ghi từng bài, tìm `export async function them(`; câu hỏi trắc nghiệm xem mục "Soạn bài trắc nghiệm".
+- File phụ: danhMucRepository.js (backend > repositories) giữ chặt danh mục đã chọn hoặc tạo danh mục mới khi chọn "Khác", tìm `export async function khoaTheoIds`; phần luật ở `async function layDanhMuc` trong khoaHocService.js.
+- File phụ: lichSuKhoaHocRepository.js (backend > repositories) ghi một dòng "Đăng khóa học", tìm `export async function ghiLichSu`.
+- File video, tài liệu, ảnh bìa được chuyển từ backend > luu_tru > tam sang backend > luu_tru > video, tai_lieu, anh_bia.
+- Bảng database dùng:
+  - nguoi_dung: chỉ đọc, để kiểm đã có họ tên và số điện thoại chưa.
+  - khoa_hoc: lưu thông tin khóa học (tên, mô tả, giá, ảnh bìa, danh mục, trạng thái).
+  - bai_hoc: lưu từng bài (tên, số thứ tự, loại, đường dẫn file, dung lượng, thời lượng, dấu vân tay file).
+  - cau_hoi_bai_tap: lưu câu hỏi của các bài trắc nghiệm.
+  - danh_muc: thêm danh mục mới khi người cung cấp chọn "Khác".
+  - lich_su_khoa_hoc: ghi lại lần đăng khóa.
+
+## Trang chính sách
+- Người dùng làm gì: Bấm "Chính sách" trên đầu trang (hoặc "Chính sách và điều khoản" ở chân trang) để đọc các điều của chính sách.
+- Địa chỉ trang: /chinh-sach (mỗi điều có neo riêng, ví dụ #dieu-1 là Điều 1)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Điều khoản sử dụng, thanh toán, hoàn tiền, quy định dành cho người cung cấp và xử lý vi phạm trên AVA.", "Cập nhật lần cuối", "Lên đầu trang"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangChinhSach.jsx | frontend > src > pages > chung > chinh_sach_loi | `layChinhSach().then` | Vẽ trang Chính sách, hiện từng điều và ngày cập nhật lần cuối. |
+| 2. Gửi lên máy chủ | khung.js | frontend > src > api | `export const layChinhSach` | Xin máy chủ nội dung chính sách. |
+| 3. Chuyển đúng chỗ (routes) | chinhSachRoutes.js | backend > routes | `router.get('/'` | Đưa yêu cầu xem chính sách tới đúng chỗ xử lý, ai cũng xem được. |
+| 4. Kiểm dữ liệu (validators) | Không có | Không có | Không có | Chỉ xem, không gửi ô nào lên nên không có gì để kiểm. |
+| 5. Nhận việc (controllers) | chinhSachController.js | backend > controllers | `export async function xem` | Nhận yêu cầu, giao cho phần luật, trả nội dung ra trang. |
+| 6. Luật nghiệp vụ (services) | chinhSachService.js | backend > services | `export async function docChinhSach` | Đọc file chính sách và đánh số các điều theo thứ tự. |
+| 7. Đọc ghi database (repositories) | Không có | Không có | Không có | Nội dung chính sách nằm trong file chinh_sach.json ở backend > luu_tru > noi_dung, không nằm trong database. |
+
+- File phụ: NoiDungChinhSach.jsx (frontend > src > components > hien_thi) vẽ nội dung một điều thành các đoạn và gạch đầu dòng, dùng hàm `dungNoiDungChinhSach` trong dungNoiDungChinhSach.js (frontend > src > utils).
+- File phụ: khoiDong.js (backend > lib) lúc máy chủ chạy, nếu chưa có file chính sách thì chép file mặc định từ backend > du_lieu_mac_dinh > chinh_sach.json sang.
+- Bảng database dùng: Không có.
+
+## Menu danh mục trên đầu trang
+- Người dùng làm gì: Bấm nút "Danh mục" trên đầu trang để xổ danh sách danh mục, rồi bấm một danh mục hoặc "Xem tất cả khóa học".
+- Địa chỉ trang: Không có trang riêng; menu nằm trên đầu trang của mọi trang công khai. Bấm một danh mục mở /khoa-hoc?danh_muc=<số>.
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Danh mục khóa học", "Xem tất cả khóa học"
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | DauTrang.jsx | frontend > src > components > khung_trang | `Danh mục khóa học` | Vẽ nút Danh mục và menu xổ liệt kê các danh mục. |
+| 2. Gửi lên máy chủ | khung.js | frontend > src > api | `export const layMenuDanhMuc` | Xin máy chủ danh sách danh mục cho menu (gọi từ KhungCongKhai.jsx). |
+| 3. Chuyển đúng chỗ (routes) | danhMucRoutes.js | backend > routes | `router.get('/menu'` | Đưa yêu cầu lấy menu tới đúng chỗ xử lý, ai cũng xem được. |
+| 4. Kiểm dữ liệu (validators) | Không có | Không có | Không có | Chỉ xem, không gửi ô nào lên nên không có gì để kiểm. |
+| 5. Nhận việc (controllers) | danhMucController.js | backend > controllers | `export async function menu` | Nhận yêu cầu và trả danh sách danh mục ra trang. |
+| 6. Luật nghiệp vụ (services) | Không có | Không có | Không có | Chỉ lấy danh sách, không có luật gì nên bước 5 gọi thẳng bước 7; điều kiện lọc nằm luôn trong câu đọc database. |
+| 7. Đọc ghi database (repositories) | danhMucRepository.js | backend > repositories | `export async function layMenu` | Đọc các danh mục đang có ít nhất một khóa "Đang bán" chưa xóa, kèm số khóa, sắp theo tên. |
+
+- File phụ: KhungCongKhai.jsx (frontend > src > components > khung_trang) là khung bao các trang công khai, lấy danh sách danh mục một lần rồi đưa cho đầu trang và chân trang, tìm `layMenuDanhMuc().then`.
+- File phụ: ChanTrang.jsx (cùng thư mục) dùng lại danh sách này cho cột "Danh mục" ở chân trang.
+- Bảng database dùng:
+  - danh_muc: lưu tên các danh mục khóa học.
+  - khoa_hoc: chỉ đọc, để biết danh mục nào đang có khóa "Đang bán".

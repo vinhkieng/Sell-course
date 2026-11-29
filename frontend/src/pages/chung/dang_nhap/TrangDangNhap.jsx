@@ -1,3 +1,4 @@
+// Trang Đăng nhập, địa chỉ /dang-nhap
 // Trang đăng nhập /dang-nhap (Phần 3), theo thiet_ke/dang_nhap/.
 // Nhận ?quay_lai=<đường dẫn nội bộ> và ?tu=mua. Câu báo khi bị đẩy ra (tài khoản bị khóa, đăng nhập nơi khác)
 // đến qua state.cauBao của bộ chuyển trang (Phần 1) và hiện thành dòng đỏ phía trên nút.

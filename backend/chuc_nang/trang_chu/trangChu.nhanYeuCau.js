@@ -3,10 +3,11 @@ import * as xuLy from './trangChu.xuLy.js';
 
 // ==========================================
 // CHỨC NĂNG: DỮ LIỆU TRANG CHỦ (Phần 9)
-// Trả ba con số, danh mục, 4 khóa nổi bật, 4 khóa mới nhất và 6 chuyên gia.
+// Trả ba con số, danh mục, 4 khóa nổi bật, 4 khóa mới nhất và 6 chuyên gia; học viên đang xem thì thẻ khóa có cờ
+// "Đã sở hữu".
 // ==========================================
 export async function duLieuTrangChu(req, res) {
-  res.json(await xuLy.layDuLieuTrangChu());
+  res.json(await xuLy.layDuLieuTrangChu(req.nguoiDung?.id_hoc_vien ?? null));
 }
 
 // ==========================================

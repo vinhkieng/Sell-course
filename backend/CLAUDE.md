@@ -34,7 +34,7 @@ tests/             kiểm thử backend
   - .kiemTra.js: các schema Zod kiểm dữ liệu gửi lên.
   - .nhanYeuCau.js: nhận req, gọi xuLy, trả res; không chứa câu SQL. Phần nhận file bằng multer cũng đặt ở đây. Việc chỉ đọc database, không có luật (ví dụ menu danh mục) thì gọi thẳng repositories.
   - .xuLy.js: luật nghiệp vụ theo đặc tả; không dùng req, res.
-- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, tao_admin (phần lệnh npm run seed dùng).
+- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, danh_sach_khoa_hoc, tao_admin (phần lệnh npm run seed dùng).
 - Chức năng mới: tạo backend/chuc_nang/<tên>, import file .duongDan.js vào tatCaDuongDan.js và thêm một dòng router.use. Một chức năng dùng lại phần của chức năng khác thì import thẳng từ thư mục kia (ví dụ ho_so lấy oGmail từ dang_ky/dangKy.kiemTra.js).
 - Trong file .xuLy.js và .nhanYeuCau.js, trước mỗi chức năng và mỗi bước lớn có khung tiêu đề (CHỨC NĂNG:, BƯỚC <số>:, DÙNG CHUNG:) như Phần chung C2. Biến trỏ tới file trong repositories đặt tên <tên bảng>Repo, ví dụ import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js'.
 

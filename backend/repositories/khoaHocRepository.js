@@ -1,7 +1,7 @@
 // Câu SQL của bảng khoa_hoc. Các phần sau (Phần 7 trở đi) thêm vào đây.
 import pool from '../database/db.js';
 import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG } from '../constants/trangThai.js';
-import { SQL_SO_HOC_VIEN_MOI_KHOA } from './donHangRepository.js';
+import { SQL_SO_HOC_VIEN_MOI_KHOA, SQL_HOC_VIEN_DA_MUA_KHOA } from './donHangRepository.js';
 import { SQL_DIEM_MOI_KHOA, THAM_SO_DIEM_MOI_KHOA } from './danhGiaRepository.js';
 
 // Người cung cấp đã từng đăng khóa học, kể cả khóa đã xóa (Phần 5 mục 5.3)
@@ -86,50 +86,92 @@ export async function capNhat(idKhoaHoc, cot, conn = pool) {
   await conn.query('UPDATE khoa_hoc SET ? WHERE id = ?', [cot, idKhoaHoc]);
 }
 
-// Khóa được hiện ở trang công khai: 'Đang bán', chưa xóa, người cung cấp không bị khóa tài khoản (Phần 9 mục 9.4).
-// Câu dùng bí danh kh (khoa_hoc) và nd (nguoi_dung của người cung cấp).
-const DIEU_KIEN_KHOA_CONG_KHAI = 'kh.trang_thai = ? AND kh.da_xoa = 0 AND nd.khoa = 0';
 
-// Thứ tự cho phép (chữ cố định trong code, không lấy từ người dùng). Bằng nhau thì khóa mới hơn đứng trước.
+// ===== Thẻ khóa học công khai (Phần 9 trang chủ, Phần 10 danh sách; Phần 11 dùng lại) =====
+
+// Khóa được hiện ở trang công khai: 'Đang bán', chưa xóa, người cung cấp không bị khóa tài khoản (Phần 9 mục 9.4).
+// Bảng nối dùng chung cho câu lấy thẻ và câu đếm: kh (khoa_hoc), dm (danh_muc), nd (nguoi_dung của người cung cấp).
+const TU_BANG_CONG_KHAI = `
+  FROM khoa_hoc kh
+  JOIN danh_muc dm ON dm.id = kh.id_danh_muc
+  JOIN nguoi_cung_cap ncc ON ncc.id = kh.id_nguoi_cung_cap
+  JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung`;
+
+// Thứ tự cho phép (chữ cố định trong code, không lấy từ người dùng), khóa là giá trị sap_xep của Phần 10 mục 10.5.
+// Bằng nhau thì khóa mới hơn đứng trước.
 const THU_TU_THE_KHOA = {
-  nhieu_hoc_vien: 'so_hoc_vien DESC, kh.ngay_tao DESC, kh.id DESC',
-  moi_nhat: 'kh.ngay_tao DESC, kh.id DESC',
+  'nhieu-hoc-vien': 'so_hoc_vien DESC, kh.ngay_tao DESC, kh.id DESC',
+  'moi-nhat': 'kh.ngay_tao DESC, kh.id DESC',
+  'gia-tang': 'kh.gia_ban ASC, kh.ngay_tao DESC, kh.id DESC',
+  'gia-giam': 'kh.gia_ban DESC, kh.ngay_tao DESC, kh.id DESC',
+  'nhieu-bai': 'so_bai DESC, kh.ngay_tao DESC, kh.id DESC',
 };
 
-// Dữ liệu thẻ khóa học dùng chung (Phần 9 mục 9.3, Phần 10, 11 dùng lại): danh mục, tên khóa, họ tên người
-// cung cấp, số bài chưa xóa, số học viên, điểm và số lượt đánh giá hợp lệ, giá, ngày đăng, khóa đăng trong 7 ngày qua.
-// sapXep: 'nhieu_hoc_vien' hoặc 'moi_nhat'.
-export async function layTheKhoaHoc(sapXep, soKhoa) {
+// Điều kiện WHERE của khóa công khai kèm bộ lọc Phần 10 (mục nào trống thì không lọc theo mục đó).
+// boLoc: { tuKhoa, danhMuc: [id], giaTu, giaDen }. Từ khóa so với tên khóa và tên danh mục; hai cột dùng bảng mã
+// utf8mb4_0900_ai_ci nên LIKE không phân biệt hoa thường và dấu (Phần 10 mục 10.4).
+function dieuKienLoc({ tuKhoa, danhMuc, giaTu, giaDen } = {}) {
+  const cacDieuKien = ['kh.trang_thai = ? AND kh.da_xoa = 0 AND nd.khoa = 0'];
+  const thamSo = [TRANG_THAI_KHOA_HOC.DANG_BAN];
+  if (tuKhoa) {
+    // Thoát %, _ và \ để chữ người dùng gõ được tìm đúng như chữ, không thành ký tự đại diện của LIKE
+    const mau = `%${tuKhoa.replace(/[\\%_]/g, '\\$&')}%`;
+    cacDieuKien.push('(kh.ten_khoa_hoc LIKE ? OR dm.ten LIKE ?)');
+    thamSo.push(mau, mau);
+  }
+  if (danhMuc?.length) {
+    cacDieuKien.push('kh.id_danh_muc IN (?)');
+    thamSo.push(danhMuc);
+  }
+  if (giaTu !== undefined) {
+    cacDieuKien.push('kh.gia_ban >= ?');
+    thamSo.push(giaTu);
+  }
+  if (giaDen !== undefined) {
+    cacDieuKien.push('kh.gia_ban <= ?');
+    thamSo.push(giaDen);
+  }
+  return { where: cacDieuKien.join(' AND '), thamSo };
+}
+
+// Dữ liệu thẻ khóa học dùng chung (Phần 9 mục 9.3, Phần 10 mục 10.3): danh mục, tên khóa, họ tên người cung cấp,
+// số bài chưa xóa, số học viên, điểm và số lượt đánh giá hợp lệ, giá, ngày đăng, cờ đăng trong 7 ngày qua (la_moi),
+// cờ học viên đang xem đã sở hữu (da_so_huu; idHocVien null với khách và vai trò khác).
+// sapXep: một khóa của THU_TU_THE_KHOA. boQua: số khóa bỏ qua ở đầu (phân trang).
+export async function layTheKhoaHoc({ boLoc, sapXep, soKhoa, boQua = 0, idHocVien = null }) {
+  const { where, thamSo } = dieuKienLoc(boLoc);
   const [rows] = await pool.query(
     `SELECT kh.id, kh.ten_khoa_hoc, kh.anh_bia, kh.gia_ban, kh.ngay_tao,
             kh.ngay_tao >= NOW() - INTERVAL 7 DAY AS la_moi,
+            ${SQL_HOC_VIEN_DA_MUA_KHOA} AS da_so_huu,
             dm.ten AS ten_danh_muc, nd.ho_ten AS ho_ten_nguoi_cung_cap,
             (SELECT COUNT(*) FROM bai_hoc bh WHERE bh.id_khoa_hoc = kh.id AND bh.da_xoa = 0) AS so_bai,
             COALESCE(hv.so_hoc_vien, 0) AS so_hoc_vien,
             dg.diem_trung_binh, COALESCE(dg.so_danh_gia, 0) AS so_danh_gia
-       FROM khoa_hoc kh
-       JOIN danh_muc dm ON dm.id = kh.id_danh_muc
-       JOIN nguoi_cung_cap ncc ON ncc.id = kh.id_nguoi_cung_cap
-       JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung
+       ${TU_BANG_CONG_KHAI}
        LEFT JOIN (${SQL_SO_HOC_VIEN_MOI_KHOA}) hv ON hv.id_khoa_hoc = kh.id
        LEFT JOIN (${SQL_DIEM_MOI_KHOA}) dg ON dg.id_khoa_hoc = kh.id
-      WHERE ${DIEU_KIEN_KHOA_CONG_KHAI}
+      WHERE ${where}
       ORDER BY ${THU_TU_THE_KHOA[sapXep]}
-      LIMIT ?`,
-    [TRANG_THAI_DON_HANG.DA_THANH_TOAN, ...THAM_SO_DIEM_MOI_KHOA, TRANG_THAI_KHOA_HOC.DANG_BAN, soKhoa],
+      LIMIT ? OFFSET ?`,
+    [
+      idHocVien,
+      TRANG_THAI_DON_HANG.DA_THANH_TOAN,
+      TRANG_THAI_DON_HANG.DA_THANH_TOAN,
+      ...THAM_SO_DIEM_MOI_KHOA,
+      ...thamSo,
+      soKhoa,
+      boQua,
+    ],
   );
-  return rows;
+  // MySQL trả 0 hoặc 1, đổi thành đúng hoặc sai
+  return rows.map((k) => ({ ...k, la_moi: k.la_moi === 1, da_so_huu: k.da_so_huu === 1 }));
 }
 
-// Số khóa đang bán được hiện công khai (Phần 9 mục 9.3, ô "Khóa học" ở trang chủ)
-export async function demKhoaCongKhai() {
-  const [[dong]] = await pool.query(
-    `SELECT COUNT(*) AS so
-       FROM khoa_hoc kh
-       JOIN nguoi_cung_cap ncc ON ncc.id = kh.id_nguoi_cung_cap
-       JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung
-      WHERE ${DIEU_KIEN_KHOA_CONG_KHAI}`,
-    [TRANG_THAI_KHOA_HOC.DANG_BAN],
-  );
+// Số khóa công khai thỏa bộ lọc: ô "Khóa học" ở trang chủ (Phần 9 mục 9.3, không lọc) và dòng
+// "Hiển thị N khóa học" ở trang danh sách (Phần 10 mục 10.3)
+export async function demKhoaCongKhai(boLoc) {
+  const { where, thamSo } = dieuKienLoc(boLoc);
+  const [[dong]] = await pool.query(`SELECT COUNT(*) AS so ${TU_BANG_CONG_KHAI} WHERE ${where}`, thamSo);
   return dong.so;
 }

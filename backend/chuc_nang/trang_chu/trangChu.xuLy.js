@@ -13,23 +13,24 @@ import * as nguoiCungCapRepo from '../../repositories/nguoiCungCapRepository.js'
 // ==========================================
 // CHỨC NĂNG: DỮ LIỆU TRANG CHỦ (Phần 9 mục 9.3, 9.4)
 // Ba con số, danh mục (giống menu "Danh mục"), 4 khóa nhiều học viên nhất, 4 khóa mới nhất (kèm cờ đăng trong
-// 7 ngày qua) và 6 chuyên gia. Chỉ tính khóa 'Đang bán', chưa xóa, người cung cấp không bị khóa.
+// 7 ngày qua) và 6 chuyên gia. Chỉ tính khóa 'Đang bán', chưa xóa, người cung cấp không bị khóa. Học viên đang
+// xem thì mỗi thẻ khóa có thêm cờ "Đã sở hữu" (idHocVien null với khách và vai trò khác).
 // ==========================================
-export async function layDuLieuTrangChu() {
+export async function layDuLieuTrangChu(idHocVien) {
   const [hocVien, khoaHoc, nguoiCungCap, danhMuc, noiBat, moiNhat, chuyenGia] = await Promise.all([
     donHangRepo.demHocVienDaMua(),
     khoaHocRepo.demKhoaCongKhai(),
     nguoiCungCapRepo.demCoKhoaDangBan(),
     danhMucRepo.layMenu(),
-    khoaHocRepo.layTheKhoaHoc('nhieu_hoc_vien', SO_KHOA_TRANG_CHU),
-    khoaHocRepo.layTheKhoaHoc('moi_nhat', SO_KHOA_TRANG_CHU),
+    khoaHocRepo.layTheKhoaHoc({ sapXep: 'nhieu-hoc-vien', soKhoa: SO_KHOA_TRANG_CHU, idHocVien }),
+    khoaHocRepo.layTheKhoaHoc({ sapXep: 'moi-nhat', soKhoa: SO_KHOA_TRANG_CHU, idHocVien }),
     nguoiCungCapRepo.layChuyenGia(SO_CHUYEN_GIA_TRANG_CHU),
   ]);
   return {
     so_lieu: { hoc_vien: hocVien, khoa_hoc: khoaHoc, nguoi_cung_cap: nguoiCungCap },
     danh_muc: danhMuc,
-    khoa_noi_bat: noiBat.map(theKhoaHoc),
-    khoa_moi_nhat: moiNhat.map(theKhoaHoc),
+    khoa_noi_bat: noiBat,
+    khoa_moi_nhat: moiNhat,
     chuyen_gia: chuyenGia.map((ng) => ({
       id: ng.id,
       ho_ten: ng.ho_ten,
@@ -38,14 +39,6 @@ export async function layDuLieuTrangChu() {
       tong_hoc_vien: ng.tong_hoc_vien,
     })),
   };
-}
-
-// ==========================================
-// DÙNG CHUNG: DỮ LIỆU MỘT THẺ KHÓA HỌC
-// Đổi cờ "đăng trong 7 ngày qua" (MySQL trả 0 hoặc 1) thành đúng hoặc sai.
-// ==========================================
-function theKhoaHoc(khoa) {
-  return { ...khoa, la_moi: khoa.la_moi === 1 };
 }
 
 // ==========================================

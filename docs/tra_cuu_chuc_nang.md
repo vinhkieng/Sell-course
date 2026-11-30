@@ -666,6 +666,34 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
   - don_hang, chi_tiet_don_hang: số học viên.
   - danh_gia: điểm trung bình và số lượt đánh giá.
 
+## Danh sách khóa học, tìm kiếm, lọc, sắp xếp
+- Người dùng làm gì: Mở /khoa-hoc (hoặc tìm ở ô tìm kiếm trên đầu trang, bấm một danh mục) để xem các khóa đang bán; tích danh mục, chọn giá rồi bấm "Áp dụng bộ lọc"; đổi ô "Sắp xếp"; sang trang khác.
+- Địa chỉ trang: /khoa-hoc (nhận ?tu_khoa=&danh_muc=&gia=&sap_xep=&trang=)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Áp dụng bộ lọc"
+- Thư mục trang: frontend > src > pages > chung > danh_sach_khoa_hoc
+- File api: frontend > src > api > danhSachKhoaHoc.js
+- Thư mục backend: backend > chuc_nang > danh_sach_khoa_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangDanhSachKhoaHoc.jsx | frontend > src > pages > chung > danh_sach_khoa_hoc | `function TrangDanhSachKhoaHoc` | Đọc bộ lọc trên đường dẫn, xin danh sách, vẽ tiêu đề, nhãn bộ lọc, lưới thẻ khóa, phân trang hoặc khung "Không tìm thấy khóa học phù hợp". |
+| 2. Gửi lên máy chủ | danhSachKhoaHoc.js | frontend > src > api | `export const layDanhSachKhoaHoc` | Gửi từ khóa, danh mục, khoảng giá, cách sắp và số trang lên máy chủ. |
+| 3. Địa chỉ API (duongDan) | danhSachKhoaHoc.duongDan.js | backend > chuc_nang > danh_sach_khoa_hoc | `router.get('/khoa-hoc'` | Đưa yêu cầu tới đúng chỗ xử lý, ai cũng gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | danhSachKhoaHoc.kiemTra.js | backend > chuc_nang > danh_sach_khoa_hoc | `export const schemaDanhSach` | Kiểm các tham số gửi lên đúng mẫu, gộp dấu cách trong từ khóa, đặt cách sắp và số trang mặc định. |
+| 5. Nhận yêu cầu (nhanYeuCau) | danhSachKhoaHoc.nhanYeuCau.js | backend > chuc_nang > danh_sach_khoa_hoc | `export async function danhSach` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | danhSachKhoaHoc.xuLy.js | backend > chuc_nang > danh_sach_khoa_hoc | `export async function layDanhSach` | Bỏ lọc giá khi "Từ" lớn hơn "Đến", lấy 9 khóa của trang đang xem và đếm tổng số. |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `function dieuKienLoc` | Ghép điều kiện tìm theo từ khóa, danh mục, giá rồi đọc thẻ khóa theo cách sắp đã chọn. |
+
+- File phụ: BangBoLoc.jsx, ChonSapXep.jsx, NhanBoLoc.jsx, PhanTrangDanhSach.jsx (frontend > src > pages > chung > danh_sach_khoa_hoc > cac_phan) vẽ bảng "Bộ lọc", ô "Sắp xếp", nhãn bộ lọc và phân trang, tìm `function BangBoLoc`.
+- File phụ: danhSachKhoaHoc.js (frontend > src > utils) đọc và ghi bộ lọc trên đường dẫn, đổi khoảng giá thành số, chọn tiêu đề, tìm `export function docBoLoc`.
+- File phụ: TheKhoaHoc.jsx (frontend > src > components > khoa_hoc) vẽ một thẻ khóa học kèm nhãn "Đã sở hữu", tìm `the-khoa-so-huu`.
+- File phụ: donHangRepository.js (backend > repositories) có câu xét học viên đã mua khóa cho nhãn "Đã sở hữu", tìm `SQL_HOC_VIEN_DA_MUA_KHOA`.
+- Bảng database dùng:
+  - khoa_hoc, bai_hoc, danh_muc: thông tin khóa, số bài chưa xóa, tên danh mục (tìm kiếm so cả tên danh mục).
+  - nguoi_dung, nguoi_cung_cap: họ tên người cung cấp, tài khoản có bị khóa không.
+  - don_hang, chi_tiet_don_hang: số học viên, nhãn "Đã sở hữu".
+  - danh_gia: điểm trung bình và số lượt đánh giá.
+
 ## Banner trang chủ
 - Người dùng làm gì: Xem các banner tự chuyển ở đầu trang chủ, bấm chấm tròn để nhảy tới một banner, bấm banner để mở trang khóa học.
 - Địa chỉ trang: / (khối đầu trang chủ)

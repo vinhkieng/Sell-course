@@ -1,11 +1,13 @@
 // Đầu trang công khai, 4 kiểu theo người xem: khách, học viên, người cung cấp, admin (Phần chung C9).
 // Màn nhỏ (dưới 1024px): luôn một hàng (logo sát trái; giỏ hoặc chuông, "Đăng nhập" và "Đăng ký" hoặc ảnh đại diện,
 // nút ba gạch bên phải); menu và ô tìm kiếm gom vào nút ba gạch (Phần chung C9).
+// Đang ở /khoa-hoc?tu_khoa=... thì ô tìm kiếm hiện sẵn từ khóa đó, sang trang khác thì trống (kế hoạch Phần 10 câu U10).
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
 import { VAI_TRO, TEN_VAI_TRO } from '../../constants/vaiTro.js'
 import { tenHienThi } from '../../utils/dinhDang.js'
+import { chuanHoaTuKhoa } from '../../utils/danhSachKhoaHoc.js'
 import Logo from './Logo.jsx'
 import AnhDaiDien from '../hien_thi/AnhDaiDien.jsx'
 import './DauTrang.css'
@@ -41,6 +43,8 @@ const boChon = () => document.activeElement?.blur()
 function DauTrang({ danhMuc }) {
   const { nguoiDung, dangXuat } = useAuth()
   const navigate = useNavigate()
+  const { pathname, search } = useLocation()
+  const tuKhoaDangTim = pathname === '/khoa-hoc' ? chuanHoaTuKhoa(new URLSearchParams(search).get('tu_khoa') ?? '') : ''
   const [moMenuDiDong, setMoMenuDiDong] = useState(false)
   const [moMenuTaiKhoan, setMoMenuTaiKhoan] = useState(false)
   const oTaiKhoan = useRef(null)
@@ -68,7 +72,7 @@ function DauTrang({ danhMuc }) {
 
   function timKiem(e) {
     e.preventDefault()
-    const chu = e.currentTarget.tu_khoa.value.trim()
+    const chu = chuanHoaTuKhoa(e.currentTarget.tu_khoa.value)
     if (chu) {
       setMoMenuDiDong(false)
       navigate(`/khoa-hoc?tu_khoa=${encodeURIComponent(chu)}`)
@@ -110,7 +114,14 @@ function DauTrang({ danhMuc }) {
 
         <form className="dt-tim" role="search" onSubmit={timKiem}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-          <input name="tu_khoa" placeholder="Tìm khóa học" aria-label="Tìm khóa học" />
+          {/* key đổi theo từ khóa đang tìm nên ô được dựng lại với chữ mới */}
+          <input
+            key={tuKhoaDangTim}
+            name="tu_khoa"
+            defaultValue={tuKhoaDangTim}
+            placeholder="Tìm khóa học"
+            aria-label="Tìm khóa học"
+          />
         </form>
       </div>
 

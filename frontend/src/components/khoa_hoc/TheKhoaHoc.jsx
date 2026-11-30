@@ -2,6 +2,8 @@
 // kieu "doc" (mặc định, thẻ dọc) hoặc "ngang" (khối "Khóa học mới nhất": có nhãn "MỚI" và phần "đăng dd/mm/yyyy").
 // Dòng nhỏ: các phần cách nhau bằng khoảng trắng CSS, không dấu phẩy (ngoại lệ C18 ở Phần 9 mục 9.3).
 // Chưa có ảnh bìa thì khối màu trang trí, 4 kiểu theo thiết kế, chọn theo id khóa.
+// Học viên có quyền học khóa (máy chủ trả da_so_huu) thì góc trên ảnh bìa có nhãn "Đã sở hữu" (Phần 9 mục 9.3,
+// theo thiet_ke/danh_sach_khoa_hoc/da_dang_nhap.html).
 import { Link } from 'react-router-dom'
 import { dinhDangTien, dinhDangNgay, dinhDangSo, dinhDangDiemTrungBinh, tenCongKhai } from '../../utils/dinhDang.js'
 import { duongAnhBia } from '../../utils/quanLyKhoaHoc.js'
@@ -11,6 +13,7 @@ function TheKhoaHoc({ khoa, kieu = 'doc' }) {
   const ngang = kieu === 'ngang'
   return (
     <Link to={`/khoa-hoc/${khoa.id}`} className={`the-khoa ${kieu}`}>
+      {khoa.da_so_huu && <span className="the-khoa-so-huu">Đã sở hữu</span>}
       {khoa.anh_bia ? (
         <img className="the-khoa-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
       ) : (

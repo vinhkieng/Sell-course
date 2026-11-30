@@ -47,6 +47,17 @@ export const SQL_SO_HOC_VIEN_MOI_KHOA = `
    WHERE dh.trang_thai = ? AND ct.da_hoan_tien = 0
    GROUP BY ct.id_khoa_hoc`;
 
+// Cờ "Đã sở hữu" của thẻ khóa học (Phần 9 mục 9.3, Phần 10 mục 10.3): học viên đang xem có dòng chi tiết của khóa
+// kh.id trong đơn 'Đã thanh toán' của chính mình, chưa hoàn tiền. Thẻ chỉ hiện khóa đang bán, chưa xóa, người cung
+// cấp không bị khóa và phiên học viên đã được kiểm không bị khóa, nên cờ này trùng với quyền học (Phần chung C5).
+// Cần 2 tham số: id học viên (null với khách và vai trò khác thì luôn ra 0), TRANG_THAI_DON_HANG.DA_THANH_TOAN.
+export const SQL_HOC_VIEN_DA_MUA_KHOA = `
+  EXISTS(
+    SELECT 1
+      FROM chi_tiet_don_hang ctm
+      JOIN don_hang dhm ON dhm.id = ctm.id_don_hang
+     WHERE ctm.id_khoa_hoc = kh.id AND dhm.id_hoc_vien = ? AND dhm.trang_thai = ? AND ctm.da_hoan_tien = 0)`;
+
 // Số học viên khác nhau còn ít nhất một lượt mua chưa hoàn tiền trong đơn 'Đã thanh toán', không tính tài khoản
 // bị khóa (Phần 9 mục 9.3, ô "Học viên" ở trang chủ)
 export async function demHocVienDaMua() {

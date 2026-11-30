@@ -72,7 +72,23 @@
 ## P10-09 Giao diện, đường dẫn và trạng thái rỗng
 - Mục tiêu: trang đúng thiết kế, giữ lựa chọn trên đường dẫn.
 - Dữ liệu: dữ liệu chung.
-- Các bước: mở /khoa-hoc; tìm "lap trinh"; tích hai danh mục, chọn khoảng giá, bấm "Áp dụng bộ lọc"; tải lại trang; nhập "Từ" lớn hơn "Đến"; bấm "Xóa tất cả"; tìm từ khóa không có; bấm "Xóa bộ lọc"; sang trang 2.
-- Kết quả mong đợi: tiêu đề "Khóa học nổi bật", khi tìm thì "Kết quả cho "lap trinh""; dòng "Hiển thị N khóa học"; bộ lọc chỉ liệt kê danh mục có khóa đang bán; đường dẫn ghi ?tu_khoa=&danh_muc=&gia=&sap_xep=&trang= và tải lại vẫn giữ; khoảng sai báo "Khoảng giá không hợp lệ"; không có kết quả hiện "Không tìm thấy khóa học phù hợp", "Hãy thử đổi từ khóa hoặc bỏ bớt bộ lọc", nút "Xóa bộ lọc"; giống các màn trong thiet_ke/danh_sach_khoa_hoc/; hiển thị tốt ở ba độ rộng.
+- Các bước: mở /khoa-hoc; tìm "lap trinh"; tích hai danh mục, chọn khoảng giá, bấm "Áp dụng bộ lọc"; tải lại trang; bấm ✕ trên một nhãn; nhập "Từ" lớn hơn "Đến"; bấm "Xóa tất cả"; đổi ô "Sắp xếp"; tìm từ khóa không có; bấm "Xóa bộ lọc"; sang trang 2; mở trang chủ bấm một ô danh mục và "Xem tất cả" của "Khóa học mới nhất"; thu hẹp cửa sổ.
+- Kết quả mong đợi: tiêu đề "Khóa học nổi bật", khi tìm thì "Kết quả cho "lap trinh"", lọc đúng 1 danh mục thì tên danh mục, sắp "Mới nhất" không lọc thì "Khóa học mới nhất"; đường dẫn vị trí luôn "Trang chủ / Khóa học nổi bật"; dòng "Hiển thị N khóa học"; bộ lọc bên phải, chỉ liệt kê danh mục có khóa đang bán; nhãn bộ lọc dưới tiêu đề, bấm ✕ bỏ ngay; đường dẫn ghi ?tu_khoa=&danh_muc=&gia=&sap_xep=&trang= và tải lại vẫn giữ; khoảng sai báo "Khoảng giá không hợp lệ" dưới hai ô; "Xóa tất cả" bỏ danh mục và giá, giữ từ khóa; không có kết quả hiện "Không tìm thấy khóa học phù hợp", "Hãy thử đổi từ khóa hoặc bỏ bớt bộ lọc", nút "Xóa bộ lọc" (bỏ cả từ khóa); phân trang "Trang trước", số trang, "Trang tiếp theo", "Trang x trên y"; ô tìm kiếm đầu trang hiện từ khóa đang tìm; giống các màn trong thiet_ke/danh_sach_khoa_hoc/; dưới 1024px bảng lọc gập sau nút "Bộ lọc"; hiển thị tốt ở ba độ rộng.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 10 mục 10.3, 10.4, 10.7
+
+## P10-10 Nhãn "Đã sở hữu" trên thẻ khóa học
+- Mục tiêu: cờ "Đã sở hữu" chỉ có ở khóa học viên đang xem có quyền học; khách, người cung cấp, admin không có.
+- Dữ liệu: học viên có đơn 'Đã thanh toán' mua khóa A, đơn đã hoàn tiền khóa B, đơn 'Thất bại' khóa C.
+- Các bước: học viên gọi GET /api/khoa-hoc và GET /api/trang-chu; khách, người cung cấp, admin gọi lại.
+- Kết quả mong đợi: với học viên chỉ khóa A có da_so_huu đúng (ở danh sách, khối nổi bật và khối mới nhất của trang chủ); khách, người cung cấp, admin không có khóa nào có cờ.
+- Cách kiểm: Tự động
+- Nguồn: Phần 10 mục 10.3; Phần 9 mục 9.3; Phần chung C5 (quyền học)
+
+## P10-11 Tham số sai định dạng và ký tự đặc biệt
+- Mục tiêu: máy chủ từ chối tham số sai, tìm đúng như chữ khi từ khóa có ký tự đại diện của LIKE.
+- Dữ liệu: trang=0, trang=abc, danh_muc=abc, gia_tu=chu, gia_den=-1, sap_xep lạ, từ khóa 201 ký tự; từ khóa "%", "_", "\"; trang=5 khi chỉ có 2 trang; mọi tham số để trống.
+- Các bước: gọi GET /api/khoa-hoc với từng giá trị.
+- Kết quả mong đợi: tham số sai trả 400 "Thông tin chưa hợp lệ, vui lòng kiểm tra lại."; từ khóa "%", "_", "\" ra 0 khóa; trang vượt số trang trả danh sách rỗng kèm tổng đúng; tham số để trống coi như không gửi.
+- Cách kiểm: Tự động
+- Nguồn: Phần 10 mục 10.5; kế hoạch Phần 10 câu K2, K3, U8

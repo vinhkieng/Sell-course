@@ -9,6 +9,22 @@
   flex-direction: column;
   color: var(--mau-chu);
   min-width: 0;
+  position: relative;
+}
+
+/* Nhãn "Đã sở hữu" ở góc trên bên trái ảnh bìa (thiet_ke/danh_sach_khoa_hoc/da_dang_nhap.html) */
+.the-khoa-so-huu {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 1;
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .the-khoa-bia {

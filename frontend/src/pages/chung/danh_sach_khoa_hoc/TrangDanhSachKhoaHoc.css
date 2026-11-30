@@ -1,0 +1,477 @@
+/* Trang danh sách khóa học, theo thiet_ke/danh_sach_khoa_hoc/. Máy tính: bảng lọc bên phải, rộng 300px.
+   Dưới 1024px: bảng lọc nằm trên danh sách, mặc định gập, mở bằng nút "Bộ lọc" (kế hoạch Phần 10 câu U3). */
+
+/* Đường dẫn vị trí, tiêu đề, nhãn bộ lọc */
+.dsk-dau {
+  max-width: var(--rong-toi-da);
+  margin: 0 auto;
+  padding: 24px 24px 8px;
+}
+
+.dsk-vi-tri {
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+  margin-bottom: 12px;
+}
+
+.dsk-vi-tri a:hover {
+  color: var(--mau-chinh);
+}
+
+.dsk-vi-tri b {
+  color: var(--mau-chu);
+}
+
+.dsk-dau h1 {
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.dsk-nhan-hang {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.dsk-nhan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 4px 8px 4px 16px;
+  border-radius: 999px;
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dsk-nhan a {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--mau-trang);
+  color: var(--mau-chinh);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Thân trang: danh sách bên trái, bảng lọc bên phải */
+.dsk-than {
+  max-width: var(--rong-toi-da);
+  margin: 0 auto;
+  padding: 24px 24px 72px;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.dsk-chinh {
+  flex: 1;
+  min-width: 0;
+  order: 1;
+}
+
+.dsk-bang {
+  flex: 0 0 300px;
+  order: 2;
+  position: sticky;
+  top: 16px;
+  /* Bảng dài hơn màn hình thì cuộn trong bảng để vẫn tới được nút "Áp dụng bộ lọc" */
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border-radius: 24px;
+}
+
+.dsk-nut-mo-bo-loc {
+  display: none;
+}
+
+/* Dòng "Hiển thị N khóa học" và ô "Sắp xếp" */
+.dsk-thanh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.dsk-dem {
+  color: var(--mau-chu-phu);
+}
+
+.dsk-dem b {
+  color: var(--mau-chu);
+}
+
+.dsk-sap-xep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.dsk-sap-xep-khung {
+  position: relative;
+  min-width: 190px;
+}
+
+.dsk-sap-xep-nut {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  background: var(--mau-trang);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.dsk-sap-xep-nut:hover,
+.dsk-sap-xep-nut[aria-expanded='true'] {
+  border-color: var(--mau-chinh);
+  outline: 2px solid var(--mau-chinh);
+}
+
+.dsk-sap-xep-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  min-width: 100%;
+  width: max-content;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 16px;
+  box-shadow: var(--bong-menu);
+}
+
+.dsk-sap-xep-menu button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dsk-sap-xep-menu button:hover {
+  background: var(--mau-nen);
+  color: var(--mau-chinh);
+}
+
+.dsk-sap-xep-menu button.dang-chon {
+  color: var(--mau-chinh);
+  font-weight: 800;
+}
+
+/* Lưới thẻ khóa học */
+.dsk-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+/* Phân trang */
+.dsk-phan-trang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.dsk-phan-trang-hang {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dsk-nut-trang {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  background: var(--mau-trang);
+  border: 2px solid var(--mau-chu);
+}
+
+.dsk-nut-trang.mo {
+  background: var(--mau-nen-nhat);
+  border: 1px solid var(--mau-vien);
+  color: var(--mau-chu-nhat);
+  cursor: not-allowed;
+}
+
+.dsk-so-trang {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dsk-so-trang.dang-xem {
+  background: var(--mau-chinh);
+  border-color: var(--mau-chinh);
+  color: var(--mau-trang);
+}
+
+.dsk-so-trang.luoc {
+  background: none;
+  border-color: transparent;
+}
+
+.dsk-phan-trang-mo-ta {
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+}
+
+/* Không có kết quả */
+.dsk-trong {
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 24px;
+  padding: 72px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.dsk-trong-hinh {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--mau-nen);
+  color: var(--mau-chinh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dsk-trong b {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.dsk-trong span {
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}
+
+.dsk-trong .nut-dam {
+  margin-top: 8px;
+}
+
+/* Bảng "Bộ lọc" (cac_phan/BangBoLoc.jsx) */
+.dsk-bo-loc {
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dsk-bo-loc-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dsk-bo-loc-dau h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.dsk-bo-loc-dau a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mau-chinh);
+}
+
+.dsk-nhom-loc {
+  border-top: 1px solid var(--mau-chinh-nhat);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dsk-nhom-loc label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.dsk-nhom-loc input[type='checkbox'],
+.dsk-nhom-loc input[type='radio'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--mau-chinh);
+}
+
+.dsk-gia-tu-nhap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dsk-gia-tu-nhap input {
+  height: 44px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  padding: 0 12px;
+  font: inherit;
+  background: var(--mau-trang);
+  color: var(--mau-chu);
+}
+
+.dsk-gia-tu-nhap input:focus {
+  outline: 2px solid var(--mau-chinh);
+}
+
+.dsk-gia-tu-nhap input[aria-invalid='true'] {
+  border-color: var(--mau-loi);
+  background: var(--mau-loi-nen-o);
+}
+
+.dsk-loi-gia {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mau-loi);
+}
+
+.dsk-nut-ap-dung {
+  height: 50px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+  font-weight: 800;
+}
+
+.dsk-nut-ap-dung:hover {
+  filter: brightness(1.08);
+}
+
+/* Màn hẹp: xếp chồng, nút "Bộ lọc" ở trên, bảng mở ra ngay dưới nút */
+@media (max-width: 1023px) {
+  .dsk-than {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .dsk-nut-mo-bo-loc {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--mau-vien-o);
+    border-radius: 12px;
+    background: var(--mau-trang);
+    font-weight: 600;
+  }
+
+  .dsk-nut-mo-bo-loc svg {
+    transition: transform 0.2s;
+  }
+
+  .dsk-nut-mo-bo-loc.mo svg {
+    transform: rotate(180deg);
+  }
+
+  .dsk-bang {
+    display: none;
+    flex: none;
+    order: 0;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .dsk-bang.mo {
+    display: block;
+  }
+
+  .dsk-luoi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .dsk-dau {
+    padding: 20px 16px 4px;
+  }
+
+  .dsk-dau h1 {
+    font-size: 32px;
+  }
+
+  .dsk-than {
+    padding: 16px 16px 56px;
+  }
+
+  .dsk-luoi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dsk-bo-loc {
+    padding: 20px;
+  }
+
+  .dsk-trong {
+    padding: 48px 16px;
+  }
+}

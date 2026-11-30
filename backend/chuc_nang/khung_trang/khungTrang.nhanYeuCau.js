@@ -23,8 +23,8 @@ export async function menuDanhMuc(req, res) {
 }
 
 // ==========================================
-// CHỨC NĂNG: TÊN CỔNG THANH TOÁN Ở CHÂN TRANG (Phần 1, Phần chung C11)
-// Trả cổng thanh toán mặc định để chân trang ghi "Thanh toán an toàn qua <tên cổng>".
+// CHỨC NĂNG: TÊN CỔNG THANH TOÁN (Phần 1, Phần chung C11)
+// Trả cổng thanh toán mặc định (cong_thanh_toan id = 1). Chân trang không còn dùng (Phần chung C9); giữ cho Phần 13.
 // ==========================================
 export async function congThanhToanMacDinh(req, res) {
   res.json(await congThanhToanRepo.layMacDinh());

@@ -1,4 +1,4 @@
-# Kế hoạch Phần 8. Quản lý khóa học của người cung cấp (đã duyệt)
+# Kế hoạch Phần 8. Quản lý khóa học của người cung cấp (đã xong)
 
 - Đặc tả: docs/dac_ta/phan_08_quan_ly_khoa_hoc.md. Danh sách kiểm thử: docs/kiem_thu/phan_08_quan_ly_khoa_hoc.md.
 - Dùng lại Phần 7: docs/ke_hoach/phan_07_ke_hoach.md (mọi câu trả lời N1-N5, T1-T9, D1-D5, E1-E8, K1-K8 của Phần 7 vẫn giữ nguyên khi trang quản lý dùng lại thành phần của trang tạo khóa).
@@ -10,8 +10,10 @@
 | Đợt | Nội dung | Tình trạng |
 | --- | --- | --- |
 | 1. Máy chủ | 6 đường API của quản lý khóa, thêm id_bai_hoc_dang_thay và id_bai_hoc_cho_xoa vào đường file tạm, kiểm thử P08-01 đến P08-22 và P08-26 đến P08-28 | Đã xong 30/11/2026 (npm test backend 136/136, lint đạt), chờ người dùng báo đạt |
-| 2. Hồ sơ, ẩn, đăng lại, xóa | Danh sách khóa ở hồ sơ, sao chép link, trang quản lý bước 1 (tạm chỉ xem), khối Ẩn và Xóa, chuyển thành phần dùng chung | Đã làm 30/11/2026 (vitest 49/49, lint, build đạt), chờ người dùng bấm tay |
-| 3. Sửa khóa và sửa bài | Bật sửa bước 1, bước 2, thêm, sửa, xóa bài, thay file, cảnh báo bài học thử, sửa trắc nghiệm, Đăng thay đổi, hỏi khi rời trang | Chưa làm |
+| 2. Hồ sơ, ẩn, đăng lại, xóa | Danh sách khóa ở hồ sơ, sao chép link, trang quản lý bước 1 (tạm chỉ xem), khối Ẩn và Xóa, chuyển thành phần dùng chung | Đã xong 30/11/2026, người dùng báo đạt bấm tay (trừ hai ca SQL, chuyển sang chờ Phần 19) |
+| 3. Sửa khóa và sửa bài | Bật sửa bước 1, bước 2, thêm, sửa, xóa bài, thay file, cảnh báo bài học thử, sửa trắc nghiệm, Đăng thay đổi, hỏi khi rời trang | Đã xong 30/11/2026, người dùng báo đạt bấm tay (bỏ qua ca hồ sơ thiếu số điện thoại, đã có kiểm thử tự động P08-30) |
+
+Phần 8 đã xong ngày 30/11/2026: npm test backend 138/138 (thêm P08-30 khi chốt), vitest 56/56, lint hai bên, build đạt. Các ca còn chờ phần sau ghi ở docs/kiem_thu/cho_bam_tay.md (Chờ Phần 11, 13, 14, 16, 19). Vitest 5 từng hỏng do bộ nhớ đệm node_modules/.vitest-cache bị ghi hỏng; người dùng đồng ý chạy npx vitest --clearCache, sau đó chạy lại bình thường.
 
 ## 2. Cách chia 3 đợt
 
@@ -125,7 +127,7 @@ Mã lỗi đề xuất: câu K4 ở mục 8.
 ## 6. Chỗ đặc tả hoặc thiết kế dùng ký hiệu cấm (làm theo C18)
 
 File đặc tả và file kiểm thử Phần 8 không có ký hiệu cấm nào (đã dò: không có "·", "…", ngoặc cong, mũi tên, gạch dài). Các chỗ có ký hiệu cấm nằm trong thiết kế:
-1. Thẻ khóa ở hồ sơ "24 bài · 299.000đ": làm "24 bài, 299.000đ" (đặc tả 8.3 đã ghi "N bài, giá").
+1. Thẻ khóa ở hồ sơ "24 bài · 299.000đ": người dùng chốt sau đợt 2 là hai phần "24 bài" và "299.000đ" cách nhau khoảng trắng CSS 12px, không có dấu phẩy (ngoại lệ của C18 chỉ cho dòng này, đã ghi vào đặc tả 8.3).
 2. Nhãn bài ở bước 2 "Video · 05:30", "Trắc nghiệm · 5 câu · 10 phút": làm "Video, 05:30", "Trắc nghiệm, 5 câu, 10 phút" (đã làm ở Phần 7, câu E7 và mục 9.3).
 3. "← Quay lại" ở bước 2 và trang sửa bài: làm "Quay lại".
 4. Câu cảnh báo bài học thử dùng ngoặc cong: làm ngoặc thẳng, đúng đặc tả: Đổi số thứ tự này sẽ làm bài học thử đổi từ "Giới thiệu khóa học" sang "Khung lưới và bố cục".
@@ -147,6 +149,8 @@ File đặc tả và file kiểm thử Phần 8 không có ký hiệu cấm nào
 ## 8. Câu hỏi chờ người dùng trả lời
 
 Người dùng trả lời ngày 30/11/2026.
+
+Sau đợt 2 (người dùng yêu cầu thêm): thẻ khóa ở hồ sơ ghi "3 bài" và giá thành hai phần cách nhau khoảng trắng CSS 12px, không có dấu phẩy (ngoại lệ C18 chỉ cho dòng này, đã ghi đặc tả 8.3); chân trang cố ý không có dòng "Thanh toán an toàn qua ..." (đã sửa C9 trong phan_00_chung.md và CLAUDE.md, phan_01 mục 1.3, kiểm thử P01-18), bỏ tham số tenCong của ChanTrang.jsx và lời gọi lấy tên cổng ở KhungCongKhai.jsx, api/khungTrang.js; đường GET /api/cong-thanh-toan/mac-dinh giữ cho Phần 13.
 
 Sau đợt 1 (người dùng yêu cầu thêm): lượt hết giờ bị chấm do người cung cấp sửa bài trắc nghiệm chỉ cập nhật diem_cao_nhat và da_hoc_xong, giữ nguyên lan_mo_gan_nhat; học viên tự nộp (Phần 15) vẫn đặt lan_mo_gan_nhat = NOW(). Kiểm thử: P08-14 (thêm kiểm lan_mo_gan_nhat), P08-29.
 

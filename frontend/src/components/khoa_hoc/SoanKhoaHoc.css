@@ -739,6 +739,59 @@ p.tkh-goi-y {
   line-height: 1.6;
 }
 
+/* Trang quản lý khóa (thiet_ke/quan_ly_khoa_hoc/) */
+/* Tên khóa kèm nhãn trạng thái ở đầu bước 2 */
+.tkh-ten-va-nhan {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Câu đổi bài học thử dưới ô "Số thứ tự" (sua_bai_doi_bai_hoc_thu.html) */
+.tkh-canh-bao {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mau-loi-dam);
+  line-height: 1.5;
+}
+
+/* Nút sửa, xóa bài mờ (khóa bị gỡ, còn đúng 3 bài) */
+.tkh-nut-sua:disabled,
+.tkh-nut-xoa:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Chữ hiện khi rê chuột vào nút "Xóa" mờ (.tpw, .tip trong buoc_2_con_3_bai.html) */
+.tkh-goi-y-re {
+  position: relative;
+  display: inline-flex;
+}
+
+.tkh-goi-y-re:hover::after,
+.tkh-goi-y-re:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  width: 260px;
+  background: var(--mau-chu);
+  color: var(--mau-trang);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: var(--bong-menu);
+}
+
+/* Ô "Lý do xóa" trong hộp "Xóa bài học này?" */
+.tkh-ly-do-xoa {
+  margin: 0 0 24px;
+}
+
 @media (max-width: 600px) {
   .tkh-trang {
     padding: 16px 16px 48px;

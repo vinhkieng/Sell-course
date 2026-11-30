@@ -26,7 +26,7 @@ Làm sau khi dựng xong dự án (Phần chung). Phần này tạo các khung d
   - Nội dung mỗi điều dựng thành phần tử React theo luật gõ ở Phần 24 mục 24.4 (không dùng dangerouslySetInnerHTML). Phần 24 dùng lại đúng hàm dựng này cho khung "Xem trước".
 - Nội dung ban đầu của chính sách: đúng 12 điều trong màn thiet_ke/chinh_sach_loi/chinh_sach_dieu_khoan.html (màn "Chính sách và điều khoản"), chữ giữ nguyên văn, viết lại theo luật gõ của Phần 24. Nội dung nằm trong file backend/luu_tru/noi_dung/chinh_sach.json. Thư mục luu_tru không đưa lên GitHub, nên khung dự án có sẵn file mặc định backend/du_lieu_mac_dinh/chinh_sach.json (đưa lên GitHub); máy chủ khởi động mà chưa có luu_tru/noi_dung/chinh_sach.json thì chép file mặc định sang.
 - File chinh_sach.json gồm: danh sách các điều theo thứ tự (mỗi điều có ten và noi_dung, không lưu số điều), thời điểm cập nhật lần cuối (null khi chưa sửa lần nào) và số phiên bản (tăng 1 mỗi lần lưu, dùng ở Phần 24).
-- Dòng "Thanh toán an toàn qua VNPay" ở chân trang lấy tên cổng từ cong_thanh_toan.ten.
+- Chân trang không có dòng "Thanh toán an toàn qua VNPay" (Phần chung C9). Đường GET /api/cong-thanh-toan/mac-dinh vẫn giữ để các phần sau lấy tên cổng từ cong_thanh_toan.ten.
 - Trang 403: số 403, "Bạn không có quyền truy cập", "Tài khoản của bạn không được dùng chức năng này.", nút "Về trang chủ". Hiện ngay tại đường dẫn đang mở, không chuyển sang đường dẫn khác.
 - Trang 404: số 404, "Không tìm thấy trang", "Trang bạn tìm không tồn tại hoặc bạn không có quyền xem.", nút "Về trang chủ". Mọi đường dẫn không khớp trang nào cũng hiện trang này.
 - Ô thông báo nhỏ: một thành phần dùng chung, gọi được từ mọi trang, kể cả thông báo cần hiện sau khi chuyển sang trang khác (ví dụ lưu câu thông báo tạm rồi trang mới đọc ra và hiện).

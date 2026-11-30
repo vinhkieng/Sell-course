@@ -145,7 +145,7 @@
 - Mục tiêu: chân trang giống chân trang trang chủ ở mọi trang có chân trang.
 - Dữ liệu: 6 danh mục có khóa đang bán với số khóa khác nhau.
 - Các bước: mở trang chủ, trang Chính sách, trang 404; bấm "avahotro@gmail.com".
-- Kết quả mong đợi: có logo, câu "Học từng bài, mỗi ngày tiến thêm một bước.", ba biểu tượng mạng xã hội; cột "Danh mục" tối đa 5 danh mục có nhiều khóa đang bán nhất; cột "Về chúng tôi" có "Về AVA", "Chính sách và điều khoản"; cột "Hỗ trợ" chỉ có "avahotro@gmail.com", bấm thì mở ứng dụng thư; khối "Liên hệ hỗ trợ" có "Gmail: avahotro@gmail.com", "Điện thoại: 028 7300 8899", "Giờ làm việc: 8:00 - 17:00, thứ Hai đến thứ Sáu"; dòng cuối "© <năm hiện tại> AVA. Bảo lưu mọi quyền." và "Thanh toán an toàn qua VNPay".
+- Kết quả mong đợi: có logo, câu "Học từng bài, mỗi ngày tiến thêm một bước.", ba biểu tượng mạng xã hội; cột "Danh mục" tối đa 5 danh mục có nhiều khóa đang bán nhất; cột "Về chúng tôi" có "Về AVA", "Chính sách và điều khoản"; cột "Hỗ trợ" chỉ có "avahotro@gmail.com", bấm thì mở ứng dụng thư; khối "Liên hệ hỗ trợ" có "Gmail: avahotro@gmail.com", "Điện thoại: 028 7300 8899", "Giờ làm việc: 8:00 - 17:00, thứ Hai đến thứ Sáu"; dòng cuối "© <năm hiện tại> AVA. Bảo lưu mọi quyền.", không có dòng "Thanh toán an toàn qua VNPay" (Phần chung C9).
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 1 mục 1.3, 1.6; Phần chung C9
 

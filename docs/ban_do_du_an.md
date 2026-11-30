@@ -4,7 +4,7 @@ File này giải thích toàn bộ thư mục Do_An: có những thư mục và 
 
 - Ngày soát: 28/11/2026, theo code ở commit "tao khoa hoc done".
 - Cập nhật 29/11/2026: code được sắp xếp lại theo chức năng (backend/chuc_nang; hai thư mục repositories và middleware giữ tên cũ; frontend đổi tên một số file và tách api theo chức năng). Tài liệu này đã ghi theo tên mới.
-- Tình trạng: Phần 1 đến Phần 7 đã làm xong (cả máy chủ và trang). Phần 8 đang làm: đợt 1 (máy chủ) và đợt 2 (danh sách khóa ở hồ sơ, ẩn, đăng lại, xóa khóa) xong ngày 30/11/2026, đợt 3 (sửa khóa và sửa bài) chưa làm (docs/ke_hoach/phan_08_ke_hoach.md). Phần 9 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
+- Tình trạng: Phần 1 đến Phần 8 đã làm xong (cả máy chủ và trang). Phần 8 đã xong ngày 30/11/2026 (docs/ke_hoach/phan_08_ke_hoach.md). Phần 9 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
 - Các thư mục chỉ nói là gì, không liệt kê bên trong: node_modules, .git, dist, backend/luu_tru.
 - File backend/.env chỉ nêu tên biến, không ghi giá trị.
 
@@ -213,7 +213,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_05_ho_so.md                     Đặc tả Phần 5
       phan_06_quan_tri_danh_muc.md         Đặc tả Phần 6
       phan_07_tao_khoa_hoc.md              Đặc tả Phần 7
-      phan_08_quan_ly_khoa_hoc.md          Đặc tả Phần 8 (đang làm)
+      phan_08_quan_ly_khoa_hoc.md          Đặc tả Phần 8
       phan_09_trang_chu.md                 Đặc tả Phần 9 (chưa làm)
       phan_10_danh_sach_khoa_hoc.md        Đặc tả Phần 10 (chưa làm)
       phan_11_chi_tiet_khoa_hoc.md         Đặc tả Phần 11 (chưa làm)
@@ -241,7 +241,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_05_ho_so.md                     Kiểm thử Phần 5
       phan_06_quan_tri_danh_muc.md         Kiểm thử Phần 6
       phan_07_tao_khoa_hoc.md              Kiểm thử Phần 7
-      phan_08_quan_ly_khoa_hoc.md          Kiểm thử Phần 8 (đang làm)
+      phan_08_quan_ly_khoa_hoc.md          Kiểm thử Phần 8
       phan_09_trang_chu.md                 Kiểm thử Phần 9 (chưa làm)
       phan_10_danh_sach_khoa_hoc.md        Kiểm thử Phần 10 (chưa làm)
       phan_11_chi_tiet_khoa_hoc.md         Kiểm thử Phần 11 (chưa làm)
@@ -306,9 +306,9 @@ Do_An/                                     Thư mục gốc của đồ án
           ThanhBuoc.jsx                    Thanh "1. Thông tin khóa học", "2. Bài học" (trang quản lý có số bài)
           Buoc1ThongTinKhoaHoc.jsx         Bước 1: thông tin khóa học (có chế độ chỉ xem)
           ChonAnhBia.jsx                   Ô chọn ảnh bìa ở bước 1 (hiện được ảnh bìa đang có của khóa)
-          Buoc2BaiHoc.jsx                  Bước 2: danh sách bài, hộp xóa bài, nút Đăng
+          Buoc2BaiHoc.jsx                  Bước 2: danh sách bài, hộp xóa bài (có ô Lý do xóa khi cần), nút Đăng
           HopCamKet.jsx                    Hộp tích cam kết khi bấm "Đăng" (bước 2, đăng lại khóa tự ẩn)
-          ManSoanBai.jsx                   Màn thêm hoặc sửa một bài
+          ManSoanBai.jsx                   Màn thêm hoặc sửa một bài (trang quản lý: thay file, câu đổi bài học thử)
           ChonFileBai.jsx                  Ô chọn file video hoặc tài liệu, tải lên ngay
           SoanTracNghiem.jsx               Khu soạn câu hỏi trắc nghiệm
           ONhapKhoaHoc.jsx                 Một ô của form khóa học (nhãn, lỗi, gợi ý); trước tên là ONhapTaoKhoaHoc.jsx
@@ -1117,7 +1117,7 @@ Mỗi phần một file, tên trùng tên file danh sách trong docs/kiem_thu. M
 - Kiểm: P07-01 đến P07-22 và P07-30: tải file tạm hợp lệ, sai loại theo byte đầu, thời lượng ngoài khoảng, dung lượng tối đa, trùng file với bài trên AVA và với file tạm khác, bài đã xóa và khóa bị gỡ không còn chặn, hạn mức 5GB, đủ 50 bài, xóa file tạm, đăng khóa hợp lệ, thiếu họ tên hoặc số điện thoại, lỗi bước 1, số bài và bài số 1, bài trắc nghiệm sai, chưa tích cam kết, mã file tạm không hợp lệ, trùng file lúc đăng, danh mục "Khác", dữ liệu tới 20MB, phân quyền, họ tên bị khóa sau khi đăng khóa đầu, xóa file tạm quá 24 giờ. File mẫu tạo ngay trong bộ nhớ, không có file mẫu trong dự án.
 
 #### tests/phan_08_quan_ly_khoa_hoc.test.js
-- Kiểm: P08-01 đến P08-22 và P08-26 đến P08-28: danh sách khóa của mình, không xem hay sửa khóa người khác, chi tiết khóa, sửa thông tin mỗi ô một dòng lịch sử, đổi giá 24 giờ, đơn cũ giữ giá, đổi ảnh bìa và danh mục, thêm bài, đổi tên, đổi thứ tự, thay video (tiến độ), file giống hệt file hiện tại, xóa bài có và không có người mua, 3 đến 50 bài và bài số 1, sửa trắc nghiệm (chấm lượt hết giờ), đăng khi khóa vừa bị admin ẩn hoặc gỡ, đăng khi đang admin ẩn, tự ẩn và đăng lại, xóa khóa bị chặn và xóa được, khóa bị gỡ không thao tác được, dùng lại file của bài chờ xóa, hạn mức không tính hai lần, video của bài mới bị xóa dùng lại được. Đơn hàng, tiến độ, lượt làm bài, phiếu báo cáo và việc admin ẩn, gỡ chèn thẳng vào ava_test.
+- Kiểm: P08-01 đến P08-22 và P08-26 đến P08-30: danh sách khóa của mình, không xem hay sửa khóa người khác, chi tiết khóa, sửa thông tin mỗi ô một dòng lịch sử, đổi giá 24 giờ, đơn cũ giữ giá, đổi ảnh bìa và danh mục, thêm bài, đổi tên, đổi thứ tự, thay video (tiến độ), file giống hệt file hiện tại, xóa bài có và không có người mua, 3 đến 50 bài và bài số 1, sửa trắc nghiệm (chấm lượt hết giờ), đăng khi khóa vừa bị admin ẩn hoặc gỡ, đăng khi đang admin ẩn, tự ẩn và đăng lại, xóa khóa bị chặn và xóa được, khóa bị gỡ không thao tác được, dùng lại file của bài chờ xóa, hạn mức không tính hai lần, video của bài mới bị xóa dùng lại được. Đơn hàng, tiến độ, lượt làm bài, phiếu báo cáo và việc admin ẩn, gỡ chèn thẳng vào ava_test.
 
 ## B4. Thư mục frontend
 
@@ -1270,7 +1270,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Dùng ở: TrangQuanTriDanhMuc.jsx, HopTenDanhMuc.jsx (Phần 6); TrangTaoKhoaHoc.jsx, Buoc2BaiHoc.jsx (Phần 7).
 
 #### components/khung_trang/ChanTrang.jsx và ChanTrang.css
-- Làm gì: chân trang chuẩn lấy từ màn Trang chủ (C9): logo, câu "Học từng bài, mỗi ngày tiến thêm một bước.", ba biểu tượng mạng xã hội; cột "Danh mục" (tối đa 5 danh mục nhiều khóa đang bán nhất); cột "Về chúng tôi" ("Về AVA" mở /chinh-sach#dieu-1, "Chính sách và điều khoản"); cột "Hỗ trợ" (avahotro@gmail.com); khối "Liên hệ hỗ trợ"; dòng cuối có năm hiện tại và "Thanh toán an toàn qua" tên cổng.
+- Làm gì: chân trang chuẩn lấy từ màn Trang chủ (C9): logo, câu "Học từng bài, mỗi ngày tiến thêm một bước.", ba biểu tượng mạng xã hội; cột "Danh mục" (tối đa 5 danh mục nhiều khóa đang bán nhất); cột "Về chúng tôi" ("Về AVA" mở /chinh-sach#dieu-1, "Chính sách và điều khoản"); cột "Hỗ trợ" (avahotro@gmail.com); khối "Liên hệ hỗ trợ"; dòng cuối có năm hiện tại (không có dòng "Thanh toán an toàn qua ...", Phần chung C9).
 - Dùng ở: KhungCongKhai.jsx, tức mọi trang có chân trang.
 - Thuộc: Phần 1.
 
@@ -1335,21 +1335,22 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 - Gọi: api/taoKhoaHoc.js (guiFileTam, xoaFileTam). Thành phần: ONhapKhoaHoc. Thuộc: Phần 7, 8.
 
 ##### components/khoa_hoc/Buoc2BaiHoc.jsx
-- Làm gì: bước 2: danh sách bài theo số thứ tự (nhãn loại bài), nút thêm bài, sửa, xóa (hộp "Xóa bài học này?"), nút "Đăng" mở hộp cam kết (HopCamKet). Bài bị máy chủ báo lỗi thì viền đỏ. Bấm "Xóa" ở bài 1 khi bài 2 là trắc nghiệm thì hiện dải đỏ (bài số 1 phải là video hoặc tài liệu).
-- Thành phần: HopThoai, HopCamKet.
-- Thiết kế: thiet_ke/tao_khoa_hoc/buoc_2_chua_du_3_bai.html, buoc_2_hop_dang.html, thiet_ke/quan_ly_khoa_hoc/buoc_2_loi_bai_so_1.html. Thuộc: Phần 7 (Phần 8 đợt 3 dùng lại).
+- Làm gì: bước 2: danh sách bài theo số thứ tự (nhãn loại bài), nút thêm bài, sửa, xóa (hộp "Xóa bài học này?"), nút "Đăng" mở hộp cam kết (HopCamKet). Bài bị máy chủ báo lỗi thì viền đỏ. Bấm "Xóa" ở bài 1 khi bài 2 là trắc nghiệm thì hiện dải đỏ (bài số 1 phải là video hoặc tài liệu). Trang quản lý khóa (Phần 8) truyền thêm: chuNho "Quản lý khóa học", nhãn trạng thái cạnh tên khóa, giuToiThieu (còn đúng 3 bài thì nút "Xóa" mờ, rê chuột thấy "Khóa học cần ít nhất 3 bài. Hãy thêm bài mới trước khi xóa."), canLyDo (hộp xóa có ô "Lý do xóa" bắt buộc, tối đa 255 ký tự), chiXem (khóa bị gỡ, mọi nút mờ).
+- Thành phần: HopThoai, HopCamKet, ONhapKhoaHoc.
+- Thiết kế: thiet_ke/tao_khoa_hoc/buoc_2_chua_du_3_bai.html, buoc_2_hop_dang.html, thiet_ke/quan_ly_khoa_hoc/buoc_2_*.html. Thuộc: Phần 7, 8.
 
 ##### components/khoa_hoc/HopCamKet.jsx
 - Làm gì: hộp không tiêu đề có ô tích cam kết bản quyền; tích rồi mới bấm được "Đăng". Đang gửi thì không đóng được.
 - Dùng ở: Buoc2BaiHoc.jsx (đăng khóa, đăng thay đổi), KhoiAnXoaKhoaHoc.jsx (đăng lại khóa tự ẩn). Thuộc: Phần 7, 8.
 
 ##### components/khoa_hoc/ManSoanBai.jsx
-- Làm gì: màn "Thêm bài học" và "Sửa bài học": tên bài, số thứ tự, loại bài (Video, Tài liệu, Trắc nghiệm; khi sửa thì ô loại bài mờ), file hoặc khu soạn trắc nghiệm. "Lưu bài học" chỉ giữ bài trong trang rồi về bước 2; "Hủy" và "Quay lại" về bước 2 không lưu (file vừa tải bị xóa).
+- Làm gì: màn "Thêm bài học" và "Sửa bài học": tên bài, số thứ tự, loại bài (Video, Tài liệu, Trắc nghiệm; khi sửa thì ô loại bài mờ), file hoặc khu soạn trắc nghiệm. "Lưu bài học" chỉ giữ bài trong trang rồi về bước 2; "Hủy" và "Quay lại" về bước 2 không lưu (file vừa tải bị xóa). Trang quản lý khóa (Phần 8) truyền thêm: chữ "Khóa học" trên đường dẫn vị trí, nhãn trạng thái cạnh "Khóa: <tên khóa>", câu đổi bài học thử dưới ô "Số thứ tự" (chỉ khi sửa bài), id bài đang thay file và các bài chờ xóa (gửi kèm file tạm).
 - Thành phần: ONhapKhoaHoc, ChonFileBai, SoanTracNghiem.
-- Thiết kế: thiet_ke/tao_khoa_hoc/them_bai_*.html. Thuộc: Phần 7 (Phần 8 đợt 3 dùng lại).
+- Thiết kế: thiet_ke/tao_khoa_hoc/them_bai_*.html, thiet_ke/quan_ly_khoa_hoc/sua_bai_doi_bai_hoc_thu.html. Thuộc: Phần 7, 8.
 
 ##### components/khoa_hoc/ChonFileBai.jsx
 - Làm gì: ô "File video" hoặc "File tài liệu": kiểm trước ở trình duyệt (đuôi, dung lượng), video còn được phát thử trong thẻ video ẩn để đọc thời lượng và biết có phát được không; rồi gửi lên ngay, có thanh tiến độ và nút hủy. Hiện lỗi đúng câu: sai loại file, quá 300MB, không phát được, file đã có trên AVA.
+- Phần 8: nút ghi "Thay file" khi sửa bài; gửi kèm id bài đang thay file (máy chủ báo "File giống hệt file hiện tại") và id các bài chờ xóa.
 - Gọi: api/taoKhoaHoc.js (guiFileTam, xoaFileTam). Thành phần: ONhapKhoaHoc.
 - Thiết kế: them_bai_video.html, them_bai_video_qua_300mb.html, them_bai_video_khong_phat_duoc.html, them_bai_tai_lieu_sai_loai_file.html, them_bai_file_da_co.html. Thuộc: Phần 7.
 
@@ -1359,7 +1360,7 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 - Thiết kế: them_bai_trac_nghiem.html, them_bai_trac_nghiem_bao_loi.html. Thuộc: Phần 7 (đợt 3).
 
 ##### components/khoa_hoc/ONhapKhoaHoc.jsx
-- Làm gì: một ô của form khóa học: nhãn (kèm dấu * nếu bắt buộc và chữ nhỏ bên cạnh), ô nhập, chữ lỗi đỏ rồi chữ gợi ý.
+- Làm gì: một ô của form khóa học: nhãn (kèm dấu * nếu bắt buộc và chữ nhỏ bên cạnh), ô nhập, chữ lỗi đỏ rồi chữ gợi ý, cuối cùng là dòng cảnh báo (câu đổi bài học thử, Phần 8).
 - Dùng ở: mọi file trong components/khoa_hoc. Thuộc: Phần 7.
 
 ##### components/khoa_hoc/NhanTrangThaiKhoa.jsx và NhanTrangThaiKhoa.css
@@ -1407,7 +1408,7 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 
 #### hooks/useHoiKhiRoiTrang.js
 - Làm gì: khi đang có dữ liệu chưa lưu: đóng tab hoặc tải lại thì trình duyệt tự hỏi; bấm liên kết trong web thì trả blocker để trang hiện hộp "Rời trang?". Chuyển trang có state.boQuaHoiRoiTrang (đăng xuất, bị đẩy ra, đăng xong) thì không hỏi.
-- Dùng ở: TrangTaoKhoaHoc.jsx (Phần 7). Phần 8 đợt 3 dùng ở TrangQuanLyKhoaHoc.jsx.
+- Dùng ở: TrangTaoKhoaHoc.jsx (Phần 7), TrangQuanLyKhoaHoc.jsx (Phần 8).
 
 #### hooks/useThongBao.js
 - Làm gì: lấy hàm hienThongBao(chu, loai).
@@ -1536,10 +1537,15 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 
 ##### pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx và TrangQuanLyKhoaHoc.css
 - Trang: /nguoi-cung-cap/khoa-hoc/:id (chỉ người cung cấp chủ khóa, có đầu trang và chân trang). Khóa của người khác hoặc đã xóa: trang 404.
-- Làm gì: mở trang thì xóa mọi file tạm cũ và đọc chi tiết khóa; hiện đường dẫn vị trí "Hồ sơ / Quản lý khóa học / Khóa học", thanh bước có số bài, tiêu đề "Quản lý khóa học" kèm nhãn trạng thái, khung "Lý do: ...", bước 1 điền sẵn và khối Ẩn, Xóa. Ẩn, đăng lại chỉ đổi trạng thái, các ô giữ nguyên; xóa xong về /ho-so#quan-ly-khoa-hoc kèm "Đã xóa khóa học".
-- Tạm (đợt 2): các ô bước 1 chỉ xem và nút "Tiếp tục" mờ; đợt 3 bật sửa khóa và sửa bài.
-- Gọi: api/quanLyKhoaHoc.js, api/taoKhoaHoc.js (layTatCaDanhMuc, xoaTatCaFileTam).
-- Thành phần: ThanhBuoc, Buoc1ThongTinKhoaHoc, NhanTrangThaiKhoa, KhoiAnXoaKhoaHoc, TrangLoi; utils/quanLyKhoaHoc.js.
+- Làm gì: trang "mẹ" giữ mọi thay đổi trong trình duyệt cho tới khi bấm "Đăng" ở bước 2; một đường dẫn có ba màn: bước 1, bước 2 và màn thêm hoặc sửa bài.
+  - Mở trang thì xóa mọi file tạm cũ, đọc chi tiết khóa và hồ sơ; hiện đường dẫn vị trí "Hồ sơ / Quản lý khóa học / Khóa học", thanh bước có số bài (bấm "2. Bài học (N)" làm giống "Tiếp tục"), tiêu đề "Quản lý khóa học" kèm nhãn trạng thái, khung "Lý do: ...", bước 1 điền sẵn và khối Ẩn, Xóa.
+  - "Tiếp tục" kiểm bước 1 như trang tạo khóa, thêm luật giá chỉ đổi 1 lần mỗi 24 giờ.
+  - Bước 2: thêm, sửa (đổi tên, số thứ tự, thay file, sửa trắc nghiệm), xóa bài (bài cũ vào danh sách chờ xóa kèm lý do). "Đăng" gửi PUT /api/nguoi-cung-cap/khoa-hoc/:id; xong báo "Đã đăng thay đổi" và về /ho-so#quan-ly-khoa-hoc; khóa vừa bị admin ẩn hoặc gỡ thì báo lỗi rồi về hồ sơ; trùng file, file tạm không còn thì tô đỏ đúng bài; lỗi bước 1 thì về bước 1.
+  - Có thay đổi chưa đăng mà rời trang thì hỏi "Rời trang?" ("Các thay đổi chưa đăng sẽ bị mất.").
+  - Ẩn, đăng lại chỉ đổi trạng thái, các ô giữ nguyên; xóa xong về /ho-so#quan-ly-khoa-hoc kèm "Đã xóa khóa học".
+  - Khóa bị gỡ, hoặc hồ sơ thiếu họ tên, số điện thoại (kèm dòng nhắc "Cập nhật hồ sơ"): chỉ xem.
+- Gọi: api/quanLyKhoaHoc.js, api/taoKhoaHoc.js (layTatCaDanhMuc, xoaFileTam, xoaTatCaFileTam), api/hoSo.js (layHoSo).
+- Thành phần: HopThoai, TrangLoi, và từ components/khoa_hoc: ThanhBuoc, Buoc1ThongTinKhoaHoc, Buoc2BaiHoc, ManSoanBai, NhanTrangThaiKhoa; KhoiAnXoaKhoaHoc; hooks/useHoiKhiRoiTrang.js; utils/quanLyKhoaHoc.js, utils/soanKhoaHoc.js.
 - Thiết kế: thiet_ke/quan_ly_khoa_hoc/ (10 màn). Thuộc: Phần 8.
 
 ##### pages/nguoi_cung_cap/quan_ly_khoa_hoc/cac_phan/KhoiAnXoaKhoaHoc.jsx
@@ -1628,8 +1634,8 @@ Hàm thuần là hàm chỉ nhận vào và trả ra, không có giao diện, n�
 - Dùng ở: PhanTrang.jsx. Thuộc: Phần 6.
 
 #### utils/quanLyKhoaHoc.js và quanLyKhoaHoc.test.js
-- Hàm: laDangBan, laTuAn, laBiGo, chuSoBaiGia ("24 bài, 299.000đ"), lyDoKhongXoa (câu dưới nút xóa khóa), duongAnhBia (đường /api/anh của ảnh bìa), thongTinTuMayChu, anhBiaTuMayChu (đổi chi tiết khóa sang dữ liệu bước 1).
-- Kiểm thử: chữ "N bài, giá", trạng thái, câu không xóa được, dữ liệu bước 1, ảnh bìa đang có.
+- Hàm: laDangBan, laTuAn, laBiGo, baiTuMayChu (bài đã có trên AVA sang dạng bài trên trang), kiemTraBuoc1Sua (thêm luật giá 24 giờ), canhBaoBaiHocThu (câu đổi bài học thử), taoDuLieuSua (dữ liệu gửi khi đăng thay đổi), lyDoKhongXoa (câu dưới nút xóa khóa), duongAnhBia (đường /api/anh của ảnh bìa), thongTinTuMayChu, anhBiaTuMayChu (đổi chi tiết khóa sang dữ liệu bước 1).
+- Kiểm thử: bài đã có trên AVA, câu đổi bài học thử, giá 24 giờ, dữ liệu gửi khi đăng thay đổi, trạng thái, câu không xóa được, dữ liệu bước 1, ảnh bìa đang có.
 - Dùng ở: TheKhoaHocCuaToi.jsx, TrangQuanLyKhoaHoc.jsx, KhoiAnXoaKhoaHoc.jsx. Thuộc: Phần 8.
 
 #### utils/saoChepChu.js
@@ -1702,7 +1708,7 @@ Thư mục chứa toàn bộ tài liệu chữ. Chia ba nhóm: dac_ta (đặc t�
 | phan_05_ho_so.md | Hồ sơ cá nhân và đổi mật khẩu | ho_so/ (6) | Đã làm |
 | phan_06_quan_tri_danh_muc.md | Quản trị danh mục | quan_tri_danh_muc/ (2) | Đã làm |
 | phan_07_tao_khoa_hoc.md | Tạo khóa học | tao_khoa_hoc/ (11) | Đã làm |
-| phan_08_quan_ly_khoa_hoc.md | Sửa, ẩn, đăng lại, xóa khóa | quan_ly_khoa_hoc/ (10), ho_so_nguoi_cung_cap.html | Đang làm (đợt 1, 2 xong) |
+| phan_08_quan_ly_khoa_hoc.md | Sửa, ẩn, đăng lại, xóa khóa | quan_ly_khoa_hoc/ (10), ho_so_nguoi_cung_cap.html | Đã làm |
 | phan_09_trang_chu.md | Trang chủ | trang_chu/ (1) | Chưa làm |
 | phan_10_danh_sach_khoa_hoc.md | Danh sách, tìm kiếm, lọc, sắp xếp | danh_sach_khoa_hoc/ (4) | Chưa làm |
 | phan_11_chi_tiet_khoa_hoc.md | Chi tiết khóa học, link giới thiệu | chi_tiet_khoa_hoc/ (8), trang_hoc/khoa_hoc_khong_kha_dung.html | Chưa làm |
@@ -1837,11 +1843,11 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | buoc_1_tu_an.html | Bước 1, khóa tự ẩn | KhoiAnXoaKhoaHoc.jsx (nút "Đăng", HopCamKet) |
 | buoc_1_hop_xoa_khoa.html | Bước 1, hộp Xóa khóa | KhoiAnXoaKhoaHoc.jsx |
 | buoc_1_bi_go_chi_xem.html | Bước 1, khóa bị gỡ, chỉ xem | TrangQuanLyKhoaHoc.jsx, Buoc1ThongTinKhoaHoc.jsx (chiXem) |
-| buoc_2_dang_ban.html | Bước 2, khóa đang bán | Chưa làm |
-| buoc_2_con_3_bai.html | Bước 2, còn 3 bài | Chưa làm |
+| buoc_2_dang_ban.html | Bước 2, khóa đang bán | TrangQuanLyKhoaHoc.jsx, Buoc2BaiHoc.jsx (hộp xóa bài có ô Lý do xóa) |
+| buoc_2_con_3_bai.html | Bước 2, còn 3 bài | Buoc2BaiHoc.jsx (giuToiThieu) |
 | buoc_2_loi_bai_so_1.html | Bước 2, lỗi bài số 1 | Kiểu dải đỏ đã dùng ở Buoc2BaiHoc.jsx (Phần 7) |
-| buoc_2_bi_go_chi_xem.html | Bước 2, khóa bị gỡ, chỉ xem | Chưa làm |
-| sua_bai_doi_bai_hoc_thu.html | Sửa bài, đổi bài học thử | Chưa làm |
+| buoc_2_bi_go_chi_xem.html | Bước 2, khóa bị gỡ, chỉ xem | Buoc2BaiHoc.jsx (chiXem) |
+| sua_bai_doi_bai_hoc_thu.html | Sửa bài, đổi bài học thử | ManSoanBai.jsx (canhBaoSoThuTu), utils/quanLyKhoaHoc.js canhBaoBaiHocThu |
 
 ### thiet_ke/danh_sach_khoa_hoc (Phần 10)
 | File | Màn | Trang thật |
@@ -2038,7 +2044,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 | /dat-lai-mat-khau | Khách đang chờ mã | pages/chung/quen_mat_khau/TrangDatLaiMatKhau.jsx | KhungTaiKhoan | Đã làm (Phần 4) |
 | /ho-so (và các neo #...) | Cả ba vai trò | pages/chung/ho_so/TrangHoSo.jsx | KhungCongKhai hoặc DauTrangQuanTri, bên trong KhungHoSo | Đã làm (Phần 5, 7); một số mục tạm |
 | /nguoi-cung-cap/tao-khoa-hoc | Người cung cấp | pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx | KhungCongKhai | Đã làm (Phần 7) |
-| /nguoi-cung-cap/khoa-hoc/:id | Người cung cấp chủ khóa | pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx | KhungCongKhai | Đang làm (Phần 8 đợt 2: bước 1 chỉ xem, ẩn, đăng lại, xóa) |
+| /nguoi-cung-cap/khoa-hoc/:id | Người cung cấp chủ khóa | pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx | KhungCongKhai | Đã làm (Phần 8) |
 | /gio-hang | Khách, học viên | (tạm hiện TrangLoi 404) | KhungCongKhai | Tạm, chờ Phần 12 |
 | /quan-tri | Admin | (tự chuyển sang /quan-tri/khoa-hoc) | KhungQuanTri | |
 | /quan-tri/danh-muc | Admin | pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx | KhungQuanTri | Đã làm (Phần 6) |
@@ -2258,7 +2264,15 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Bảng database: khoa_hoc, bai_hoc, lich_su_khoa_hoc, gio_hang; đọc chi_tiet_don_hang, don_hang, bao_cao_khoa_hoc.
 - Đặc tả: phan_08 mục 8.3 đến 8.5. Kiểm thử: P08-02, P08-03, P08-17 đến P08-22 (backend); quanLyKhoaHoc.test.js; bấm tay P08-25.
 - Thiết kế: thiet_ke/quan_ly_khoa_hoc/buoc_1_*.html.
-- Sửa khóa, sửa bài và "Đăng" thay đổi: Phần 8 đợt 3 (máy chủ đã có ở đợt 1: PUT /api/nguoi-cung-cap/khoa-hoc/:id).
+
+### 21c. Sửa khóa, sửa bài và đăng thay đổi (Phần 8)
+- Trang người dùng thấy: /nguoi-cung-cap/khoa-hoc/:id, bước 1 (sửa thông tin), bước 2 (danh sách bài), màn "Thêm bài học", "Sửa bài học". File TrangQuanLyKhoaHoc.jsx và components/khoa_hoc (Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai, ChonFileBai, SoanTracNghiem, HopCamKet).
+- Thành phần giao diện: hooks/useHoiKhiRoiTrang.js (hỏi "Rời trang?"); utils/quanLyKhoaHoc.js (kiemTraBuoc1Sua, canhBaoBaiHocThu, taoDuLieuSua, baiTuMayChu), utils/soanKhoaHoc.js.
+- File frontend gọi máy chủ: api/quanLyKhoaHoc.js (dangThayDoi), api/taoKhoaHoc.js (guiFileTam kèm idBaiHocDangThay, idBaiHocChoXoa; xoaFileTam), api/hoSo.js.
+- Đường API và file backend: PUT /api/nguoi-cung-cap/khoa-hoc/:id (quanLyKhoaHoc.kiemTra.js schemaDangThayDoi, quanLyKhoaHoc.xuLy.js dangThayDoi); POST /api/nguoi-cung-cap/file-tam (taoKhoaHoc.xuLy.js nhanFileTam: thay file, bài chờ xóa); trac_nghiem/tracNghiem.xuLy.js chamLuot.
+- Bảng database: khoa_hoc, bai_hoc, cau_hoi_bai_tap, danh_muc, lich_su_khoa_hoc, tien_do_hoc, luot_lam_bai; đọc chi_tiet_don_hang, don_hang. File cũ vào luu_tru/kho_luu_tru.
+- Đặc tả: phan_08 mục 8.3 đến 8.5. Kiểm thử: P08-04 đến P08-16, P08-26 đến P08-29 (backend); quanLyKhoaHoc.test.js; bấm tay P08-24.
+- Thiết kế: thiet_ke/quan_ly_khoa_hoc/buoc_1_dang_ban.html, buoc_2_*.html, sua_bai_doi_bai_hoc_thu.html; thiet_ke/tao_khoa_hoc/them_bai_*.html.
 
 ### 21. Lấy ảnh bìa và ảnh đại diện (Phần 5, C12)
 - Trang người dùng thấy: mọi chỗ hiện ảnh đại diện (AnhDaiDien.jsx) và ảnh bìa xem trước. Đường dẫn ảnh do máy chủ trả sẵn dạng /api/anh/<thư mục>/<tên file>.
@@ -2379,7 +2393,6 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
 - frontend/src/components/khung_trang/DauTrang.jsx: bấm chuông thông báo chưa mở gì (chờ Phần 18).
 - Đầu trang có liên kết "Khóa học nổi bật" và menu danh mục mở /khoa-hoc..., chân trang có liên kết danh mục; các địa chỉ /khoa-hoc hiện ra trang 404 cho tới Phần 10.
 - backend/lib/boDem.js: chú thích "tạm" ghi các Map không tự dọn tên và địa chỉ cũ (đủ cho đồ án).
-- frontend/src/pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx: các ô bước 1 tạm chỉ xem, nút "Tiếp tục" và "2. Bài học (N)" tạm mờ (chờ Phần 8 đợt 3).
 
 ## 6. Chi tiết nhỏ
 - backend/repositories/heThongRepository.js: dòng chú thích "Kiểm tra backend kết nối được MySQL" đang nằm phía trên hàm truocHomNay thay vì phía trên hàm kiemTraKetNoiCsdl, dễ đọc nhầm.

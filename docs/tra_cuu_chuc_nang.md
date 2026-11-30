@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 22 chức năng đã làm (Phần 1 đến Phần 7, và phần danh sách khóa, ẩn, đăng lại, xóa khóa của Phần 8), xếp theo thứ tự người dùng gặp.
+Có 24 chức năng đã làm (Phần 1 đến Phần 8), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -483,7 +483,7 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 | 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function layCuaNguoiCungCap` | Chỉ đọc: các khóa chưa xóa của người này kèm số bài chưa xóa. |
 
 - File phụ: saoChepChu.js (frontend > src > utils) chép chữ vào bộ nhớ tạm, có cách dự phòng khi mở web qua wifi, tìm `export async function saoChepChu`.
-- File phụ: quanLyKhoaHoc.js (frontend > src > utils) ghép dòng "24 bài, 299.000đ", tìm `export const chuSoBaiGia`; nhãn trạng thái là NhanTrangThaiKhoa.jsx (frontend > src > components > khoa_hoc).
+- File phụ: dòng "3 bài" và giá ở thẻ khóa là hai phần cách nhau bằng khoảng trắng CSS (lớp hs-the-khoa-phu trong TrangHoSo.css); nhãn trạng thái là NhanTrangThaiKhoa.jsx (frontend > src > components > khoa_hoc).
 - Bảng database dùng:
   - khoa_hoc, bai_hoc: chỉ đọc.
   - nguoi_dung: chỉ đọc mã giới thiệu của người đang đăng nhập.
@@ -539,6 +539,56 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
   - khoa_hoc, bai_hoc: đặt da_xoa = 1.
   - gio_hang: xóa khóa khỏi giỏ của mọi học viên.
   - lich_su_khoa_hoc: ghi dòng "Người cung cấp xóa khóa học".
+
+## Sửa khóa học và đăng thay đổi
+- Người dùng làm gì: Ở trang quản lý khóa, sửa các ô ở bước 1 (tên, mô tả, danh mục, giá, ảnh bìa...), bấm "Tiếp tục", sửa bài ở bước 2 nếu cần, rồi bấm "Đăng", tích ô cam kết và bấm "Đăng" trong hộp.
+- Địa chỉ trang: /nguoi-cung-cap/khoa-hoc/:id (đăng xong về /ho-so#quan-ly-khoa-hoc)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Đã đăng thay đổi", "Giá chỉ được đổi 1 lần mỗi 24 giờ.", "Các thay đổi chưa đăng sẽ bị mất."
+- Thư mục trang: frontend > src > pages > nguoi_cung_cap > quan_ly_khoa_hoc
+- File api: frontend > src > api > quanLyKhoaHoc.js
+- Thư mục backend: backend > chuc_nang > quan_ly_khoa_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangQuanLyKhoaHoc.jsx | frontend > src > pages > nguoi_cung_cap > quan_ly_khoa_hoc | `async function dang` | Gom mọi thay đổi trên trang (thông tin khóa, các bài, bài đã xóa) rồi gửi lên; lỗi thì tô đỏ đúng bài, đúng ô hoặc về hồ sơ. |
+| 2. Gửi lên máy chủ | quanLyKhoaHoc.js | frontend > src > api | `export const dangThayDoi` | Gửi danh sách bài mong muốn sau khi sửa và các bài bị xóa. |
+| 3. Địa chỉ API (duongDan) | quanLyKhoaHoc.duongDan.js | backend > chuc_nang > quan_ly_khoa_hoc | `router.put(` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ người cung cấp chủ khóa, nhận dữ liệu tới 20MB. |
+| 4. Kiểm dữ liệu (kiemTra) | quanLyKhoaHoc.kiemTra.js | backend > chuc_nang > quan_ly_khoa_hoc | `export const schemaDangThayDoi` | Kiểm thông tin khóa như lúc tạo, từ 3 đến 50 bài, số thứ tự liền nhau, bài 1 không phải trắc nghiệm, lý do xóa tối đa 255 ký tự, đã tích cam kết. |
+| 5. Nhận yêu cầu (nhanYeuCau) | quanLyKhoaHoc.nhanYeuCau.js | backend > chuc_nang > quan_ly_khoa_hoc | `export async function dangThayDoi` | Nhận yêu cầu, giao cho phần luật. |
+| 6. Luật nghiệp vụ (xuLy) | quanLyKhoaHoc.xuLy.js | backend > chuc_nang > quan_ly_khoa_hoc | `CHỨC NĂNG: ĐĂNG THAY ĐỔI` | So với khóa hiện tại để biết đổi gì, áp dụng tất cả trong một lượt, ghi lịch sử từng thay đổi, chuyển file cũ vào kho lưu trữ; khóa đang ẩn thì về "Đang bán". |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js, baiHocRepository.js, lichSuKhoaHocRepository.js | backend > repositories | `export async function capNhat`, `export async function kiemDoiGia` | Ghi thông tin khóa, các bài, xét giá đã đổi trong 24 giờ chưa, ghi các dòng lịch sử. |
+
+- File phụ: quanLyKhoaHoc.js (frontend > src > utils) kiểm bước 1 kèm luật giá 24 giờ (`export function kiemTraBuoc1Sua`) và gom dữ liệu gửi lên (`export function taoDuLieuSua`).
+- File phụ: useHoiKhiRoiTrang.js (frontend > src > hooks) hỏi lại khi rời trang có thay đổi chưa đăng.
+- Bảng database dùng:
+  - khoa_hoc, bai_hoc, cau_hoi_bai_tap, danh_muc: lưu thay đổi.
+  - lich_su_khoa_hoc: mỗi thay đổi một dòng ("Sửa thông tin khóa - Mô tả", "Đổi giá", "Thêm bài - Bài 05 ...").
+
+## Sửa bài, thay file, xóa bài khi quản lý khóa
+- Người dùng làm gì: Ở bước 2 của trang quản lý khóa bấm "Sửa" một bài (đổi tên, số thứ tự, bấm "Thay file" hoặc sửa câu trắc nghiệm) rồi "Lưu bài học"; hoặc bấm "Xóa" (khóa đã có người mua thì phải gõ lý do). Mọi thay đổi chỉ có hiệu lực khi bấm "Đăng".
+- Địa chỉ trang: /nguoi-cung-cap/khoa-hoc/:id (màn sửa bài nằm chung đường dẫn)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Đổi số thứ tự này sẽ làm bài học thử đổi từ", "File giống hệt file hiện tại", "Khóa học cần ít nhất 3 bài. Hãy thêm bài mới trước khi xóa."
+- Thư mục trang: frontend > src > pages > nguoi_cung_cap > quan_ly_khoa_hoc
+- File api: frontend > src > api > taoKhoaHoc.js (file tạm) và quanLyKhoaHoc.js
+- Thư mục backend: backend > chuc_nang > tao_khoa_hoc (file tạm) và quan_ly_khoa_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | ManSoanBai.jsx, ChonFileBai.jsx, Buoc2BaiHoc.jsx | frontend > src > components > khoa_hoc | `canhBaoSoThuTu` (ManSoanBai.jsx); `idBaiHocDangThay` (ChonFileBai.jsx); `function xacNhanXoa` (Buoc2BaiHoc.jsx) | Màn sửa bài hiện câu đổi bài học thử; ô file gửi kèm bài đang thay; hộp xóa bài hỏi lý do khi khóa đã có người mua. |
+| 2. Gửi lên máy chủ | taoKhoaHoc.js | frontend > src > api | `export function guiFileTam` | Gửi file thay thế lên làm file tạm, kèm id bài đang thay và các bài chờ xóa. |
+| 3. Địa chỉ API (duongDan) | taoKhoaHoc.duongDan.js | backend > chuc_nang > tao_khoa_hoc | `'/nguoi-cung-cap/file-tam',` | Đưa file gửi lên tới chỗ nhận file. |
+| 4. Kiểm dữ liệu (kiemTra) | taoKhoaHoc.kiemTra.js | backend > chuc_nang > tao_khoa_hoc | `id_bai_hoc_dang_thay` | Kiểm id bài đang thay và danh sách bài chờ xóa gửi kèm file. |
+| 5. Nhận yêu cầu (nhanYeuCau) | taoKhoaHoc.nhanYeuCau.js | backend > chuc_nang > tao_khoa_hoc | `export async function luuFileTam` | Nhận file, giao cho phần luật. |
+| 6. Luật nghiệp vụ (xuLy) | taoKhoaHoc.xuLy.js | backend > chuc_nang > tao_khoa_hoc | `File giống hệt file hiện tại` | Báo khi chọn lại đúng file đang dùng; file của bài chờ xóa không tính là trùng, không tính dung lượng hai lần. Lúc "Đăng", quanLyKhoaHoc.xuLy.js thay file, chuyển file cũ vào kho, đặt lại vị trí xem video của học viên chưa xong, chấm lượt trắc nghiệm hết giờ trước khi thay câu hỏi. |
+| 7. Đọc ghi database (repositories) | baiHocRepository.js, tienDoHocRepository.js, luotLamBaiRepository.js | backend > repositories | `export async function timBaiCuaNguoiCungCap`, `export async function datLaiViTriVideo`, `export async function layTheoBai` | Đọc bài đang thay, đặt lại vị trí xem video, đọc các lượt làm bài dở. |
+
+- File phụ: quanLyKhoaHoc.js (frontend > src > utils) dựng câu đổi bài học thử, tìm `export function canhBaoBaiHocThu`.
+- File phụ: tracNghiem.xuLy.js (backend > chuc_nang > trac_nghiem) chấm lượt hết giờ theo đề cũ, tìm `export async function chamLuot`.
+- Bảng database dùng:
+  - bai_hoc: đổi file, tên, số thứ tự; bài xóa thì da_xoa = 1.
+  - cau_hoi_bai_tap: thay toàn bộ câu khi sửa trắc nghiệm.
+  - tien_do_hoc, luot_lam_bai: đặt lại vị trí video, chấm và xóa lượt dở.
+  - lich_su_khoa_hoc: dòng "Thay file", "Sửa bài", "Đổi thứ tự bài", "Xóa bài" (kèm lý do, file cũ).
 
 ## Trang chính sách
 - Người dùng làm gì: Bấm "Chính sách" trên đầu trang (hoặc "Chính sách và điều khoản" ở chân trang) để đọc các điều của chính sách.

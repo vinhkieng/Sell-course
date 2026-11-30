@@ -3,7 +3,8 @@
 // và các màn báo lỗi). Chọn file thì kiểm trước ở trình duyệt (video còn phát thử bằng thẻ video ẩn), rồi gửi lên ngay.
 // file (ở trang cha): null, hoặc { trangThai: 'dang-tai' | 'xong' | 'loi', ten_file, dung_luong, tienDo, loi,
 // ma_file_tam, thoi_luong }. maGoc: mã file của bài đang sửa, không xóa file này khi chọn file khác
-// (trang cha xóa lúc bấm "Lưu bài học").
+// (trang cha xóa lúc bấm "Lưu bài học"). laSua: nút ghi "Thay file" (kế hoạch Phần 7 câu D2).
+// Trang quản lý khóa (Phần 8): idBaiDangThay (bài đã có trên AVA đang thay file), idChoXoa (bài đang chờ xóa trên trang).
 import { useEffect, useRef } from 'react'
 import { guiFileTam, xoaFileTam } from '../../api/taoKhoaHoc.js'
 import {
@@ -66,7 +67,7 @@ function BieuTuong({ loai, mau }) {
   )
 }
 
-function ChonFileBai({ loai, file, setFile, maGoc, soBaiHienCo, maDangDung }) {
+function ChonFileBai({ loai, file, setFile, maGoc, laSua = false, soBaiHienCo, maDangDung, idBaiDangThay, idChoXoa }) {
   const oChon = useRef(null)
   const huyGui = useRef(null)
   const lanChon = useRef(0) // tăng khi chọn file khác, "Hủy tải lên" hoặc rời trang: bỏ việc đang làm dở
@@ -121,6 +122,8 @@ function ChonFileBai({ loai, file, setFile, maGoc, soBaiHienCo, maDangDung }) {
         thoiLuong,
         soBaiHienCo,
         maDangDung,
+        idBaiHocDangThay: idBaiDangThay,
+        idBaiHocChoXoa: idChoXoa,
         signal: dieuKhien.signal,
         onTienDo: (tienDo) => setFile((cu) => (cu?.trangThai === 'dang-tai' ? { ...cu, tienDo } : cu)),
       })
@@ -167,7 +170,7 @@ function ChonFileBai({ loai, file, setFile, maGoc, soBaiHienCo, maDangDung }) {
             {dangTai ? (
               <button type="button" className="tkh-nut-nho" onClick={huyTaiLen}>Hủy tải lên</button>
             ) : (
-              nutChon(maGoc && !coLoi ? 'Thay file' : 'Chọn lại')
+              nutChon(laSua && !coLoi ? 'Thay file' : 'Chọn lại')
             )}
           </div>
           {dangTai && (

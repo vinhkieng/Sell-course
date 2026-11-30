@@ -213,6 +213,14 @@
 - Cách kiểm: Tự động
 - Nguồn: Phần 15 mục 15.4; yêu cầu người dùng sau đợt 1 Phần 8
 
+## P08-30 Hồ sơ thiếu số điện thoại thì không đăng thay đổi được
+- Mục tiêu: chặn "Đăng" thay đổi như Phần 7 khi hồ sơ thiếu họ tên hoặc số điện thoại; ẩn khóa vẫn được (kế hoạch Phần 8 câu N4).
+- Dữ liệu: người cung cấp đã đăng khóa, sau đó số điện thoại bị để trống.
+- Các bước: gọi PUT /api/nguoi-cung-cap/khoa-hoc/:id có sửa mô tả; gọi POST .../an.
+- Kết quả mong đợi: PUT bị từ chối 400 THIEU_HO_SO với "Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học.", mô tả không đổi, không có dòng lịch sử mới; ẩn khóa thành công.
+- Cách kiểm: Tự động
+- Nguồn: kế hoạch Phần 8 câu N4; Phần 7 mục 7.4
+
 ## P08-23 Mục "Quản lý khóa học" ở hồ sơ
 - Mục tiêu: thẻ khóa và nút sao chép link.
 - Dữ liệu: ncc01 có khóa đang bán, khóa tự ẩn, khóa admin ẩn có lý do, khóa bị gỡ.

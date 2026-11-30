@@ -277,7 +277,11 @@
   overflow-wrap: anywhere;
 }
 
+/* "3 bài" và giá: hai phần cách nhau 12px, không có dấu phẩy (Phần 8 mục 8.3) */
 .hs-the-khoa-phu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   color: var(--mau-chu-phu);
   font-size: 14px;
   margin-top: 6px;

@@ -5,6 +5,9 @@
 // baiDau: null khi thêm; khi sửa là { khoa, ten_bai_hoc, loai, file (null khi là trắc nghiệm hoặc file tạm không còn),
 // thoi_gian_lam_bai, cau_hoi (trắc nghiệm) }.
 // onLuu(bai, soThuTu) trả câu lỗi khi bài trắc nghiệm bị đưa lên số 1, '' khi đã lưu.
+// Trang quản lý khóa (Phần 8): chuViTri là chữ bấm được trên đường dẫn vị trí ("Khóa học"), nhanTrangThai hiện cạnh
+// "Khóa: <tên khóa>", canhBaoSoThuTu(soThuTu, ten) trả câu đổi bài học thử (chỉ khi sửa bài), idChoXoa là các bài
+// đang chờ xóa trên trang; baiDau.id có khi sửa bài đã có trên AVA (gửi kèm lúc thay file).
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { xoaFileTam } from '../../api/taoKhoaHoc.js'
@@ -21,7 +24,19 @@ const CAC_LOAI = [
   [LOAI_BAI.TRAC_NGHIEM, <><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1.5" /><circle cx="4.5" cy="12" r="1.5" /><circle cx="4.5" cy="18" r="1.5" /></>],
 ]
 
-function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLuu, onHuy }) {
+function ManSoanBai({
+  baiDau,
+  soThuTuDau,
+  tenKhoa,
+  soBaiHienCo,
+  maDangDung,
+  onLuu,
+  onHuy,
+  chuViTri = 'Tạo khóa học mới',
+  nhanTrangThai,
+  canhBaoSoThuTu,
+  idChoXoa,
+}) {
   const laSua = Boolean(baiDau)
   const maGoc = baiDau?.file?.ma_file_tam ?? null
   const [ten, setTen] = useState(baiDau?.ten_bai_hoc ?? '')
@@ -93,13 +108,14 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
         <span>/</span>
         <Link to="/ho-so#quan-ly-khoa-hoc">Quản lý khóa học</Link>
         <span>/</span>
-        <button type="button" onClick={huy}>Tạo khóa học mới</button>
+        <button type="button" onClick={huy}>{chuViTri}</button>
         <span>/</span>
         <b>{tieuDe}</b>
       </nav>
       <h1 className="tkh-tieu-de tkh-tieu-de-sat">{tieuDe}</h1>
       <p className="tkh-khoa">
         Khóa: <b>{tenKhoa}</b>
+        {nhanTrangThai}
       </p>
 
       <div className="hop tkh-hop">
@@ -121,6 +137,7 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
             batBuoc
             loi={loi.so_thu_tu}
             goiY={loi.so_thu_tu ? undefined : 'Nếu trùng với bài khác, các bài từ số này trở đi sẽ tự dời xuống một số.'}
+            canhBao={laSua && !loi.so_thu_tu ? canhBaoSoThuTu?.(soThuTu, ten) : undefined}
           >
             <input
               id="tkh-so-thu-tu"
@@ -173,8 +190,11 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
               file={file}
               setFile={setFile}
               maGoc={maGoc}
+              laSua={laSua}
               soBaiHienCo={soBaiHienCo}
               maDangDung={maDangDung}
+              idBaiDangThay={baiDau?.id}
+              idChoXoa={idChoXoa}
             />
           )}
 

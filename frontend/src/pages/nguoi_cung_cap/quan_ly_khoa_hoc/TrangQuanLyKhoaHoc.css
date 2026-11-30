@@ -84,3 +84,8 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Dòng nhắc cập nhật hồ sơ (thiếu họ tên hoặc số điện thoại, kế hoạch Phần 8 câu N4) */
+.qlk-thieu-ho-so {
+  margin: 0 0 24px;
+}

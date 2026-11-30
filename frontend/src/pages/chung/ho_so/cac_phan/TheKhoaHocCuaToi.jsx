@@ -1,12 +1,14 @@
 // Phần của trang Hồ sơ cá nhân: một thẻ khóa trong mục Quản lý khóa học
 // Thẻ khóa theo thiet_ke/ho_so/ho_so_nguoi_cung_cap.html: ảnh bìa nhỏ (chưa có ảnh thì khối màu trang trí, kế hoạch
-// Phần 8 câu T3), tên, trạng thái (Phần chung C11), "N bài, giá", "Lý do: ..." khi khóa bị admin ẩn, hệ thống ẩn hoặc
+// Phần 8 câu T3), tên, trạng thái (Phần chung C11), "N bài" và giá (hai phần cách nhau bằng khoảng trắng CSS, không có dấu
+// phẩy, Phần 8 mục 8.3), "Lý do: ..." khi khóa bị admin ẩn, hệ thống ẩn hoặc
 // bị gỡ, nút "Quản lý khóa học" và "Sao chép link giới thiệu" (chỉ khóa đang bán; chép xong đổi thành
 // "Đã sao chép" trong 2 giây, câu T6) (Phần 8 mục 8.3).
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import NhanTrangThaiKhoa from '../../../../components/khoa_hoc/NhanTrangThaiKhoa.jsx'
-import { chuSoBaiGia, duongAnhBia, laBiGo } from '../../../../utils/quanLyKhoaHoc.js'
+import { dinhDangTien } from '../../../../utils/dinhDang.js'
+import { duongAnhBia, laBiGo } from '../../../../utils/quanLyKhoaHoc.js'
 import { saoChepChu } from '../../../../utils/saoChepChu.js'
 
 const GIU_DA_SAO_CHEP_MS = 2000
@@ -35,7 +37,10 @@ function TheKhoaHocCuaToi({ khoa }) {
           <b>{khoa.ten_khoa_hoc}</b>
           <NhanTrangThaiKhoa trangThai={khoa.trang_thai} biAnBoi={khoa.bi_an_boi} />
         </div>
-        <div className="hs-the-khoa-phu">{chuSoBaiGia(khoa.so_bai, khoa.gia_ban)}</div>
+        <div className="hs-the-khoa-phu">
+          <span>{khoa.so_bai} bài</span>
+          <span>{dinhDangTien(khoa.gia_ban)}</span>
+        </div>
         {khoa.ly_do_an && (
           <div className={`hs-the-khoa-ly-do${laBiGo(khoa) ? ' bi-go' : ''}`}>Lý do: {khoa.ly_do_an}</div>
         )}

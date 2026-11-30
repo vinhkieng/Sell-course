@@ -865,3 +865,20 @@ test('P08-29 Chấm lượt trắc nghiệm: học viên tự nộp thì lần m
   assert.equal(dong.diem_cao_nhat, 8);
   assert.ok(dong.cach_giay < 60);
 });
+
+test('P08-30 Hồ sơ thiếu số điện thoại thì không đăng thay đổi được, vẫn ẩn được', async () => {
+  const ncc04 = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP, { tenDangNhap: 'p8ncc04', hoTen: 'Phạm Thị Bốn' });
+  await pool.query("UPDATE nguoi_dung SET so_dien_thoai = '0902000004' WHERE id = ?", [ncc04.id]);
+  const k = await dangKhoa(ncc04);
+  await pool.query('UPDATE nguoi_dung SET so_dien_thoai = NULL WHERE id = ?', [ncc04.id]);
+  const duLieu = await duLieuGiuNguyen(k.id, ncc04);
+  duLieu.thong_tin.mo_ta = 'Sửa thử.';
+  const soDong = await demLichSu(k.id);
+  const kq = await sua(k.id, duLieu, ncc04);
+  assert.equal(kq.status, 400);
+  assert.equal(kq.body.ma, 'THIEU_HO_SO');
+  assert.equal(kq.body.loi, 'Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học.');
+  assert.equal((await docKhoa(k.id)).mo_ta, 'Mô tả ban đầu.');
+  assert.equal(await demLichSu(k.id), soDong);
+  assert.equal((await goi('post', `/${k.id}/an`, ncc04)).status, 200);
+});

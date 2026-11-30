@@ -13,8 +13,8 @@ const MANG_XA_HOI = [
 // Năm hiện tại lấy một lần khi tải web
 const NAM_HIEN_TAI = new Date().getFullYear()
 
-// danhMuc: kết quả GET /api/danh-muc/menu; tenCong: tên cổng thanh toán (cong_thanh_toan.ten)
-function ChanTrang({ danhMuc, tenCong }) {
+// danhMuc: kết quả GET /api/danh-muc/menu. Không có dòng "Thanh toán an toàn qua ..." (Phần chung C9).
+function ChanTrang({ danhMuc }) {
   // Tối đa 5 danh mục nhiều khóa đang bán nhất, bằng số khóa thì xếp theo tên
   const top5 = [...danhMuc]
     .sort((a, b) => b.so_khoa - a.so_khoa || a.ten.localeCompare(b.ten, 'vi'))
@@ -69,7 +69,6 @@ function ChanTrang({ danhMuc, tenCong }) {
         </div>
         <div className="ct-cuoi">
           <span>© {NAM_HIEN_TAI} AVA. Bảo lưu mọi quyền.</span>
-          
         </div>
       </div>
     </footer>

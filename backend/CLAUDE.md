@@ -14,7 +14,7 @@
 
 ## 2. Cấu trúc thư mục
 ```
-server.js          điểm khởi động: tạo thư mục luu_tru, chép chinh_sach.json mặc định, thử kết nối MySQL, bật máy chủ; việc chạy định kỳ (C13) đặt ở đây
+server.js          điểm khởi động: tạo thư mục luu_tru, chép chinh_sach.json và banner trang chủ mặc định, thử kết nối MySQL, bật máy chủ; việc chạy định kỳ (C13) đặt ở đây
 app.js             helmet, cors, đọc JSON (1MB), cookie, kiểm Origin, đọc phiên, gắn chuc_nang/tatCaDuongDan.js sau /api, bộ xử lý lỗi; không bật máy chủ (để kiểm thử nạp được)
 config.js          đọc .env một lần, kiểm tra bằng Zod; mọi nơi lấy cấu hình từ đây
 database/db.js     nhóm kết nối mysql2 (giờ +07:00, cột DATE trả chuỗi yyyy-mm-dd) và withTransaction(congViec)
@@ -25,8 +25,8 @@ middleware/        auth.js (docPhien, canDangNhap, canChuaDangNhap, canVaiTro), 
 lib/               httpError.js, token.js (cookie ava_phien), diaChiIp.js, logger.js, maGioiThieu.js, taoMa6So.js, chuViet.js, email.js, boDem.js, loaiFile.js, khoiDong.js
 constants/         vaiTro.js, trangThai.js (ENUM chép đúng file SQL), nghiepVu.js (số chép đúng đặc tả)
 scripts/           seed.js, kiemThu.js
-du_lieu_mac_dinh/  chinh_sach.json mặc định (đưa lên GitHub)
-luu_tru/           file người dùng tải lên và chinh_sach.json đang dùng (không đưa lên GitHub, chỉ giữ 7 thư mục con)
+du_lieu_mac_dinh/  chinh_sach.json, banner.json và thư mục anh_banner (3 ảnh banner) mặc định (đưa lên GitHub)
+luu_tru/           file người dùng tải lên, chinh_sach.json và banner.json đang dùng (không đưa lên GitHub, chỉ giữ 8 thư mục con)
 tests/             kiểm thử backend
 ```
 - Mỗi thư mục chức năng backend/chuc_nang/<tên> có tối đa 4 file, tên <tênChứcNăng>.<việc>.js (dang_nhap thành dangNhap.xuLy.js); chức năng không cần file nào thì không tạo file đó:
@@ -34,7 +34,7 @@ tests/             kiểm thử backend
   - .kiemTra.js: các schema Zod kiểm dữ liệu gửi lên.
   - .nhanYeuCau.js: nhận req, gọi xuLy, trả res; không chứa câu SQL. Phần nhận file bằng multer cũng đặt ở đây. Việc chỉ đọc database, không có luật (ví dụ menu danh mục) thì gọi thẳng repositories.
   - .xuLy.js: luật nghiệp vụ theo đặc tả; không dùng req, res.
-- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), tao_admin (phần lệnh npm run seed dùng).
+- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, tao_admin (phần lệnh npm run seed dùng).
 - Chức năng mới: tạo backend/chuc_nang/<tên>, import file .duongDan.js vào tatCaDuongDan.js và thêm một dòng router.use. Một chức năng dùng lại phần của chức năng khác thì import thẳng từ thư mục kia (ví dụ ho_so lấy oGmail từ dang_ky/dangKy.kiemTra.js).
 - Trong file .xuLy.js và .nhanYeuCau.js, trước mỗi chức năng và mỗi bước lớn có khung tiêu đề (CHỨC NĂNG:, BƯỚC <số>:, DÙNG CHUNG:) như Phần chung C2. Biến trỏ tới file trong repositories đặt tên <tên bảng>Repo, ví dụ import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js'.
 

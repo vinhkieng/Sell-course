@@ -7,6 +7,7 @@ import KhungQuanTri from '../components/khung_trang/KhungQuanTri.jsx'
 import ChanTheoVaiTro from '../components/he_thong/ChanTheoVaiTro.jsx'
 import TrangLoi from '../pages/chung/chinh_sach_loi/TrangLoi.jsx'
 import TrangChinhSach from '../pages/chung/chinh_sach_loi/TrangChinhSach.jsx'
+import TrangChu from '../pages/chung/trang_chu/TrangChu.jsx'
 import TrangDangKy from '../pages/chung/dang_ky/TrangDangKy.jsx'
 import TrangDangNhap from '../pages/chung/dang_nhap/TrangDangNhap.jsx'
 import TrangXacNhanDangNhap from '../pages/chung/dang_nhap/TrangXacNhanDangNhap.jsx'
@@ -32,8 +33,7 @@ function AppRouter() {
   return (
     <Routes>
       <Route element={<KhungCongKhai />}>
-        {/* tạm: trang chủ mới có đầu trang và chân trang, Phần 9 làm phần giữa */}
-        <Route index element={null} />
+        <Route index element={<TrangChu />} />
         <Route path="chinh-sach" element={<TrangChinhSach />} />
         {/* tạm: chỉ có bộ chặn vai trò, khách và học viên thấy 404 cho tới Phần 12 */}
         <Route

@@ -119,6 +119,9 @@ const config = {
   duongDanChinhSach:
     env.DUONG_DAN_CHINH_SACH || path.join(thuMucLuuTru, 'noi_dung', 'chinh_sach.json'),
   duongDanChinhSachMacDinh: path.join(THU_MUC_BACKEND, 'du_lieu_mac_dinh', 'chinh_sach.json'),
+  // Danh sách banner trang chủ (Phần 9 mục 9.5): file đang dùng và thư mục chứa banner.json, ảnh mặc định
+  duongDanBanner: path.join(thuMucLuuTru, 'noi_dung', 'banner.json'),
+  thuMucMacDinh: path.join(THU_MUC_BACKEND, 'du_lieu_mac_dinh'),
 };
 
 export default config;

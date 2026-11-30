@@ -4,7 +4,8 @@ File này giải thích toàn bộ thư mục Do_An: có những thư mục và 
 
 - Ngày soát: 28/11/2026, theo code ở commit "tao khoa hoc done".
 - Cập nhật 29/11/2026: code được sắp xếp lại theo chức năng (backend/chuc_nang; hai thư mục repositories và middleware giữ tên cũ; frontend đổi tên một số file và tách api theo chức năng). Tài liệu này đã ghi theo tên mới.
-- Tình trạng: Phần 1 đến Phần 8 đã làm xong (cả máy chủ và trang). Phần 8 đã xong ngày 30/11/2026 (docs/ke_hoach/phan_08_ke_hoach.md). Phần 9 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
+- Cập nhật 30/11/2026, Phần 9 (trang chủ): mục "Phần 9 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới trang chủ đã sửa theo code mới.
+- Tình trạng: Phần 1 đến Phần 9 đã làm xong (cả máy chủ và trang), người dùng đã báo đạt bấm tay Phần 9. Phần 9 xong ngày 30/11/2026 (docs/ke_hoach/phan_09_ke_hoach.md). Phần 10 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
 - Các thư mục chỉ nói là gì, không liệt kê bên trong: node_modules, .git, dist, backend/luu_tru.
 - File backend/.env chỉ nêu tên biến, không ghi giá trị.
 
@@ -214,7 +215,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_06_quan_tri_danh_muc.md         Đặc tả Phần 6
       phan_07_tao_khoa_hoc.md              Đặc tả Phần 7
       phan_08_quan_ly_khoa_hoc.md          Đặc tả Phần 8
-      phan_09_trang_chu.md                 Đặc tả Phần 9 (chưa làm)
+      phan_09_trang_chu.md                 Đặc tả Phần 9 (đã làm)
       phan_10_danh_sach_khoa_hoc.md        Đặc tả Phần 10 (chưa làm)
       phan_11_chi_tiet_khoa_hoc.md         Đặc tả Phần 11 (chưa làm)
       phan_12_gio_hang.md                  Đặc tả Phần 12 (chưa làm)
@@ -242,7 +243,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_06_quan_tri_danh_muc.md         Kiểm thử Phần 6
       phan_07_tao_khoa_hoc.md              Kiểm thử Phần 7
       phan_08_quan_ly_khoa_hoc.md          Kiểm thử Phần 8
-      phan_09_trang_chu.md                 Kiểm thử Phần 9 (chưa làm)
+      phan_09_trang_chu.md                 Kiểm thử Phần 9 (đã làm)
       phan_10_danh_sach_khoa_hoc.md        Kiểm thử Phần 10 (chưa làm)
       phan_11_chi_tiet_khoa_hoc.md         Kiểm thử Phần 11 (chưa làm)
       phan_12_gio_hang.md                  Kiểm thử Phần 12 (chưa làm)
@@ -425,6 +426,7 @@ Do_An/                                     Thư mục gốc của đồ án
       dau_trang_admin_xem_cong_khai.html   Đầu trang khi admin xem trang công khai
     trang_chu/                             Trang chủ (Phần 9; chân trang chuẩn dùng ở Phần 1)
       trang_chu.html                       Trang chủ
+      Banner_trang_chu_co_chu/             3 ảnh banner chính thức của trang chủ (Phần 9)
     chinh_sach_loi/                        Chính sách và trang lỗi (Phần 1)
       chinh_sach_dieu_khoan.html           Trang Chính sách và điều khoản
       loi_403.html                         Lỗi 403 Không có quyền truy cập
@@ -592,7 +594,7 @@ Thư mục gốc Do_An chứa cả đồ án. Nó được chia làm sáu nhóm 
   - node_modules (thư viện, ai tải về thì tự cài lại).
   - .env và mọi file .env.* trừ .env.example (vì có mật khẩu).
   - dist (bản dựng frontend).
-  - Mọi file trong backend/luu_tru, chỉ giữ 7 thư mục con rỗng (nhờ file .gitkeep bên trong).
+  - Mọi file trong backend/luu_tru, chỉ giữ 8 thư mục con rỗng (nhờ file .gitkeep bên trong).
   - File nhật ký .log, file rác của Windows, Mac và trình soạn thảo.
 - Thuộc: khung dự án.
 
@@ -903,7 +905,7 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
 - Thuộc: khung dự án.
 
 #### lib/khoiDong.js
-- Làm gì: taoThuMucLuuTru tạo 7 thư mục con của luu_tru (video, tai_lieu, anh_bia, anh_dai_dien, tam, kho_luu_tru, noi_dung); chepChinhSachMacDinh chép file chính sách mặc định nếu chưa có (không ghi đè bản admin đã sửa).
+- Làm gì: taoThuMucLuuTru tạo 8 thư mục con của luu_tru (video, tai_lieu, anh_bia, anh_dai_dien, anh_banner, tam, kho_luu_tru, noi_dung); chepChinhSachMacDinh chép file chính sách mặc định nếu chưa có (không ghi đè bản admin đã sửa); chepBannerMacDinh (Phần 9) chép 3 ảnh banner và tạo banner.json nếu chưa có.
 - Dùng ở: server.js, scripts/kiemThu.js.
 - Thuộc: khung dự án; Phần 1 thêm việc chép chính sách.
 
@@ -938,7 +940,7 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
 
 ### backend/luu_tru
 
-- Là gì: nơi lưu mọi file người dùng tải lên (video, tài liệu PDF, ảnh bìa, ảnh đại diện), file tạm lúc tạo khóa, file cũ giữ làm bằng chứng và file chinh_sach.json đang dùng. Gồm 7 thư mục con do lib/khoiDong.js tạo. Thư mục này không công khai: file chỉ lấy được qua đường API có kiểm tra (C12). Không đưa file bên trong lên GitHub.
+- Là gì: nơi lưu mọi file người dùng tải lên (video, tài liệu PDF, ảnh bìa, ảnh đại diện), file tạm lúc tạo khóa, file cũ giữ làm bằng chứng và file chinh_sach.json, banner.json đang dùng, ảnh banner trang chủ. Gồm 8 thư mục con do lib/khoiDong.js tạo. Thư mục này không công khai: file chỉ lấy được qua đường API có kiểm tra (C12). Không đưa file bên trong lên GitHub.
 - Thuộc: hạ tầng C12; Phần 5 và Phần 7 ghi file vào đây.
 
 ### backend/middleware (lớp kiểm tra trung gian)
@@ -1575,7 +1577,7 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 
 #### router/AppRouter.jsx
 - Làm gì: bảng địa chỉ trang (C7). Xem bảng địa chỉ trang ở Phần C. Có ba nhóm:
-  - Nhóm trong KhungCongKhai (có đầu trang, chân trang): / (tạm để trống phần giữa, Phần 9 làm trang chủ), /chinh-sach, /gio-hang (tạm: học viên và khách thấy 404 cho tới Phần 12, người cung cấp và admin thấy 403), /nguoi-cung-cap/tao-khoa-hoc, /nguoi-cung-cap/khoa-hoc/:id (Phần 8), và mọi địa chỉ lạ thì 404.
+  - Nhóm trong KhungCongKhai (có đầu trang, chân trang): / (trang chủ, Phần 9), /chinh-sach, /gio-hang (tạm: học viên và khách thấy 404 cho tới Phần 12, người cung cấp và admin thấy 403), /nguoi-cung-cap/tao-khoa-hoc, /nguoi-cung-cap/khoa-hoc/:id (Phần 8), và mọi địa chỉ lạ thì 404.
   - Nhóm trang tài khoản (không đầu trang công khai, không chân trang): /dang-ky, /dang-nhap, /xac-nhan-dang-nhap, /quen-mat-khau, /dat-lai-mat-khau.
   - /ho-so (trang tự chọn khung theo vai trò).
   - Nhóm /quan-tri trong KhungQuanTri: /quan-tri tự chuyển sang /quan-tri/khoa-hoc; /quan-tri/danh-muc là trang thật; 7 mục còn lại tạm chỉ có tiêu đề (Phần 19 đến 24 thay).
@@ -1709,7 +1711,7 @@ Thư mục chứa toàn bộ tài liệu chữ. Chia ba nhóm: dac_ta (đặc t�
 | phan_06_quan_tri_danh_muc.md | Quản trị danh mục | quan_tri_danh_muc/ (2) | Đã làm |
 | phan_07_tao_khoa_hoc.md | Tạo khóa học | tao_khoa_hoc/ (11) | Đã làm |
 | phan_08_quan_ly_khoa_hoc.md | Sửa, ẩn, đăng lại, xóa khóa | quan_ly_khoa_hoc/ (10), ho_so_nguoi_cung_cap.html | Đã làm |
-| phan_09_trang_chu.md | Trang chủ | trang_chu/ (1) | Chưa làm |
+| phan_09_trang_chu.md | Trang chủ | trang_chu/ (1 màn và 3 ảnh banner) | Đã làm |
 | phan_10_danh_sach_khoa_hoc.md | Danh sách, tìm kiếm, lọc, sắp xếp | danh_sach_khoa_hoc/ (4) | Chưa làm |
 | phan_11_chi_tiet_khoa_hoc.md | Chi tiết khóa học, link giới thiệu | chi_tiet_khoa_hoc/ (8), trang_hoc/khoa_hoc_khong_kha_dung.html | Chưa làm |
 | phan_12_gio_hang.md | Giỏ hàng | gio_hang/ (5) | Chưa làm |
@@ -1764,7 +1766,7 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 ### thiet_ke/trang_chu (Phần 9; Phần 1 lấy chân trang)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| trang_chu.html | Trang chủ. Chân trang của màn này là chân trang chuẩn | Chân trang: ChanTrang.jsx (Phần 1). Phần giữa trang chủ: chưa làm (Phần 9) |
+| trang_chu.html | Trang chủ. Chân trang của màn này là chân trang chuẩn | Chân trang: ChanTrang.jsx (Phần 1). Phần giữa trang chủ: TrangChu.jsx (Phần 9), khối mở đầu thay bằng KhoiBanner.jsx |
 
 ### thiet_ke/chinh_sach_loi (Phần 1)
 | File | Màn | Trang thật |
@@ -2035,7 +2037,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 | Địa chỉ | Ai vào được | File trang | Khung | Tình trạng |
 | --- | --- | --- | --- | --- |
-| / | Mọi người | (để trống phần giữa) | KhungCongKhai | Tạm: chỉ có đầu trang, chân trang; Phần 9 làm trang chủ |
+| / | Mọi người | TrangChu.jsx (pages/chung/trang_chu) | KhungCongKhai | Phần 9 |
 | /chinh-sach | Mọi người | pages/chung/chinh_sach_loi/TrangChinhSach.jsx | KhungCongKhai | Đã làm (Phần 1) |
 | /dang-ky | Khách | pages/chung/dang_ky/TrangDangKy.jsx | KhungTaiKhoan | Đã làm (Phần 2) |
 | /dang-nhap | Khách | pages/chung/dang_nhap/TrangDangNhap.jsx | KhungTaiKhoan | Đã làm (Phần 3) |
@@ -2355,7 +2357,7 @@ File .gitkeep là file rỗng chỉ để Git giữ một thư mục khi thư m�
 - frontend/src/pages/chung/.gitkeep
 - frontend/src/pages/nguoi_cung_cap/.gitkeep
 
-Ba file .gitkeep của backend/controllers, services, validators đã mất cùng các thư mục đó khi sắp xếp lại code ngày 29/11/2026. Riêng frontend/src/pages/hoc_vien/.gitkeep vẫn cần vì thư mục hoc_vien còn trống. Các file .gitkeep trong backend/luu_tru cũng vẫn cần (để giữ 7 thư mục con trên GitHub).
+Ba file .gitkeep của backend/controllers, services, validators đã mất cùng các thư mục đó khi sắp xếp lại code ngày 29/11/2026. Riêng frontend/src/pages/hoc_vien/.gitkeep vẫn cần vì thư mục hoc_vien còn trống. Các file .gitkeep trong backend/luu_tru cũng vẫn cần (để giữ 8 thư mục con trên GitHub).
 
 ## 2. Tài liệu có câu đã cũ
 - README.md:
@@ -2388,7 +2390,7 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
 - Hộp "Rời trang?" (useHoiKhiRoiTrang.js), khu file tạm trong taoKhoaHoc.xuLy.js, luật trong taoKhoaHoc.kiemTra.js: Phần 8 sẽ dùng lại khi sửa khóa.
 
 ## 5. Chỗ "tạm" đang có trong code (ghi chữ "tạm:" trong chú thích)
-- frontend/src/router/AppRouter.jsx: trang chủ (/) để trống phần giữa (chờ Phần 9); /gio-hang tạm hiện 404 (chờ Phần 12); 7 mục khu quản trị tạm chỉ có tiêu đề (chờ Phần 19 đến 24).
+- frontend/src/router/AppRouter.jsx: /gio-hang tạm hiện 404 (chờ Phần 12); 7 mục khu quản trị tạm chỉ có tiêu đề (chờ Phần 19 đến 24).
 - frontend/src/pages/chung/ho_so/TrangHoSo.jsx: các mục "Khóa học của tôi", "Tiến độ học", "Lịch sử đơn hàng", "Ví", "Rút tiền" mới có khung và tiêu đề (chờ Phần 13, 14, 17).
 - frontend/src/components/khung_trang/DauTrang.jsx: bấm chuông thông báo chưa mở gì (chờ Phần 18).
 - Đầu trang có liên kết "Khóa học nổi bật" và menu danh mục mở /khoa-hoc..., chân trang có liên kết danh mục; các địa chỉ /khoa-hoc hiện ra trang 404 cho tới Phần 10.
@@ -2398,3 +2400,14 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
 - backend/repositories/heThongRepository.js: dòng chú thích "Kiểm tra backend kết nối được MySQL" đang nằm phía trên hàm truocHomNay thay vì phía trên hàm kiemTraKetNoiCsdl, dễ đọc nhầm.
 - frontend/dist: bản dựng cũ còn nằm trên máy. Không đưa lên GitHub, xóa đi lần dựng sau sẽ tạo lại.
 - backend/luu_tru: đang có các file ảnh, PDF và file tạm còn lại từ những lần bấm thử. Không đưa lên GitHub; file tạm quá 24 giờ sẽ tự bị dọn khi máy chủ chạy.
+
+## Phần 9 đã thêm những file nào (30/11/2026)
+- Backend:
+  - chuc_nang/trang_chu: trangChu.duongDan.js (GET /api/trang-chu, GET /api/trang-chu/banner, ai cũng gọi được), trangChu.nhanYeuCau.js, trangChu.xuLy.js (gom dữ liệu trang chủ, đọc banner.json).
+  - repositories/nguoiCungCapRepository.js (chuyên gia, đếm người cung cấp), repositories/danhGiaRepository.js (điểm và số lượt đánh giá hợp lệ, Phần 16 dùng tiếp); khoaHocRepository.js thêm layTheKhoaHoc, demKhoaCongKhai; donHangRepository.js thêm SQL_SO_HOC_VIEN_MOI_KHOA, demHocVienDaMua.
+  - du_lieu_mac_dinh/banner.json và du_lieu_mac_dinh/anh_banner (3 ảnh); luu_tru/anh_banner (thư mục con thứ 8); lib/khoiDong.js thêm chepBannerMacDinh; lay_anh nhận thêm thư mục anh_banner.
+  - tests/phan_09_trang_chu.test.js; tests/troGiup.js thêm taoBaiHoc, taoDanhGia, khoaTaiKhoan.
+- Frontend:
+  - pages/chung/trang_chu: TrangChu.jsx, TrangChu.css; cac_phan/KhoiBanner.jsx, KhoiBanner.css.
+  - components/khoa_hoc/TheKhoaHoc.jsx, TheKhoaHoc.css: thẻ khóa học dùng chung (Phần 10, 11 dùng lại).
+  - api/trangChu.js; utils/dinhDang.js thêm dinhDangSo, dinhDangDiemTrungBinh, tenCongKhai.

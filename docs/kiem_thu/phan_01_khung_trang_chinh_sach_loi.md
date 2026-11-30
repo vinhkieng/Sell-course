@@ -236,3 +236,11 @@
 - Kết quả mong đợi: không có dòng nào chứa các ký tự trên; nếu có thì báo lỗi kèm tên file và số dòng.
 - Cách kiểm: Tự động
 - Nguồn: Phần chung C18
+
+## P01-30 Đầu trang ở màn hẹp
+- Mục tiêu: đầu trang công khai luôn một hàng ở màn hẹp, đúng thứ tự, không phải kéo ngang.
+- Dữ liệu: khách; tài khoản học viên, người cung cấp, admin.
+- Các bước: mở / và /chinh-sach ở bề rộng 768px, 375px và 320px (chế độ xem điện thoại của trình duyệt), lần lượt khi là khách và khi đăng nhập từng vai trò; bấm nút ba gạch.
+- Kết quả mong đợi: thanh một hàng, logo sát trái; khách: giỏ hàng, "Đăng nhập", nút "Đăng ký" nhỏ, nút ba gạch ở bên phải; học viên: giỏ, ảnh đại diện, ba gạch; người cung cấp: chuông, ảnh đại diện, ba gạch; admin: ảnh đại diện, ba gạch. Nút ba gạch mở "Danh mục", "Khóa học nổi bật", ("Tạo khóa học" với người cung cấp), "Chính sách", ô tìm kiếm, không có "Đăng nhập", "Đăng ký". Ở 320px chỉ còn hình logo, không có chữ "AVA". Không bề rộng nào phải kéo ngang.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần chung C8, C9; Phần 1 mục 1.3

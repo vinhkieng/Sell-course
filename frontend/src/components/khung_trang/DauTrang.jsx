@@ -1,5 +1,6 @@
 // Đầu trang công khai, 4 kiểu theo người xem: khách, học viên, người cung cấp, admin (Phần chung C9).
-// Màn nhỏ (dưới 1024px): menu, ô tìm kiếm, "Đăng nhập", "Đăng ký" gom vào nút ba gạch.
+// Màn nhỏ (dưới 1024px): luôn một hàng (logo sát trái; giỏ hoặc chuông, "Đăng nhập" và "Đăng ký" hoặc ảnh đại diện,
+// nút ba gạch bên phải); menu và ô tìm kiếm gom vào nút ba gạch (Phần chung C9).
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
@@ -111,13 +112,6 @@ function DauTrang({ danhMuc }) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
           <input name="tu_khoa" placeholder="Tìm khóa học" aria-label="Tìm khóa học" />
         </form>
-
-        {!nguoiDung && (
-          <div className="dt-khach">
-            <Link to="/dang-nhap" className="dt-dang-nhap">Đăng nhập</Link>
-            <Link to="/dang-ky" className="dt-dang-ky nut-sang">Đăng ký</Link>
-          </div>
-        )}
       </div>
 
       {coGio && (
@@ -125,6 +119,14 @@ function DauTrang({ danhMuc }) {
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.4a1 1 0 0 0 1-.8L19 8H6" /><circle cx="9" cy="19.5" r="1.5" /><circle cx="17" cy="19.5" r="1.5" /></svg>
           {nguoiDung?.so_khoa_trong_gio > 0 && <span className="so-tron">{nguoiDung.so_khoa_trong_gio}</span>}
         </Link>
+      )}
+
+      {/* Luôn nằm trên thanh, kể cả màn nhỏ (không giấu vào nút ba gạch) */}
+      {!nguoiDung && (
+        <div className="dt-khach">
+          <Link to="/dang-nhap" className="dt-dang-nhap">Đăng nhập</Link>
+          <Link to="/dang-ky" className="dt-dang-ky nut-sang">Đăng ký</Link>
+        </div>
       )}
 
       {vaiTro === VAI_TRO.NGUOI_CUNG_CAP && (

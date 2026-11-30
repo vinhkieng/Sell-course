@@ -7,9 +7,9 @@
 
 ## P09-01 Ba con số
 - Mục tiêu: đếm đúng ba con số.
-- Dữ liệu: dữ liệu chung; thêm một học viên bị khóa có đơn 'Đã thanh toán'.
+- Dữ liệu: dữ liệu chung; thêm một học viên bị khóa có đơn 'Đã thanh toán', một học viên chỉ có lượt mua đã hoàn tiền, một học viên chỉ có đơn 'Hết hạn'.
 - Các bước: gọi GET /api/trang-chu.
-- Kết quả mong đợi: số học viên = số học viên khác nhau có ít nhất một đơn 'Đã thanh toán', không tính người bị khóa; số khóa = số khóa 'Đang bán' chưa xóa; số người cung cấp = số người cung cấp không bị khóa có ít nhất một khóa 'Đang bán' (A, B là 2).
+- Kết quả mong đợi: số học viên = số học viên khác nhau còn ít nhất một lượt mua chưa hoàn tiền trong đơn 'Đã thanh toán', không tính người bị khóa, người chỉ có lượt đã hoàn tiền, người chỉ có đơn 'Hết hạn'; số khóa = số khóa 'Đang bán' chưa xóa của người cung cấp không bị khóa (không tính khóa của C); số người cung cấp = số người cung cấp không bị khóa có ít nhất một khóa 'Đang bán' (A, B là 2).
 - Cách kiểm: Tự động
 - Nguồn: Phần 9 mục 9.3
 
@@ -55,9 +55,9 @@
 
 ## P09-07 Sáu chuyên gia
 - Mục tiêu: người cung cấp có tổng học viên nhiều nhất, không bị khóa, có khóa đang bán.
-- Dữ liệu: A tổng 9 học viên, B tổng 7, C bị khóa có 20, D không có khóa đang bán có 15.
+- Dữ liệu: A có khóa 'Đang bán' 5 học viên và khóa 'Bị ẩn' 4 học viên (tổng 9), thêm khóa 'Bị gỡ vĩnh viễn' 10 học viên (không tính); B tổng 7; C bị khóa có 20; D chỉ có khóa 'Bị ẩn' 15 học viên (không có khóa đang bán).
 - Các bước: gọi GET /api/trang-chu.
-- Kết quả mong đợi: danh sách A rồi B (chỉ 2 người vì không đủ 6), mỗi người có họ tên, ảnh hoặc chữ cái đầu, số học viên; không có C, D.
+- Kết quả mong đợi: danh sách A (9) rồi B (7) (chỉ 2 người vì không đủ 6), mỗi người có họ tên, ảnh hoặc chữ cái đầu, số học viên; không có C, D.
 - Cách kiểm: Tự động
 - Nguồn: Phần 9 mục 9.3
 
@@ -72,7 +72,39 @@
 ## P09-09 Giao diện trang chủ
 - Mục tiêu: giống thiết kế, đủ khối, liên kết đúng.
 - Dữ liệu: dữ liệu chung.
-- Các bước: mở /; bấm "Khám phá khóa học", một danh mục, hai nút "Xem tất cả", một thẻ khóa.
-- Kết quả mong đợi: các khối như thiet_ke/trang_chu/trang_chu.html, không có khối "Học ở đây khác ở chỗ nào?" và "Câu hỏi thường gặp"; "Khám phá khóa học" mở /khoa-hoc; danh mục mở /khoa-hoc?danh_muc=<id>; "Xem tất cả" của nổi bật mở /khoa-hoc, của mới nhất mở /khoa-hoc?sap_xep=moi-nhat; thẻ mở /khoa-hoc/<id>; khóa không có ảnh bìa dùng ảnh mặc định; có chân trang chuẩn; hiển thị tốt ở 1280px, 768px, 375px.
+- Các bước: mở /; bấm một banner, một danh mục, hai nút "Xem tất cả", một thẻ khóa.
+- Kết quả mong đợi: các khối như thiet_ke/trang_chu/trang_chu.html (khối mở đầu thay bằng khối banner), không có khối "Học ở đây khác ở chỗ nào?" và "Câu hỏi thường gặp"; bấm banner mở /khoa-hoc; dòng nhỏ của thẻ khóa và dòng chuyên gia có các phần cách nhau bằng khoảng trắng, không dấu phẩy, mỗi phần không bị cắt đôi khi xuống dòng; chuyên gia không bấm được; danh mục mở /khoa-hoc?danh_muc=<id>; "Xem tất cả" của nổi bật mở /khoa-hoc, của mới nhất mở /khoa-hoc?sap_xep=moi-nhat; thẻ mở /khoa-hoc/<id>; khóa không có ảnh bìa dùng ảnh mặc định; có chân trang chuẩn; hiển thị tốt ở 1280px, 768px, 375px.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 9 mục 9.3, 9.7; Phần chung C8
+
+## P09-10 Danh sách banner
+- Mục tiêu: máy chủ trả đúng danh sách banner và ảnh lấy được.
+- Dữ liệu: banner.json mặc định (3 banner); sau đó sửa banner.json: đổi thứ tự, thêm mục có địa chỉ ra trang khác ("https://...", "//...") và mục có ảnh sai mẫu tên; rồi danh sách rỗng; rồi file hỏng.
+- Các bước: gọi GET /api/trang-chu/banner; gọi GET đường ảnh của từng banner.
+- Kết quả mong đợi: 3 banner đúng thứ tự mặc định, địa chỉ /khoa-hoc, có chữ thay thế; ảnh trả 200, loại image/png, đúng dung lượng ảnh gốc. Banner sắp theo thứ tự trong file, mục sai bị bỏ qua; danh sách rỗng trả rỗng; file hỏng trả 500.
+- Cách kiểm: Tự động
+- Nguồn: Phần 9 mục 9.5; Phần chung C12
+
+## P09-11 Chép banner mặc định khi khởi động
+- Mục tiêu: chưa có banner.json thì chép mặc định, đã có thì không ghi đè.
+- Dữ liệu: xóa banner.json; sau đó ghi một banner.json khác.
+- Các bước: gọi hàm chép banner mặc định lúc khởi động hai lần.
+- Kết quả mong đợi: lần đầu tạo banner.json với 3 banner, ảnh được chép vào luu_tru/anh_banner với tên uuid; lần sau giữ nguyên file đã có.
+- Cách kiểm: Tự động
+- Nguồn: Phần 9 mục 9.5
+
+## P09-12 Giao diện khối banner
+- Mục tiêu: banner chạy đúng mục 9.3.
+- Dữ liệu: banner.json mặc định; sau đó sửa banner.json còn 1 banner, rồi danh sách rỗng (sửa file trong backend/luu_tru/noi_dung, nhớ giữ bản cũ để trả lại).
+- Các bước: mở /; chờ 5 giây; rê chuột vào khối rồi rời ra; bấm từng chấm; bấm banner; thu hẹp cửa sổ về 768px và 375px; thử banner.json còn 1 banner và rỗng.
+- Kết quả mong đợi: banner tự chuyển sau 5 giây với hiệu ứng mờ dần, hết banner cuối quay lại banner đầu; rê chuột thì dừng, rời chuột chạy tiếp; chấm của banner đang hiện đậm màu, bấm chấm nhảy tới banner đó và đếm lại 5 giây; không có nút mũi tên; bấm banner mở /khoa-hoc; màn hẹp ảnh giữ tỉ lệ 3:1, không cắt, không kéo ngang; 1 banner thì không có chấm, không tự chuyển; rỗng thì không có khối banner, các khối khác vẫn hiện.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 9 mục 9.3
+
+## P09-13 Khối ba con số và tên khóa dài ở màn hẹp
+- Mục tiêu: ba con số luôn 3 cột một hàng; tên khóa dài bị cắt có dấu ba chấm.
+- Dữ liệu: dữ liệu chung; một khóa có tên dài hơn 2 dòng trên thẻ.
+- Các bước: mở / ở bề rộng 1280px, 768px, 375px; xem khối ba con số và thẻ của khóa tên dài.
+- Kết quả mong đợi: ba con số luôn nằm 3 cột trên một hàng; màn hẹp cỡ số và chữ nhỏ lại, "Người cung cấp khóa học" xuống 2 dòng trong cột của nó; không phải kéo ngang. Tên khóa dài bị cắt ở cuối dòng thứ hai kèm dấu ba chấm.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 9 mục 9.3

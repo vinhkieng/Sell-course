@@ -16,7 +16,7 @@ Làm sau khi dựng xong dự án (Phần chung). Phần này tạo các khung d
 - Đầu trang khu quản trị và menu dọc 8 mục: xem bất kỳ màn nào trong thiet_ke/quan_tri_khoa_hoc/.
 
 ## 1.3 Giao diện và hành vi
-- Đầu trang, chân trang làm đúng Phần chung C9 (gồm danh sách trang có và không có chân trang). Thanh đầu trang biết người xem là ai bằng cách gọi GET /api/tai-khoan/toi lúc mở website.
+- Đầu trang, chân trang làm đúng Phần chung C9 (gồm danh sách trang có và không có chân trang). Thanh đầu trang biết người xem là ai bằng cách gọi GET /api/tai-khoan/toi lúc mở website. Ở màn hẹp (dưới 1024px) đầu trang luôn nằm một hàng, "Đăng nhập" và "Đăng ký" luôn hiện trên thanh, các mục còn lại và ô tìm kiếm nằm trong nút ba gạch, đúng Phần chung C9.
 - Khung khu quản trị: menu dọc 8 mục theo đúng thứ tự Khóa học, Báo cáo khóa học, Báo cáo đánh giá, Người dùng, Danh mục, Đơn hàng, Yêu cầu rút tiền, Chính sách. Mục đang mở được tô màu như thiết kế. Mục "Chính sách" mở /quan-tri/chinh-sach (trang này làm ở Phần 24).
 - Trang Chính sách:
   - Tiêu đề "Chính sách và điều khoản" và dòng giới thiệu "Điều khoản sử dụng, thanh toán, hoàn tiền, quy định dành cho người cung cấp và xử lý vi phạm trên AVA." cố định theo thiết kế.

@@ -46,6 +46,19 @@
   --mau-ly-do-go: #fbedea; /* khung "Lý do:" ở thẻ khóa bị gỡ (hồ sơ) */
   --mau-bia-nen: #cfe3dd; /* thẻ khóa chưa có ảnh bìa: khối màu trang trí */
 
+  /* Trang chủ (thiet_ke/trang_chu/trang_chu.html): khối màu trang trí của ô danh mục và ảnh bìa mặc định */
+  --mau-vang-bia: #f6dfb5;
+  --mau-lam-nen: #d5dcee;
+  --mau-lam: #4a5fa8;
+  --mau-tim-hong-nen: #e6d6e3;
+  --mau-tim-hong: #8a4f7d;
+  --mau-cam-dat-nen: #f4d3c4;
+  --mau-cam-dat: #c4623f;
+  --mau-la-nen: #d3e6c9;
+  --mau-la: #5e8f3f;
+  --mau-so-lieu: #a8650f; /* ba con số */
+  --mau-cham-banner: #b8ccc6; /* chấm của banner không hiện */
+
   /* Chân trang */
   --mau-chan-nen: #1f3a3d;
   --mau-chan-chu: #b9cfc9;

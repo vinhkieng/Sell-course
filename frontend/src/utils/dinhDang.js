@@ -85,3 +85,18 @@ export function layChuCaiDau(hoTen, tenDangNhap) {
 export function tenHienThi(nguoiDung) {
   return (nguoiDung.ho_ten ?? '').trim() || nguoiDung.ten_dang_nhap
 }
+
+// Số có dấu chấm ngăn nghìn: 1250 -> "1.250" (Phần 9 mục 9.3)
+export function dinhDangSo(so) {
+  return new Intl.NumberFormat('vi-VN').format(so)
+}
+
+// Điểm trung bình đánh giá 1 chữ số thập phân, dấu phẩy: 4.5 -> "4,5", 4 -> "4,0" (Phần chung C10)
+export function dinhDangDiemTrungBinh(diem) {
+  return diem.toFixed(1).replace('.', ',')
+}
+
+// Tên hiện ở trang công khai: họ tên, họ tên trống thì "Học viên AVA" (Phần chung C10)
+export function tenCongKhai(hoTen) {
+  return (hoTen ?? '').trim() || 'Học viên AVA'
+}

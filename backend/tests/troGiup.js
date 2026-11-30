@@ -4,7 +4,7 @@ import pool from '../database/db.js';
 import { TEN_COOKIE_PHIEN, taoMaPhien } from '../lib/token.js';
 import { sinhMaGioiThieu } from '../lib/maGioiThieu.js';
 import { VAI_TRO } from '../constants/vaiTro.js';
-import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG } from '../constants/trangThai.js';
+import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG, LOAI_BAI_HOC } from '../constants/trangThai.js';
 
 let dem = 0;
 
@@ -55,17 +55,60 @@ export async function taoDanhMuc(ten) {
 }
 
 // Khóa học tối thiểu đủ ràng buộc trong file SQL. Mặc định "Đang bán", chưa xóa.
+// ngayTruoc: lùi ngay_tao về trước bấy nhiêu ngày (tính bằng NOW() của MySQL).
 export async function taoKhoaHoc(
   idNguoiCungCap,
   idDanhMuc,
-  { trangThai = TRANG_THAI_KHOA_HOC.DANG_BAN, biAnBoi = null, lyDoAn = null, daXoa = 0 } = {},
+  {
+    trangThai = TRANG_THAI_KHOA_HOC.DANG_BAN,
+    biAnBoi = null,
+    lyDoAn = null,
+    daXoa = 0,
+    ten = 'Khóa kiểm thử',
+    giaBan = 100000,
+    ngayTruoc = 0,
+  } = {},
 ) {
   const [kq] = await pool.query(
-    `INSERT INTO khoa_hoc (id_nguoi_cung_cap, id_danh_muc, ten_khoa_hoc, mo_ta, gia_ban, trang_thai, bi_an_boi, ly_do_an, da_xoa)
-     VALUES (?, ?, 'Khóa kiểm thử', 'Mô tả', 100000, ?, ?, ?, ?)`,
-    [idNguoiCungCap, idDanhMuc, trangThai, biAnBoi, lyDoAn, daXoa],
+    `INSERT INTO khoa_hoc (id_nguoi_cung_cap, id_danh_muc, ten_khoa_hoc, mo_ta, gia_ban, trang_thai, bi_an_boi, ly_do_an, da_xoa, ngay_tao)
+     VALUES (?, ?, ?, 'Mô tả', ?, ?, ?, ?, ?, NOW() - INTERVAL ? DAY)`,
+    [idNguoiCungCap, idDanhMuc, ten, giaBan, trangThai, biAnBoi, lyDoAn, daXoa, ngayTruoc],
   );
   return kq.insertId;
+}
+
+// Thêm soBai bài trắc nghiệm (loại không cần file) vào khóa, số thứ tự từ 2 (bài số 1 không được là trắc nghiệm).
+// daXoa = 1 thì các bài này là bài đã xóa.
+export async function taoBaiHoc(idKhoaHoc, soBai, { daXoa = 0 } = {}) {
+  const [[dong]] = await pool.query(
+    'SELECT COALESCE(MAX(so_thu_tu), 1) AS lon_nhat FROM bai_hoc WHERE id_khoa_hoc = ?',
+    [idKhoaHoc],
+  );
+  for (let i = 1; i <= soBai; i += 1) {
+    await pool.query(
+      `INSERT INTO bai_hoc (id_khoa_hoc, ten_bai_hoc, so_thu_tu, loai, thoi_gian_lam_bai, da_xoa)
+       VALUES (?, 'Bài kiểm thử', ?, ?, 10, ?)`,
+      [idKhoaHoc, dong.lon_nhat + i, LOAI_BAI_HOC.TRAC_NGHIEM, daXoa],
+    );
+  }
+}
+
+// Đánh giá chèn thẳng vào database (Phần 16 chưa làm). biAn = true thì cần id quản trị viên ẩn.
+export async function taoDanhGia(idHocVien, idKhoaHoc, soSao, { biAn = false, idQuanTriVien = null } = {}) {
+  await pool.query(
+    `INSERT INTO danh_gia (id_hoc_vien, id_khoa_hoc, so_sao, bi_an, ly_do_an, id_quan_tri_vien)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [idHocVien, idKhoaHoc, soSao, biAn ? 1 : 0, biAn ? 'Vi phạm' : null, biAn ? idQuanTriVien : null],
+  );
+}
+
+// Khóa tài khoản thẳng trong database (Phần 21 chưa làm), đủ ràng buộc của file SQL
+export async function khoaTaiKhoan(idNguoiDung, idQuanTriVien) {
+  await pool.query('UPDATE nguoi_dung SET khoa = 1, ly_do_khoa = ?, id_quan_tri_vien = ? WHERE id = ?', [
+    'Vi phạm kiểm thử',
+    idQuanTriVien,
+    idNguoiDung,
+  ]);
 }
 
 // Đơn hàng chèn thẳng vào database (Phần 13 chưa làm), đủ ràng buộc của file SQL. cacKhoa: [{ id, gia }].

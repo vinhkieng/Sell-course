@@ -2,7 +2,7 @@
 Website bán khóa học trực tuyến AVA - bản đặc tả để lập trình
 
 ## Cách dùng file này
-- File gồm "Phần chung" và 24 phần chức năng, đánh số theo thứ tự nên làm. Phần 1 đến Phần 23 theo luận văn. Phần 24 là chức năng thêm, không có trong luận văn.
+- File gồm "Phần chung" và 24 phần chức năng, đánh số theo thứ tự nên làm. Phần 1 đến Phần 23 theo luận văn. Phần 24 là chức năng thêm, không có trong luận văn. Chức năng admin thay banner trang chủ là phần riêng làm sau Phần 24, cũng không có trong luận văn (Phần 9 mục 9.5).
 - Nội dung file này cũng nằm sẵn trong thư mục dự án Do_An: Phần chung là docs/dac_ta/phan_00_chung.md, mỗi phần chức năng là một file docs/dac_ta/phan_XX_<tên>.md (ví dụ docs/dac_ta/phan_13_dat_hang_thanh_toan.md). File Word AVA_Dac_ta_cho_Claude_Code.docx (để ngoài thư mục Do_An) và các file trong docs/dac_ta luôn giống nhau.
 - Phần chung đã được chép vào file CLAUDE.md ở thư mục gốc Do_An. Claude Code tự đọc file CLAUDE.md mỗi lần làm việc nên mọi phần chức năng đều dùng được các quy tắc chung này. Hai file backend/CLAUDE.md và frontend/CLAUDE.md ghi lại các quy tắc của Phần chung dành riêng cho backend và cho frontend.
 - Mỗi lần làm một chức năng: mở Claude Code trong thư mục Do_An và gõ, ví dụ, "Làm Phần 13 theo docs/dac_ta/phan_13_dat_hang_thanh_toan.md" (hoặc dán đúng một phần chức năng, từ dòng tiêu đề của phần đó tới trước tiêu đề phần kế tiếp). Phần đó đã ghi đủ màn thiết kế cần xem, quy tắc, đường xử lý ở máy chủ, bảng dữ liệu, câu thông báo và cách kiểm tra.
@@ -136,6 +136,7 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
   - Học viên: như khách nhưng thay "Đăng nhập", "Đăng ký" bằng ảnh đại diện; bấm ảnh đại diện mở menu "Hồ sơ cá nhân", "Khóa học của tôi", "Lịch sử đơn hàng", "Đăng xuất".
   - Người cung cấp: thêm mục "Tạo khóa học" trên thanh, chuông thông báo có số chưa đọc, không có giỏ; menu ảnh đại diện có "Hồ sơ cá nhân", "Quản lý khóa học", "Rút tiền", "Đăng xuất".
   - Admin xem trang công khai: không giỏ, không chuông; menu ảnh đại diện có "Trang quản trị", "Hồ sơ", "Đăng xuất".
+  - Màn hẹp (dưới 1024px): đầu trang luôn nằm một hàng, không bao giờ phải kéo ngang. Logo sát trái; bên phải theo thứ tự: với khách là giỏ hàng, chữ "Đăng nhập", nút "Đăng ký" (cỡ nhỏ), nút ba gạch; với người đã đăng nhập là giỏ hàng (học viên) hoặc chuông (người cung cấp), ảnh đại diện, nút ba gạch (admin không có giỏ, không có chuông). "Đăng nhập" và "Đăng ký" luôn hiện trên đầu trang, không giấu vào menu ba gạch. Menu ba gạch chứa "Danh mục", "Khóa học nổi bật", "Tạo khóa học" (chỉ người cung cấp), "Chính sách" và ô tìm kiếm. Màn rất hẹp (dưới 360px) thì ẩn chữ "AVA" cạnh logo, chỉ giữ hình logo.
 - Ảnh đại diện: có ảnh thì hiện ảnh, chưa có thì hiện chữ cái đầu của họ tên (họ tên trống thì chữ cái đầu của tên đăng nhập), in hoa.
 - Menu "Danh mục" chỉ liệt kê danh mục đang có ít nhất một khóa "Đang bán" (chưa xóa), sắp theo tên; cuối menu có "Xem tất cả khóa học" mở /khoa-hoc. Bấm một danh mục mở /khoa-hoc?danh_muc=<id>.
 - Ô tìm kiếm: gõ rồi bấm Enter thì mở /khoa-hoc?tu_khoa=<chữ đã gõ>. Ô để trống (hoặc chỉ có dấu cách) mà bấm Enter thì không làm gì, vẫn ở trang đó.
@@ -169,11 +170,11 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
 - Tên cổng thanh toán (chữ "VNPay" trên giao diện) lấy từ cong_thanh_toan.ten, không viết cứng trong code. Riêng chữ "VNPay" nằm trong nội dung các điều của chính sách là chữ thường do admin gõ (Phần 24).
 
 ## C12. Lưu file
-- Mọi file nằm trong thư mục backend/luu_tru (không công khai, không phục vụ trực tiếp), tên file trên máy chủ là chuỗi ngẫu nhiên (uuid) kèm đuôi: luu_tru/video, luu_tru/tai_lieu, luu_tru/anh_bia, luu_tru/anh_dai_dien, luu_tru/tam/<id_nguoi_cung_cap> (file tạm lúc tạo hoặc sửa khóa), luu_tru/kho_luu_tru (file cũ giữ làm bằng chứng), luu_tru/noi_dung (file chinh_sach.json chứa nội dung trang Chính sách, Phần 24). Riêng file mặc định backend/du_lieu_mac_dinh/chinh_sach.json nằm ngoài luu_tru và được đưa lên GitHub (Phần 1 mục 1.3).
+- Mọi file nằm trong thư mục backend/luu_tru (không công khai, không phục vụ trực tiếp), tên file trên máy chủ là chuỗi ngẫu nhiên (uuid) kèm đuôi: luu_tru/video, luu_tru/tai_lieu, luu_tru/anh_bia, luu_tru/anh_dai_dien, luu_tru/anh_banner (ảnh banner trang chủ, Phần 9), luu_tru/tam/<id_nguoi_cung_cap> (file tạm lúc tạo hoặc sửa khóa), luu_tru/kho_luu_tru (file cũ giữ làm bằng chứng), luu_tru/noi_dung (file chinh_sach.json chứa nội dung trang Chính sách, Phần 24, và file banner.json chứa danh sách banner trang chủ, Phần 9). Riêng các file mặc định trong backend/du_lieu_mac_dinh (chinh_sach.json, banner.json và 3 ảnh banner trong thư mục anh_banner) nằm ngoài luu_tru và được đưa lên GitHub (Phần 1 mục 1.3, Phần 9 mục 9.5).
 - Cột lưu file trong database ghi đường dẫn tương đối tính từ luu_tru, ví dụ anh_bia/3f2a....jpg.
 - Kiểm tra loại file thật bằng mấy byte đầu file, không tin phần đuôi tên file: MP4 có chữ "ftyp" ở vị trí byte thứ 4; PDF bắt đầu bằng "%PDF-"; JPG bắt đầu bằng FF D8 FF; PNG bắt đầu bằng 89 50 4E 47.
 - Video và tài liệu chỉ lấy được qua đường có kiểm tra quyền (Phần 14). Video trả về theo từng đoạn (HTTP Range, trình duyệt xin từng phần của file) để tua được.
-- Ảnh bìa và ảnh đại diện lấy qua hai đường công khai (không cần đăng nhập): GET /api/anh/anh_bia/<tên file> và GET /api/anh/anh_dai_dien/<tên file>. Đường này chỉ cho lấy trong hai thư mục anh_bia và anh_dai_dien, tên file phải đúng mẫu uuid kèm đuôi; sai thì trả 404.
+- Ảnh bìa, ảnh đại diện và ảnh banner trang chủ lấy qua ba đường công khai (không cần đăng nhập): GET /api/anh/anh_bia/<tên file>, GET /api/anh/anh_dai_dien/<tên file> và GET /api/anh/anh_banner/<tên file>. Đường này chỉ cho lấy trong ba thư mục anh_bia, anh_dai_dien và anh_banner, tên file phải đúng mẫu uuid kèm đuôi; sai thì trả 404.
 - Dấu vân tay của file (mã băm SHA-256 viết chữ thường 64 ký tự) do máy chủ tự tính sau khi nhận đủ file.
 - Thời lượng video do trình duyệt đọc được khi phát thử và gửi lên (giây, số nguyên làm tròn lên); máy chủ chỉ kiểm tra trong khoảng 1 đến 21600 giây (1 giây đến 6 giờ). Không dùng ffmpeg.
 

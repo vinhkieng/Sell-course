@@ -1,0 +1,22 @@
+{
+  "cac_banner": [
+    {
+      "anh": "banner_1_hoc_theo_lo_trinh.png",
+      "duong_dan": "/khoa-hoc",
+      "thu_tu": 1,
+      "chu_thay_the": "Mỗi bài học là một bước đi tới mục tiêu của bạn. Khóa học từ những người đang làm nghề thật, học theo từng bài, tiến độ tự được ghi lại."
+    },
+    {
+      "anh": "banner_2_lam_bai_kiem_tra.png",
+      "duong_dan": "/khoa-hoc",
+      "thu_tu": 2,
+      "chu_thay_the": "Học xong làm bài, biết ngay mình hiểu tới đâu. Bài trắc nghiệm có giờ làm bài, chấm điểm ngay khi nộp."
+    },
+    {
+      "anh": "banner_3_hoc_tu_nguoi_lam_nghe.png",
+      "duong_dan": "/khoa-hoc",
+      "thu_tu": 3,
+      "chu_thay_the": "Học từ những người đang làm nghề mỗi ngày. Người cung cấp chia sẻ kinh nghiệm thật qua từng bài video, tài liệu và bài tập."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 24 chức năng đã làm (Phần 1 đến Phần 8), xếp theo thứ tự người dùng gặp.
+Có 26 chức năng đã làm (Phần 1 đến Phần 9), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -636,3 +636,55 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 - Bảng database dùng:
   - danh_muc: lưu tên các danh mục khóa học.
   - khoa_hoc: chỉ đọc, để biết danh mục nào đang có khóa "Đang bán".
+
+## Trang chủ
+- Người dùng làm gì: Mở trang chủ để xem ba con số, các danh mục, khóa học nổi bật, khóa học mới nhất và các chuyên gia; bấm một thẻ khóa, một danh mục hoặc "Xem tất cả".
+- Địa chỉ trang: /
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Khóa học mới nhất"
+- Thư mục trang: frontend > src > pages > chung > trang_chu
+- File api: frontend > src > api > trangChu.js
+- Thư mục backend: backend > chuc_nang > trang_chu
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangChu.jsx | frontend > src > pages > chung > trang_chu | `function TrangChu` | Vẽ ba con số, ô danh mục, hai hàng thẻ khóa và các chuyên gia; khối nào không có dữ liệu thì ẩn. |
+| 2. Gửi lên máy chủ | trangChu.js | frontend > src > api | `export const layTrangChu` | Xin máy chủ toàn bộ dữ liệu của trang chủ. |
+| 3. Địa chỉ API (duongDan) | trangChu.duongDan.js | backend > chuc_nang > trang_chu | `router.get('/trang-chu'` | Đưa yêu cầu tới đúng chỗ xử lý, ai cũng gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | Không có | Không có | Không có | Trang chủ không gửi ô nào lên nên không có gì để kiểm. |
+| 5. Nhận yêu cầu (nhanYeuCau) | trangChu.nhanYeuCau.js | backend > chuc_nang > trang_chu | `export async function duLieuTrangChu` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | trangChu.xuLy.js | backend > chuc_nang > trang_chu | `export async function layDuLieuTrangChu` | Gom ba con số, danh mục, 4 khóa nổi bật, 4 khóa mới nhất và 6 chuyên gia. |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function layTheKhoaHoc` | Đọc dữ liệu thẻ khóa: số bài, số học viên, điểm, giá, khóa đăng trong 7 ngày qua. |
+
+- File phụ: TheKhoaHoc.jsx (frontend > src > components > khoa_hoc) vẽ một thẻ khóa học, Phần 10, 11 dùng lại, tìm `function TheKhoaHoc`.
+- File phụ: nguoiCungCapRepository.js (backend > repositories) đọc danh sách chuyên gia và đếm người cung cấp, tìm `export async function layChuyenGia`.
+- File phụ: donHangRepository.js (backend > repositories) đếm học viên đã mua và số học viên của từng khóa, tìm `export async function demHocVienDaMua`.
+- File phụ: danhGiaRepository.js (backend > repositories) tính điểm và số lượt đánh giá hợp lệ của từng khóa, tìm `export const SQL_DIEM_MOI_KHOA`.
+- File phụ: dinhDang.js (frontend > src > utils) viết số có dấu chấm, điểm có dấu phẩy, tên "Học viên AVA", tìm `export function dinhDangSo`.
+- Bảng database dùng:
+  - khoa_hoc, bai_hoc, danh_muc: thông tin khóa, số bài chưa xóa, tên danh mục.
+  - nguoi_dung, nguoi_cung_cap, hoc_vien: họ tên, ảnh đại diện, tài khoản có bị khóa không.
+  - don_hang, chi_tiet_don_hang: số học viên.
+  - danh_gia: điểm trung bình và số lượt đánh giá.
+
+## Banner trang chủ
+- Người dùng làm gì: Xem các banner tự chuyển ở đầu trang chủ, bấm chấm tròn để nhảy tới một banner, bấm banner để mở trang khóa học.
+- Địa chỉ trang: / (khối đầu trang chủ)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "chu_thay_the" (banner là ảnh, chữ nằm trong ảnh)
+- Thư mục trang: frontend > src > pages > chung > trang_chu > cac_phan (KhoiBanner.jsx)
+- File api: frontend > src > api > trangChu.js
+- Thư mục backend: backend > chuc_nang > trang_chu
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | KhoiBanner.jsx | frontend > src > pages > chung > trang_chu > cac_phan | `function KhoiBanner` | Vẽ banner, tự chuyển sau 5 giây, dừng khi rê chuột, vẽ các chấm tròn. |
+| 2. Gửi lên máy chủ | trangChu.js | frontend > src > api | `export const layBanner` | Xin máy chủ danh sách banner. |
+| 3. Địa chỉ API (duongDan) | trangChu.duongDan.js | backend > chuc_nang > trang_chu | `router.get('/trang-chu/banner'` | Đưa yêu cầu tới đúng chỗ xử lý, ai cũng gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | Không có | Không có | Không có | Không gửi ô nào lên nên không có gì để kiểm. |
+| 5. Nhận yêu cầu (nhanYeuCau) | trangChu.nhanYeuCau.js | backend > chuc_nang > trang_chu | `export async function danhSachBanner` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | trangChu.xuLy.js | backend > chuc_nang > trang_chu | `export async function layBanner` | Đọc file banner.json, bỏ banner sai, sắp theo thứ tự. |
+| 7. Đọc ghi database (repositories) | Không có | Không có | Không có | Banner không nằm trong database mà nằm trong file backend > luu_tru > noi_dung > banner.json. |
+
+- File phụ: khoiDong.js (backend > lib) lúc bật máy chủ chép banner mặc định nếu chưa có, tìm `export async function chepBannerMacDinh`.
+- File phụ: banner.json và thư mục anh_banner (backend > du_lieu_mac_dinh) là danh sách và 3 ảnh banner mặc định.
+- File phụ: layAnh.nhanYeuCau.js (backend > chuc_nang > lay_anh) trả ảnh banner, tìm `const THU_MUC_ANH`.
+- Bảng database dùng: Không có.

@@ -1,0 +1,43 @@
+// Câu SQL của bảng nguoi_cung_cap (kèm dòng nguoi_dung của người đó). Các phần sau thêm vào đây.
+import pool from '../database/db.js';
+import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG } from '../constants/trangThai.js';
+import { SQL_SO_HOC_VIEN_MOI_KHOA } from './donHangRepository.js';
+
+// Số người cung cấp không bị khóa tài khoản có ít nhất một khóa 'Đang bán' chưa xóa (Phần 9 mục 9.3)
+export async function demCoKhoaDangBan() {
+  const [[dong]] = await pool.query(
+    `SELECT COUNT(DISTINCT kh.id_nguoi_cung_cap) AS so
+       FROM khoa_hoc kh
+       JOIN nguoi_cung_cap ncc ON ncc.id = kh.id_nguoi_cung_cap
+       JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung
+      WHERE kh.trang_thai = ? AND kh.da_xoa = 0 AND nd.khoa = 0`,
+    [TRANG_THAI_KHOA_HOC.DANG_BAN],
+  );
+  return dong.so;
+}
+
+// Chuyên gia ở trang chủ (Phần 9 mục 9.3): người cung cấp không bị khóa, có ít nhất một khóa 'Đang bán' chưa xóa.
+// Tổng học viên = cộng số học viên của từng khóa chưa xóa đang 'Đang bán' hoặc 'Bị ẩn' (không tính khóa bị gỡ).
+// Bằng nhau thì người tham gia AVA trước (id nhỏ hơn) đứng trước.
+export async function layChuyenGia(soNguoi) {
+  const [rows] = await pool.query(
+    `SELECT nd.id, nd.ho_ten, nd.anh_dai_dien, COALESCE(SUM(hv.so_hoc_vien), 0) AS tong_hoc_vien
+       FROM nguoi_cung_cap ncc
+       JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung
+       JOIN khoa_hoc kh ON kh.id_nguoi_cung_cap = ncc.id AND kh.da_xoa = 0 AND kh.trang_thai IN (?, ?)
+       LEFT JOIN (${SQL_SO_HOC_VIEN_MOI_KHOA}) hv ON hv.id_khoa_hoc = kh.id
+      WHERE nd.khoa = 0
+      GROUP BY nd.id, nd.ho_ten, nd.anh_dai_dien
+     HAVING SUM(kh.trang_thai = ?) > 0
+      ORDER BY tong_hoc_vien DESC, nd.id
+      LIMIT ?`,
+    [
+      TRANG_THAI_KHOA_HOC.DANG_BAN,
+      TRANG_THAI_KHOA_HOC.BI_AN,
+      TRANG_THAI_DON_HANG.DA_THANH_TOAN,
+      TRANG_THAI_KHOA_HOC.DANG_BAN,
+      soNguoi,
+    ],
+  );
+  return rows;
+}

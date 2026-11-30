@@ -15,6 +15,7 @@ import layAnh from './lay_anh/layAnh.duongDan.js';
 import quanTriDanhMuc from './quan_tri_danh_muc/quanTriDanhMuc.duongDan.js';
 import taoKhoaHoc from './tao_khoa_hoc/taoKhoaHoc.duongDan.js';
 import quanLyKhoaHoc from './quan_ly_khoa_hoc/quanLyKhoaHoc.duongDan.js';
+import trangChu from './trang_chu/trangChu.duongDan.js';
 
 const router = Router();
 
@@ -35,5 +36,6 @@ router.use(layAnh);
 router.use(quanTriDanhMuc);
 router.use(taoKhoaHoc);
 router.use(quanLyKhoaHoc);
+router.use(trangChu);
 
 export default router;

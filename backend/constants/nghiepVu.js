@@ -77,3 +77,7 @@ export const FILE_TAM_HET_HAN_GIO = 24;
 export const DOI_GIA_CACH_GIO = 24; // giá chỉ đổi được 1 lần mỗi 24 giờ
 export const DON_CHUA_XONG_CHAN_XOA_GIO = 24; // đơn chưa thanh toán tạo trong 24 giờ qua chặn xóa khóa
 export const LY_DO_XOA_BAI_TOI_DA = 255;
+
+// Trang chủ (Phần 9 mục 9.3)
+export const SO_KHOA_TRANG_CHU = 4; // "Khóa học nổi bật" và "Khóa học mới nhất" mỗi khối 4 khóa
+export const SO_CHUYEN_GIA_TRANG_CHU = 6;

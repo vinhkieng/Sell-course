@@ -1,0 +1,77 @@
+/* Khối banner đầu trang chủ (Phần 9 mục 9.3): khung rộng tối đa 1200px, bo góc như khối mở đầu của
+   thiet_ke/trang_chu/trang_chu.html, ảnh giữ tỉ lệ 3:1, chuyển banner bằng hiệu ứng mờ dần */
+.khoi-banner {
+  max-width: var(--rong-toi-da);
+  margin: 0 auto;
+  padding: 16px 24px 32px;
+}
+
+.kb-khung {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  border-radius: 36px;
+  overflow: hidden;
+  background: var(--mau-chinh);
+}
+
+.kb-banner {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.kb-banner.dang-hien {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kb-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Vùng bấm 20px cho dễ chạm, chấm thấy được 10px */
+.kb-cac-cham {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.kb-cham {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kb-cham::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mau-cham-banner);
+}
+
+.kb-cham.dang-hien::before {
+  background: var(--mau-chinh);
+}
+
+@media (max-width: 600px) {
+  .khoi-banner {
+    padding: 8px 16px 24px;
+  }
+
+  .kb-khung {
+    border-radius: 20px;
+  }
+}

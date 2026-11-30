@@ -1,4 +1,4 @@
-// Kiểm thử hàm định dạng (Phần chung C10, C11): khung dự án và Phần 1 (P01-24 đến P01-27).
+// Kiểm thử hàm định dạng (Phần chung C10, C11): khung dự án, Phần 1 (P01-24 đến P01-27) và Phần 9.
 import { describe, expect, test } from 'vitest'
 import {
   dinhDangTien,
@@ -9,6 +9,9 @@ import {
   chuBienPhapBaoCaoKhoaHoc,
   chuBienPhapBaoCaoDanhGia,
   chuNguonDen,
+  dinhDangSo,
+  dinhDangDiemTrungBinh,
+  tenCongKhai,
 } from './dinhDang.js'
 
 describe('dinhDangTien', () => {
@@ -45,4 +48,16 @@ test('P01-27 Hàm chữ trạng thái', () => {
   expect(chuBienPhapBaoCaoKhoaHoc('Gỡ vĩnh viễn')).toBe('Đã gỡ vĩnh viễn')
   expect(chuBienPhapBaoCaoDanhGia('Ẩn đánh giá')).toBe('Đã ẩn đánh giá')
   expect(chuNguonDen('Máy chủ cổng thanh toán', 'VNPay')).toBe('Máy chủ VNPay')
+})
+
+test('Phần 9: số có dấu chấm, điểm trung bình, tên công khai', () => {
+  expect(dinhDangSo(0)).toBe('0')
+  expect(dinhDangSo(1250)).toBe('1.250')
+  expect(dinhDangSo(1234567)).toBe('1.234.567')
+  expect(dinhDangDiemTrungBinh(4.5)).toBe('4,5')
+  expect(dinhDangDiemTrungBinh(4.7)).toBe('4,7')
+  expect(dinhDangDiemTrungBinh(5)).toBe('5,0')
+  expect(tenCongKhai('Trần Thị Bích')).toBe('Trần Thị Bích')
+  expect(tenCongKhai('   ')).toBe('Học viên AVA')
+  expect(tenCongKhai(null)).toBe('Học viên AVA')
 })

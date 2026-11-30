@@ -1,6 +1,8 @@
 /* Đầu trang công khai, theo thiet_ke/chung/ và chinh_sach_loi/chinh_sach_dieu_khoan.html */
 .dau-trang {
   position: relative;
+  /* Khung cha xếp dọc (KhungCongKhai): thiếu width thì margin auto làm thanh co lại và đứng giữa ở màn nhỏ */
+  width: 100%;
   max-width: var(--rong-toi-da);
   margin: 0 auto;
   padding: 20px 24px;
@@ -248,29 +250,44 @@
   display: none;
 }
 
-/* Máy tính bảng và điện thoại: thanh gọn, phần còn lại mở bằng nút ba gạch */
+/* Máy tính bảng và điện thoại (Phần chung C9): luôn một hàng. Lưới 4 cột: logo (co lại được, nên không bao giờ
+   phải kéo ngang) rồi tối đa 3 phần bên phải theo order: giỏ hoặc chuông, "Đăng nhập" và "Đăng ký" hoặc ảnh đại
+   diện, nút ba gạch. Menu ba gạch (danh mục, các mục, ô tìm kiếm) mở thành hàng thứ hai, đẩy nội dung xuống. */
 @media (max-width: 1023px) {
   .dau-trang {
-    gap: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    align-items: center;
+    gap: 0;
     padding: 16px;
   }
 
-  .dau-trang > .logo {
-    margin-right: auto;
+  /* Khoảng cách bằng margin thay cho gap để admin (ít phần hơn) không thừa khoảng trống ở cột rỗng */
+  .dau-trang > .dt-tron,
+  .dt-khach,
+  .dt-tai-khoan {
+    margin-left: 12px;
   }
 
-  .dt-nut-ba-gach {
+  .dau-trang > .logo {
+    justify-self: start;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .dau-trang > .dt-nut-ba-gach {
     display: flex;
     order: 5;
   }
 
   .dt-mo-rong {
     display: none;
-    order: 10;
-    width: 100%;
+    grid-row: 2;
+    grid-column: 1 / -1;
     flex-direction: column;
     gap: 16px;
-    padding-top: 8px;
+    padding-top: 16px;
   }
 
   .dt-mo-rong.mo {
@@ -288,7 +305,18 @@
   }
 
   .dt-khach {
-    gap: 16px;
+    gap: 12px;
+  }
+
+  .dt-dang-nhap,
+  .dt-dang-ky {
+    white-space: nowrap;
+  }
+
+  /* Nút "Đăng ký" cỡ nhỏ */
+  .dt-dang-ky {
+    padding: 9px 16px;
+    font-size: 14px;
   }
 
   .dt-xo {
@@ -297,5 +325,53 @@
 
   .dt-menu-tai-khoan {
     width: min(280px, calc(100vw - 32px));
+  }
+}
+
+/* Điện thoại: thu gọn logo, nút tròn và khoảng cách để vừa một hàng ở 375px */
+@media (max-width: 479px) {
+  .dau-trang {
+    padding: 14px 12px;
+  }
+
+  .dau-trang > .dt-tron,
+  .dt-khach,
+  .dt-tai-khoan {
+    margin-left: 6px;
+  }
+
+  .dau-trang > .logo {
+    font-size: 20px;
+    gap: 6px;
+  }
+
+  .dau-trang > .logo svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dau-trang > .dt-tron {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dt-khach {
+    gap: 6px;
+  }
+
+  .dt-dang-nhap {
+    font-size: 14px;
+    padding: 8px 4px;
+  }
+
+  .dt-dang-ky {
+    padding: 8px 12px;
+  }
+}
+
+/* Màn rất hẹp: chỉ giữ hình logo, ẩn chữ "AVA" */
+@media (max-width: 359px) {
+  .dau-trang > .logo span {
+    display: none;
   }
 }

@@ -1,17 +1,19 @@
-// Phần của trang Tạo khóa học mới: ô Ảnh bìa ở bước 1
+// Thành phần dùng chung của trang tạo khóa học và trang quản lý khóa học: ô Ảnh bìa ở bước 1
 // Ô "Ảnh bìa" ở bước 1 (thiet_ke/tao_khoa_hoc/buoc_1.html, buoc_1_bao_loi.html): xem trước, tên file, dung lượng,
 // "Chọn ảnh" / "Đổi ảnh", "Xóa ảnh". Chọn là gửi lên máy chủ làm file tạm ngay (mục 7.4).
 // anhBia: null hoặc { ten_file, dung_luong, xemTruoc (đường dẫn ảnh trong trình duyệt), ma_file_tam, dangTai }.
+// Ảnh bìa đang có của khóa (trang quản lý khóa, Phần 8): ten_file trống, xemTruoc là đường /api/anh/anh_bia/...,
+// ma_file_tam trống; chỉ hiện ảnh và dung lượng (kế hoạch Phần 8 câu T4).
 // anhBia nằm ở trang cha để còn giữ khi sang bước 2.
 import { useRef } from 'react'
-import { guiFileTam, xoaFileTam } from '../../../../api/taoKhoaHoc.js'
-import { ANH_BIA_TOI_DA_BYTE, ANH_SAI, LOAI_ANH_BIA, dinhDangDungLuong } from '../../../../utils/soanKhoaHoc.js'
-import ONhapTaoKhoaHoc from './ONhapTaoKhoaHoc.jsx'
+import { guiFileTam, xoaFileTam } from '../../api/taoKhoaHoc.js'
+import { ANH_BIA_TOI_DA_BYTE, ANH_SAI, LOAI_ANH_BIA, dinhDangDungLuong } from '../../utils/soanKhoaHoc.js'
+import ONhapKhoaHoc from './ONhapKhoaHoc.jsx'
 
-// Bỏ ảnh cũ: xóa file tạm trên máy chủ và đường dẫn xem trước trong trình duyệt
+// Bỏ ảnh cũ: xóa file tạm trên máy chủ và đường dẫn xem trước trong trình duyệt (ảnh của máy chủ thì không có gì để xóa)
 function boAnhBia(anh) {
   if (anh?.ma_file_tam) xoaFileTam(anh.ma_file_tam).catch(() => {})
-  if (anh?.xemTruoc) URL.revokeObjectURL(anh.xemTruoc)
+  if (anh?.xemTruoc?.startsWith('blob:')) URL.revokeObjectURL(anh.xemTruoc)
 }
 
 function ChonAnhBia({ anhBia, setAnhBia, loi, datLoi }) {
@@ -54,7 +56,7 @@ function ChonAnhBia({ anhBia, setAnhBia, loi, datLoi }) {
   }
 
   return (
-    <ONhapTaoKhoaHoc nhan="Ảnh bìa" phu="Không bắt buộc" loi={loi}>
+    <ONhapKhoaHoc nhan="Ảnh bìa" phu="Không bắt buộc" loi={loi}>
       <div className="tkh-tha">
         {anhBia?.xemTruoc ? (
           <img className="tkh-xem-truoc" src={anhBia.xemTruoc} alt="Ảnh bìa xem trước" />
@@ -67,8 +69,8 @@ function ChonAnhBia({ anhBia, setAnhBia, loi, datLoi }) {
         )}
         {anhBia && (
           <div className="tkh-anh-ten">
-            <b>{anhBia.ten_file}</b>
-            <span className="tkh-goi-y">{dinhDangDungLuong(anhBia.dung_luong)}</span>
+            {anhBia.ten_file && <b>{anhBia.ten_file}</b>}
+            {anhBia.dung_luong != null && <span className="tkh-goi-y">{dinhDangDungLuong(anhBia.dung_luong)}</span>}
             <button type="button" className="tkh-lien-ket-do" onClick={xoa}>Xóa ảnh</button>
           </div>
         )}
@@ -80,7 +82,7 @@ function ChonAnhBia({ anhBia, setAnhBia, loi, datLoi }) {
           <span className="tkh-goi-y">Định dạng JPG hoặc PNG, tối đa 2 MB.</span>
         </div>
       </div>
-    </ONhapTaoKhoaHoc>
+    </ONhapKhoaHoc>
   )
 }
 

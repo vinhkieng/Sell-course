@@ -1,0 +1,62 @@
+// Phần của trang Hồ sơ cá nhân: một thẻ khóa trong mục Quản lý khóa học
+// Thẻ khóa theo thiet_ke/ho_so/ho_so_nguoi_cung_cap.html: ảnh bìa nhỏ (chưa có ảnh thì khối màu trang trí, kế hoạch
+// Phần 8 câu T3), tên, trạng thái (Phần chung C11), "N bài, giá", "Lý do: ..." khi khóa bị admin ẩn, hệ thống ẩn hoặc
+// bị gỡ, nút "Quản lý khóa học" và "Sao chép link giới thiệu" (chỉ khóa đang bán; chép xong đổi thành
+// "Đã sao chép" trong 2 giây, câu T6) (Phần 8 mục 8.3).
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import NhanTrangThaiKhoa from '../../../../components/khoa_hoc/NhanTrangThaiKhoa.jsx'
+import { chuSoBaiGia, duongAnhBia, laBiGo } from '../../../../utils/quanLyKhoaHoc.js'
+import { saoChepChu } from '../../../../utils/saoChepChu.js'
+
+const GIU_DA_SAO_CHEP_MS = 2000
+
+function TheKhoaHocCuaToi({ khoa }) {
+  const [daSaoChep, setDaSaoChep] = useState(false)
+  const hen = useRef(null)
+  useEffect(() => () => clearTimeout(hen.current), [])
+
+  async function saoChep() {
+    if (!(await saoChepChu(khoa.link_gioi_thieu))) return
+    setDaSaoChep(true)
+    clearTimeout(hen.current)
+    hen.current = setTimeout(() => setDaSaoChep(false), GIU_DA_SAO_CHEP_MS)
+  }
+
+  return (
+    <div className="hs-the-khoa">
+      {khoa.anh_bia ? (
+        <img className="hs-the-khoa-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
+      ) : (
+        <div className="hs-the-khoa-bia trong" aria-hidden="true" />
+      )}
+      <div className="hs-the-khoa-giua">
+        <div className="hs-the-khoa-ten">
+          <b>{khoa.ten_khoa_hoc}</b>
+          <NhanTrangThaiKhoa trangThai={khoa.trang_thai} biAnBoi={khoa.bi_an_boi} />
+        </div>
+        <div className="hs-the-khoa-phu">{chuSoBaiGia(khoa.so_bai, khoa.gia_ban)}</div>
+        {khoa.ly_do_an && (
+          <div className={`hs-the-khoa-ly-do${laBiGo(khoa) ? ' bi-go' : ''}`}>Lý do: {khoa.ly_do_an}</div>
+        )}
+      </div>
+      <div className="hs-the-khoa-nut">
+        <Link to={`/nguoi-cung-cap/khoa-hoc/${khoa.id}`} className="hs-nut-phu hs-the-khoa-quan-ly">
+          Quản lý khóa học
+        </Link>
+        {khoa.link_gioi_thieu ? (
+          <button type="button" className={`hs-nut-sao-chep${daSaoChep ? ' da-chep' : ''}`} onClick={saoChep}>
+            {daSaoChep ? 'Đã sao chép' : 'Sao chép link giới thiệu'}
+          </button>
+        ) : (
+          <>
+            <button type="button" className="hs-nut-sao-chep" disabled>Sao chép link giới thiệu</button>
+            <div className="hs-ghi-chu-nho">Chỉ khóa đang bán mới có link giới thiệu</div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default TheKhoaHocCuaToi

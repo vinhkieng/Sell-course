@@ -37,6 +37,15 @@
   --mau-nen-cau: #fbfdfc; /* khung một câu trắc nghiệm */
   --mau-phu-toi: rgba(31, 58, 61, 0.55); /* lớp tối phía sau hộp thoại */
 
+  /* Quản lý khóa học (thiet_ke/quan_ly_khoa_hoc/, thiet_ke/ho_so/ho_so_nguoi_cung_cap.html) */
+  --mau-xam-nen: #e3e6e5; /* nhãn "Bị ẩn (...)" */
+  --mau-xam-dam: #3c4a4c;
+  --mau-ly-do-nen: #fdf0ee; /* khung "Lý do:" ở trang quản lý khóa */
+  --mau-ly-do-vien: #f0c2ba;
+  --mau-ly-do-an: #eef1f0; /* khung "Lý do:" ở thẻ khóa bị ẩn (hồ sơ) */
+  --mau-ly-do-go: #fbedea; /* khung "Lý do:" ở thẻ khóa bị gỡ (hồ sơ) */
+  --mau-bia-nen: #cfe3dd; /* thẻ khóa chưa có ảnh bìa: khối màu trang trí */
+
   /* Chân trang */
   --mau-chan-nen: #1f3a3d;
   --mau-chan-chu: #b9cfc9;

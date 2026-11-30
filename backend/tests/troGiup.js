@@ -4,7 +4,7 @@ import pool from '../database/db.js';
 import { TEN_COOKIE_PHIEN, taoMaPhien } from '../lib/token.js';
 import { sinhMaGioiThieu } from '../lib/maGioiThieu.js';
 import { VAI_TRO } from '../constants/vaiTro.js';
-import { TRANG_THAI_KHOA_HOC } from '../constants/trangThai.js';
+import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG } from '../constants/trangThai.js';
 
 let dem = 0;
 
@@ -66,4 +66,44 @@ export async function taoKhoaHoc(
     [idNguoiCungCap, idDanhMuc, trangThai, biAnBoi, lyDoAn, daXoa],
   );
   return kq.insertId;
+}
+
+// Đơn hàng chèn thẳng vào database (Phần 13 chưa làm), đủ ràng buộc của file SQL. cacKhoa: [{ id, gia }].
+// Đơn 'Đã thanh toán' cần thêm một dòng giao_dich_thanh_toan. Đã hoàn tiền thì cần id quản trị viên.
+// gioTruoc: lùi ngay_tao về trước bấy nhiêu giờ. Trả id đơn.
+export async function taoDonHang(
+  idHocVien,
+  cacKhoa,
+  { trangThai = TRANG_THAI_DON_HANG.DA_THANH_TOAN, gioTruoc = 0, daHoanTien = 0, idQuanTriVien = null } = {},
+) {
+  const daThanhToan = trangThai === TRANG_THAI_DON_HANG.DA_THANH_TOAN;
+  const [don] = await pool.query(
+    `INSERT INTO don_hang (id_hoc_vien, id_cong_thanh_toan, tong_tien, trang_thai, ngay_tao)
+     VALUES (?, 1, ?, ?, NOW() - INTERVAL ? HOUR)`,
+    [
+      idHocVien,
+      cacKhoa.reduce((tong, k) => tong + k.gia, 0),
+      daThanhToan ? TRANG_THAI_DON_HANG.THAT_BAI : trangThai,
+      gioTruoc,
+    ],
+  );
+  for (const k of cacKhoa) {
+    await pool.query(
+      `INSERT INTO chi_tiet_don_hang (id_don_hang, id_khoa_hoc, ten_khoa_hoc, gia, ti_le_chia, da_hoan_tien, id_quan_tri_vien)
+       VALUES (?, ?, 'Khóa kiểm thử', ?, 60, ?, ?)`,
+      [don.insertId, k.id, k.gia, daHoanTien, daHoanTien ? idQuanTriVien : null],
+    );
+  }
+  if (daThanhToan) {
+    const [gd] = await pool.query(
+      `INSERT INTO giao_dich_thanh_toan (id_cong_thanh_toan, id_don_hang, ma_don_cong_gui_ve, nguon_den, chu_ky_hop_le, du_lieu_goc)
+       VALUES (1, ?, 'kiemthu', 'Trình duyệt', 1, '{}')`,
+      [don.insertId],
+    );
+    await pool.query(
+      'UPDATE don_hang SET trang_thai = ?, id_giao_dich_thanh_toan = ?, ngay_gui_cong_thanh_toan = NOW() WHERE id = ?',
+      [TRANG_THAI_DON_HANG.DA_THANH_TOAN, gd.insertId, don.insertId],
+    );
+  }
+  return don.insertId;
 }

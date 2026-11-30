@@ -8,17 +8,34 @@ Cách cập nhật (Claude Code làm mỗi khi xong một phần):
 - Chỉ xóa một trường hợp khỏi file sau khi người dùng báo đã kiểm đạt.
 - Nhóm nào hết trường hợp thì xóa luôn tiêu đề nhóm đó.
 
-Đã soát sau: Phần 7 đợt 3. Người dùng đã báo đạt bấm tay đợt 3: P07-25, P07-27 (phần trắc nghiệm) và đăng thử khóa có bài trắc nghiệm (P07-28). Phần 7 đợt 3: phần trắc nghiệm của P07-25, P07-27 nay kiểm được, chuyển xuống nhóm chờ báo đạt; không thêm trường hợp chờ mới; P01-19 không có trang mới (trang soạn bài trắc nghiệm vẫn là /nguoi-cung-cap/tao-khoa-hoc). Phần 7 đợt 2. Người dùng đã báo đạt bấm tay đợt 2: P07-23 đến P07-29 (phần video và tài liệu), P05-17, P01-23, P06-12 (phần cần khóa học), P01-18, P01-16 (phần menu Danh mục), P01-19 cho trang tạo khóa. Phần 7 đợt 2: mở khóa P05-17, P01-18, phần cần khóa học của P06-12 (trừ dòng lịch sử gộp, chờ Phần 19), phần menu của P01-16 (trừ "danh mục chỉ có khóa bị ẩn", chờ Phần 8); P01-23 (ô "Đã đăng khóa học" hiện sau khi chuyển về hồ sơ); thêm phần trắc nghiệm của P07-25, P07-27 vào nhóm chờ Phần 7 đợt 3; P01-19 cần kiểm thêm trang /nguoi-cung-cap/tao-khoa-hoc (có chân trang, cả lúc thêm và sửa bài). Phần 6: thêm phần cần khóa học của P06-12 vào nhóm chờ Phần 7 (phần còn lại kiểm được ngay); không mở khóa trường hợp nào (P01-16, P01-18 vẫn cần khóa đang bán của Phần 7); P01-19 cần kiểm thêm trang /quan-tri/danh-muc (không có chân trang). Phần 4: không có trường hợp phải chờ, không trường hợp nào được mở khóa; P01-19 đã kiểm đạt cho các trang tới hết Phần 4. Phần 5: P03-28 đã kiểm đạt; thêm P05-17 vào nhóm chờ Phần 7; P01-19 đã kiểm đạt cho trang /ho-so (học viên, người cung cấp có chân trang, admin không có).
-
-## Chờ Phần 8 (ẩn khóa học)
-| Mã | Tên ngắn | Việc cần làm khi tới lúc |
-| --- | --- | --- |
-| P01-16 | Menu "Danh mục" (phần khóa bị ẩn) | Có một danh mục chỉ có khóa bị ẩn: menu không hiện danh mục đó. Phần còn lại của P01-16 đã kiểm đạt ở Phần 7. |
+Đã soát sau: Phần 8 đợt 2: P01-16 (phần khóa bị ẩn) nay kiểm được, chuyển xuống nhóm chờ báo đạt, bỏ nhóm Chờ Phần 8; thêm phần "khóa có người mua", "khóa có đơn chờ thanh toán" của P08-25 và phần "hộp xóa bài có ô Lý do xóa" của P08-24 vào nhóm Chờ Phần 13, phần "khóa có phiếu báo cáo" của P08-25 vào nhóm Chờ Phần 16, phần "mở link vừa sao chép" của P08-23 vào nhóm Chờ Phần 11 (khóa admin ẩn, bị gỡ thì đổi bằng câu SQL trong phpMyAdmin, kế hoạch Phần 8 câu K10); P01-19 cần kiểm thêm trang /nguoi-cung-cap/khoa-hoc/:id (có chân trang). Phần 8 đợt 1 (máy chủ): thêm nhóm Chờ Phần 11 và Chờ Phần 14 cho hai bước kiểm thử tự động của Phần 8 phải chờ trang của phần sau (kế hoạch Phần 8 câu K11); chưa có trang mới nên không mở khóa trường hợp nào. Phần 7 đợt 3. Người dùng đã báo đạt bấm tay đợt 3: P07-25, P07-27 (phần trắc nghiệm) và đăng thử khóa có bài trắc nghiệm (P07-28). Phần 7 đợt 3: phần trắc nghiệm của P07-25, P07-27 nay kiểm được, chuyển xuống nhóm chờ báo đạt; không thêm trường hợp chờ mới; P01-19 không có trang mới (trang soạn bài trắc nghiệm vẫn là /nguoi-cung-cap/tao-khoa-hoc). Phần 7 đợt 2. Người dùng đã báo đạt bấm tay đợt 2: P07-23 đến P07-29 (phần video và tài liệu), P05-17, P01-23, P06-12 (phần cần khóa học), P01-18, P01-16 (phần menu Danh mục), P01-19 cho trang tạo khóa. Phần 7 đợt 2: mở khóa P05-17, P01-18, phần cần khóa học của P06-12 (trừ dòng lịch sử gộp, chờ Phần 19), phần menu của P01-16 (trừ "danh mục chỉ có khóa bị ẩn", chờ Phần 8); P01-23 (ô "Đã đăng khóa học" hiện sau khi chuyển về hồ sơ); thêm phần trắc nghiệm của P07-25, P07-27 vào nhóm chờ Phần 7 đợt 3; P01-19 cần kiểm thêm trang /nguoi-cung-cap/tao-khoa-hoc (có chân trang, cả lúc thêm và sửa bài). Phần 6: thêm phần cần khóa học của P06-12 vào nhóm chờ Phần 7 (phần còn lại kiểm được ngay); không mở khóa trường hợp nào (P01-16, P01-18 vẫn cần khóa đang bán của Phần 7); P01-19 cần kiểm thêm trang /quan-tri/danh-muc (không có chân trang). Phần 4: không có trường hợp phải chờ, không trường hợp nào được mở khóa; P01-19 đã kiểm đạt cho các trang tới hết Phần 4. Phần 5: P03-28 đã kiểm đạt; thêm P05-17 vào nhóm chờ Phần 7; P01-19 đã kiểm đạt cho trang /ho-so (học viên, người cung cấp có chân trang, admin không có).
 
 ## Chờ Phần 19 (lịch sử khóa học)
 | Mã | Tên ngắn | Việc cần làm khi tới lúc |
 | --- | --- | --- |
 | P06-12 | Dòng lịch sử khi gộp danh mục | Gộp danh mục có khóa: xem lịch sử của khóa ở /quan-tri/khoa-hoc/:id có dòng đổi danh mục. Phần còn lại của P06-12 đã kiểm đạt ở Phần 7. |
+
+## Chờ Phần 11 (chi tiết khóa học)
+| Mã | Tên ngắn | Việc cần làm khi tới lúc |
+| --- | --- | --- |
+| P08-23 | Mở link giới thiệu vừa sao chép | Dán link vừa sao chép vào thanh địa chỉ: mở đúng trang chi tiết khóa (Phần 11 làm trang này; tới lúc đó hiện trang 404 tạm). Phần còn lại của P08-23 đã kiểm ở Phần 8 đợt 2. |
+| P08-21 | Khóa đã xóa thì trang chi tiết trả 404 | Thêm vào kiểm thử tự động backend/tests/phan_08_quan_ly_khoa_hoc.test.js (P08-21): sau khi xóa khóa, GET /api/khoa-hoc/<id> trả 404. Phần còn lại của P08-21 đã kiểm tự động ở Phần 8. |
+
+## Chờ Phần 14 (trang học)
+| Mã | Tên ngắn | Việc cần làm khi tới lúc |
+| --- | --- | --- |
+| P08-11 | Bài đã xóa không còn với học viên | Thêm vào kiểm thử tự động backend/tests/phan_08_quan_ly_khoa_hoc.test.js (P08-11): học viên đã mua gọi đường xem khóa của Phần 14 không còn thấy bài 2 đã xóa. Phần còn lại của P08-11 đã kiểm tự động ở Phần 8. |
+
+## Chờ Phần 13 (đặt hàng, thanh toán)
+| Mã | Tên ngắn | Việc cần làm khi tới lúc |
+| --- | --- | --- |
+| P08-25 | Nút xóa khóa khi khóa có người mua, có đơn chờ | Học viên mua một khóa (đơn "Đã thanh toán"): ở trang quản lý khóa đó nút "Xóa khóa học" mờ kèm "Khóa đã có người mua chỉ được ẩn.". Học viên tạo đơn rồi bỏ dở (đơn "Chờ thanh toán" hoặc "Hết hạn" trong 24 giờ): nút mờ kèm "Khóa đang có đơn chờ thanh toán, vui lòng thử lại sau.". Phần còn lại của P08-25 đã kiểm ở Phần 8 đợt 2. |
+| P08-24 | Hộp xóa bài có ô "Lý do xóa" | Khóa đã có người mua: ở bước 2 bấm "Xóa" một bài, hộp "Xóa bài học này?" có ô "Lý do xóa" bắt buộc. Phần còn lại của P08-24 kiểm ở Phần 8 đợt 3. |
+
+## Chờ Phần 16 (báo cáo vi phạm)
+| Mã | Tên ngắn | Việc cần làm khi tới lúc |
+| --- | --- | --- |
+| P08-25 | Nút xóa khóa khi có phiếu báo cáo chưa xử lý | Học viên báo cáo một bài của khóa: ở trang quản lý khóa đó nút "Xóa khóa học" mờ kèm "Khóa đang có báo cáo vi phạm chưa được xử lý, chưa xóa được.". |
 
 ## Chờ Phần 12 (giỏ hàng)
 | Mã | Tên ngắn | Việc cần làm khi tới lúc |
@@ -35,6 +52,7 @@ Các trường hợp này trước đây chờ phần sau và đã có trong hư
 
 | Mã | Tên ngắn | Ghi chú |
 | --- | --- | --- |
+| P01-16 | Menu "Danh mục" (phần khóa bị ẩn) | Mở khóa ở Phần 8 đợt 2: tự ẩn khóa duy nhất của một danh mục thì menu không còn danh mục đó. |
 | P01-06 | Bị khóa hoặc đăng nhập nơi khác thì về trang đăng nhập | Trường hợp đăng nhập nơi khác kiểm cùng P03-25. |
 | P01-14 | Đầu trang theo bốn kiểu người xem | |
 | P01-15 | Ảnh đại diện khi chưa có ảnh | Từ Phần 5 điền họ tên ở trang hồ sơ, không cần phpMyAdmin. |

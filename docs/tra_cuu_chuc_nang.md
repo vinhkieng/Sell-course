@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 19 chức năng đã làm (Phần 1 đến Phần 7), xếp theo thứ tự người dùng gặp.
+Có 22 chức năng đã làm (Phần 1 đến Phần 7, và phần danh sách khóa, ẩn, đăng lại, xóa khóa của Phần 8), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -367,7 +367,7 @@ Lưu ý: bấm Tiếp tục chưa gửi gì lên máy chủ, các ô chữ chỉ
 
 | Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
 |---|---|---|---|---|
-| 1. Trang nhìn thấy | Buoc1ThongTinKhoaHoc.jsx và ChonAnhBia.jsx | frontend > src > pages > nguoi_cung_cap > tao_khoa_hoc > cac_phan | `Tiếp tục` (Buoc1ThongTinKhoaHoc.jsx); `await guiFileTam({ loai: LOAI_ANH_BIA` (ChonAnhBia.jsx) | Buoc1ThongTinKhoaHoc.jsx vẽ các ô của bước 1; ChonAnhBia.jsx vẽ ô ảnh bìa và gửi ảnh lên ngay khi chọn. |
+| 1. Trang nhìn thấy | Buoc1ThongTinKhoaHoc.jsx và ChonAnhBia.jsx | frontend > src > components > khoa_hoc | `Tiếp tục` (Buoc1ThongTinKhoaHoc.jsx); `await guiFileTam({ loai: LOAI_ANH_BIA` (ChonAnhBia.jsx) | Buoc1ThongTinKhoaHoc.jsx vẽ các ô của bước 1; ChonAnhBia.jsx vẽ ô ảnh bìa và gửi ảnh lên ngay khi chọn. |
 | 2. Gửi lên máy chủ | taoKhoaHoc.js | frontend > src > api | `export function guiFileTam` | Gửi file ảnh bìa lên máy chủ, có báo phần trăm đã tải. |
 | 3. Địa chỉ API (duongDan) | taoKhoaHoc.duongDan.js | backend > chuc_nang > tao_khoa_hoc | `'/nguoi-cung-cap/file-tam',` | Đưa file gửi lên tới chỗ nhận file rồi tới chỗ xử lý, chỉ người cung cấp dùng được (chặn ở tatCaDuongDan.js). |
 | 4. Kiểm dữ liệu (kiemTra) | taoKhoaHoc.kiemTra.js | backend > chuc_nang > tao_khoa_hoc | `export const schemaFileTam` | Kiểm loại file gửi kèm (video, tài liệu hay ảnh bìa) và các ô đi cùng file. |
@@ -391,7 +391,7 @@ Lưu ý: bấm Tiếp tục chưa gửi gì lên máy chủ, các ô chữ chỉ
 
 | Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
 |---|---|---|---|---|
-| 1. Trang nhìn thấy | ChonFileBai.jsx | frontend > src > pages > nguoi_cung_cap > tao_khoa_hoc > cac_phan | `const kq = await guiFileTam({` | Vẽ ô chọn file, kiểm sơ bộ, phát thử video để đo thời lượng, rồi gửi file lên ngay. |
+| 1. Trang nhìn thấy | ChonFileBai.jsx | frontend > src > components > khoa_hoc | `const kq = await guiFileTam({` | Vẽ ô chọn file, kiểm sơ bộ, phát thử video để đo thời lượng, rồi gửi file lên ngay. |
 | 2. Gửi lên máy chủ | taoKhoaHoc.js | frontend > src > api | `export function guiFileTam` | Gửi file video hoặc PDF lên máy chủ, có báo phần trăm đã tải và cho hủy giữa chừng. |
 | 3. Địa chỉ API (duongDan) | taoKhoaHoc.duongDan.js | backend > chuc_nang > tao_khoa_hoc | `'/nguoi-cung-cap/file-tam',` | Đưa file gửi lên tới chỗ nhận file rồi tới chỗ xử lý, chỉ người cung cấp dùng được. |
 | 4. Kiểm dữ liệu (kiemTra) | taoKhoaHoc.kiemTra.js | backend > chuc_nang > tao_khoa_hoc | `export const schemaFileTam` | Kiểm loại bài, thời lượng, số bài đang có và danh sách file đang dùng trên trang. |
@@ -399,7 +399,7 @@ Lưu ý: bấm Tiếp tục chưa gửi gì lên máy chủ, các ô chữ chỉ
 | 6. Luật nghiệp vụ (xuLy) | taoKhoaHoc.xuLy.js | backend > chuc_nang > tao_khoa_hoc | `export async function nhanFileTam` | Kiểm đúng MP4 hoặc PDF, dung lượng, video dài 1 giây đến 6 giờ, tổng không quá 5GB, không quá 50 bài, file chưa có trên AVA. |
 | 7. Đọc ghi database (repositories) | baiHocRepository.js | backend > repositories | `export async function coMaBamDangDung` và `export async function dungLuongDaDung` | Chỉ đọc: xem file đã có ở bài nào khác chưa, và người này đã dùng bao nhiêu dung lượng. |
 
-- File phụ: ManSoanBai.jsx (cùng thư mục cac_phan) là màn Thêm bài học; bấm Lưu bài học chạy `function luu`, chỉ giữ bài trên trang rồi về bước 2, chưa gửi lên máy chủ.
+- File phụ: ManSoanBai.jsx (frontend > src > components > khoa_hoc) là màn Thêm bài học; bấm Lưu bài học chạy `function luu`, chỉ giữ bài trên trang rồi về bước 2, chưa gửi lên máy chủ.
 - File phụ: loaiFile.js (backend > lib) đọc mấy byte đầu file để biết thật sự là MP4 hay PDF, tìm `export async function loaiFileTrenDia`.
 - File phụ: bấm "Hủy tải lên" hoặc xóa bài thì xóa file tạm qua `export const xoaFileTam` (taoKhoaHoc.js ở frontend), `'/nguoi-cung-cap/file-tam/:ma_file_tam'` (taoKhoaHoc.duongDan.js), `export async function xoaMotFileTam` (taoKhoaHoc.nhanYeuCau.js), `export async function xoaFileTam` (taoKhoaHoc.xuLy.js).
 - File tạm nằm ở thư mục backend > luu_tru > tam; quá 24 giờ thì tự bị dọn (`export async function donFileTamQuaHan` trong taoKhoaHoc.xuLy.js, việc chạy mỗi giờ đặt ở backend > server.js).
@@ -418,7 +418,7 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 
 | Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
 |---|---|---|---|---|
-| 1. Trang nhìn thấy | SoanTracNghiem.jsx | frontend > src > pages > nguoi_cung_cap > tao_khoa_hoc > cac_phan | `+ Thêm câu hỏi` | Vẽ ô thời gian làm bài, từng câu hỏi với 4 lựa chọn, nút tròn chọn đáp án và nút xóa câu. |
+| 1. Trang nhìn thấy | SoanTracNghiem.jsx | frontend > src > components > khoa_hoc | `+ Thêm câu hỏi` | Vẽ ô thời gian làm bài, từng câu hỏi với 4 lựa chọn, nút tròn chọn đáp án và nút xóa câu. |
 | 2. Gửi lên máy chủ | taoKhoaHoc.js | frontend > src > api | `export const dangKhoaHoc` | Gửi câu hỏi lên máy chủ cùng cả khóa, chỉ khi bấm Đăng. |
 | 3. Địa chỉ API (duongDan) | taoKhoaHoc.duongDan.js | backend > chuc_nang > tao_khoa_hoc | `router.post('/nguoi-cung-cap/khoa-hoc'` | Đưa cả khóa (kèm câu hỏi) tới đúng chỗ xử lý, chỉ người cung cấp dùng được. |
 | 4. Kiểm dữ liệu (kiemTra) | taoKhoaHoc.kiemTra.js | backend > chuc_nang > tao_khoa_hoc | `const schemaCauHoi` | Kiểm mỗi câu có nội dung, đủ 4 lựa chọn, có đáp án đúng; bài có 5 đến 50 câu, thời gian 1 đến 180 phút. |
@@ -426,7 +426,7 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 | 6. Luật nghiệp vụ (xuLy) | taoKhoaHoc.xuLy.js | backend > chuc_nang > tao_khoa_hoc | `themCauHoi(idBai` | Ghi bài trắc nghiệm rồi ghi các câu hỏi của bài đó, cùng một lượt với cả khóa. |
 | 7. Đọc ghi database (repositories) | baiHocRepository.js | backend > repositories | `export async function themCauHoi` | Ghi các câu hỏi của một bài trắc nghiệm. |
 
-- File phụ: ManSoanBai.jsx (cùng thư mục cac_phan) là màn Thêm bài học chứa phần soạn trắc nghiệm; bấm Lưu bài học chạy `function luu`.
+- File phụ: ManSoanBai.jsx (frontend > src > components > khoa_hoc) là màn Thêm bài học chứa phần soạn trắc nghiệm; bấm Lưu bài học chạy `function luu`.
 - File phụ: soanKhoaHoc.js (frontend > src > utils) kiểm bài ngay trên trang trước khi lưu, tìm `export function kiemTraBai`.
 - Bảng database dùng:
   - bai_hoc: lưu bài trắc nghiệm (tên bài, thời gian làm bài).
@@ -450,10 +450,10 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 | 6. Luật nghiệp vụ (xuLy) | taoKhoaHoc.xuLy.js | backend > chuc_nang > tao_khoa_hoc | `export async function dangKhoaHoc` (khu `CHỨC NĂNG: ĐĂNG KHÓA HỌC`) | Bắt có họ tên và số điện thoại, kiểm file tạm còn và không trùng, ghi khóa và các bài trong một lượt, chuyển file sang chỗ chính thức, ghi lịch sử. |
 | 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function them(` | Ghi dòng khóa học mới. |
 
-- File phụ: Buoc2BaiHoc.jsx (thư mục cac_phan, cạnh file trang) vẽ danh sách bài, nút Đăng và hộp cam kết, tìm `async function dang`.
+- File phụ: Buoc2BaiHoc.jsx (frontend > src > components > khoa_hoc) vẽ danh sách bài và nút Đăng, tìm `async function dang`; hộp cam kết là HopCamKet.jsx cùng thư mục.
 - File phụ: soanKhoaHoc.js (frontend > src > utils) gom dữ liệu trên trang thành đúng mẫu gửi lên, tìm `export function taoDuLieuDang`.
 - File phụ: baiHocRepository.js (backend > repositories) ghi từng bài, tìm `export async function them(`; câu hỏi trắc nghiệm xem mục "Soạn bài trắc nghiệm".
-- File phụ: danhMucRepository.js (backend > repositories) giữ chặt danh mục đã chọn hoặc tạo danh mục mới khi chọn "Khác", tìm `export async function khoaTheoIds`; phần luật ở `async function layDanhMuc` trong taoKhoaHoc.xuLy.js.
+- File phụ: danhMucRepository.js (backend > repositories) giữ chặt danh mục đã chọn hoặc tạo danh mục mới khi chọn "Khác", tìm `export async function khoaTheoIds`; phần luật ở `export async function layDanhMuc` trong taoKhoaHoc.xuLy.js.
 - File phụ: lichSuKhoaHocRepository.js (backend > repositories) ghi một dòng "Đăng khóa học", tìm `export async function ghiLichSu`.
 - File video, tài liệu, ảnh bìa được chuyển từ backend > luu_tru > tam sang backend > luu_tru > video, tai_lieu, anh_bia.
 - Bảng database dùng:
@@ -463,6 +463,82 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
   - cau_hoi_bai_tap: lưu câu hỏi của các bài trắc nghiệm.
   - danh_muc: thêm danh mục mới khi người cung cấp chọn "Khác".
   - lich_su_khoa_hoc: ghi lại lần đăng khóa.
+
+## Danh sách khóa của tôi và sao chép link giới thiệu
+- Người dùng làm gì: Người cung cấp mở Hồ sơ, xem mục "Quản lý khóa học" (mỗi khóa một thẻ), bấm "Sao chép link giới thiệu" ở khóa đang bán, hoặc bấm "Quản lý khóa học" để mở trang quản lý khóa đó.
+- Địa chỉ trang: /ho-so#quan-ly-khoa-hoc
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Sao chép link giới thiệu", "Đã sao chép", "Chỉ khóa đang bán mới có link giới thiệu"
+- Thư mục trang: frontend > src > pages > chung > ho_so
+- File api: frontend > src > api > quanLyKhoaHoc.js
+- Thư mục backend: backend > chuc_nang > quan_ly_khoa_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | MucQuanLyKhoaHoc.jsx và TheKhoaHocCuaToi.jsx | frontend > src > pages > chung > ho_so > cac_phan | `layKhoaCuaToi()` (MucQuanLyKhoaHoc.jsx); `async function saoChep` (TheKhoaHocCuaToi.jsx) | MucQuanLyKhoaHoc.jsx lấy danh sách khóa và vẽ từng thẻ; TheKhoaHocCuaToi.jsx vẽ một thẻ và chép link giới thiệu khi bấm nút. |
+| 2. Gửi lên máy chủ | quanLyKhoaHoc.js | frontend > src > api | `export const layKhoaCuaToi` | Xin danh sách khóa của chính mình. |
+| 3. Địa chỉ API (duongDan) | quanLyKhoaHoc.duongDan.js | backend > chuc_nang > quan_ly_khoa_hoc | `router.get('/nguoi-cung-cap/khoa-hoc',` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ người cung cấp dùng được (chặn ở tatCaDuongDan.js). |
+| 4. Kiểm dữ liệu (kiemTra) | Không có | Không có | Không có | Yêu cầu này không gửi dữ liệu gì lên. |
+| 5. Nhận yêu cầu (nhanYeuCau) | quanLyKhoaHoc.nhanYeuCau.js | backend > chuc_nang > quan_ly_khoa_hoc | `export async function danhSachKhoaCuaToi` | Nhận yêu cầu, giao cho phần luật, trả danh sách. |
+| 6. Luật nghiệp vụ (xuLy) | quanLyKhoaHoc.xuLy.js | backend > chuc_nang > quan_ly_khoa_hoc | `export async function danhSachKhoaCuaToi` | Lấy các khóa chưa xóa của chính mình, mới tạo ở trên; khóa đang bán thì ghép link giới thiệu kèm mã của mình. |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function layCuaNguoiCungCap` | Chỉ đọc: các khóa chưa xóa của người này kèm số bài chưa xóa. |
+
+- File phụ: saoChepChu.js (frontend > src > utils) chép chữ vào bộ nhớ tạm, có cách dự phòng khi mở web qua wifi, tìm `export async function saoChepChu`.
+- File phụ: quanLyKhoaHoc.js (frontend > src > utils) ghép dòng "24 bài, 299.000đ", tìm `export const chuSoBaiGia`; nhãn trạng thái là NhanTrangThaiKhoa.jsx (frontend > src > components > khoa_hoc).
+- Bảng database dùng:
+  - khoa_hoc, bai_hoc: chỉ đọc.
+  - nguoi_dung: chỉ đọc mã giới thiệu của người đang đăng nhập.
+
+## Ẩn khóa học và đăng lại
+- Người dùng làm gì: Ở trang quản lý khóa, khối "Quản lý khóa học" dưới bước 1: khóa đang bán thì bấm "Ẩn khóa học" (ẩn ngay, không hỏi); khóa đang tự ẩn thì bấm "Đăng", tích ô cam kết rồi bấm "Đăng" trong hộp.
+- Địa chỉ trang: /nguoi-cung-cap/khoa-hoc/:id
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Khóa sẽ không hiện trên trang bán. Học viên đã mua vẫn học bình thường.", "Đã ẩn khóa học", "Đã đăng lại khóa học"
+- Thư mục trang: frontend > src > pages > nguoi_cung_cap > quan_ly_khoa_hoc
+- File api: frontend > src > api > quanLyKhoaHoc.js
+- Thư mục backend: backend > chuc_nang > quan_ly_khoa_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | KhoiAnXoaKhoaHoc.jsx | frontend > src > pages > nguoi_cung_cap > quan_ly_khoa_hoc > cac_phan | `Ẩn khóa học` | Vẽ hàng "Ẩn khóa học" với nút ẩn hoặc nút "Đăng" tùy trạng thái, mở hộp cam kết khi đăng lại. |
+| 2. Gửi lên máy chủ | quanLyKhoaHoc.js | frontend > src > api | `export const tuAnKhoa` và `export const dangLaiKhoa` | Gửi yêu cầu ẩn hoặc đăng lại khóa. |
+| 3. Địa chỉ API (duongDan) | quanLyKhoaHoc.duongDan.js | backend > chuc_nang > quan_ly_khoa_hoc | `'/nguoi-cung-cap/khoa-hoc/:id/an'` và `'/nguoi-cung-cap/khoa-hoc/:id/dang-lai'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ người cung cấp chủ khóa. |
+| 4. Kiểm dữ liệu (kiemTra) | quanLyKhoaHoc.kiemTra.js | backend > chuc_nang > quan_ly_khoa_hoc | `export const schemaDangLai` | Đăng lại phải có tích cam kết; số id khóa trên địa chỉ phải là số. |
+| 5. Nhận yêu cầu (nhanYeuCau) | quanLyKhoaHoc.nhanYeuCau.js | backend > chuc_nang > quan_ly_khoa_hoc | `export async function tuAnKhoa` và `export async function dangLaiKhoa` | Nhận yêu cầu, giao cho phần luật. |
+| 6. Luật nghiệp vụ (xuLy) | quanLyKhoaHoc.xuLy.js | backend > chuc_nang > quan_ly_khoa_hoc | `CHỨC NĂNG: TỰ ẨN KHÓA` và `CHỨC NĂNG: ĐĂNG LẠI KHÓA TỰ ẨN` | Chỉ ẩn khóa đang bán, chỉ đăng lại khóa đang tự ẩn, khác thì báo trạng thái vừa thay đổi; ghi một dòng lịch sử. |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function capNhat` | Đổi trạng thái của khóa. |
+
+- File phụ: TrangQuanLyKhoaHoc.jsx (frontend > src > pages > nguoi_cung_cap > quan_ly_khoa_hoc) là trang mẹ, báo kết quả bằng ô nhỏ, tìm `async function doiTrangThai`.
+- File phụ: HopCamKet.jsx (frontend > src > components > khoa_hoc) là hộp tích cam kết, dùng chung với nút Đăng ở bước 2.
+- File phụ: lichSuKhoaHocRepository.js (backend > repositories) ghi dòng "Người cung cấp ẩn" hoặc "Người cung cấp đăng lại", tìm `export async function ghiLichSu`.
+- Bảng database dùng:
+  - khoa_hoc: đổi trang_thai, bi_an_boi.
+  - lich_su_khoa_hoc: ghi lại lần ẩn hoặc đăng lại.
+
+## Xóa khóa học
+- Người dùng làm gì: Ở trang quản lý khóa, bấm "Xóa khóa học" rồi bấm "Xóa khóa học" trong hộp "Xóa khóa học này?". Khóa đã có người mua, có đơn chờ thanh toán hoặc có báo cáo chưa xử lý thì nút mờ kèm một dòng lý do.
+- Địa chỉ trang: /nguoi-cung-cap/khoa-hoc/:id (xóa xong về /ho-so#quan-ly-khoa-hoc)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Xóa khóa học này?", "Khóa đã có người mua chỉ được ẩn.", "Đã xóa khóa học"
+- Thư mục trang: frontend > src > pages > nguoi_cung_cap > quan_ly_khoa_hoc
+- File api: frontend > src > api > quanLyKhoaHoc.js
+- Thư mục backend: backend > chuc_nang > quan_ly_khoa_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | KhoiAnXoaKhoaHoc.jsx | frontend > src > pages > nguoi_cung_cap > quan_ly_khoa_hoc > cac_phan | `Xóa khóa học này?` | Vẽ hàng "Xóa khóa học", dòng lý do khi không xóa được, và hộp hỏi lại trước khi xóa. |
+| 2. Gửi lên máy chủ | quanLyKhoaHoc.js | frontend > src > api | `export const xoaKhoa` | Gửi yêu cầu xóa khóa. |
+| 3. Địa chỉ API (duongDan) | quanLyKhoaHoc.duongDan.js | backend > chuc_nang > quan_ly_khoa_hoc | `router.delete('/nguoi-cung-cap/khoa-hoc/:id'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ người cung cấp chủ khóa. |
+| 4. Kiểm dữ liệu (kiemTra) | quanLyKhoaHoc.kiemTra.js | backend > chuc_nang > quan_ly_khoa_hoc | `export const schemaIdKhoaHoc` | Số id khóa trên địa chỉ phải là số. |
+| 5. Nhận yêu cầu (nhanYeuCau) | quanLyKhoaHoc.nhanYeuCau.js | backend > chuc_nang > quan_ly_khoa_hoc | `export async function xoaKhoa` | Nhận yêu cầu, giao cho phần luật. |
+| 6. Luật nghiệp vụ (xuLy) | quanLyKhoaHoc.xuLy.js | backend > chuc_nang > quan_ly_khoa_hoc | `CHỨC NĂNG: XÓA KHÓA HỌC` | Kiểm lại ba điều kiện xóa; đủ thì đánh dấu khóa và các bài đã xóa, bỏ khóa khỏi giỏ hàng, ghi lịch sử, rồi xóa hẳn file video, PDF, ảnh bìa đang dùng. |
+| 7. Đọc ghi database (repositories) | donHangRepository.js và baoCaoKhoaHocRepository.js | backend > repositories | `export async function khoaCoNguoiMua`, `export async function khoaCoDonChuaXong`, `export async function coPhieuChuaXuLy` | Chỉ đọc: khóa có người mua chưa, có đơn chưa xong trong 24 giờ không, còn phiếu báo cáo chưa xử lý không. |
+
+- File phụ: quanLyKhoaHoc.js (frontend > src > utils) chọn dòng lý do hiện dưới nút xóa, tìm `export function lyDoKhongXoa`.
+- File phụ: khoaHocRepository.js, baiHocRepository.js, gioHangRepository.js (backend > repositories) đánh dấu đã xóa và bỏ khỏi giỏ, tìm `export async function capNhat`, `export async function xoaMem`, `export async function xoaTheoKhoaHoc`.
+- File trong backend > luu_tru > kho_luu_tru (file cũ đã thay hoặc đã xóa trước đó) giữ nguyên.
+- Bảng database dùng:
+  - chi_tiet_don_hang, don_hang, bao_cao_khoa_hoc: chỉ đọc, để xét điều kiện xóa.
+  - khoa_hoc, bai_hoc: đặt da_xoa = 1.
+  - gio_hang: xóa khóa khỏi giỏ của mọi học viên.
+  - lich_su_khoa_hoc: ghi dòng "Người cung cấp xóa khóa học".
 
 ## Trang chính sách
 - Người dùng làm gì: Bấm "Chính sách" trên đầu trang (hoặc "Chính sách và điều khoản" ở chân trang) để đọc các điều của chính sách.

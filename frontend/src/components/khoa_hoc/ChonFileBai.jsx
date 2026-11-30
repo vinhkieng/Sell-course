@@ -1,11 +1,11 @@
-// Phần của trang Tạo khóa học mới: ô chọn file video hoặc tài liệu ở màn thêm bài
+// Thành phần dùng chung của trang tạo khóa học và trang quản lý khóa học: ô chọn file video hoặc tài liệu ở màn thêm bài
 // Ô "File video" / "File tài liệu" ở màn thêm hoặc sửa bài (mục 7.3; thiet_ke/tao_khoa_hoc/them_bai_video.html
 // và các màn báo lỗi). Chọn file thì kiểm trước ở trình duyệt (video còn phát thử bằng thẻ video ẩn), rồi gửi lên ngay.
 // file (ở trang cha): null, hoặc { trangThai: 'dang-tai' | 'xong' | 'loi', ten_file, dung_luong, tienDo, loi,
 // ma_file_tam, thoi_luong }. maGoc: mã file của bài đang sửa, không xóa file này khi chọn file khác
 // (trang cha xóa lúc bấm "Lưu bài học").
 import { useEffect, useRef } from 'react'
-import { guiFileTam, xoaFileTam } from '../../../../api/taoKhoaHoc.js'
+import { guiFileTam, xoaFileTam } from '../../api/taoKhoaHoc.js'
 import {
   KHONG_PHAT_DUOC,
   LOAI_BAI,
@@ -16,8 +16,8 @@ import {
   VIDEO_SAI,
   VIDEO_TOI_DA_BYTE,
   dinhDangDungLuong,
-} from '../../../../utils/soanKhoaHoc.js'
-import ONhapTaoKhoaHoc from './ONhapTaoKhoaHoc.jsx'
+} from '../../utils/soanKhoaHoc.js'
+import ONhapKhoaHoc from './ONhapKhoaHoc.jsx'
 
 const THEO_LOAI = {
   [LOAI_BAI.VIDEO]: { nhan: 'File video', duoi: '.mp4', toiDa: VIDEO_TOI_DA_BYTE, cauSai: VIDEO_SAI, goiY: 'File .mp4, tối đa 300MB.', chuChon: 'Chọn file video', accept: 'video/mp4,.mp4' },
@@ -146,7 +146,7 @@ function ChonFileBai({ loai, file, setFile, maGoc, soBaiHienCo, maDangDung }) {
   )
 
   return (
-    <ONhapTaoKhoaHoc nhan={luat.nhan} batBuoc loi={file?.loi} goiY={file ? luat.goiY : undefined}>
+    <ONhapKhoaHoc nhan={luat.nhan} batBuoc loi={file?.loi} goiY={file ? luat.goiY : undefined}>
       <input ref={oChon} type="file" accept={luat.accept} hidden onChange={chon} />
       {!file ? (
         <div className="tkh-tha">
@@ -180,7 +180,7 @@ function ChonFileBai({ loai, file, setFile, maGoc, soBaiHienCo, maDangDung }) {
           )}
         </div>
       )}
-    </ONhapTaoKhoaHoc>
+    </ONhapKhoaHoc>
   )
 }
 

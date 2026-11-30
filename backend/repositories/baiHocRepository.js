@@ -4,8 +4,12 @@ import { TRANG_THAI_KHOA_HOC } from '../constants/trangThai.js';
 
 // Đã có bài nào trên AVA đang dùng file có mã băm này chưa. Cột ma_bam_dang_dung tự để trống với bài
 // đã xóa và bài của khóa bị gỡ vĩnh viễn, nên các bài đó không chặn (Phần chung C3).
-export async function coMaBamDangDung(maBam, conn = pool) {
-  const [[dong]] = await conn.query('SELECT EXISTS(SELECT 1 FROM bai_hoc WHERE ma_bam_dang_dung = ?) AS co', [maBam]);
+// boQuaIds: các bài đang chờ xóa trong lần sửa khóa này, không tính là trùng (Phần 8, kế hoạch T17).
+export async function coMaBamDangDung(maBam, conn = pool, boQuaIds = []) {
+  const [[dong]] = await conn.query(
+    'SELECT EXISTS(SELECT 1 FROM bai_hoc WHERE ma_bam_dang_dung = ? AND id NOT IN (?)) AS co',
+    [maBam, boQuaIds.length > 0 ? boQuaIds : [0]],
+  );
   return dong.co === 1;
 }
 
@@ -62,4 +66,64 @@ export async function themCauHoi(idBaiHoc, cacCau, conn) {
      VALUES ?`,
     [giaTri],
   );
+}
+
+// ===== Quản lý khóa học (Phần 8) =====
+
+// Bài chưa xóa thuộc khóa chưa xóa, chưa bị gỡ vĩnh viễn của một người cung cấp (thay file, bài chờ xóa)
+const BAI_CUA_NGUOI_CUNG_CAP = 'bh.da_xoa = 0 AND kh.da_xoa = 0 AND kh.trang_thai <> ? AND kh.id_nguoi_cung_cap = ?';
+
+export async function timBaiCuaNguoiCungCap(idBai, idNguoiCungCap) {
+  const [[dong]] = await pool.query(
+    `SELECT bh.id, bh.loai, bh.ma_bam_file, bh.dung_luong
+       FROM bai_hoc bh JOIN khoa_hoc kh ON kh.id = bh.id_khoa_hoc
+      WHERE bh.id = ? AND ${BAI_CUA_NGUOI_CUNG_CAP}`,
+    [idBai, TRANG_THAI_KHOA_HOC.BI_GO_VINH_VIEN, idNguoiCungCap],
+  );
+  return dong ?? null;
+}
+
+export async function layBaiCuaNguoiCungCap(ids, idNguoiCungCap) {
+  if (ids.length === 0) return [];
+  const [rows] = await pool.query(
+    `SELECT bh.id, bh.ma_bam_file, bh.dung_luong
+       FROM bai_hoc bh JOIN khoa_hoc kh ON kh.id = bh.id_khoa_hoc
+      WHERE bh.id IN (?) AND ${BAI_CUA_NGUOI_CUNG_CAP}`,
+    [ids, TRANG_THAI_KHOA_HOC.BI_GO_VINH_VIEN, idNguoiCungCap],
+  );
+  return rows;
+}
+
+// Các bài chưa xóa của một khóa theo số thứ tự; khoaDong = true thì khóa dòng trong giao dịch
+export async function layTheoKhoa(idKhoaHoc, conn = pool, khoaDong = false) {
+  const [rows] = await conn.query(
+    `SELECT id, ten_bai_hoc, so_thu_tu, loai, duong_dan_file, ten_file, dung_luong, thoi_luong, ma_bam_file, thoi_gian_lam_bai
+       FROM bai_hoc WHERE id_khoa_hoc = ? AND da_xoa = 0 ORDER BY so_thu_tu, id${khoaDong ? ' FOR UPDATE' : ''}`,
+    [idKhoaHoc],
+  );
+  return rows;
+}
+
+// Câu hỏi của các bài trắc nghiệm, theo bài rồi theo số thứ tự câu
+export async function layCauHoi(idsBai, conn = pool) {
+  if (idsBai.length === 0) return [];
+  const [rows] = await conn.query(
+    `SELECT id_bai_hoc, so_thu_tu, noi_dung, lua_chon_a, lua_chon_b, lua_chon_c, lua_chon_d, dap_an_dung
+       FROM cau_hoi_bai_tap WHERE id_bai_hoc IN (?) ORDER BY id_bai_hoc, so_thu_tu`,
+    [idsBai],
+  );
+  return rows;
+}
+
+// cot: { tên cột: giá trị } của bảng bai_hoc
+export async function capNhat(idBai, cot, conn) {
+  await conn.query('UPDATE bai_hoc SET ? WHERE id = ?', [cot, idBai]);
+}
+
+export async function xoaMem(idsBai, conn) {
+  if (idsBai.length > 0) await conn.query('UPDATE bai_hoc SET da_xoa = 1 WHERE id IN (?)', [idsBai]);
+}
+
+export async function xoaCauHoi(idBai, conn) {
+  await conn.query('DELETE FROM cau_hoi_bai_tap WHERE id_bai_hoc = ?', [idBai]);
 }

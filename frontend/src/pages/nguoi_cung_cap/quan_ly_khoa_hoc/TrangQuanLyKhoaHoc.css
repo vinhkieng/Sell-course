@@ -1,0 +1,86 @@
+/* Trang quản lý khóa học và khối "Quản lý khóa học" (cac_phan/KhoiAnXoaKhoaHoc.jsx), theo thiet_ke/quan_ly_khoa_hoc/.
+   Phần dùng chung với trang tạo khóa nằm ở components/khoa_hoc/SoanKhoaHoc.css. */
+
+/* Tiêu đề "Quản lý khóa học" kèm nhãn trạng thái */
+.qlk-dau {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+}
+
+.qlk-dau .tkh-tieu-de {
+  margin: 0;
+}
+
+/* Khung "Lý do: ..." khi khóa bị admin ẩn, hệ thống ẩn hoặc bị gỡ */
+.qlk-ly-do {
+  background: var(--mau-ly-do-nen);
+  border: 1px solid var(--mau-ly-do-vien);
+  border-radius: 16px;
+  padding: 16px 20px;
+  color: var(--mau-loi-dam);
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+
+/* Khối "Quản lý khóa học" dưới bước 1 (.box, .rw trong thiết kế) */
+.qlk-khoi {
+  margin-top: 24px;
+}
+
+.qlk-khoi h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 24px;
+}
+
+.qlk-hang {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-top: 1px solid var(--mau-chinh-nhat);
+}
+
+.qlk-hang:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.qlk-hang-chu {
+  flex: 1;
+  min-width: 220px;
+}
+
+.qlk-hang-chu b {
+  font-size: 16px;
+}
+
+.qlk-hang-chu .tkh-goi-y {
+  display: block;
+}
+
+.qlk-ghi-do {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mau-loi-dam);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.qlk-hang .nut-dam,
+.qlk-hang .nut-vien {
+  padding: 0 24px;
+}
+
+.qlk-hang .nut-dam:disabled,
+.qlk-hang .nut-vien:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

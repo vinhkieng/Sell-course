@@ -16,7 +16,7 @@
 main.jsx, App.jsx     điểm khởi động: CSS chung, bộ chuyển trang, TuCuonTrang, AuthProvider, BatLoiTrang, AppRouter
 api/client.js         Axios dùng chung (baseURL '/api', withCredentials); thành công trả thẳng dữ liệu, lỗi đổi thành ApiError
 api/ApiError.js       lỗi: status, message (câu loi), ma, cacO ({ ten_o: câu lỗi }), them (các trường khác)
-api/<tênChứcNăng>.js  mỗi chức năng một file, cùng tên thư mục backend/chuc_nang/<tên>: khungTrang, chinhSach, dangKy, dangNhap, dangXuat, quenMatKhau, hoSo, quanTriDanhMuc, taoKhoaHoc
+api/<tênChứcNăng>.js  mỗi chức năng một file, cùng tên thư mục backend/chuc_nang/<tên>: khungTrang, chinhSach, dangKy, dangNhap, dangXuat, quenMatKhau, hoSo, quanTriDanhMuc, taoKhoaHoc, quanLyKhoaHoc
 contexts/, hooks/     authContext.js, AuthProvider.jsx (nguoiDung, null là khách), useAuth.js
 components/           thành phần dùng chung từ hai nơi trở lên, chia thư mục con theo công dụng (xem luật bên dưới)
 router/AppRouter.jsx  khai báo đường dẫn (C7)
@@ -30,7 +30,7 @@ styles/               variables.css (màu, phông theo thiết kế), base.css (
 - Trang mới đặt trong pages/<vai trò>/<tên thư mục thiết kế>/ (vai trò là chung, hoc_vien, nguoi_cung_cap hoặc quan_tri), tên thư mục con trùng tên thư mục thiết kế tương ứng trong ../thiet_ke (ví dụ pages/chung/dang_nhap/ chứa TrangDangNhap và TrangXacNhanDangNhap). File .jsx và .css của trang đặt cùng thư mục. Các mục của trang hồ sơ ở phần sau (Phần 8, 13, 14, 17) đặt trong pages/chung/ho_so/cac_phan/.
 - Luật thư mục trang (Phần chung C2):
   - Ngay trong thư mục trang chỉ để file trang chính (tên bắt đầu bằng "Trang", là file router/AppRouter.jsx gọi tới) và file .css của nó. Thư mục có nhiều trang chính (ví dụ chinh_sach_loi có TrangChinhSach và TrangLoi) thì để tất cả trang chính bên ngoài.
-  - Các file là một phần của trang (mảnh giao diện, hộp thoại, mục) đặt trong thư mục con cac_phan, ví dụ pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan/Buoc1ThongTinKhoaHoc.jsx. Thư mục trang chưa có file phần thì không tạo cac_phan.
+  - Các file là một phần của trang (mảnh giao diện, hộp thoại, mục) đặt trong thư mục con cac_phan, ví dụ pages/quan_tri/quan_tri_danh_muc/cac_phan/HopTenDanhMuc.jsx. Thư mục trang chưa có file phần thì không tạo cac_phan.
   - Chỉ file trang chính được đặt tên bắt đầu bằng "Trang"; file phần không có địa chỉ riêng thì đặt tên khác (ví dụ ManSoanBai.jsx, HopTenDanhMuc.jsx).
   - Dòng đầu mỗi file .jsx trong pages là một câu chú thích tiếng Việt: trang chính ghi "Trang <tên trang>, địa chỉ <địa chỉ>", file phần ghi "Phần của trang <tên trang>: <khu nào trên màn hình>". Tên trang lấy theo tiêu đề lớn trên màn hình. Chú thích cũ (mục đặc tả, màn thiết kế) để ở các dòng bên dưới.
 - Tên file = Loại + Nội dung, tiếng Việt không dấu, đọc lên là hiểu (Phần chung C2). Loại hay dùng: Trang, Khung, Hop, ONhap, Muc, Buoc (kèm số, ví dụ Buoc1ThongTinKhoaHoc), Man; được dùng thêm động từ hoặc tên mô tả rõ như Chon (ChonAnhBia), Soan (SoanTracNghiem), Thanh (ThanhBuoc), DauTrang, ChanTrang. Không đặt tên tiếng Anh, trừ "use", "Provider", "Context" do React bắt buộc. Các mục của trang hồ sơ tên Muc..., ví dụ MucThongTinCaNhan.

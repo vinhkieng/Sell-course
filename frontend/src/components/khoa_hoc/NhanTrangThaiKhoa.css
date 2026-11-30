@@ -1,0 +1,20 @@
+/* Nhãn trạng thái khóa học (NhanTrangThaiKhoa.jsx), theo .ok, .hd, .rj của thiết kế */
+.nhan-khoa.dang-ban {
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+}
+
+.nhan-khoa.bi-an {
+  background: var(--mau-xam-nen);
+  color: var(--mau-xam-dam);
+}
+
+.nhan-khoa.bi-go {
+  background: var(--mau-loi-nen);
+  color: var(--mau-loi-dam);
+}
+
+.nhan-khoa.lon {
+  font-size: 15px;
+  padding: 6px 16px;
+}

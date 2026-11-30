@@ -52,6 +52,15 @@
   margin-top: 0;
 }
 
+/* Hộp có tiêu đề và một đoạn chữ (thiet_ke/quan_ly_khoa_hoc/buoc_1_hop_xoa_khoa.html) */
+.hop-thoai.gon h2:has(+ p) {
+  margin-bottom: 12px;
+}
+
+.hop-thoai.gon p {
+  margin-bottom: 24px;
+}
+
 @media (max-width: 600px) {
   .hop-thoai {
     padding: 24px;

@@ -210,3 +210,143 @@
 .ho-so-muc .hs-dau-muc h2 {
   margin: 0;
 }
+
+/* Thẻ khóa trong mục "Quản lý khóa học" (cac_phan/TheKhoaHocCuaToi.jsx, thiet_ke/ho_so/ho_so_nguoi_cung_cap.html) */
+.hs-the-khoa {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  flex-wrap: wrap;
+}
+
+.hs-the-khoa-bia {
+  width: 130px;
+  height: 90px;
+  flex: none;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+/* Chưa có ảnh bìa: khối màu trang trí như thiết kế */
+.hs-the-khoa-bia.trong {
+  position: relative;
+  overflow: hidden;
+  background: var(--mau-bia-nen);
+}
+
+.hs-the-khoa-bia.trong::before,
+.hs-the-khoa-bia.trong::after {
+  content: '';
+  position: absolute;
+}
+
+.hs-the-khoa-bia.trong::before {
+  left: 20px;
+  bottom: -28px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--mau-chinh);
+}
+
+.hs-the-khoa-bia.trong::after {
+  right: 20px;
+  top: 16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--mau-nhan);
+}
+
+.hs-the-khoa-giua {
+  flex: 1;
+  min-width: 240px;
+}
+
+.hs-the-khoa-ten {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hs-the-khoa-ten b {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.hs-the-khoa-phu {
+  color: var(--mau-chu-phu);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.hs-the-khoa-ly-do {
+  margin-top: 10px;
+  background: var(--mau-ly-do-an);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+  overflow-wrap: anywhere;
+}
+
+.hs-the-khoa-ly-do.bi-go {
+  background: var(--mau-ly-do-go);
+}
+
+.hs-the-khoa-nut {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 190px;
+  flex: none;
+}
+
+.hs-the-khoa-quan-ly {
+  padding: 8px 20px;
+  text-align: center;
+}
+
+/* Nút "Sao chép link giới thiệu" (.cpl trong thiết kế) */
+.hs-nut-sao-chep {
+  border: 2px solid var(--mau-chinh);
+  color: var(--mau-chinh);
+  border-radius: 999px;
+  padding: 8px 6px;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  background: var(--mau-trang);
+}
+
+.hs-nut-sao-chep:hover {
+  background: var(--mau-nen);
+}
+
+.hs-nut-sao-chep.da-chep {
+  background: var(--mau-xanh-nen);
+}
+
+.hs-nut-sao-chep:disabled {
+  opacity: 0.45;
+  cursor: default;
+  border-color: var(--mau-chu-mo);
+  color: var(--mau-chu-phu);
+  background: var(--mau-trang);
+}
+
+.hs-ghi-chu-nho {
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .hs-the-khoa-nut {
+    width: 100%;
+  }
+}

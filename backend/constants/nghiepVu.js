@@ -72,3 +72,8 @@ export const DU_LIEU_DANG_KHOA_TOI_DA = '20mb'; // JSON gửi lên đường đ�
 export const THOI_LUONG_VIDEO_TOI_THIEU_GIAY = 1;
 export const THOI_LUONG_VIDEO_TOI_DA_GIAY = 21600; // 6 giờ
 export const FILE_TAM_HET_HAN_GIO = 24;
+
+// Quản lý khóa học (Phần 8 mục 8.4)
+export const DOI_GIA_CACH_GIO = 24; // giá chỉ đổi được 1 lần mỗi 24 giờ
+export const DON_CHUA_XONG_CHAN_XOA_GIO = 24; // đơn chưa thanh toán tạo trong 24 giờ qua chặn xóa khóa
+export const LY_DO_XOA_BAI_TOI_DA = 255;

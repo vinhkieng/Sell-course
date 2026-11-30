@@ -181,6 +181,38 @@
 - Cách kiểm: Tự động
 - Nguồn: Phần 8 mục 8.4
 
+## P08-26 Dùng file của bài đang chờ xóa cho bài khác
+- Mục tiêu: file của bài nằm trong danh sách chờ xóa của chính lần sửa này không tính là trùng (kế hoạch Phần 8 câu T17).
+- Dữ liệu: khóa chưa có người mua có bài 2 và bài 3 là tài liệu; khóa thứ hai có bài 2 tài liệu.
+- Các bước: tải file của bài 2 làm file tạm thay cho bài 3, không gửi id_bai_hoc_cho_xoa; gửi lại kèm id_bai_hoc_cho_xoa là bài 2; đăng thay đổi xóa bài 2, bài 3 dùng file đó. Ở khóa thứ hai: tải file của bài 2 làm bài mới kèm id_bai_hoc_cho_xoa là bài 2; đăng mà không xóa bài 2; rồi đăng có xóa bài 2.
+- Kết quả mong đợi: lần không gửi danh sách bị từ chối "File này đã có trên AVA"; có danh sách thì nhận; đăng xong bài 3 mang mã băm của file cũ bài 2. Khóa thứ hai: đăng mà không xóa bài 2 bị từ chối 409 TRUNG_FILE kèm vi_tri_bai của bài mới; có xóa bài 2 thì đăng được.
+- Cách kiểm: Tự động
+- Nguồn: Phần 8 mục 8.4, 8.5
+
+## P08-27 Bài mới chưa đăng bị xóa thì video của nó dùng lại được
+- Mục tiêu: bài vừa thêm trong lần sửa (chưa đăng) bị xóa thì video của nó không chặn bài khác.
+- Dữ liệu: khóa của ncc01; một video mới.
+- Các bước: tải video làm file tạm cho bài mới; xóa file tạm đó như khi bấm xóa bài; tải lại đúng video đó cho bài khác (cả khi không gửi mã file tạm cũ trong danh sách đang dùng); đăng thay đổi với bài mới dùng video đó.
+- Kết quả mong đợi: không bị báo trùng; đăng được, bài mới mang mã băm của video.
+- Cách kiểm: Tự động
+- Nguồn: Phần 8 mục 8.4; kế hoạch Phần 8 câu T17
+
+## P08-28 Hạn mức 5GB không tính hai lần file của bài chờ xóa
+- Mục tiêu: file mới chính là file của bài đang chờ xóa thì dung lượng không bị tính hai lần (kế hoạch Phần 8 câu K6).
+- Dữ liệu: người cung cấp đã dùng đúng 5GB.
+- Các bước: tải một file tài liệu khác cùng dung lượng; tải đúng file của bài 2 kèm id_bai_hoc_cho_xoa là bài 2.
+- Kết quả mong đợi: file khác bị từ chối "Bạn đã dùng hết 5GB dung lượng."; file của bài 2 được nhận.
+- Cách kiểm: Tự động
+- Nguồn: Phần 8 mục 8.4
+
+## P08-29 Chấm lượt trắc nghiệm: học viên tự nộp thì lần mở gần nhất là lúc nộp
+- Mục tiêu: hàm chấm lượt dùng chung với Phần 15: học viên tự nộp thì lan_mo_gan_nhat = NOW(); lượt hết giờ bị chấm do người cung cấp sửa bài (P08-14) thì giữ nguyên lan_mo_gan_nhat.
+- Dữ liệu: học viên có dòng tiến độ của bài trắc nghiệm, lan_mo_gan_nhat cũ.
+- Các bước: chấm một lượt đúng 4/5 câu theo cách học viên tự nộp.
+- Kết quả mong đợi: điểm 8, da_hoc_xong 1, lan_mo_gan_nhat là lúc chấm. P08-14 kiểm thêm: lượt hết giờ của hv02 được chấm khi người cung cấp sửa bài thì lan_mo_gan_nhat vẫn là giá trị cũ.
+- Cách kiểm: Tự động
+- Nguồn: Phần 15 mục 15.4; yêu cầu người dùng sau đợt 1 Phần 8
+
 ## P08-23 Mục "Quản lý khóa học" ở hồ sơ
 - Mục tiêu: thẻ khóa và nút sao chép link.
 - Dữ liệu: ncc01 có khóa đang bán, khóa tự ẩn, khóa admin ẩn có lý do, khóa bị gỡ.

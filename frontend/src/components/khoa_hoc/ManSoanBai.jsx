@@ -1,4 +1,4 @@
-// Phần của trang Tạo khóa học mới: màn Thêm bài học và Sửa bài học
+// Thành phần dùng chung của trang tạo khóa học và trang quản lý khóa học: màn Thêm bài học và Sửa bài học
 // Màn "Thêm bài học" và "Sửa bài học" lúc đang tạo khóa (mục 7.3; thiet_ke/tao_khoa_hoc/them_bai_*.html).
 // Nằm trong trang tạo khóa, cùng đường dẫn. "Lưu bài học" chỉ giữ bài trong trang rồi về bước 2;
 // "Hủy" và "Quay lại" về bước 2 không lưu (file vừa tải bị xóa). Sửa bài: ô "Loại bài" mờ (kế hoạch N4).
@@ -7,9 +7,9 @@
 // onLuu(bai, soThuTu) trả câu lỗi khi bài trắc nghiệm bị đưa lên số 1, '' khi đã lưu.
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { xoaFileTam } from '../../../../api/taoKhoaHoc.js'
-import { LOAI_BAI, TEN_TOI_DA, kiemTraBai, taoCauMoi } from '../../../../utils/soanKhoaHoc.js'
-import ONhapTaoKhoaHoc from './ONhapTaoKhoaHoc.jsx'
+import { xoaFileTam } from '../../api/taoKhoaHoc.js'
+import { LOAI_BAI, TEN_TOI_DA, kiemTraBai, taoCauMoi } from '../../utils/soanKhoaHoc.js'
+import ONhapKhoaHoc from './ONhapKhoaHoc.jsx'
 import ChonFileBai from './ChonFileBai.jsx'
 import SoanTracNghiem from './SoanTracNghiem.jsx'
 
@@ -104,7 +104,7 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
 
       <div className="hop tkh-hop">
         <div className="tkh-form">
-          <ONhapTaoKhoaHoc nhan="Tên bài" htmlFor="tkh-ten-bai" batBuoc loi={loi.ten_bai_hoc}>
+          <ONhapKhoaHoc nhan="Tên bài" htmlFor="tkh-ten-bai" batBuoc loi={loi.ten_bai_hoc}>
             <input
               id="tkh-ten-bai"
               className="tkh-nhap"
@@ -113,9 +113,9 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
               value={ten}
               onChange={(e) => setTen(e.target.value)}
             />
-          </ONhapTaoKhoaHoc>
+          </ONhapKhoaHoc>
 
-          <ONhapTaoKhoaHoc
+          <ONhapKhoaHoc
             nhan="Số thứ tự"
             htmlFor="tkh-so-thu-tu"
             batBuoc
@@ -130,9 +130,9 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
               value={soThuTu}
               onChange={(e) => setSoThuTu(e.target.value.replace(/\D/g, ''))}
             />
-          </ONhapTaoKhoaHoc>
+          </ONhapKhoaHoc>
 
-          <ONhapTaoKhoaHoc
+          <ONhapKhoaHoc
             nhan="Loại bài"
             batBuoc
             goiY="Mỗi bài chỉ có một nội dung: một video, một file hoặc một bài trắc nghiệm."
@@ -156,7 +156,7 @@ function ManSoanBai({ baiDau, soThuTuDau, tenKhoa, soBaiHienCo, maDangDung, onLu
                 </label>
               ))}
             </div>
-          </ONhapTaoKhoaHoc>
+          </ONhapKhoaHoc>
 
           {loai === LOAI_BAI.TRAC_NGHIEM ? (
             <SoanTracNghiem

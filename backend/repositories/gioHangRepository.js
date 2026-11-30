@@ -7,3 +7,8 @@ export async function demTheoHocVien(idHocVien) {
   ]);
   return dong.so;
 }
+
+// Xóa khóa khỏi giỏ của mọi học viên (khi người cung cấp xóa khóa, Phần 8 mục 8.4)
+export async function xoaTheoKhoaHoc(idKhoaHoc, conn = pool) {
+  await conn.query('DELETE FROM gio_hang WHERE id_khoa_hoc = ?', [idKhoaHoc]);
+}

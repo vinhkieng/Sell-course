@@ -1,4 +1,4 @@
-// Phần của trang Tạo khóa học mới: khu soạn câu hỏi trắc nghiệm ở màn thêm bài
+// Thành phần dùng chung của trang tạo khóa học và trang quản lý khóa học: khu soạn câu hỏi trắc nghiệm ở màn thêm bài
 // Phần soạn bài trắc nghiệm ở màn thêm hoặc sửa bài (mục 7.3, 7.4; thiet_ke/tao_khoa_hoc/them_bai_trac_nghiem.html,
 // them_bai_trac_nghiem_bao_loi.html): ô "Thời gian làm bài (phút)", các câu tự đánh số theo lúc thêm,
 // bốn lựa chọn A, B, C, D và nút tròn chọn đáp án đúng, "+ Thêm câu hỏi" (tối đa 50), thùng rác xóa một câu.
@@ -10,8 +10,8 @@ import {
   LUA_CHON_TOI_DA,
   SO_CAU_TOI_DA,
   taoCauMoi,
-} from '../../../../utils/soanKhoaHoc.js'
-import ONhapTaoKhoaHoc from './ONhapTaoKhoaHoc.jsx'
+} from '../../utils/soanKhoaHoc.js'
+import ONhapKhoaHoc from './ONhapKhoaHoc.jsx'
 
 function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
   const doiCau = (khoa, o, giaTri) =>
@@ -19,7 +19,7 @@ function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
 
   return (
     <>
-      <ONhapTaoKhoaHoc
+      <ONhapKhoaHoc
         nhan="Thời gian làm bài (phút)"
         htmlFor="tkh-thoi-gian"
         batBuoc
@@ -34,7 +34,7 @@ function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
           value={thoiGian}
           onChange={(e) => setThoiGian(e.target.value.replace(/\D/g, ''))}
         />
-      </ONhapTaoKhoaHoc>
+      </ONhapKhoaHoc>
 
       <div className="tkh-cac-cau">
         <div className={loi.cau_hoi ? 'co-loi' : undefined}>
@@ -61,7 +61,7 @@ function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
                 </button>
               </div>
 
-              <ONhapTaoKhoaHoc nhan="Nội dung câu hỏi" htmlFor={`tkh-cau-${cau.khoa}`} batBuoc loi={loiCau.noi_dung}>
+              <ONhapKhoaHoc nhan="Nội dung câu hỏi" htmlFor={`tkh-cau-${cau.khoa}`} batBuoc loi={loiCau.noi_dung}>
                 <textarea
                   id={`tkh-cau-${cau.khoa}`}
                   className="tkh-nhap"
@@ -70,7 +70,7 @@ function SoanTracNghiem({ thoiGian, setThoiGian, cauHoi, setCauHoi, loi }) {
                   value={cau.noi_dung}
                   onChange={(e) => doiCau(cau.khoa, 'noi_dung', e.target.value)}
                 />
-              </ONhapTaoKhoaHoc>
+              </ONhapKhoaHoc>
 
               <div className="tkh-lua-chon">
                 {CAC_LUA_CHON.map(([chu, o]) => (

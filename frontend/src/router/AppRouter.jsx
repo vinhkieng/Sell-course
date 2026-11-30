@@ -15,6 +15,7 @@ import TrangDatLaiMatKhau from '../pages/chung/quen_mat_khau/TrangDatLaiMatKhau.
 import TrangHoSo from '../pages/chung/ho_so/TrangHoSo.jsx'
 import TrangQuanTriDanhMuc from '../pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx'
 import TrangTaoKhoaHoc from '../pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx'
+import TrangQuanLyKhoaHoc from '../pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx'
 
 // tạm: các trang khu quản trị chưa làm mới có tiêu đề như thiết kế; Phần 19-24 thay bằng trang thật
 const TRANG_QUAN_TRI = [
@@ -48,6 +49,14 @@ function AppRouter() {
           element={
             <ChanTheoVaiTro vaiTro={[VAI_TRO.NGUOI_CUNG_CAP]}>
               <TrangTaoKhoaHoc />
+            </ChanTheoVaiTro>
+          }
+        />
+        <Route
+          path="nguoi-cung-cap/khoa-hoc/:id"
+          element={
+            <ChanTheoVaiTro vaiTro={[VAI_TRO.NGUOI_CUNG_CAP]}>
+              <TrangQuanLyKhoaHoc />
             </ChanTheoVaiTro>
           }
         />

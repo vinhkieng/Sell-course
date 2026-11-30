@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import config from '../../config.js';
-import { withTransaction } from '../../database/db.js';
+import pool, { withTransaction } from '../../database/db.js';
 import { loi400, loi409 } from '../../lib/httpError.js';
 import { loaiFileTrenDia } from '../../lib/loaiFile.js';
 import {
@@ -20,7 +20,7 @@ import {
   FILE_TAM_HET_HAN_GIO,
 } from '../../constants/nghiepVu.js';
 import { LOAI_BAI_HOC, HANH_DONG_LICH_SU } from '../../constants/trangThai.js';
-import { LOAI_FILE_TAM, laMaFileTam } from './taoKhoaHoc.kiemTra.js';
+import { LOAI_FILE_TAM, SAI_CHUNG, laMaFileTam } from './taoKhoaHoc.kiemTra.js';
 import { ANH_SAI } from '../ho_so/hoSo.xuLy.js';
 import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js';
 import * as danhMucRepo from '../../repositories/danhMucRepository.js';
@@ -120,22 +120,39 @@ export async function nhanFileTam(idNguoiCungCap, file, duLieu) {
 
     // ==========================================
     // BƯỚC 2: KIỂM HẠN MỨC 5GB, SỐ BÀI VÀ FILE TRÙNG (ẢNH BÌA KHÔNG KIỂM BƯỚC NÀY)
+    // Phần 8: thay file một bài (id_bai_hoc_dang_thay) thì không tính dung lượng file cũ của bài đó; file của
+    // bài đang chờ xóa (id_bai_hoc_cho_xoa) không tính là trùng và không tính dung lượng hai lần (kế hoạch T17, K6).
+    // Câu báo thêm: "File giống hệt file hiện tại".
     // ==========================================
     let maBam = null;
     if (!laAnhBia) {
       const cacFileTrang = (
         await Promise.all(duLieu.ma_file_tam_dang_dung.map((ma) => docFileTam(idNguoiCungCap, ma)))
       ).filter((f) => f && f.loai !== LOAI_FILE_TAM.ANH_BIA);
+      let baiDangThay = null;
+      if (duLieu.id_bai_hoc_dang_thay) {
+        baiDangThay = await baiHocRepo.timBaiCuaNguoiCungCap(duLieu.id_bai_hoc_dang_thay, idNguoiCungCap);
+        if (!baiDangThay || baiDangThay.loai !== duLieu.loai) throw loiFile(SAI_CHUNG);
+      }
+      const baiChoXoa = await baiHocRepo.layBaiCuaNguoiCungCap(duLieu.id_bai_hoc_cho_xoa, idNguoiCungCap);
 
+      maBam = await bamFile(file.path);
       // Hạn mức 5GB: bài đã đăng + file tạm đang dùng trên trang + file mới; ảnh bìa không tính
       const daDung =
-        (await baiHocRepo.dungLuongDaDung(idNguoiCungCap)) + cacFileTrang.reduce((tong, f) => tong + f.dung_luong, 0);
+        (await baiHocRepo.dungLuongDaDung(idNguoiCungCap)) +
+        cacFileTrang.reduce((tong, f) => tong + f.dung_luong, 0) -
+        (baiDangThay?.dung_luong ?? 0) -
+        baiChoXoa.filter((b) => b.ma_bam_file === maBam).reduce((tong, b) => tong + b.dung_luong, 0);
       if (daDung + file.size > HAN_MUC_NGUOI_CUNG_CAP_BYTE) throw loiFile('Bạn đã dùng hết 5GB dung lượng.');
 
       if (duLieu.so_bai_hien_co >= SO_BAI_TOI_DA) throw loiFile('Khóa học đã có đủ 50 bài.');
 
-      maBam = await bamFile(file.path);
-      if ((await baiHocRepo.coMaBamDangDung(maBam)) || cacFileTrang.some((f) => f.ma_bam === maBam)) {
+      if (baiDangThay?.ma_bam_file === maBam) {
+        const cau = 'File giống hệt file hiện tại';
+        throw loi409(cau, { ma: 'FILE_GIONG_HIEN_TAI', cacO: { file: cau } });
+      }
+      const boQua = baiChoXoa.map((b) => b.id);
+      if ((await baiHocRepo.coMaBamDangDung(maBam, pool, boQua)) || cacFileTrang.some((f) => f.ma_bam === maBam)) {
         throw loi409(FILE_DA_CO, { ma: 'TRUNG_FILE', cacO: { file: FILE_DA_CO } });
       }
     }
@@ -217,16 +234,16 @@ export async function donFileTamQuaHan() {
 // CHỨC NĂNG: ĐĂNG KHÓA HỌC (Phần 7 mục 7.4, 7.5)
 // Dữ liệu tới đây đã qua schemaDangKhoaHoc (taoKhoaHoc.kiemTra.js). Ghi khóa, các bài, câu hỏi và một dòng
 // lịch sử trong một giao dịch, rồi chuyển file từ chỗ tạm sang chỗ chính thức; lỗi thì trả file về chỗ tạm.
+// Phần 8 dùng lại loiTrungFile, loiFileTam, duongDanChinhThuc, layDanhMuc.
 // ==========================================
 
 export const THIEU_HO_SO = 'Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học.';
-const SAI_CHUNG = 'Thông tin chưa hợp lệ, vui lòng kiểm tra lại.';
 
-const loiTrungFile = (viTriBai) =>
+export const loiTrungFile = (viTriBai) =>
   loi409(FILE_DA_CO, { ma: 'TRUNG_FILE', them: { vi_tri_bai: viTriBai } });
 
 // File tạm không còn (đã bị xóa ở tab khác, quá 24 giờ) hoặc không thuộc người này, hoặc sai loại
-const loiFileTam = (viTriBai) =>
+export const loiFileTam = (viTriBai) =>
   loi400(SAI_CHUNG, { ma: 'FILE_TAM_KHONG_CON', them: viTriBai ? { vi_tri_bai: viTriBai } : undefined });
 
 // Đọc file tạm của từng bài và ảnh bìa; kiểm thuộc đúng người, còn tồn tại, đúng loại
@@ -259,7 +276,7 @@ async function kiemTrungFile(cacBai, fileBai) {
 }
 
 // Chỗ chính thức của một file tạm: <thư mục theo loại>/<uuid mới>.<đuôi>, đường dẫn tương đối tính từ luu_tru
-const duongDanChinhThuc = (file) => `${LUAT_LOAI_FILE[file.loai].thuMuc}/${randomUUID()}.${file.duoi}`;
+export const duongDanChinhThuc = (file) => `${LUAT_LOAI_FILE[file.loai].thuMuc}/${randomUUID()}.${file.duoi}`;
 
 export async function dangKhoaHoc(nguoiDung, { thong_tin: thongTin, bai_hoc: baiHoc }) {
   // ==========================================
@@ -367,7 +384,7 @@ export async function dangKhoaHoc(nguoiDung, { thong_tin: thongTin, bai_hoc: bai
 // Chọn có sẵn (phải còn tồn tại), hoặc "Khác" thì tạo mới; tên mới mà lúc này đã có (ví dụ admin vừa thêm)
 // thì dùng danh mục có sẵn, không báo lỗi (Phần 7 mục 7.4). Danh mục đã bị xóa báo "Danh mục không còn tồn tại."
 // ==========================================
-async function layDanhMuc(thongTin, conn) {
+export async function layDanhMuc(thongTin, conn) {
   if (thongTin.ten_danh_muc_moi) {
     const coSan = await danhMucRepo.timTheoTen(thongTin.ten_danh_muc_moi, conn);
     if (coSan) return coSan.id;

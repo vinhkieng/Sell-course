@@ -1,5 +1,6 @@
-/* Trang tạo khóa học và các phần của nó (ThanhBuoc, Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai,
-   ChonFileBai, ONhapTaoKhoaHoc), theo thiet_ke/tao_khoa_hoc/ */
+/* Kiểu dùng chung của trang tạo khóa học, trang quản lý khóa học và các thành phần trong components/khoa_hoc
+   (ThanhBuoc, Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai, ChonFileBai, SoanTracNghiem, ONhapKhoaHoc),
+   theo thiet_ke/tao_khoa_hoc/ và thiet_ke/quan_ly_khoa_hoc/ */
 .tkh-trang {
   width: 100%;
   max-width: 760px;
@@ -205,6 +206,21 @@ p.tkh-goi-y {
 
 .tkh-o.co-loi .tkh-nhap:focus {
   outline-color: var(--mau-loi);
+}
+
+/* Nhóm các ô của bước 1; khóa bị gỡ vĩnh viễn thì cả nhóm mờ, không sửa được (thiet_ke/quan_ly_khoa_hoc/buoc_1_bi_go_chi_xem.html) */
+.tkh-nhom-o {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tkh-nhom-o:disabled {
+  opacity: 0.55;
 }
 
 .tkh-danh-muc-moi {

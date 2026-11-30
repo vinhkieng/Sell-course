@@ -1,0 +1,15 @@
+// Câu SQL của bảng bao_cao_khoa_hoc. Phần 16, 20 thêm vào đây.
+import pool from '../database/db.js';
+
+// Khóa còn phiếu báo cáo chưa xử lý (bien_phap_xu_ly trống): phiếu về phần giới thiệu khóa hoặc về bất kỳ bài
+// nào của khóa, kể cả bài đã xóa (Phần 8 mục 8.4)
+export async function coPhieuChuaXuLy(idKhoaHoc, conn = pool) {
+  const [[dong]] = await conn.query(
+    `SELECT EXISTS(
+       SELECT 1 FROM bao_cao_khoa_hoc
+        WHERE bien_phap_xu_ly IS NULL
+          AND (id_khoa_hoc = ? OR id_bai_hoc IN (SELECT id FROM bai_hoc WHERE id_khoa_hoc = ?))) AS co`,
+    [idKhoaHoc, idKhoaHoc],
+  );
+  return dong.co === 1;
+}

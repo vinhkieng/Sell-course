@@ -1,12 +1,13 @@
-// Phần của trang Tạo khóa học mới: bước 2, danh sách bài học và nút Đăng
+// Thành phần dùng chung của trang tạo khóa học và trang quản lý khóa học: bước 2, danh sách bài học và nút Đăng
 // Bước 2 "Bài học" (mục 7.3; thiet_ke/tao_khoa_hoc/buoc_2_chua_du_3_bai.html, buoc_2_hop_dang.html):
-// danh sách bài theo số thứ tự, hộp "Xóa bài học này?", hộp cam kết khi bấm "Đăng".
+// danh sách bài theo số thứ tự, hộp "Xóa bài học này?", hộp cam kết khi bấm "Đăng" (HopCamKet).
 // loiBai: { [khoa của bài]: câu lỗi } khi máy chủ báo trùng file hoặc file tạm không còn: bài đó viền đỏ.
 // onDang: hàm async của trang cha, xong (thành công hay lỗi) thì hộp "Đăng" đóng.
 // Bấm "Xóa" ở bài 1 khi bài 2 là trắc nghiệm: không mở hộp xóa, hiện dải đỏ và viền đỏ bài 1
 // (như thiet_ke/quan_ly_khoa_hoc/buoc_2_loi_bai_so_1.html); bấm việc khác ở bước 2 hoặc rời bước 2 thì mất.
 import { useEffect, useState } from 'react'
-import HopThoai from '../../../../components/hop_thoai/HopThoai.jsx'
+import HopThoai from '../hop_thoai/HopThoai.jsx'
+import HopCamKet from './HopCamKet.jsx'
 import {
   BAI_1_SAI,
   LOAI_BAI,
@@ -14,10 +15,7 @@ import {
   bai1LaTracNghiem,
   chuLoaiBai,
   xoaBai,
-} from '../../../../utils/soanKhoaHoc.js'
-
-const CAM_KET =
-  'Tôi cam kết có quyền sử dụng toàn bộ video, tài liệu và hình ảnh trong khóa học này, và chịu trách nhiệm nếu vi phạm bản quyền.'
+} from '../../utils/soanKhoaHoc.js'
 
 const LOP_NHAN = {
   [LOAI_BAI.VIDEO]: 'tkh-nhan-video',
@@ -28,8 +26,6 @@ const LOP_NHAN = {
 function Buoc2BaiHoc({ tenKhoa, baiHoc, loiBai, onThem, onSua, onXoa, onDang, onHuy }) {
   const [baiCanXoa, setBaiCanXoa] = useState(null)
   const [moHopDang, setMoHopDang] = useState(false)
-  const [daCamKet, setDaCamKet] = useState(false)
-  const [dangGui, setDangGui] = useState(false)
   const [baoBai1, setBaoBai1] = useState(false)
 
   // Mọi nút ở bước 2 đi qua đây để bỏ dải báo đỏ trước khi làm việc khác
@@ -55,11 +51,9 @@ function Buoc2BaiHoc({ tenKhoa, baiHoc, loiBai, onThem, onSua, onXoa, onDang, on
   }, [loiBai])
 
   async function dang() {
-    setDangGui(true)
     try {
       await onDang()
     } finally {
-      setDangGui(false)
       setMoHopDang(false)
     }
   }
@@ -107,10 +101,7 @@ function Buoc2BaiHoc({ tenKhoa, baiHoc, loiBai, onThem, onSua, onXoa, onDang, on
             type="button"
             className="nut-dam tkh-nut-lon"
             disabled={baiHoc.length < SO_BAI_TOI_THIEU}
-            onClick={lam(() => {
-              setDaCamKet(false)
-              setMoHopDang(true)
-            })}
+            onClick={lam(() => setMoHopDang(true))}
           >
             Đăng
           </button>
@@ -141,26 +132,7 @@ function Buoc2BaiHoc({ tenKhoa, baiHoc, loiBai, onThem, onSua, onXoa, onDang, on
         />
       )}
 
-      {moHopDang && (
-        <HopThoai
-          gon
-          dangGui={dangGui}
-          onDong={() => setMoHopDang(false)}
-          cacNut={
-            <>
-              <button type="button" className="nut-dam" disabled={!daCamKet || dangGui} onClick={dang}>Đăng</button>
-              <button type="button" className="nut-vien" disabled={dangGui} onClick={() => setMoHopDang(false)}>
-                Hủy
-              </button>
-            </>
-          }
-        >
-          <label className="tkh-cam-ket">
-            <input type="checkbox" checked={daCamKet} onChange={(e) => setDaCamKet(e.target.checked)} />
-            {CAM_KET}
-          </label>
-        </HopThoai>
-      )}
+      {moHopDang && <HopCamKet onDang={dang} onDong={() => setMoHopDang(false)} />}
     </>
   )
 }

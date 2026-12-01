@@ -73,7 +73,7 @@
 - Mục tiêu: giống thiết kế, đủ khối, liên kết đúng.
 - Dữ liệu: dữ liệu chung.
 - Các bước: mở /; bấm một banner, một danh mục, hai nút "Xem tất cả", một thẻ khóa.
-- Kết quả mong đợi: các khối như thiet_ke/trang_chu/trang_chu.html (khối mở đầu thay bằng khối banner), không có khối "Học ở đây khác ở chỗ nào?" và "Câu hỏi thường gặp"; bấm banner mở /khoa-hoc; dòng nhỏ của thẻ khóa và dòng chuyên gia có các phần cách nhau bằng khoảng trắng, không dấu phẩy, mỗi phần không bị cắt đôi khi xuống dòng; chuyên gia không bấm được; danh mục mở /khoa-hoc?danh_muc=<id>; "Xem tất cả" của nổi bật mở /khoa-hoc, của mới nhất mở /khoa-hoc?sap_xep=moi-nhat; thẻ mở /khoa-hoc/<id>; khóa không có ảnh bìa dùng ảnh mặc định; có chân trang chuẩn; hiển thị tốt ở 1280px, 768px, 375px.
+- Kết quả mong đợi: các khối như thiet_ke/trang_chu/trang_chu.html (khối mở đầu thay bằng khối banner), không có khối "Học ở đây khác ở chỗ nào?" và "Câu hỏi thường gặp"; bấm banner mở /khoa-hoc; dòng nhỏ của thẻ khóa có các phần cách nhau bằng khoảng trắng, không dấu phẩy, mỗi phần không bị cắt đôi khi xuống dòng; mỗi chuyên gia có họ tên một dòng riêng và "N học viên" một dòng riêng ở dưới, cả hai canh giữa dưới vòng tròn, tên dài tự xuống dòng không bị cắt; chuyên gia không bấm được; danh mục mở /khoa-hoc?danh_muc=<id>; "Xem tất cả" của nổi bật mở /khoa-hoc, của mới nhất mở /khoa-hoc?sap_xep=moi-nhat; thẻ mở /khoa-hoc/<id>; khóa không có ảnh bìa dùng ảnh mặc định; có chân trang chuẩn; hiển thị tốt ở 1280px, 768px, 375px.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 9 mục 9.3, 9.7; Phần chung C8
 

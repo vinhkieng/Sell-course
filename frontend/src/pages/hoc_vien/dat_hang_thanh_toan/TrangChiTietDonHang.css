@@ -1,0 +1,41 @@
+/* Trang Chi tiết đơn hàng, theo thiet_ke/dat_hang_thanh_toan/chi_tiet_don_hang.html: khung trắng rộng 640px ở giữa,
+   tiêu đề canh giữa, khung thông tin đơn (cac_phan/KhungThongTinDon.css), nút "Quay lại lịch sử đơn hàng". */
+.ctdh {
+  max-width: var(--rong-toi-da);
+  margin: 0 auto;
+  padding: 24px 24px 80px;
+}
+
+.ctdh-hop {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 44px;
+}
+
+.ctdh h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.ctdh-nut {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+@media (max-width: 599px) {
+  .ctdh {
+    padding: 16px 16px 48px;
+  }
+
+  .ctdh-hop {
+    padding: 32px 20px;
+  }
+
+  .ctdh h1 {
+    font-size: 28px;
+  }
+}

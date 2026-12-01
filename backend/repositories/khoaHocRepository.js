@@ -251,3 +251,19 @@ export async function tinhTrangTrongGio(idKhoaHoc, idHocVien) {
   );
   return dong?.tinh_trang ?? null;
 }
+
+// ===== Đặt hàng (Phần 13) =====
+
+// Các khóa có id trong danh sách, kể cả khóa đã xóa, kèm tình trạng như giỏ hàng ('mua_duoc', 'khong_con_ban',
+// 'da_so_huu') và mã giới thiệu của người cung cấp (để chốt nguồn bán, không trả ra API). id không có thì bị bỏ.
+// khoaDong = true (trong giao dịch tạo đơn): khóa dòng khoa_hoc theo id tăng dần (kế hoạch Phần 8, Phần 13 câu K6).
+export async function layKhoaDeDat(ids, idHocVien, conn = pool, khoaDong = false) {
+  const [rows] = await conn.query(
+    `SELECT ${SQL_COT_GIO_HANG}, kh.da_xoa, nd.ma_gioi_thieu AS ma_nguoi_cung_cap
+       ${TU_BANG_CONG_KHAI}
+      WHERE kh.id IN (?)
+      ORDER BY kh.id${khoaDong ? ' FOR UPDATE OF kh' : ''}`,
+    [...thamSoTinhTrangGio(idHocVien), ids],
+  );
+  return rows;
+}

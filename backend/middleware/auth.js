@@ -6,6 +6,10 @@ import { chuanHoaIp } from '../lib/diaChiIp.js';
 import { VAI_TRO } from '../constants/vaiTro.js';
 import * as nguoiDungRepo from '../repositories/nguoiDungRepository.js';
 
+// Đường trình duyệt quay về từ VNPay (Phần 13 mục 13.7): phiên bị khóa hoặc đã xác nhận đăng nhập nơi khác thì vẫn
+// xóa cookie nhưng coi là khách để đơn vẫn được xử lý trước (không để học viên đã trả tiền mà đơn còn chờ chỉ vì cookie)
+const DUONG_PHIEN_HONG_LA_KHACH = new Set(['/api/thanh-toan/vnpay-tra-ve']);
+
 // Gắn toàn cục trong app.js, chạy ở MỌI đường có gửi kèm cookie ava_phien, kể cả đường công khai.
 // Kết quả: req.nguoiDung = người đang đăng nhập (kèm id_hoc_vien, id_nguoi_cung_cap, id_quan_tri_vien)
 // hoặc null nếu là khách.
@@ -29,6 +33,7 @@ export async function docPhien(req, res, next) {
 
   if (nguoiDung.khoa === 1) {
     xoaPhien(res);
+    if (DUONG_PHIEN_HONG_LA_KHACH.has(req.path)) return next();
     throw loi401(
       `Tài khoản đã bị khóa. Lý do: ${nguoiDung.ly_do_khoa}. Liên hệ hỗ trợ nếu bạn cho rằng có nhầm lẫn.`,
       { ma: 'TAI_KHOAN_BI_KHOA', them: { ly_do_khoa: nguoiDung.ly_do_khoa } },
@@ -41,6 +46,7 @@ export async function docPhien(req, res, next) {
     chuanHoaIp(phien.ip) !== chuanHoaIp(nguoiDung.dia_chi_ip)
   ) {
     xoaPhien(res);
+    if (DUONG_PHIEN_HONG_LA_KHACH.has(req.path)) return next();
     throw loi401('Tài khoản của bạn vừa đăng nhập ở một địa chỉ mạng khác.', {
       ma: 'DANG_NHAP_NOI_KHAC',
     });

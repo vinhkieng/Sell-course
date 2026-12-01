@@ -61,3 +61,12 @@ export async function gop(idHocVien, ids) {
     [idHocVien, ids, ids],
   );
 }
+
+// Xóa khỏi giỏ của học viên các khóa của một đơn vừa thanh toán xong (Phần 13 mục 13.6)
+export async function xoaKhoaCuaDon(idHocVien, idDonHang, conn = pool) {
+  await conn.query(
+    `DELETE g FROM gio_hang g JOIN chi_tiet_don_hang ct ON ct.id_khoa_hoc = g.id_khoa_hoc
+      WHERE g.id_hoc_vien = ? AND ct.id_don_hang = ?`,
+    [idHocVien, idDonHang],
+  );
+}

@@ -63,6 +63,14 @@
   --mau-dung: #3e9b6a;
   --mau-dung-nen: #e8f5ee;
 
+  /* Đặt hàng, thanh toán (thiet_ke/dat_hang_thanh_toan/): dải vàng "có thay đổi", "chưa ghi nhận", vòng ngoài biểu tượng */
+  --mau-vang-dai: #fff6e3;
+  --mau-vang-dai-vien: #f3d9a0;
+  --mau-vang-dai-dam: #b87a12; /* biểu tượng và chữ nhỏ trên dải vàng */
+  --mau-vong-loi: #fbedea; /* vòng ngoài biểu tượng "không thành công" */
+  --mau-vong-xam: #f0f2f1; /* vòng ngoài biểu tượng "hết hạn" */
+  --mau-loi-dai-vien: #e9b7b0; /* viền dải "Không kết nối được với VNPay" */
+
   /* Chân trang */
   --mau-chan-nen: #1f3a3d;
   --mau-chan-chu: #b9cfc9;

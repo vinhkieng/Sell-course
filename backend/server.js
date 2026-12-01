@@ -1,12 +1,13 @@
 // Điểm khởi động backend: chuẩn bị thư mục lưu file, thử kết nối MySQL rồi bật máy chủ.
 // Việc chạy định kỳ (Phần chung C13) cũng đặt ở file này, không đặt ở app.js:
-// - mỗi phút chuyển đơn "Chờ thanh toán" quá 30 phút sang "Hết hạn" (Phần 13 làm);
+// - mỗi phút chuyển đơn "Chờ thanh toán" quá 30 phút sang "Hết hạn" (Phần 13);
 // - mỗi giờ xóa file tạm quá 24 giờ trong luu_tru/tam (Phần 7 làm).
 import config from './config.js';
 import app from './app.js';
 import { kiemTraKetNoiCsdl } from './repositories/heThongRepository.js';
 import { taoThuMucLuuTru, chepChinhSachMacDinh, chepBannerMacDinh } from './lib/khoiDong.js';
 import { donFileTamQuaHan } from './chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js';
+import { chuyenDonQuaHan } from './chuc_nang/don_hang/donHang.xuLy.js';
 import logger from './lib/logger.js';
 
 await taoThuMucLuuTru();
@@ -47,3 +48,16 @@ async function donFileTam() {
 }
 donFileTam();
 setInterval(donFileTam, 60 * 60 * 1000);
+
+// Mỗi phút chuyển mọi đơn "Chờ thanh toán" quá 30 phút sang "Hết hạn" (Phần chung C13, Phần 13 mục 13.9).
+// Chạy luôn một lần lúc khởi động.
+async function chuyenDonHetHan() {
+  try {
+    const soDon = await chuyenDonQuaHan();
+    if (soDon > 0) logger.info(`Đã chuyển ${soDon} đơn quá 30 phút sang Hết hạn`);
+  } catch (loi) {
+    logger.error('Chuyển đơn hết hạn thất bại', loi.message);
+  }
+}
+chuyenDonHetHan();
+setInterval(chuyenDonHetHan, 60 * 1000);

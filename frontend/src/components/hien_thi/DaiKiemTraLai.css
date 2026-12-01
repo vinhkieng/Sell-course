@@ -1,0 +1,60 @@
+/* Dải báo "Kiểm tra lại thanh toán", theo thiet_ke/dat_hang_thanh_toan/kiem_tra_lai_*.html */
+.dai-ktl {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.dai-ktl svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.dai-ktl.dang {
+  align-items: center;
+  background: var(--mau-nen);
+  border-color: var(--mau-vien);
+  color: var(--mau-chu);
+}
+
+.dai-ktl.dang svg {
+  margin-top: 0;
+  color: var(--mau-chinh);
+}
+
+.dai-ktl-xoay {
+  animation: dai-ktl-xoay 1s linear infinite;
+}
+
+@keyframes dai-ktl-xoay {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dai-ktl.chua-ghi-nhan {
+  background: var(--mau-vang-dai);
+  border-color: var(--mau-vang-dai-vien);
+  color: var(--mau-vang-dam);
+}
+
+.dai-ktl.chua-ghi-nhan svg {
+  color: var(--mau-vang-dai-dam);
+}
+
+.dai-ktl.loi {
+  background: var(--mau-loi-nen-o);
+  border-color: var(--mau-loi-dai-vien);
+  color: var(--mau-loi-dam);
+}
+
+.dai-ktl.loi svg {
+  color: var(--mau-loi);
+}

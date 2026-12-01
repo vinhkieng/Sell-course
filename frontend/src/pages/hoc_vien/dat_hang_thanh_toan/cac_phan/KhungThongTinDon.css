@@ -1,0 +1,132 @@
+/* Khung thông tin đơn (nền xám nhạt) và các dòng "nhãn - giá trị", theo thiet_ke/dat_hang_thanh_toan/
+   thanh_toan_thanh_cong.html và chi_tiet_don_hang.html. Dùng ở trang kết quả thanh toán và trang Chi tiết đơn hàng. */
+.dh-khung {
+  text-align: left;
+  background: var(--mau-nen-nhat);
+  border: 1px solid var(--mau-chinh-nhat);
+  border-radius: 20px;
+  padding: 12px 24px 20px;
+}
+
+.dh-dong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  color: var(--mau-chu-phu);
+}
+
+.dh-dong > span {
+  flex: none;
+}
+
+.dh-dong b {
+  color: var(--mau-chu);
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dh-dong b.dh-chua-co {
+  color: var(--mau-chu-mo);
+  font-weight: 400;
+}
+
+/* Ghi chú ở trang kết quả: cắt còn 2 dòng */
+.dh-dong.kep {
+  align-items: flex-start;
+}
+
+.dh-dong.kep b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.dh-nhom {
+  margin-top: 6px;
+  border-top: 1px solid var(--mau-chinh-nhat);
+}
+
+.dh-nhom-tieu-de {
+  font-weight: 800;
+  padding: 10px 0 2px;
+}
+
+.dh-khoa {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--mau-chinh-nhat);
+}
+
+.dh-khoa-chu {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dh-khoa-chu b {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dh-hoan-tien {
+  background: var(--mau-xam-nen);
+  color: var(--mau-xam-dam);
+}
+
+.dh-khoa-gia {
+  color: var(--mau-chinh);
+  white-space: nowrap;
+}
+
+.dh-tong {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-top: 1px solid var(--mau-vien);
+  padding-top: 16px;
+  margin-top: 4px;
+}
+
+.dh-tong-tien {
+  font-size: 28px;
+  color: var(--mau-chinh);
+  letter-spacing: -1px;
+}
+
+/* 375px: khóa gồm ảnh nhỏ và tên, giá xuống dưới tên (kế hoạch câu U2) */
+@media (max-width: 599px) {
+  .dh-khung {
+    padding: 8px 16px 16px;
+  }
+
+  .dh-khoa {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+  }
+
+  .dh-khoa .anh-bia-nho {
+    grid-row: span 2;
+  }
+
+  .dh-khoa-gia {
+    grid-column: 2;
+  }
+
+  .dh-tong-tien {
+    font-size: 24px;
+  }
+}

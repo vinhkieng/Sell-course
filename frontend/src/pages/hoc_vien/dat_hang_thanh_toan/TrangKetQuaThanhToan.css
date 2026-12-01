@@ -1,0 +1,88 @@
+/* Trang kết quả thanh toán, theo thiet_ke/dat_hang_thanh_toan/thanh_toan_thanh_cong.html, thanh_toan_that_bai.html,
+   don_hang_het_han.html: một khung trắng rộng 640px ở giữa, biểu tượng tròn, tiêu đề, câu giải thích, khung thông tin
+   đơn, các nút. */
+.tkq {
+  max-width: var(--rong-toi-da);
+  margin: 0 auto;
+  padding: 24px 24px 80px;
+}
+
+.tkq-hop {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 44px;
+  text-align: center;
+}
+
+.tkq-bieu-tuong {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tkq-bieu-tuong.thanh-cong {
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+  box-shadow: 0 0 0 10px var(--mau-xanh-nen);
+}
+
+.tkq-bieu-tuong.that-bai {
+  background: var(--mau-loi-nen);
+  color: var(--mau-loi);
+  box-shadow: 0 0 0 10px var(--mau-vong-loi);
+}
+
+.tkq-bieu-tuong.het-han {
+  background: var(--mau-xam-nen);
+  color: var(--mau-xam-dam);
+  box-shadow: 0 0 0 10px var(--mau-vong-xam);
+}
+
+.tkq h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+}
+
+.tkq-mo-ta {
+  margin: 0 auto 28px;
+  color: var(--mau-chu-phu);
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.tkq-nut {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+/* Dải kết quả "Kiểm tra lại thanh toán" ngay dưới các nút của trang hết hạn */
+.tkq-dai {
+  margin-top: 20px;
+}
+
+.tkq-dai .dai-ktl {
+  margin-bottom: 0;
+}
+
+@media (max-width: 599px) {
+  .tkq {
+    padding: 16px 16px 48px;
+  }
+
+  .tkq-hop {
+    padding: 32px 20px;
+  }
+
+  .tkq h1 {
+    font-size: 28px;
+  }
+}

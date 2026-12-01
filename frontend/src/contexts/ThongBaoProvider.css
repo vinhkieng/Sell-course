@@ -1,25 +1,36 @@
-/* Ô thông báo nhỏ góc dưới bên phải, tự tắt sau 5 giây (Phần chung C9) */
+/* Ô thông báo nhỏ giữa, phía trên, ngay dưới đầu trang, tự tắt sau 5 giây (Phần chung C9) */
+/* Khung chứa phủ ngang màn hình nhưng không nhận bấm, chỉ từng ô nhận bấm, nên không chặn phần trang bên dưới */
 .thong-bao-nho {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  /* Đầu trang công khai cao 84px (đầu trang "Quản trị" thấp hơn), cách thêm 12px */
+  top: 96px;
+  left: 16px;
+  right: 16px;
   z-index: 60;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 12px;
-  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+/* Trang tài khoản (đăng nhập, đăng ký, quên mật khẩu...) không có đầu trang: sát phía trên */
+body:has(.khung-tai-khoan) .thong-bao-nho {
+  top: 16px;
 }
 
 .thong-bao-nho-o {
   display: flex;
   align-items: center;
   gap: 10px;
+  max-width: 560px;
   border-radius: 12px;
   padding: 14px 16px;
   font-weight: 600;
   box-shadow: var(--bong-menu);
   background: var(--mau-xanh-nen);
   color: var(--mau-xanh-dam);
+  pointer-events: auto;
 }
 
 .thong-bao-nho-o svg {
@@ -31,9 +42,27 @@
   color: var(--mau-loi-dam);
 }
 
-@media (max-width: 600px) {
+/* Dưới 1024px đầu trang công khai cao 76px */
+@media (max-width: 1023px) {
   .thong-bao-nho {
-    right: 16px;
-    bottom: 16px;
+    top: 88px;
+  }
+}
+
+/* Điện thoại: đầu trang cao 68px; ô rộng gần hết bề ngang, cách hai mép 12px */
+@media (max-width: 479px) {
+  .thong-bao-nho {
+    top: 80px;
+    left: 12px;
+    right: 12px;
+    align-items: stretch;
+  }
+
+  body:has(.khung-tai-khoan) .thong-bao-nho {
+    top: 12px;
+  }
+
+  .thong-bao-nho-o {
+    max-width: none;
   }
 }

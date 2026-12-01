@@ -53,6 +53,11 @@ async function main() {
   // Mọi bước sau dùng database ava_test và chế độ kiểm thử
   process.env.NODE_ENV = 'test';
   process.env.DB_NAME = TEN_DB_KIEM_THU;
+  // VNPay giả (Phần 13): ghi đè 4 dòng VNP_ để kiểm thử không bao giờ dùng mã và khóa thật trong backend/.env
+  process.env.VNP_TMN_CODE = 'AVATEST1';
+  process.env.VNP_HASH_SECRET = 'khoabimatvnpaykiemthu';
+  process.env.VNP_URL = 'https://vnpay-gia.invalid/paymentv2/vpcpay.html';
+  process.env.VNP_API_URL = 'https://vnpay-gia.invalid/merchant_webapi/api/transaction';
   // File chinh_sach.json của kiểm thử nằm ở thư mục tạm, không ghi đè file thật (Phần 1 mục 1.4)
   process.env.DUONG_DAN_CHINH_SACH = path.join(os.tmpdir(), 'ava_kiem_thu', 'chinh_sach.json');
   // File tải lên khi kiểm thử nằm ở thư mục tạm của máy, ngoài dự án; chạy xong thì xóa (Phần 7)

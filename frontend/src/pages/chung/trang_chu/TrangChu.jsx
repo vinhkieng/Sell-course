@@ -94,7 +94,7 @@ function TrangChu() {
                   return (
                     <div key={ng.id} className="tc-chuyen-gia">
                       <AnhDaiDien nguoiDung={{ ho_ten: ten, anh_dai_dien: ng.anh_dai_dien }} co={120} />
-                      {/* Hai phần cách nhau bằng khoảng trắng CSS, không dấu phẩy (ngoại lệ C18, mục 9.3) */}
+                      {/* Họ tên một dòng riêng ở trên, "N học viên" một dòng riêng ở dưới (mục 9.3) */}
                       <div className="tc-chuyen-gia-dong">
                         <b>{ten}</b>
                         <span>{dinhDangSo(ng.tong_hoc_vien)} học viên</span>

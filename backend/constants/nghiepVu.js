@@ -87,3 +87,8 @@ export const SO_KHOA_CUNG_DANH_MUC = 4; // khối "Khóa học cùng danh mục"
 
 // Giỏ hàng (Phần 12, kế hoạch câu N1): không giới hạn số khóa trong giỏ; mỗi lần gửi danh sách id tối đa 200 id
 export const SO_ID_GIO_TOI_DA = 200;
+
+// Đặt hàng, thanh toán (Phần 13 mục 13.3, 13.8)
+export const GHI_CHU_DON_TOI_DA = 500; // ô "Ghi chú (không bắt buộc)", cột don_hang.ghi_chu
+export const HAN_KIEM_TRA_LAI_GIO = 24; // nút "Kiểm tra lại thanh toán" chỉ có với đơn tạo chưa quá 24 giờ
+export const CHO_VNPAY_GIAY = 10; // chờ VNPay trả lời tra cứu giao dịch tối đa 10 giây

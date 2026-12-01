@@ -1,6 +1,7 @@
 // Câu SQL của bảng don_hang và chi_tiet_don_hang. Các phần sau (Phần 13, 22) thêm vào đây.
 import pool from '../database/db.js';
 import { TRANG_THAI_DON_HANG } from '../constants/trangThai.js';
+import { HAN_THANH_TOAN_PHUT, HAN_KIEM_TRA_LAI_GIO } from '../constants/nghiepVu.js';
 
 // Học viên đã có ít nhất một đơn, bất kỳ trạng thái (Phần 5 mục 5.4)
 export async function hocVienCoDonHang(idHocVien) {
@@ -82,4 +83,162 @@ export async function demHocVienDaMua() {
     [TRANG_THAI_DON_HANG.DA_THANH_TOAN],
   );
   return dong.so;
+}
+
+// ===== Đặt hàng, thanh toán (Phần 13) =====
+
+// Khóa dòng hoc_vien trong giao dịch tạo đơn: hai thẻ cùng bấm "Thanh toán" thì chạy lần lượt, không đụng ràng buộc
+// "mỗi học viên một đơn đang chờ" (kế hoạch Phần 13 câu K6)
+export async function khoaDongHocVien(idHocVien, conn) {
+  await conn.query('SELECT id FROM hoc_vien WHERE id = ? FOR UPDATE', [idHocVien]);
+}
+
+// Đơn 'Chờ thanh toán' cũ của học viên chuyển 'Hết hạn' trước khi tạo đơn mới (Phần 13 mục 13.4)
+export async function hetHanDonChoCuaHocVien(idHocVien, conn) {
+  await conn.query('UPDATE don_hang SET trang_thai = ? WHERE id_hoc_vien = ? AND trang_thai = ?', [
+    TRANG_THAI_DON_HANG.HET_HAN,
+    idHocVien,
+    TRANG_THAI_DON_HANG.CHO_THANH_TOAN,
+  ]);
+}
+
+// Đơn 'Chờ thanh toán' quá 30 phút từ ngay_tao chuyển 'Hết hạn' (Phần 13 mục 13.9). Trả số đơn đã chuyển.
+// Không lọc: mọi đơn (việc chạy mỗi phút). Lọc theo idDonHang hoặc idHocVien: chỗ đọc đơn chạy lại cho đơn liên quan.
+export async function chuyenDonQuaHan({ idDonHang, idHocVien } = {}, conn = pool) {
+  let loc = '';
+  const thamSo = [TRANG_THAI_DON_HANG.HET_HAN, TRANG_THAI_DON_HANG.CHO_THANH_TOAN, HAN_THANH_TOAN_PHUT];
+  if (idDonHang !== undefined) {
+    loc = ' AND id = ?';
+    thamSo.push(idDonHang);
+  } else if (idHocVien !== undefined) {
+    loc = ' AND id_hoc_vien = ?';
+    thamSo.push(idHocVien);
+  }
+  const [kq] = await conn.query(
+    `UPDATE don_hang SET trang_thai = ? WHERE trang_thai = ? AND ngay_tao < NOW() - INTERVAL ? MINUTE${loc}`,
+    thamSo,
+  );
+  return kq.affectedRows;
+}
+
+// Thêm đơn 'Chờ thanh toán' và các dòng chi tiết; ngay_tao và ngay_gui_cong_thanh_toan cùng là NOW() của MySQL.
+// cacDong: [{ id_khoa_hoc, ten_khoa_hoc, gia, nguon_ban, ti_le_chia }]. Trả id đơn.
+export async function themDon({ idHocVien, tongTien, ghiChu, cacDong }, conn) {
+  const [kq] = await conn.query(
+    `INSERT INTO don_hang (id_hoc_vien, id_cong_thanh_toan, tong_tien, ghi_chu, ngay_gui_cong_thanh_toan)
+     VALUES (?, 1, ?, ?, NOW())`,
+    [idHocVien, tongTien, ghiChu],
+  );
+  await conn.query(
+    'INSERT INTO chi_tiet_don_hang (id_don_hang, id_khoa_hoc, ten_khoa_hoc, gia, nguon_ban, ti_le_chia) VALUES ?',
+    [cacDong.map((d) => [kq.insertId, d.id_khoa_hoc, d.ten_khoa_hoc, d.gia, d.nguon_ban, d.ti_le_chia])],
+  );
+  return kq.insertId;
+}
+
+// Thông tin đơn để gửi VNPay: tổng tiền, phần ngày của mã đơn (yymmdd), ngay_gui_cong_thanh_toan và hạn
+// ngay_tao + 30 phút dạng yyyyMMddHHmmss (Phần 13 mục 13.5; giờ lấy từ MySQL, Phần chung C10)
+export async function docDeGuiCong(idDonHang, conn = pool) {
+  const [[dong]] = await conn.query(
+    `SELECT id, tong_tien, DATE_FORMAT(ngay_tao, '%y%m%d') AS ngay_ma_don,
+            DATE_FORMAT(ngay_gui_cong_thanh_toan, '%Y%m%d%H%i%s') AS ngay_gui,
+            DATE_FORMAT(ngay_tao + INTERVAL ? MINUTE, '%Y%m%d%H%i%s') AS het_han
+       FROM don_hang WHERE id = ?`,
+    [HAN_THANH_TOAN_PHUT, idDonHang],
+  );
+  return dong ?? null;
+}
+
+// ===== Nhận kết quả thanh toán, lịch sử và chi tiết đơn (Phần 13 mục 13.6 đến 13.10) =====
+
+// Cờ "có nút Kiểm tra lại thanh toán" (mục 13.8): đơn 'Chờ thanh toán' (chỗ đọc đã chạy câu chuyển hết hạn trước)
+// hoặc đơn 'Hết hạn' tạo chưa quá 24 giờ. Cần 3 tham số: CHO_THANH_TOAN, HET_HAN, HAN_KIEM_TRA_LAI_GIO.
+const SQL_CO_KIEM_TRA_LAI = `(dh.trang_thai = ? OR (dh.trang_thai = ? AND dh.ngay_tao > NOW() - INTERVAL ? HOUR))`;
+const THAM_SO_KIEM_TRA_LAI = [TRANG_THAI_DON_HANG.CHO_THANH_TOAN, TRANG_THAI_DON_HANG.HET_HAN, HAN_KIEM_TRA_LAI_GIO];
+
+// Một đơn theo id (không khóa dòng): chủ đơn, tổng tiền, trạng thái, phần ngày của mã đơn, ngay_gui_cong_thanh_toan
+// dạng yyyyMMddHHmmss, cờ kiểm tra lại. Không có thì null.
+export async function docCoBan(idDonHang) {
+  const [[dong]] = await pool.query(
+    `SELECT dh.id, dh.id_hoc_vien, dh.tong_tien, dh.trang_thai, DATE_FORMAT(dh.ngay_tao, '%y%m%d') AS ngay_ma_don,
+            DATE_FORMAT(dh.ngay_gui_cong_thanh_toan, '%Y%m%d%H%i%s') AS ngay_gui,
+            ${SQL_CO_KIEM_TRA_LAI} AS co_kiem_tra_lai
+       FROM don_hang dh WHERE dh.id = ?`,
+    [...THAM_SO_KIEM_TRA_LAI, idDonHang],
+  );
+  return dong ?? null;
+}
+
+// Khóa dòng đơn trong giao dịch xử lý kết quả (mục 13.6), kèm cờ đã quá 30 phút từ ngay_tao
+export async function khoaDongDon(idDonHang, conn) {
+  const [[dong]] = await conn.query(
+    `SELECT id, id_hoc_vien, trang_thai, ngay_tao < NOW() - INTERVAL ? MINUTE AS qua_han
+       FROM don_hang WHERE id = ? FOR UPDATE`,
+    [HAN_THANH_TOAN_PHUT, idDonHang],
+  );
+  return dong;
+}
+
+export async function doiTrangThai(idDonHang, trangThai, conn) {
+  await conn.query('UPDATE don_hang SET trang_thai = ? WHERE id = ?', [trangThai, idDonHang]);
+}
+
+// Đơn thành 'Đã thanh toán', trỏ tới dòng sổ thành công vừa ghi (mục 13.6)
+export async function hoanTat(idDonHang, idGiaoDich, conn) {
+  await conn.query('UPDATE don_hang SET trang_thai = ?, id_giao_dich_thanh_toan = ? WHERE id = ?', [
+    TRANG_THAI_DON_HANG.DA_THANH_TOAN,
+    idGiaoDich,
+    idDonHang,
+  ]);
+}
+
+// Lịch sử đơn của học viên (mục 13.10): đơn mới nhất ở trên, soDong đơn mỗi trang, mỗi đơn kèm tên các khóa đã
+// chụp lúc mua. Trả { tong, cacDon }.
+export async function layLichSu(idHocVien, trang, soDong) {
+  const [[dem]] = await pool.query('SELECT COUNT(*) AS so FROM don_hang WHERE id_hoc_vien = ?', [idHocVien]);
+  const [cacDon] = await pool.query(
+    `SELECT dh.id, dh.ngay_tao, DATE_FORMAT(dh.ngay_tao, '%y%m%d') AS ngay_ma_don, dh.tong_tien, dh.trang_thai,
+            ${SQL_CO_KIEM_TRA_LAI} AS co_kiem_tra_lai
+       FROM don_hang dh
+      WHERE dh.id_hoc_vien = ?
+      ORDER BY dh.ngay_tao DESC, dh.id DESC
+      LIMIT ? OFFSET ?`,
+    [...THAM_SO_KIEM_TRA_LAI, idHocVien, soDong, (trang - 1) * soDong],
+  );
+  if (cacDon.length > 0) {
+    const [cacKhoa] = await pool.query(
+      'SELECT id_don_hang, ten_khoa_hoc FROM chi_tiet_don_hang WHERE id_don_hang IN (?) ORDER BY id',
+      [cacDon.map((d) => d.id)],
+    );
+    for (const don of cacDon) {
+      don.khoa_hoc = cacKhoa.filter((k) => k.id_don_hang === don.id).map((k) => k.ten_khoa_hoc);
+    }
+  }
+  return { tong: dem.so, cacDon };
+}
+
+// Chi tiết một đơn của đúng học viên này (mục 13.10), không có thì null: thời điểm thanh toán và mã giao dịch cổng
+// lấy từ dòng sổ mà id_giao_dich_thanh_toan trỏ tới; tên cổng; thông tin người đặt từ hồ sơ hiện tại; các khóa kèm
+// giá lúc mua, cờ hoàn tiền và ảnh bìa hiện tại (khóa đã xóa thì không có ảnh, câu U7). Không lấy nguồn bán, mức chia.
+export async function docChiTiet(idDonHang, idHocVien) {
+  const [[don]] = await pool.query(
+    `SELECT dh.id, dh.trang_thai, dh.ngay_tao, DATE_FORMAT(dh.ngay_tao, '%y%m%d') AS ngay_ma_don, dh.tong_tien,
+            dh.ghi_chu, gd.thoi_diem_nhan_ket_qua AS ngay_thanh_toan, gd.ma_giao_dich_cong, ctt.ten AS ten_cong,
+            nd.ho_ten, nd.gmail, nd.so_dien_thoai, ${SQL_CO_KIEM_TRA_LAI} AS co_kiem_tra_lai
+       FROM don_hang dh
+       JOIN cong_thanh_toan ctt ON ctt.id = dh.id_cong_thanh_toan
+       JOIN hoc_vien hv ON hv.id = dh.id_hoc_vien
+       JOIN nguoi_dung nd ON nd.id = hv.id_nguoi_dung
+       LEFT JOIN giao_dich_thanh_toan gd ON gd.id = dh.id_giao_dich_thanh_toan
+      WHERE dh.id = ? AND dh.id_hoc_vien = ?`,
+    [...THAM_SO_KIEM_TRA_LAI, idDonHang, idHocVien],
+  );
+  if (!don) return null;
+  const [cacKhoa] = await pool.query(
+    `SELECT ct.id_khoa_hoc AS id, ct.ten_khoa_hoc, ct.gia, ct.da_hoan_tien, IF(kh.da_xoa = 1, NULL, kh.anh_bia) AS anh_bia
+       FROM chi_tiet_don_hang ct JOIN khoa_hoc kh ON kh.id = ct.id_khoa_hoc
+      WHERE ct.id_don_hang = ? ORDER BY ct.id`,
+    [idDonHang],
+  );
+  return { ...don, khoa_hoc: cacKhoa };
 }

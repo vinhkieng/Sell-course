@@ -3,7 +3,7 @@
 Làm sau khi dựng xong dự án (Phần chung). Phần này tạo các khung dùng chung mà mọi phần sau đều gọi lại. Giao diện cũ trong khung dự án (Header, Footer, AdminLayout, TrangChu và CSS đi kèm) đã bị xóa; mọi khung giao diện dùng chung làm mới theo thiết kế. Phần nền có sẵn trong khung được giữ và dùng lại, không viết lại: api/client.js, AuthProvider, ErrorBoundary, utils/dinhDang.js, CuonTrang (đã sửa lỗi).
 
 ## 1.1 Mục đích và ai dùng
-- Tạo một lần các thành phần dùng chung: đầu trang công khai (4 kiểu theo người xem), chân trang, ô thông báo nhỏ góc dưới phải, khung khu quản trị (đầu trang "Quản trị" và menu dọc 8 mục, ba mục có số tròn), hàm định dạng tiền, ngày, mã đơn, chữ trạng thái (Phần chung mục C9, C10, C11).
+- Tạo một lần các thành phần dùng chung: đầu trang công khai (4 kiểu theo người xem), chân trang, ô thông báo nhỏ ở giữa, phía trên, ngay dưới đầu trang, khung khu quản trị (đầu trang "Quản trị" và menu dọc 8 mục, ba mục có số tròn), hàm định dạng tiền, ngày, mã đơn, chữ trạng thái (Phần chung mục C9, C10, C11).
 - Trang "Chính sách và điều khoản" (mọi người xem được) và hai trang lỗi 403, 404.
 
 ## 1.2 Màn thiết kế

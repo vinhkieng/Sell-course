@@ -194,27 +194,25 @@
   min-width: 0;
 }
 
-/* Họ tên và "N học viên" cách nhau 12px, mỗi phần không bị cắt đôi khi xuống dòng (Phần 9 mục 9.3) */
+/* Họ tên một dòng riêng ở trên, "N học viên" một dòng riêng ở dưới, cả hai canh giữa (Phần 9 mục 9.3).
+   Tên dài thì tự xuống dòng, không cắt; "N học viên" luôn nằm liền. */
 .tc-chuyen-gia-dong {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   max-width: 100%;
 }
 
-.tc-chuyen-gia-dong b,
-.tc-chuyen-gia-dong span {
-  white-space: nowrap;
+.tc-chuyen-gia-dong b {
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .tc-chuyen-gia-dong span {
   font-size: 14px;
   color: var(--mau-chu-phu);
-  align-self: center;
+  white-space: nowrap;
 }
 
 @media (max-width: 600px) {

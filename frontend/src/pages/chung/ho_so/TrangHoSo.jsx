@@ -13,14 +13,14 @@ import MucThongTinCaNhan from './cac_phan/MucThongTinCaNhan.jsx'
 import MucDoiMatKhau from './cac_phan/MucDoiMatKhau.jsx'
 import MucHopDong from './cac_phan/MucHopDong.jsx'
 import MucQuanLyKhoaHoc from './cac_phan/MucQuanLyKhoaHoc.jsx'
+import MucLichSuDonHang from './cac_phan/MucLichSuDonHang.jsx'
 import './TrangHoSo.css'
 
-// tạm: các mục của phần sau mới có khung và tiêu đề; Phần 13, 14, 17 thay bằng mục thật
+// tạm: các mục của phần sau mới có khung và tiêu đề; Phần 14, 17 thay bằng mục thật
 const MUC_PHAN_SAU = {
   [VAI_TRO.HOC_VIEN]: [
     ['khoa-hoc-cua-toi', 'Khóa học của tôi'],
     ['tien-do-hoc', 'Tiến độ học'],
-    ['lich-su-don-hang', 'Lịch sử đơn hàng'],
   ],
   [VAI_TRO.NGUOI_CUNG_CAP]: [
     ['vi', 'Ví'],
@@ -52,6 +52,7 @@ function TrangHoSo() {
               <h2>{tieuDe}</h2>
             </section>
           ))}
+          {nguoiDung.vai_tro === VAI_TRO.HOC_VIEN && <MucLichSuDonHang />}
         </>
       )}
     </KhungHoSo>

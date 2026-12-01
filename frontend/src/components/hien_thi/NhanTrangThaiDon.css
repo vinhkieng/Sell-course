@@ -1,0 +1,20 @@
+/* Nhãn trạng thái đơn hàng (.bd .wt, .ok, .hd, .rj trong thiet_ke/dat_hang_thanh_toan/) */
+.nhan-don.cho {
+  background: var(--mau-vang-nen);
+  color: var(--mau-vang-dam);
+}
+
+.nhan-don.da-thanh-toan {
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+}
+
+.nhan-don.het-han {
+  background: var(--mau-xam-nen);
+  color: var(--mau-xam-dam);
+}
+
+.nhan-don.that-bai {
+  background: var(--mau-loi-nen);
+  color: var(--mau-loi-dam);
+}

@@ -5,8 +5,8 @@ File này giải thích toàn bộ thư mục Do_An: có những thư mục và 
 - Ngày soát: 28/11/2026, theo code ở commit "tao khoa hoc done".
 - Cập nhật 29/11/2026: code được sắp xếp lại theo chức năng (backend/chuc_nang; hai thư mục repositories và middleware giữ tên cũ; frontend đổi tên một số file và tách api theo chức năng). Tài liệu này đã ghi theo tên mới.
 - Cập nhật 30/11/2026, Phần 9 (trang chủ): mục "Phần 9 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới trang chủ đã sửa theo code mới.
-- Cập nhật 01/12/2026, Phần 12 (giỏ hàng): mục "Phần 12 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới giỏ hàng đã sửa theo code mới.
-- Tình trạng: Phần 1 đến Phần 12 đã làm xong (cả máy chủ và trang). Phần 12 xong ngày 01/12/2026, người dùng đã báo đạt bấm tay (docs/ke_hoach/phan_12_ke_hoach.md). Phần 13 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
+- Cập nhật 01/12/2026, Phần 13 (đặt hàng, thanh toán VNPay, lịch sử và chi tiết đơn): mục "Phần 13 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới đơn hàng, VNPay, việc chạy mỗi phút đã sửa theo code mới. Trước đó: Phần 12 (giỏ hàng).
+- Tình trạng: Phần 1 đến Phần 13 đã làm xong (cả máy chủ và trang). Phần 13 làm xong 4 đợt ngày 01/12/2026, đợt 4 chờ người dùng bấm tay (docs/ke_hoach/phan_13_ke_hoach.md). Phần 14 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
 - Các thư mục chỉ nói là gì, không liệt kê bên trong: node_modules, .git, dist, backend/luu_tru.
 - File backend/.env chỉ nêu tên biến, không ghi giá trị.
 
@@ -173,7 +173,8 @@ Do_An/                                     Thư mục gốc của đồ án
       baoCaoKhoaHocRepository.js           Câu SQL bảng bao_cao_khoa_hoc (mới có 1 hàm)
       congThanhToanRepository.js           Câu SQL bảng cong_thanh_toan
       danhMucRepository.js                 Câu SQL bảng danh_muc
-      donHangRepository.js                 Câu SQL bảng don_hang và chi_tiet_don_hang (mới có 3 hàm)
+      donHangRepository.js                 Câu SQL bảng don_hang và chi_tiet_don_hang (tạo đơn, hết hạn, lịch sử, chi tiết)
+      giaoDichThanhToanRepository.js       Câu SQL bảng giao_dich_thanh_toan (sổ kết quả thanh toán, chỉ thêm)
       gioHangRepository.js                 Câu SQL bảng gio_hang (đếm, thêm, xóa, gộp giỏ tạm)
       heThongRepository.js                 Thử kết nối MySQL, so ngày với hôm nay
       khoaHocRepository.js                 Câu SQL bảng khoa_hoc
@@ -220,7 +221,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_10_danh_sach_khoa_hoc.md        Đặc tả Phần 10 (đã làm)
       phan_11_chi_tiet_khoa_hoc.md         Đặc tả Phần 11 (đã làm)
       phan_12_gio_hang.md                  Đặc tả Phần 12 (đã làm)
-      phan_13_dat_hang_thanh_toan.md       Đặc tả Phần 13 (chưa làm)
+      phan_13_dat_hang_thanh_toan.md       Đặc tả Phần 13 (đã làm)
       phan_14_trang_hoc.md                 Đặc tả Phần 14 (chưa làm)
       phan_15_trac_nghiem.md               Đặc tả Phần 15 (chưa làm)
       phan_16_danh_gia_bao_cao.md          Đặc tả Phần 16 (chưa làm)
@@ -248,7 +249,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_10_danh_sach_khoa_hoc.md        Kiểm thử Phần 10 (đã làm)
       phan_11_chi_tiet_khoa_hoc.md         Kiểm thử Phần 11 (đã làm)
       phan_12_gio_hang.md                  Kiểm thử Phần 12 (đã làm)
-      phan_13_dat_hang_thanh_toan.md       Kiểm thử Phần 13 (chưa làm)
+      phan_13_dat_hang_thanh_toan.md       Kiểm thử Phần 13 (đã làm)
       phan_14_trang_hoc.md                 Kiểm thử Phần 14 (chưa làm)
       phan_15_trac_nghiem.md               Kiểm thử Phần 15 (chưa làm)
       phan_16_danh_gia_bao_cao.md          Kiểm thử Phần 16 (chưa làm)
@@ -339,7 +340,7 @@ Do_An/                                     Thư mục gốc của đồ án
         authContext.js                     Tạo "hộp chứa" người đang đăng nhập
         AuthProvider.jsx                   Hỏi máy chủ ai đang xem, xử lý bị đẩy ra, đăng xuất
         thongBaoContext.js                 Tạo "hộp chứa" hàm hiện ô thông báo nhỏ
-        ThongBaoProvider.jsx               Ô thông báo nhỏ góc dưới phải, tự tắt sau 5 giây
+        ThongBaoProvider.jsx               Ô thông báo nhỏ giữa, phía trên, tự tắt sau 5 giây
         ThongBaoProvider.css               Kiểu ô thông báo nhỏ
       hooks/
         useAuth.js                         Lấy người đang đăng nhập
@@ -370,6 +371,7 @@ Do_An/                                     Thư mục gốc của đồ án
               MucDoiMatKhau.jsx            Mục "Đổi mật khẩu"
               MucHopDong.jsx               Mục "Thông tin hợp đồng" của admin (chỉ xem)
               MucQuanLyKhoaHoc.jsx         Mục "Quản lý khóa học" của người cung cấp (nút tạo khóa, danh sách khóa)
+              MucLichSuDonHang.jsx         Mục "Lịch sử đơn hàng" của học viên, kiểm tra lại thanh toán (Phần 13, kèm .css)
               TheKhoaHocCuaToi.jsx         Một thẻ khóa: tên, trạng thái, "N bài, giá", lý do, nút quản lý, sao chép link
           quen_mat_khau/
             TrangQuenMatKhau.jsx           Trang /quen-mat-khau
@@ -377,7 +379,16 @@ Do_An/                                     Thư mục gốc của đồ án
             TrangDatLaiMatKhau.jsx         Trang /dat-lai-mat-khau
             TrangDatLaiMatKhau.css         Kiểu trang đặt lại mật khẩu
         hoc_vien/
-          .gitkeep                         Thư mục trống chừa cho các trang của học viên (Phần 12 đến 16)
+          .gitkeep                         File rỗng giữ thư mục (nay không cần nữa)
+          dat_hang_thanh_toan/
+            TrangThongTinDonHang.jsx       Trang /thong-tin-don-hang (Phần 13)
+            TrangKetQuaThanhToan.jsx       Trang /thanh-toan/ket-qua (thành công, không thành công, hết hạn)
+            TrangChiTietDonHang.jsx        Trang /don-hang/:id
+            (mỗi trang kèm file .css cùng tên)
+            cac_phan/
+              ManKetQuaThanhToan.jsx       Thân trang kết quả theo từng trường hợp
+              KhungThongTinDon.jsx         Khung xám nhạt: các dòng thông tin, khóa trong đơn, tổng tiền (kèm .css)
+              DongThongTin.jsx             Một dòng "nhãn - giá trị"
         nguoi_cung_cap/
           .gitkeep                         File rỗng giữ thư mục (nay không cần nữa)
           quan_ly_khoa_hoc/
@@ -652,7 +663,7 @@ Chia như vậy để khi bị hỏi "chức năng X xử lý ở đâu" thì m�
   - DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD: thông tin kết nối MySQL.
   - JWT_SECRET: khóa ký phiên đăng nhập.
   - COOKIE_SECRET: khóa ký cookie tạm (cookie chờ xác nhận đăng nhập).
-  - VNP_TMN_CODE, VNP_HASH_SECRET, VNP_URL, VNP_API_URL: cấu hình VNPay (chừa sẵn cho Phần 13, chưa dùng).
+  - VNP_TMN_CODE, VNP_HASH_SECRET, VNP_URL, VNP_API_URL: cấu hình VNPay (Phần 13, lib/vnpay.js đọc qua config.js; thiếu dòng nào thì báo rõ dòng đó). Khi chạy kiểm thử, scripts/kiemThu.js ghi đè bằng giá trị giả.
   - GMAIL_USER, GMAIL_APP_PASSWORD: Gmail của website và mật khẩu ứng dụng để gửi mã (Phần 3, 4).
   - ADMIN_TEN_DANG_NHAP, ADMIN_GMAIL, ADMIN_MAT_KHAU: thông tin admin cho lệnh npm run seed.
 
@@ -701,7 +712,7 @@ Chia như vậy để khi bị hỏi "chức năng X xử lý ở đâu" thì m�
   3. Thử kết nối MySQL, báo rõ nếu không kết nối được.
   4. Bật máy chủ ở cổng 8000, báo rõ nếu cổng đang bị dùng.
   5. Việc chạy định kỳ: dọn file tạm quá 24 giờ (donFileTamQuaHan trong chuc_nang/tao_khoa_hoc/taoKhoaHoc.xuLy.js), chạy ngay một lần lúc khởi động rồi mỗi giờ một lần (Phần 7, C13).
-- Chừa sẵn: việc chạy mỗi phút chuyển đơn quá 30 phút sang "Hết hạn" sẽ do Phần 13 thêm vào đây.
+- Việc chạy mỗi phút (Phần 13): chuyển mọi đơn "Chờ thanh toán" quá 30 phút sang "Hết hạn" (chuc_nang/don_hang/donHang.xuLy.js chuyenDonQuaHan), chạy luôn một lần lúc khởi động.
 - Thuộc: khung dự án; Phần 7.
 
 #### backend/config.js
@@ -995,9 +1006,9 @@ Mỗi file chứa câu SQL của một bảng, tên file là <tên bảng>Reposi
 - Thuộc: Phần 1 (menu), Phần 6, Phần 7.
 
 #### repositories/donHangRepository.js
-- Hàm: hocVienCoDonHang (học viên đã có đơn nào chưa, để chặn xóa trống họ tên, số điện thoại); khoaCoNguoiMua, khoaCoDonChuaXong (Phần 8).
+- Hàm: hocVienCoDonHang (học viên đã có đơn nào chưa, để chặn xóa trống họ tên, số điện thoại); khoaCoNguoiMua, khoaCoDonChuaXong (Phần 8); Phần 13: khoaDongHocVien, hetHanDonChoCuaHocVien, chuyenDonQuaHan (mọi đơn, một đơn hoặc đơn của một học viên), themDon, docDeGuiCong, docCoBan, khoaDongDon, doiTrangThai, hoanTat, layLichSu, docChiTiet.
 - Bảng: don_hang, chi_tiet_don_hang.
-- Thuộc: Phần 5, 8. Chừa sẵn cho Phần 13, 22.
+- Thuộc: Phần 5, 8, 13. Chừa sẵn cho Phần 22.
 
 #### repositories/gioHangRepository.js
 - Hàm: demTheoHocVien (số khóa trong giỏ, hiện ở biểu tượng giỏ trên đầu trang), xoaTheoKhoaHoc (Phần 8, khi xóa khóa), coTrongGio (Phần 11), xoaKhoaDaXoa, them, xoaMot, xoaHet, gop (Phần 12). Câu lấy khóa trong giỏ kèm tình trạng nằm ở khoaHocRepository.js (layKhoaTrongGio, layKhoaGioTam, tinhTrangTrongGio).
@@ -1396,7 +1407,7 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 - Làm gì: tạo ThongBaoContext (hộp chứa hàm hiện ô thông báo nhỏ).
 
 #### contexts/ThongBaoProvider.jsx và ThongBaoProvider.css
-- Làm gì: ô thông báo nhỏ góc dưới bên phải, kiểu xanh khi thành công, kiểu đỏ khi lỗi, tự tắt sau 5 giây (C9). Vì nằm ngoài các trang nên gọi trước khi chuyển trang vẫn hiện ở trang mới.
+- Làm gì: ô thông báo nhỏ ở giữa, phía trên, ngay dưới đầu trang, kiểu xanh khi thành công, kiểu đỏ khi lỗi, tự tắt sau 5 giây (C9). Vì nằm ngoài các trang nên gọi trước khi chuyển trang vẫn hiện ở trang mới.
 - Dùng ở: App.jsx.
 - Thuộc: Phần 1.
 
@@ -1484,7 +1495,7 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 ##### pages/chung/ho_so/TrangHoSo.jsx và TrangHoSo.css
 - Trang: /ho-so (cần đăng nhập, cả ba vai trò).
 - Làm gì: gọi GET /api/ho-so rồi ghép các mục theo vai trò trong KhungHoSo. Học viên và người cung cấp dùng khung công khai (có chân trang); admin dùng đầu trang "Quản trị" (không chân trang). TrangHoSo.css chứa kiểu chung của mọi mục hồ sơ.
-- Tạm: các mục của phần sau (Khóa học của tôi, Tiến độ học, Lịch sử đơn hàng; Ví, Rút tiền) mới có khung và tiêu đề, Phần 13, 14, 17 sẽ thay bằng mục thật.
+- Tạm: các mục của phần sau (Khóa học của tôi, Tiến độ học; Ví, Rút tiền) mới có khung và tiêu đề, Phần 14, 17 sẽ thay bằng mục thật. Mục "Lịch sử đơn hàng" của học viên là cac_phan/MucLichSuDonHang.jsx (Phần 13).
 - Thành phần: KhungCongKhai, DauTrangQuanTri, KhungHoSo, MucThongTinCaNhan, MucDoiMatKhau, MucHopDong, MucQuanLyKhoaHoc.
 - Thiết kế: thiet_ke/ho_so/ (6 màn).
 - Thuộc: Phần 5.
@@ -1573,13 +1584,13 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 - Các phần của trang (ThanhBuoc, Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai, ChonFileBai, SoanTracNghiem, ONhapKhoaHoc) nay nằm ở components/khoa_hoc, xem mục components.
 
 #### pages/hoc_vien
-- Thư mục trống (chỉ có .gitkeep), chừa cho các trang của học viên: giỏ hàng (Phần 12), đặt hàng và thanh toán (Phần 13), trang học (Phần 14), trắc nghiệm (Phần 15), đánh giá (Phần 16).
+- Có dat_hang_thanh_toan/ (Phần 13: TrangThongTinDonHang, TrangKetQuaThanhToan, TrangChiTietDonHang và cac_phan). Giỏ hàng (Phần 12) đặt ở pages/chung/gio_hang vì khách cũng dùng. Còn chừa cho trang học (Phần 14), trắc nghiệm (Phần 15), đánh giá (Phần 16).
 
 ### frontend/src/router
 
 #### router/AppRouter.jsx
 - Làm gì: bảng địa chỉ trang (C7). Xem bảng địa chỉ trang ở Phần C. Có ba nhóm:
-  - Nhóm trong KhungCongKhai (có đầu trang, chân trang): / (trang chủ, Phần 9), /chinh-sach, /gio-hang (Phần 12: khách và học viên; người cung cấp và admin thấy 403), /nguoi-cung-cap/tao-khoa-hoc, /nguoi-cung-cap/khoa-hoc/:id (Phần 8), và mọi địa chỉ lạ thì 404.
+  - Nhóm trong KhungCongKhai (có đầu trang, chân trang): / (trang chủ, Phần 9), /chinh-sach, /gio-hang (Phần 12: khách và học viên; người cung cấp và admin thấy 403), /thong-tin-don-hang, /don-hang/:id (Phần 13: chỉ học viên), /thanh-toan/ket-qua (Phần 13: trang tự xét người xem), /nguoi-cung-cap/tao-khoa-hoc, /nguoi-cung-cap/khoa-hoc/:id (Phần 8), và mọi địa chỉ lạ thì 404.
   - Nhóm trang tài khoản (không đầu trang công khai, không chân trang): /dang-ky, /dang-nhap, /xac-nhan-dang-nhap, /quen-mat-khau, /dat-lai-mat-khau.
   - /ho-so (trang tự chọn khung theo vai trò).
   - Nhóm /quan-tri trong KhungQuanTri: /quan-tri tự chuyển sang /quan-tri/khoa-hoc; /quan-tri/danh-muc là trang thật; 7 mục còn lại tạm chỉ có tiêu đề (Phần 19 đến 24 thay).
@@ -1604,7 +1615,7 @@ Hàm thuần là hàm chỉ nhận vào và trả ra, không có giao diện, n�
 
 #### utils/dinhDang.js và dinhDang.test.js
 - Hàm: dinhDangTien (1250000 thành "1.250.000đ"), dinhDangNgay ("12/10/2026"), dinhDangNgayGio ("21/11/2026 00:30"), dinhDangMaDon (AVA-yymmdd-nnnn), chuTrangThaiKhoaHoc, chuBienPhapBaoCaoKhoaHoc, chuBienPhapBaoCaoDanhGia, chuNguonDen (chữ hiển thị theo C11), layChuCaiDau, tenHienThi. Mọi ngày tính theo giờ Việt Nam.
-- Đang dùng trên trang: dinhDangNgay, layChuCaiDau, tenHienThi, dinhDangTien và chuTrangThaiKhoaHoc (Phần 8). Các hàm còn lại mới có kiểm thử, chừa sẵn cho Phần 13, 19, 20, 22.
+- Đang dùng trên trang: dinhDangNgay, dinhDangNgayGio (Phần 13), layChuCaiDau, tenHienThi, dinhDangTien và chuTrangThaiKhoaHoc (Phần 8). Mã đơn ở Phần 13 do máy chủ dựng sẵn (backend/lib/maDon.js); dinhDangMaDon và các hàm còn lại mới có kiểm thử, chừa sẵn cho Phần 19, 20, 22.
 - Kiểm thử: P01-24 tiền, P01-25 ngày và ngày giờ, P01-26 mã đơn, P01-27 chữ trạng thái.
 - Thuộc: khung dự án và Phần 1.
 
@@ -1678,9 +1689,9 @@ Thư mục chỉ có một file SQL, là nguồn chuẩn cho tên bảng, tên c
 | cau_hoi_bai_tap | Câu hỏi trắc nghiệm: nội dung, 4 lựa chọn, đáp án đúng | Phần 7 | 8, 15, 19 |
 | gio_hang | Khóa học trong giỏ của học viên | Phần 1 (đếm), 8 (xóa khi xóa khóa), 11 (cờ đã có trong giỏ), 12 | 12 |
 | cong_thanh_toan | Tên cổng thanh toán | Phần 1 | 13 |
-| don_hang | Đơn hàng: tổng tiền, trạng thái, lúc gửi cổng, ngày tạo | Phần 5 (kiểm có đơn) | 13, 22 |
-| chi_tiet_don_hang | Từng khóa trong đơn: giá, nguồn bán, tỷ lệ chia, đã hoàn tiền | Chưa | 13, 17, 22 |
-| giao_dich_thanh_toan | Sổ kết quả thanh toán từ cổng: nguồn đến, mã kết quả, số tiền, chữ ký hợp lệ | Chưa | 13 |
+| don_hang | Đơn hàng: tổng tiền, trạng thái, lúc gửi cổng, ngày tạo | Phần 5 (kiểm có đơn), 8, 9, 10, 11, 12 (đọc), 13 | 13, 22 |
+| chi_tiet_don_hang | Từng khóa trong đơn: giá, nguồn bán, tỷ lệ chia, đã hoàn tiền | 8 đến 12 (đọc), 13 | 13, 17, 22 |
+| giao_dich_thanh_toan | Sổ kết quả thanh toán từ cổng: nguồn đến, mã kết quả, số tiền, chữ ký hợp lệ | 13 | 13 |
 | tien_do_hoc | Tiến độ từng bài của học viên: vị trí xem, đã học xong, điểm cao nhất | Chưa | 14, 15 |
 | luot_lam_bai | Lượt làm bài trắc nghiệm đang dở | Chưa | 15 |
 | yeu_cau_rut_tien | Yêu cầu rút tiền của người cung cấp | Phần 1 (đếm "Chờ duyệt") | 17, 23 |
@@ -1717,7 +1728,7 @@ Thư mục chứa toàn bộ tài liệu chữ. Chia ba nhóm: dac_ta (đặc t�
 | phan_10_danh_sach_khoa_hoc.md | Danh sách, tìm kiếm, lọc, sắp xếp | danh_sach_khoa_hoc/ (4) | Đã làm |
 | phan_11_chi_tiet_khoa_hoc.md | Chi tiết khóa học, link giới thiệu | chi_tiet_khoa_hoc/ (8), trang_hoc/khoa_hoc_khong_kha_dung.html | Đã làm |
 | phan_12_gio_hang.md | Giỏ hàng | gio_hang/ (5) | Đã làm |
-| phan_13_dat_hang_thanh_toan.md | Đặt hàng, VNPay, lịch sử và chi tiết đơn | dat_hang_thanh_toan/ (11), ho_so_hoc_vien.html | Chưa làm |
+| phan_13_dat_hang_thanh_toan.md | Đặt hàng, VNPay, lịch sử và chi tiết đơn | dat_hang_thanh_toan/ (11), ho_so_hoc_vien.html | Đã làm |
 | phan_14_trang_hoc.md | Trang học, tiến độ, khóa học của tôi | trang_hoc/ (5), ho_so_hoc_vien.html | Chưa làm |
 | phan_15_trac_nghiem.md | Học viên làm bài trắc nghiệm | trac_nghiem/ (6) | Chưa làm |
 | phan_16_danh_gia_bao_cao.md | Đánh giá, báo cáo đánh giá, báo cáo khóa | danh_gia_bao_cao/ (4), chi_tiet_khoa_hoc/da_mua*.html | Chưa làm |
@@ -1810,7 +1821,7 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 ### thiet_ke/ho_so (Phần 5; Phần 7, 8, 13, 14, 17 dùng thêm)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| ho_so_hoc_vien.html | Hồ sơ học viên (có các mục Khóa học của tôi, Tiến độ, Lịch sử đơn) | TrangHoSo.jsx; các mục sau chưa làm (Phần 13, 14) |
+| ho_so_hoc_vien.html | Hồ sơ học viên (có các mục Khóa học của tôi, Tiến độ, Lịch sử đơn) | TrangHoSo.jsx; mục Lịch sử đơn hàng là cac_phan/MucLichSuDonHang.jsx (Phần 13); Khóa học của tôi, Tiến độ chưa làm (Phần 14) |
 | ho_so_hoc_vien_bao_loi.html | Hồ sơ học viên báo lỗi ảnh, số điện thoại, để trống mật khẩu | MucThongTinCaNhan.jsx, MucDoiMatKhau.jsx |
 | ho_so_hoc_vien_loi_mat_khau.html | Lỗi mật khẩu sai định dạng, không khớp | MucDoiMatKhau.jsx |
 | ho_so_hoc_vien_da_luu.html | Đã lưu thông tin, mật khẩu mới trùng cũ | MucThongTinCaNhan.jsx, MucDoiMatKhau.jsx |
@@ -1884,17 +1895,17 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 ### thiet_ke/dat_hang_thanh_toan (Phần 13)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| thong_tin_don_hang.html | Thông tin đơn hàng | Chưa làm |
-| thong_tin_don_hang_thieu_ho_so.html | Hồ sơ thiếu thông tin | Chưa làm |
+| thong_tin_don_hang.html | Thông tin đơn hàng | pages/hoc_vien/dat_hang_thanh_toan/TrangThongTinDonHang.jsx |
+| thong_tin_don_hang_thieu_ho_so.html | Hồ sơ thiếu thông tin | TrangThongTinDonHang.jsx (dải đỏ, nút "Thanh toán" mờ) |
 | trang_vnpay_minh_hoa_khong_lam.html | Trang của VNPay (minh họa) | AVA không làm trang này (C8) |
-| thanh_toan_thanh_cong.html | Kết quả thanh toán thành công | Chưa làm |
-| thanh_toan_that_bai.html | Kết quả thanh toán thất bại | Chưa làm |
-| don_hang_het_han.html | Đơn hàng đã hết hạn | Chưa làm |
-| chi_tiet_don_hang.html | Chi tiết đơn của học viên | Chưa làm |
-| chi_tiet_don_hang_chua_thanh_toan.html | Chi tiết đơn chưa thanh toán | Chưa làm |
-| kiem_tra_lai_dang_kiem_tra.html | Kiểm tra lại thanh toán, đang kiểm tra | Chưa làm |
-| kiem_tra_lai_chua_ghi_nhan.html | VNPay chưa ghi nhận thanh toán | Chưa làm |
-| kiem_tra_lai_loi_ket_noi.html | Lỗi kết nối VNPay | Chưa làm |
+| thanh_toan_thanh_cong.html | Kết quả thanh toán thành công | TrangKetQuaThanhToan.jsx, cac_phan/ManKetQuaThanhToan.jsx, KhungThongTinDon.jsx |
+| thanh_toan_that_bai.html | Kết quả thanh toán thất bại | cac_phan/ManKetQuaThanhToan.jsx (cả trường hợp "Không xác nhận được kết quả thanh toán") |
+| don_hang_het_han.html | Đơn hàng đã hết hạn | cac_phan/ManKetQuaThanhToan.jsx (nút "Kiểm tra lại thanh toán" khi đơn tạo chưa quá 24 giờ) |
+| chi_tiet_don_hang.html | Chi tiết đơn của học viên | pages/hoc_vien/dat_hang_thanh_toan/TrangChiTietDonHang.jsx |
+| chi_tiet_don_hang_chua_thanh_toan.html | Chi tiết đơn chưa thanh toán | TrangChiTietDonHang.jsx ("Chưa thanh toán", "Chưa có") |
+| kiem_tra_lai_dang_kiem_tra.html | Kiểm tra lại thanh toán, đang kiểm tra | components/hien_thi/DaiKiemTraLai.jsx (dùng ở MucLichSuDonHang.jsx và trang hết hạn) |
+| kiem_tra_lai_chua_ghi_nhan.html | VNPay chưa ghi nhận thanh toán | components/hien_thi/DaiKiemTraLai.jsx (dải vàng) |
+| kiem_tra_lai_loi_ket_noi.html | Lỗi kết nối VNPay | components/hien_thi/DaiKiemTraLai.jsx (dải đỏ) |
 
 ### thiet_ke/trang_hoc (Phần 14; Phần 11 dùng màn không khả dụng)
 | File | Màn | Trang thật |
@@ -2043,6 +2054,13 @@ Mọi đường bắt đầu bằng /api. Cột "Ai dùng": Công khai là ai c�
 | DELETE /api/gio-hang | Học viên | gio_hang | gioHang.nhanYeuCau.xoaHet | gioHang.xuLy.xoaHet | 12 |
 | POST /api/gio-hang/gop | Học viên | gio_hang | gioHang.nhanYeuCau.gop | gioHang.xuLy.gop | 12 |
 | POST /api/gio-hang/xem-tam | Công khai | gio_hang | gioHang.nhanYeuCau.xemGioTam | gioHang.xuLy.xemGioTam | 12 |
+| GET /api/dat-hang/xem-truoc | Học viên | dat_hang | datHang.nhanYeuCau.xemTruoc | datHang.xuLy.xemTruoc | 13 |
+| POST /api/don-hang | Học viên | dat_hang | datHang.nhanYeuCau.taoDon | datHang.xuLy.taoDon | 13 |
+| GET /api/thanh-toan/vnpay-tra-ve | Công khai (xử lý đơn trước; khách 401, người cung cấp và admin 403, học viên không phải chủ đơn 404) | thanh_toan | thanhToan.nhanYeuCau.traVe | thanhToan.xuLy.nhanKetQua, ketQuaChoNguoiXem | 13 |
+| GET /api/thanh-toan/vnpay-ipn | Máy chủ VNPay | thanh_toan | thanhToan.nhanYeuCau.ipn | thanhToan.xuLy.nhanKetQua, traLoiIpn | 13 |
+| GET /api/don-hang | Học viên | don_hang | donHang.nhanYeuCau.lichSu | donHang.xuLy.lichSu | 13 |
+| GET /api/don-hang/:id | Học viên (đơn của mình) | don_hang | donHang.nhanYeuCau.chiTiet | donHang.xuLy.chiTiet | 13 |
+| POST /api/don-hang/:id/kiem-tra-lai | Học viên (đơn của mình) | don_hang | donHang.nhanYeuCau.kiemTraLai | donHang.xuLy.kiemTraLai (lib/vnpay.js traCuuGiaoDich) | 13 |
 
 ## Bảng tất cả địa chỉ trang đang có
 
@@ -2063,6 +2081,9 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 | /nguoi-cung-cap/tao-khoa-hoc | Người cung cấp | pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx | KhungCongKhai | Đã làm (Phần 7) |
 | /nguoi-cung-cap/khoa-hoc/:id | Người cung cấp chủ khóa | pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx | KhungCongKhai | Đã làm (Phần 8) |
 | /gio-hang | Khách, học viên (người cung cấp, admin thấy 403) | TrangGioHang.jsx (pages/chung/gio_hang) | KhungCongKhai | Phần 12 |
+| /thong-tin-don-hang?khoa=... hoặc ?mua_ngay=... | Học viên (khách sang đăng nhập, người cung cấp, admin thấy 403) | TrangThongTinDonHang.jsx (pages/hoc_vien/dat_hang_thanh_toan) | KhungCongKhai | Phần 13 |
+| /thanh-toan/ket-qua?vnp_... hoặc ?don=<id> | Học viên chủ đơn (trang tự xét người xem) | TrangKetQuaThanhToan.jsx (pages/hoc_vien/dat_hang_thanh_toan) | KhungCongKhai | Phần 13 |
+| /don-hang/:id | Học viên (đơn của mình, đơn khác 404) | TrangChiTietDonHang.jsx (pages/hoc_vien/dat_hang_thanh_toan) | KhungCongKhai | Phần 13 |
 | /quan-tri | Admin | (tự chuyển sang /quan-tri/khoa-hoc) | KhungQuanTri | |
 | /quan-tri/danh-muc | Admin | pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx | KhungQuanTri | Đã làm (Phần 6) |
 | /quan-tri/khoa-hoc, /bao-cao-khoa-hoc, /bao-cao-danh-gia, /nguoi-dung, /don-hang, /rut-tien, /chinh-sach | Admin | (tạm chỉ có tiêu đề) | KhungQuanTri | Tạm, chờ Phần 19 đến 24 |
@@ -2395,20 +2416,20 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
 
 ## 4. Chừa sẵn, chưa dùng tới (sẽ dùng ở phần sau)
 - Thư viện pdfjs-dist trong frontend/package.json: chưa dùng, dành cho trang học Phần 14.
-- Bốn biến VNP_TMN_CODE, VNP_HASH_SECRET, VNP_URL, VNP_API_URL trong .env và config.js: chưa dùng, dành cho Phần 13.
+- Bốn biến VNP_TMN_CODE, VNP_HASH_SECRET, VNP_URL, VNP_API_URL: Phần 13 đã dùng (lib/vnpay.js).
 - backend/constants/trangThai.js: các nhóm NGUON_BAN, NGUON_DEN, LY_DO_BAO_CAO_DANH_GIA, BIEN_PHAP_BAO_CAO_DANH_GIA, LY_DO_BAO_CAO_KHOA_HOC, BIEN_PHAP_BAO_CAO_KHOA_HOC chưa được code chính dùng; TRANG_THAI_DON_HANG, LOAI_THONG_BAO, BI_AN_BOI mới chỉ dùng trong kiểm thử. Dành cho Phần 8 đến 23.
 - backend/constants/nghiepVu.js: các số MUC_CHIA_GIOI_THIEU, MUC_CHIA_MAC_DINH, HIEU_LUC_LINK_GIOI_THIEU_GIO, TAM_GIU_TIEN_NGAY, HAN_HOAN_TIEN_NGAY, TIEN_DO_HOAN_TIEN_TOI_DA, HAN_THANH_TOAN_PHUT và phần lớn các số phân trang chưa dùng.
 - frontend/src/utils/dinhDang.js: dinhDangTien, dinhDangNgayGio, dinhDangMaDon, chuTrangThaiKhoaHoc, chuBienPhapBaoCaoKhoaHoc, chuBienPhapBaoCaoDanhGia, chuNguonDen mới có kiểm thử, chưa trang nào dùng.
 - backend/luu_tru/kho_luu_tru: thư mục đã tạo nhưng chưa có code ghi vào (Phần 8 giữ file cũ khi thay file, xóa bài).
-- backend/repositories/donHangRepository.js, thongBaoRepository.js mới có ít hàm (chờ Phần 13, 18).
+- backend/repositories/thongBaoRepository.js mới có ít hàm (chờ Phần 18).
 - frontend/src/pages/hoc_vien: thư mục trống.
 - Hộp "Rời trang?" (useHoiKhiRoiTrang.js), khu file tạm trong taoKhoaHoc.xuLy.js, luật trong taoKhoaHoc.kiemTra.js: Phần 8 sẽ dùng lại khi sửa khóa.
 
 ## 5. Chỗ "tạm" đang có trong code (ghi chữ "tạm:" trong chú thích)
 - frontend/src/router/AppRouter.jsx: 7 mục khu quản trị tạm chỉ có tiêu đề (chờ Phần 19 đến 24).
-- frontend/src/pages/chung/ho_so/TrangHoSo.jsx: các mục "Khóa học của tôi", "Tiến độ học", "Lịch sử đơn hàng", "Ví", "Rút tiền" mới có khung và tiêu đề (chờ Phần 13, 14, 17).
+- frontend/src/pages/chung/ho_so/TrangHoSo.jsx: các mục "Khóa học của tôi", "Tiến độ học", "Ví", "Rút tiền" mới có khung và tiêu đề (chờ Phần 14, 17).
 - frontend/src/components/khung_trang/DauTrang.jsx: bấm chuông thông báo chưa mở gì (chờ Phần 18).
-- frontend/src/pages/chung/chi_tiet_khoa_hoc/cac_phan/KhungMuaHang.jsx, pages/chung/gio_hang/TrangGioHang.jsx: "Mua ngay" và "Mua" chuyển tới /thong-tin-don-hang, địa chỉ này hiện trang 404 cho tới Phần 13. KhungMuaHang.jsx: "Vào học" tạm mở bài số 1 (Phần 14 đổi sang gọi GET /api/khoa-hoc/:id/vao-hoc).
+- frontend/src/pages/chung/chi_tiet_khoa_hoc/cac_phan/KhungMuaHang.jsx: "Vào học" tạm mở bài số 1 (Phần 14 đổi sang gọi GET /api/khoa-hoc/:id/vao-hoc).
 - Trang chi tiết khóa học: tên bài, "Xem thử", "Vào học" mở /khoa-hoc/:id/hoc/:idBai, địa chỉ này hiện trang 404 cho tới Phần 14.
 - backend/lib/boDem.js: chú thích "tạm" ghi các Map không tự dọn tên và địa chỉ cũ (đủ cho đồ án).
 
@@ -2468,3 +2489,22 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - api/gioHang.js; utils/gioTam.js và gioTam.test.js (đọc, ghi localStorage "ava_gio_tam" có bọc try/catch); utils/gioHang.js và gioHang.test.js (khóa tích được, tổng tiền, thứ tự giỏ tạm, đường dẫn "Mua", "Mua ngay").
   - pages/chung/chi_tiet_khoa_hoc: KhungMuaHang.jsx nối "Thêm vào giỏ hàng", "Mua ngay"; TrangChiTietKhoaHoc.jsx thêm tải lại khi máy chủ báo đã sở hữu.
   - router/AppRouter.jsx: /gio-hang hiện trang thật.
+
+
+## Phần 13 đã thêm những file nào (01/12/2026)
+- Backend:
+  - chuc_nang/dat_hang: datHang.duongDan.js (GET /api/dat-hang/xem-truoc, POST /api/don-hang), datHang.kiemTra.js (?khoa=, ?mua_ngay=, khóa kèm giá đang thấy, ghi chú tối đa 500 ký tự), datHang.nhanYeuCau.js, datHang.xuLy.js (xem trước đơn, kiểm lại từng khóa trong giao dịch có khóa dòng, 409 DON_THAY_DOI, chốt nguồn bán 90/60 theo cookie ava_gioi_thieu, dựng đường dẫn VNPay).
+  - chuc_nang/thanh_toan: thanhToan.duongDan.js (GET /api/thanh-toan/vnpay-tra-ve, GET /api/thanh-toan/vnpay-ipn), thanhToan.kiemTra.js (chỉ giữ tham số vnp_), thanhToan.nhanYeuCau.js, thanhToan.xuLy.js (ghi sổ kết quả, kiểm 4 bước chữ ký, tìm đơn, số tiền, thành công; xử lý đơn trong giao dịch; chi tiết đơn dùng chung; câu trả lời IPN).
+  - chuc_nang/don_hang: donHang.duongDan.js (GET /api/don-hang, GET /api/don-hang/:id, POST /api/don-hang/:id/kiem-tra-lai), donHang.kiemTra.js, donHang.nhanYeuCau.js, donHang.xuLy.js (chuyển đơn hết hạn cho việc chạy mỗi phút, lịch sử, chi tiết, kiểm tra lại bằng querydr).
+  - lib/vnpay.js (kiểm thiếu cấu hình, mã hóa và ký tham số HMAC SHA512, dựng đường dẫn thanh toán, kiểm chữ ký kết quả, tra cứu querydr chờ tối đa 10 giây, VNPay giả vnpayGia khi kiểm thử); lib/maDon.js (mã đơn AVA-yymmdd-nnnn, mã gửi VNPay bỏ gạch nối AVAyymmddnnnn và cách đọc lại).
+  - repositories: giaoDichThanhToanRepository.js (mới); donHangRepository.js thêm các hàm tạo đơn, hết hạn, xử lý kết quả, lịch sử, chi tiết; khoaHocRepository.js thêm layKhoaDeDat; gioHangRepository.js thêm xoaKhoaCuaDon; heThongRepository.js thêm layGioDangVnpay.
+  - middleware/auth.js: riêng đường /api/thanh-toan/vnpay-tra-ve, phiên bị khóa hoặc đăng nhập nơi khác thì coi là khách (ngoại lệ C4).
+  - server.js: việc chạy mỗi phút chuyển đơn hết hạn. constants/nghiepVu.js thêm GHI_CHU_DON_TOI_DA, HAN_KIEM_TRA_LAI_GIO, CHO_VNPAY_GIAY. scripts/kiemThu.js đặt 4 dòng VNP_ giả. tatCaDuongDan.js chặn nhóm /dat-hang, /don-hang chỉ cho học viên.
+  - tests/phan_13_dat_hang_thanh_toan.test.js.
+- Frontend:
+  - pages/hoc_vien/dat_hang_thanh_toan: TrangThongTinDonHang.jsx, .css; TrangKetQuaThanhToan.jsx, .css; TrangChiTietDonHang.jsx, .css; cac_phan/ManKetQuaThanhToan.jsx (thân trang kết quả theo 4 trường hợp), KhungThongTinDon.jsx, .css (khung xám nhạt, danh sách khóa, tổng tiền), DongThongTin.jsx (dòng nhãn - giá trị).
+  - pages/chung/ho_so/cac_phan/MucLichSuDonHang.jsx, .css (mục Lịch sử đơn hàng, thẻ dưới 768px); TrangHoSo.jsx gọi mục này cho học viên.
+  - components/hien_thi: NhanTrangThaiDon.jsx, .css (nhãn trạng thái đơn); AnhBiaNho.jsx, .css (ảnh bìa nhỏ hoặc khối trang trí); DaiKiemTraLai.jsx, .css (dải "Đang kiểm tra", "chưa ghi nhận", lỗi kết nối).
+  - hooks/useKiemTraLai.js (nút "Kiểm tra lại thanh toán" ở lịch sử và trang hết hạn). contexts/AuthProvider.jsx: bị đẩy về đăng nhập khi đang ở /thanh-toan/ket-qua thì giữ đường dẫn quay lại.
+  - api/datHang.js, api/thanhToan.js, api/donHang.js; utils/donHang.js và donHang.test.js (đọc tham số đường dẫn, câu bỏ khóa, câu đổi giá, nơi quay về).
+  - styles/variables.css thêm màu dải vàng, vòng ngoài biểu tượng, viền dải lỗi kết nối; router/AppRouter.jsx: /thong-tin-don-hang, /thanh-toan/ket-qua, /don-hang/:id.

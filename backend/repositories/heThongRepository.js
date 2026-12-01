@@ -19,6 +19,12 @@ export async function layGioVaMoc(soGio) {
   return dong;
 }
 
+// Giờ MySQL hiện tại dạng yyyyMMddHHmmss, dùng cho vnp_CreateDate của yêu cầu tra cứu VNPay (Phần 13 mục 13.8)
+export async function layGioDangVnpay() {
+  const [[dong]] = await pool.query("SELECT DATE_FORMAT(NOW(), '%Y%m%d%H%i%s') AS bay_gio");
+  return dong.bay_gio;
+}
+
 export async function kiemTraKetNoiCsdl() {
   await pool.query('SELECT 1');
 }

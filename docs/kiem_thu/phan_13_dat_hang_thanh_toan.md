@@ -25,7 +25,7 @@
 - Mục tiêu: đường dẫn có đủ tham số và chữ ký đúng.
 - Dữ liệu: đơn ở P13-02.
 - Các bước: tách tham số trong duong_dan_thanh_toan; tự tính lại chữ ký.
-- Kết quả mong đợi: vnp_Version 2.1.0, vnp_Command pay, vnp_TmnCode, vnp_Amount = 74900000, vnp_CurrCode VND, vnp_TxnRef dạng AVA-yymmdd-nnnn, vnp_OrderInfo "Thanh toan don hang <mã đơn>", vnp_OrderType other, vnp_Locale vn, vnp_ReturnUrl = CLIENT_ORIGIN + "/thanh-toan/ket-qua", vnp_IpAddr là IP đã chuẩn hóa, vnp_CreateDate và vnp_ExpireDate (ngay_tao + 30 phút) dạng yyyyMMddHHmmss; vnp_SecureHash khớp HMAC SHA512; không có họ tên, Gmail, số điện thoại, ghi chú.
+- Kết quả mong đợi: vnp_Version 2.1.0, vnp_Command pay, vnp_TmnCode, vnp_Amount = 74900000, vnp_CurrCode VND, vnp_TxnRef là mã đơn bỏ gạch nối dạng AVAyymmddnnnn, vnp_OrderInfo "Thanh toan don hang <mã đơn bỏ gạch nối>", vnp_OrderType other, vnp_Locale vn, vnp_ReturnUrl = CLIENT_ORIGIN + "/thanh-toan/ket-qua", vnp_IpAddr là IP đã chuẩn hóa, vnp_CreateDate và vnp_ExpireDate (ngay_tao + 30 phút) dạng yyyyMMddHHmmss; vnp_SecureHash khớp HMAC SHA512; không có họ tên, Gmail, số điện thoại, ghi chú.
 - Cách kiểm: Tự động
 - Nguồn: Phần 13 mục 13.4, 13.5
 
@@ -87,9 +87,9 @@
 
 ## P13-11 Không tìm thấy đơn và lệch số tiền
 - Mục tiêu: dừng đúng bước.
-- Dữ liệu: vnp_TxnRef trỏ id không có (đã ký đúng); vnp_TxnRef đúng id nhưng sai phần ngày; vnp_Amount khác tong_tien (đã ký đúng).
+- Dữ liệu: vnp_TxnRef trỏ id không có (đã ký đúng); vnp_TxnRef đúng id nhưng sai phần ngày; vnp_TxnRef dạng có gạch nối AVA-yymmdd-nnnn của đơn có thật (đã ký đúng); vnp_Amount khác tong_tien (đã ký đúng).
 - Các bước: gọi đường trình duyệt quay về với từng bộ.
-- Kết quả mong đợi: hai bộ đầu: dòng sổ id_don_hang NULL, không đơn nào đổi; bộ ba: dòng sổ gắn đơn, đơn giữ nguyên.
+- Kết quả mong đợi: ba bộ đầu: dòng sổ id_don_hang NULL, không đơn nào đổi; bộ bốn: dòng sổ gắn đơn, đơn giữ nguyên.
 - Cách kiểm: Tự động
 - Nguồn: Phần 13 mục 13.6
 
@@ -126,10 +126,10 @@
 - Nguồn: Phần 13 mục 13.6, 13.7
 
 ## P13-16 Người xem không phải chủ đơn
-- Mục tiêu: đơn vẫn được xử lý, người khác nhận 404.
-- Dữ liệu: đơn của hv01; người gọi là học viên khác (hoặc khách).
+- Mục tiêu: đơn vẫn được xử lý; khách 401, người cung cấp và admin 403, học viên khác 404.
+- Dữ liệu: đơn của hv01; người gọi lần lượt là khách, ncc01, admin, học viên khác; thêm một bộ tham số có chữ ký sai.
 - Các bước: gọi đường trình duyệt quay về với kết quả thành công.
-- Kết quả mong đợi: đơn 'Đã thanh toán'; người gọi nhận 404.
+- Kết quả mong đợi: đơn 'Đã thanh toán', sổ thêm một dòng mỗi lần; khách nhận 401, ncc01 và admin nhận 403, học viên khác nhận 404, không ai nhận thông tin đơn. Chữ ký sai: khách 401, ncc01 403, học viên khác nhận trường hợp "Không xác nhận được kết quả thanh toán" không kèm đơn.
 - Cách kiểm: Tự động
 - Nguồn: Phần 13 mục 13.7
 
@@ -225,6 +225,22 @@
 - Mục tiêu: giao diện đúng thiết kế.
 - Dữ liệu: hv01 có đơn thành công, thất bại, hết hạn trong 24 giờ, hết hạn quá 24 giờ; một học viên chưa có đơn.
 - Các bước: mở /ho-so#lich-su-don-hang; bấm "Kiểm tra lại thanh toán"; bấm "Xem chi tiết"; mở trang "Đơn hàng đã hết hạn" của đơn trong 24 giờ.
-- Kết quả mong đợi: bảng Mã đơn, Ngày đặt, Khóa học, Số tiền, Trạng thái, Hành động; nút kiểm tra lại chỉ ở đơn hết hạn trong 24 giờ; bấm thì hiện "Đang kiểm tra với VNPay" rồi câu kết quả như các màn kiem_tra_lai_*.html; chi tiết có "Mã giao dịch VNPay", "Ngày thanh toán", "Chưa thanh toán", "Chưa có", nhãn "Đã hoàn tiền", "Quay lại lịch sử đơn hàng"; trang hết hạn có câu "Bạn chưa hoàn tất thanh toán trong 30 phút nên đơn đã hết hạn. Nếu bạn đã bị trừ tiền, hãy bấm 'Kiểm tra lại thanh toán' hoặc liên hệ hỗ trợ ở cuối trang. Nếu muốn mua, vui lòng đặt lại từ đầu." và nút kiểm tra lại; học viên chưa có đơn thấy "Bạn chưa có đơn hàng nào."; người cung cấp mở các trang này thấy trang 403.
+- Kết quả mong đợi: bảng Mã đơn, Ngày đặt, Khóa học, Số tiền, Trạng thái, Hành động; nút kiểm tra lại chỉ ở đơn hết hạn trong 24 giờ; bấm thì hiện "Đang kiểm tra với VNPay" rồi câu kết quả như các màn kiem_tra_lai_*.html; chi tiết có "Mã giao dịch VNPay", "Ngày thanh toán", "Chưa thanh toán", "Chưa có", nhãn "Đã hoàn tiền", "Quay lại lịch sử đơn hàng"; trang hết hạn có câu "Bạn chưa hoàn tất thanh toán trong 30 phút nên đơn đã hết hạn. Nếu bạn đã bị trừ tiền, hãy bấm 'Kiểm tra lại thanh toán' hoặc liên hệ hỗ trợ ở cuối trang. Nếu muốn mua, vui lòng đặt lại từ đầu." và nút kiểm tra lại; học viên chưa có đơn thấy "Bạn chưa có đơn hàng nào."; người cung cấp mở các trang này thấy trang 403. Trong lúc đang kiểm, mọi nút kiểm tra lại mờ; thanh phân trang chỉ hiện khi có trên 10 đơn; dưới 768px mỗi đơn là một thẻ; thử ở 1280, 768, 375px.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 13 mục 13.1, 13.7, 13.8, 13.10, 13.13
+
+## P13-29 Mã gửi VNPay bỏ gạch nối
+- Mục tiêu: vnp_TxnRef gửi đi là mã đơn bỏ gạch nối; kết quả gửi về theo mã này tìm đúng đơn.
+- Dữ liệu: đơn có id nhỏ (đệm số 0 đủ 4 chữ số) và đơn có id lớn hơn 9999 (dựng mã bằng hàm, không cần tạo 10000 đơn); kết quả hợp lệ có vnp_TxnRef = AVAyymmddnnnn của một đơn 'Chờ thanh toán'.
+- Các bước: tạo đơn rồi đọc vnp_TxnRef trong duong_dan_thanh_toan; gọi hàm dựng mã với id 12 và id 12345; gọi đường trình duyệt quay về với kết quả hợp lệ.
+- Kết quả mong đợi: vnp_TxnRef = mã đơn hiển thị bỏ hai dấu gạch nối (ví dụ AVA-261201-0012 thành AVA2612010012, id 12345 thành AVA26120112345); trang vẫn nhận mã đơn dạng AVA-yymmdd-nnnn; kết quả theo mã không gạch tìm đúng đơn, sổ ghi ma_don_cong_gui_ve đúng chuỗi gửi về.
+- Cách kiểm: Tự động
+- Nguồn: Phần 13 mục 13.5, 13.6
+
+## P13-30 Phiên hỏng khi quay về từ VNPay
+- Mục tiêu: cookie phiên không hợp lệ không làm đơn kẹt ở "Chờ thanh toán".
+- Dữ liệu: một học viên đã xác nhận đăng nhập ở nơi khác (địa chỉ IP lưu khác địa chỉ trong phiên); một học viên bị khóa tài khoản; mỗi người có một đơn 'Chờ thanh toán'.
+- Các bước: gọi đường trình duyệt quay về với kết quả thành công, gửi kèm cookie phiên cũ; rồi gọi GET /api/don-hang với cùng cookie.
+- Kết quả mong đợi: đường trả về xóa cookie ava_phien, coi là khách, đơn thành 'Đã thanh toán', trả 401 không kèm mã TAI_KHOAN_BI_KHOA hay DANG_NHAP_NOI_KHAC; GET /api/don-hang vẫn trả 401 kèm DANG_NHAP_NOI_KHAC hoặc TAI_KHOAN_BI_KHOA như Phần chung C4.
+- Cách kiểm: Tự động
+- Nguồn: Phần 13 mục 13.7; Phần chung C4

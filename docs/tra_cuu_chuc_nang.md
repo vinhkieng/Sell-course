@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 32 chức năng đã làm (Phần 1 đến Phần 12), xếp theo thứ tự người dùng gặp.
+Có 36 chức năng đã làm (Phần 1 đến Phần 13), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -824,6 +824,103 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 - Bảng database dùng:
   - gio_hang: giỏ của học viên sau khi gộp.
   - khoa_hoc: bỏ khóa đã xóa.
+
+## Trang Thông tin đơn hàng và bấm "Thanh toán"
+- Người dùng làm gì: Học viên bấm "Mua" ở giỏ hoặc "Mua ngay" ở trang khóa, xem thông tin người đặt và các khóa, gõ ghi chú, bấm "Thanh toán" để sang trang VNPay. Có khóa đổi giá hoặc không còn bán thì trang báo dải vàng và chưa tạo đơn.
+- Địa chỉ trang: /thong-tin-don-hang?khoa=3,8 hoặc /thong-tin-don-hang?mua_ngay=12
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Thông tin người đặt", "Đơn hàng của bạn", "Bạn có 30 phút để hoàn tất thanh toán", "Đơn hàng có thay đổi"
+- Thư mục trang: frontend > src > pages > hoc_vien > dat_hang_thanh_toan
+- File api: frontend > src > api > datHang.js
+- Thư mục backend: backend > chuc_nang > dat_hang
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangThongTinDonHang.jsx | frontend > src > pages > hoc_vien > dat_hang_thanh_toan | `function TrangThongTinDonHang` | Đọc các khóa trên địa chỉ, xin máy chủ xem trước đơn, hiện dải báo, bấm "Thanh toán" thì chuyển sang VNPay. |
+| 2. Gửi lên máy chủ | datHang.js | frontend > src > api | `export const taoDon` | Xem trước đơn dùng `xemTruocDon`; bấm "Thanh toán" gửi các khóa kèm giá đang thấy, ghi chú. |
+| 3. Địa chỉ API (duongDan) | datHang.duongDan.js | backend > chuc_nang > dat_hang | `router.post('/don-hang'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | datHang.kiemTra.js | backend > chuc_nang > dat_hang | `export const schemaTaoDon` | Kiểm danh sách khóa, giá, ghi chú tối đa 500 ký tự, nơi đi tới (giỏ hay mua ngay). |
+| 5. Nhận yêu cầu (nhanYeuCau) | datHang.nhanYeuCau.js | backend > chuc_nang > dat_hang | `export async function taoDon` | Đọc ghi nhớ link giới thiệu và địa chỉ IP rồi giao cho phần luật. |
+| 6. Luật nghiệp vụ (xuLy) | datHang.xuLy.js | backend > chuc_nang > dat_hang | `export async function taoDon` | Kiểm hồ sơ, kiểm lại từng khóa và giá, đơn chờ cũ thành hết hạn, ghi đơn, chốt nguồn bán 90 hoặc 60, dựng đường dẫn VNPay. |
+| 7. Đọc ghi database (repositories) | donHangRepository.js | backend > repositories | `export async function themDon` | Ghi đơn và từng khóa trong đơn; các khóa để đặt đọc ở khoaHocRepository.js (`layKhoaDeDat`). |
+
+- File phụ: vnpay.js (backend > lib) ký tham số và dựng đường dẫn thanh toán VNPay, tìm `export function dungDuongDanThanhToan`.
+- File phụ: maDon.js (backend > lib) dựng mã đơn AVA-yymmdd-nnnn và mã gửi VNPay bỏ gạch nối, tìm `export function maGuiVnpay`.
+- File phụ: donHang.js (frontend > src > utils) đọc ?khoa=, ?mua_ngay=, câu báo bỏ khóa và đổi giá, tìm `export function docThamSoDatHang`.
+- Bảng database dùng:
+  - don_hang, chi_tiet_don_hang: đơn mới và từng khóa trong đơn (tên, giá, nguồn bán, mức chia).
+  - khoa_hoc, nguoi_dung: khóa còn bán không, giá hiện tại, mã giới thiệu của chủ khóa, hồ sơ người đặt.
+  - cong_thanh_toan: tên cổng "VNPay".
+
+## Kết quả thanh toán (trình duyệt quay về từ VNPay và IPN)
+- Người dùng làm gì: Trả tiền xong (hoặc bấm hủy) trên trang VNPay thì được đưa về AVA, thấy "Thanh toán thành công", "Thanh toán không thành công" hoặc "Đơn hàng đã hết hạn". Máy chủ VNPay cũng tự gọi báo kết quả (IPN).
+- Địa chỉ trang: /thanh-toan/ket-qua?vnp_... (hoặc ?don=<id> sau khi kiểm tra lại thành công)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Thanh toán thành công", "Thanh toán không thành công", "Không xác nhận được kết quả thanh toán", "Đơn hàng đã hết hạn"
+- Thư mục trang: frontend > src > pages > hoc_vien > dat_hang_thanh_toan
+- File api: frontend > src > api > thanhToan.js
+- Thư mục backend: backend > chuc_nang > thanh_toan
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangKetQuaThanhToan.jsx | frontend > src > pages > hoc_vien > dat_hang_thanh_toan | `function TrangKetQuaThanhToan` | Gửi nguyên các tham số VNPay lên máy chủ đúng một lần rồi hiện trang theo kết quả; khách sang đăng nhập rồi quay lại. |
+| 2. Gửi lên máy chủ | thanhToan.js | frontend > src > api | `export const guiKetQuaVnpay` | Gửi chuỗi tham số VNPay đưa về. |
+| 3. Địa chỉ API (duongDan) | thanhToan.duongDan.js | backend > chuc_nang > thanh_toan | `router.get('/thanh-toan/vnpay-tra-ve'` | Đường trình duyệt quay về và đường IPN, ai cũng gọi được, được bảo vệ bằng chữ ký VNPay. |
+| 4. Kiểm dữ liệu (kiemTra) | thanhToan.kiemTra.js | backend > chuc_nang > thanh_toan | `export const schemaKetQuaVnpay` | Chỉ giữ các tham số bắt đầu bằng vnp_. |
+| 5. Nhận yêu cầu (nhanYeuCau) | thanhToan.nhanYeuCau.js | backend > chuc_nang > thanh_toan | `export async function traVe` | Xử lý kết quả trước, rồi xét người xem; IPN thì luôn trả RspCode, Message. |
+| 6. Luật nghiệp vụ (xuLy) | thanhToan.xuLy.js | backend > chuc_nang > thanh_toan | `export async function nhanKetQua` | Ghi sổ, kiểm chữ ký, tìm đơn, kiểm số tiền, rồi hoàn tất đơn (xóa khóa khỏi giỏ) hoặc chuyển thất bại. |
+| 7. Đọc ghi database (repositories) | giaoDichThanhToanRepository.js | backend > repositories | `export async function them` | Thêm một dòng vào sổ kết quả thanh toán; đổi trạng thái đơn ở donHangRepository.js (`hoanTat`). |
+
+- File phụ: vnpay.js (backend > lib) kiểm chữ ký kết quả, tìm `export function kiemChuKyKetQua`.
+- File phụ: auth.js (backend > middleware): riêng đường trình duyệt quay về, phiên hỏng thì coi là khách, tìm `DUONG_PHIEN_HONG_LA_KHACH`.
+- File phụ: ManKetQuaThanhToan.jsx, KhungThongTinDon.jsx, DongThongTin.jsx (frontend > src > pages > hoc_vien > dat_hang_thanh_toan > cac_phan) vẽ thân trang, khung thông tin đơn, từng dòng, tìm `function ManKetQuaThanhToan`.
+- Bảng database dùng:
+  - giao_dich_thanh_toan: sổ kết quả, mọi kết quả đều ghi.
+  - don_hang, chi_tiet_don_hang, gio_hang: trạng thái đơn, các khóa trong đơn, xóa khóa đã mua khỏi giỏ.
+
+## Lịch sử đơn hàng và kiểm tra lại thanh toán
+- Người dùng làm gì: Học viên xem các đơn đã đặt ở hồ sơ, bấm "Kiểm tra lại thanh toán" với đơn chờ hoặc đơn hết hạn trong 24 giờ để hỏi lại VNPay (cũng có ở trang "Đơn hàng đã hết hạn").
+- Địa chỉ trang: /ho-so#lich-su-don-hang
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Lịch sử đơn hàng", "Kiểm tra lại thanh toán", "Đang kiểm tra với", "chưa ghi nhận thanh toán", "Bạn chưa có đơn hàng nào"
+- Thư mục trang: frontend > src > pages > chung > ho_so > cac_phan (MucLichSuDonHang.jsx)
+- File api: frontend > src > api > donHang.js
+- Thư mục backend: backend > chuc_nang > don_hang
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | MucLichSuDonHang.jsx | frontend > src > pages > chung > ho_so > cac_phan | `function MucLichSuDonHang` | Vẽ bảng đơn (thẻ trên điện thoại), phân trang, nút kiểm tra lại và dải báo kết quả. |
+| 2. Gửi lên máy chủ | donHang.js | frontend > src > api | `export const kiemTraLaiThanhToan` | Xin lịch sử dùng `layLichSuDon`; bấm kiểm tra lại gửi id đơn. |
+| 3. Địa chỉ API (duongDan) | donHang.duongDan.js | backend > chuc_nang > don_hang | `router.post('/don-hang/:id/kiem-tra-lai'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | donHang.kiemTra.js | backend > chuc_nang > don_hang | `export const schemaIdDon` | Kiểm số trang và id đơn trên địa chỉ. |
+| 5. Nhận yêu cầu (nhanYeuCau) | donHang.nhanYeuCau.js | backend > chuc_nang > don_hang | `export async function kiemTraLai` | Nhận yêu cầu kèm địa chỉ IP rồi giao cho phần luật. |
+| 6. Luật nghiệp vụ (xuLy) | donHang.xuLy.js | backend > chuc_nang > don_hang | `export async function kiemTraLai` | Kiểm đơn của mình và điều kiện nút, hỏi VNPay (chờ tối đa 10 giây), ghi sổ, hoàn tất đơn hoặc báo chưa ghi nhận, lỗi kết nối. |
+| 7. Đọc ghi database (repositories) | donHangRepository.js | backend > repositories | `export async function layLichSu` | Đọc 10 đơn mỗi trang kèm tên khóa lúc mua; đơn quá 30 phút được chuyển hết hạn trước. |
+
+- File phụ: vnpay.js (backend > lib) gửi yêu cầu tra cứu querydr và kiểm chữ ký câu trả lời, tìm `export async function traCuuGiaoDich`.
+- File phụ: useKiemTraLai.js (frontend > src > hooks) và DaiKiemTraLai.jsx (frontend > src > components > hien_thi) dùng chung cho lịch sử và trang hết hạn, tìm `export function useKiemTraLai`.
+- Bảng database dùng:
+  - don_hang, chi_tiet_don_hang: các đơn và tên khóa lúc mua.
+  - giao_dich_thanh_toan: ghi câu trả lời của VNPay khi kiểm tra lại.
+
+## Chi tiết đơn hàng
+- Người dùng làm gì: Bấm "Xem chi tiết" ở lịch sử đơn để xem mã đơn, trạng thái, ngày đặt, ngày thanh toán, mã giao dịch VNPay, thông tin người đặt, các khóa kèm giá lúc mua.
+- Địa chỉ trang: /don-hang/:id
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Chi tiết đơn hàng", "Quay lại lịch sử đơn hàng", "Chưa thanh toán"
+- Thư mục trang: frontend > src > pages > hoc_vien > dat_hang_thanh_toan
+- File api: frontend > src > api > donHang.js
+- Thư mục backend: backend > chuc_nang > don_hang
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangChiTietDonHang.jsx | frontend > src > pages > hoc_vien > dat_hang_thanh_toan | `function TrangChiTietDonHang` | Xin chi tiết đơn rồi vẽ; đơn của người khác hiện trang 404. |
+| 2. Gửi lên máy chủ | donHang.js | frontend > src > api | `export const layChiTietDon` | Xin chi tiết một đơn theo id. |
+| 3. Địa chỉ API (duongDan) | donHang.duongDan.js | backend > chuc_nang > don_hang | `router.get('/don-hang/:id'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | donHang.kiemTra.js | backend > chuc_nang > don_hang | `export const schemaIdDon` | Kiểm id đơn trên địa chỉ. |
+| 5. Nhận yêu cầu (nhanYeuCau) | donHang.nhanYeuCau.js | backend > chuc_nang > don_hang | `export async function chiTiet` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | thanhToan.xuLy.js | backend > chuc_nang > thanh_toan | `export async function chiTietDon` | Chuyển đơn hết hạn nếu quá 30 phút, đọc đơn của đúng học viên, ghép mã đơn; trang kết quả dùng chung. |
+| 7. Đọc ghi database (repositories) | donHangRepository.js | backend > repositories | `export async function docChiTiet` | Đọc đơn kèm ngày thanh toán, mã giao dịch, tên cổng, hồ sơ hiện tại và các khóa (không lấy nguồn bán, mức chia). |
+
+- Bảng database dùng:
+  - don_hang, chi_tiet_don_hang, giao_dich_thanh_toan, cong_thanh_toan: thông tin đơn, khóa, thời điểm thanh toán, tên cổng.
+  - nguoi_dung, khoa_hoc: thông tin người đặt hiện tại, ảnh bìa hiện tại.
 
 ## Banner trang chủ
 - Người dùng làm gì: Xem các banner tự chuyển ở đầu trang chủ, bấm chấm tròn để nhảy tới một banner, bấm banner để mở trang khóa học.

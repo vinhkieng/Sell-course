@@ -16,8 +16,8 @@
 main.jsx, App.jsx     điểm khởi động: CSS chung, bộ chuyển trang, TuCuonTrang, AuthProvider, ThongBaoProvider, GioHangProvider, BatLoiTrang, AppRouter
 api/client.js         Axios dùng chung (baseURL '/api', withCredentials); thành công trả thẳng dữ liệu, lỗi đổi thành ApiError
 api/ApiError.js       lỗi: status, message (câu loi), ma, cacO ({ ten_o: câu lỗi }), them (các trường khác)
-api/<tênChứcNăng>.js  mỗi chức năng một file, cùng tên thư mục backend/chuc_nang/<tên>: khungTrang, chinhSach, dangKy, dangNhap, dangXuat, quenMatKhau, hoSo, quanTriDanhMuc, taoKhoaHoc, quanLyKhoaHoc, trangChu, danhSachKhoaHoc, chiTietKhoaHoc, gioiThieu, gioHang
-contexts/, hooks/     authContext.js, AuthProvider.jsx (nguoiDung, null là khách), useAuth.js; GioHangProvider.jsx, useGioHang.js (giỏ tạm của khách, số trên biểu tượng giỏ); useHoanTatDangNhap.js (việc sau khi đăng nhập)
+api/<tênChứcNăng>.js  mỗi chức năng một file, cùng tên thư mục backend/chuc_nang/<tên>: khungTrang, chinhSach, dangKy, dangNhap, dangXuat, quenMatKhau, hoSo, quanTriDanhMuc, taoKhoaHoc, quanLyKhoaHoc, trangChu, danhSachKhoaHoc, chiTietKhoaHoc, gioiThieu, gioHang, datHang, thanhToan, donHang
+contexts/, hooks/     authContext.js, AuthProvider.jsx (nguoiDung, null là khách), useAuth.js; GioHangProvider.jsx, useGioHang.js (giỏ tạm của khách, số trên biểu tượng giỏ); useHoanTatDangNhap.js (việc sau khi đăng nhập); useKiemTraLai.js (nút "Kiểm tra lại thanh toán", Phần 13)
 components/           thành phần dùng chung từ hai nơi trở lên, chia thư mục con theo công dụng (xem luật bên dưới)
 router/AppRouter.jsx  khai báo đường dẫn (C7)
 pages/                chung/ (dùng chung nhiều vai trò), hoc_vien/, nguoi_cung_cap/, quan_tri/; trang ai cũng vào được (công khai, tài khoản, trang lỗi) đặt trong pages/chung/; mỗi vai trò chia tiếp thư mục con theo thiet_ke/
@@ -27,7 +27,7 @@ styles/               variables.css (màu, phông theo thiết kế), base.css (
 ```
 - Mỗi file một component, tên file trùng tên component. Phần chỉ một trang dùng thì để trong thư mục cac_phan của trang đó (xem luật thư mục trang bên dưới).
 - components/ chia theo công dụng, tên thư mục con viết thường không dấu nối bằng gạch dưới: khung_trang/ (khung bao trang, đầu trang, chân trang, logo), bieu_mau/ (ô nhập, phần của biểu mẫu, ví dụ ONhapChung), hop_thoai/ (hộp thoại, thông báo bật lên), hien_thi/ (chỉ để hiện dữ liệu), he_thong/ (chạy ngầm, không có giao diện riêng, ví dụ BatLoiTrang, ChanTheoVaiTro, TuCuonTrang). Thành phần mới đặt vào thư mục con đúng công dụng; .jsx và .css của cùng thành phần nằm chung thư mục. Các thành phần dùng chung cho khóa học ở Phần 8 đặt trong components/khoa_hoc/.
-- Trang mới đặt trong pages/<vai trò>/<tên thư mục thiết kế>/ (vai trò là chung, hoc_vien, nguoi_cung_cap hoặc quan_tri), tên thư mục con trùng tên thư mục thiết kế tương ứng trong ../thiet_ke (ví dụ pages/chung/dang_nhap/ chứa TrangDangNhap và TrangXacNhanDangNhap). File .jsx và .css của trang đặt cùng thư mục. Các mục của trang hồ sơ ở phần sau (Phần 8, 13, 14, 17) đặt trong pages/chung/ho_so/cac_phan/.
+- Trang mới đặt trong pages/<vai trò>/<tên thư mục thiết kế>/ (vai trò là chung, hoc_vien, nguoi_cung_cap hoặc quan_tri), tên thư mục con trùng tên thư mục thiết kế tương ứng trong ../thiet_ke (ví dụ pages/chung/dang_nhap/ chứa TrangDangNhap và TrangXacNhanDangNhap). File .jsx và .css của trang đặt cùng thư mục. Các mục của trang hồ sơ ở phần sau (Phần 8, 13, 14, 17) đặt trong pages/chung/ho_so/cac_phan/. Phần 13: các trang đặt hàng, kết quả thanh toán, chi tiết đơn nằm chung trong pages/hoc_vien/dat_hang_thanh_toan/ (tên thư mục thiết kế), còn file api tách theo ba thư mục backend dat_hang, thanh_toan, don_hang (kế hoạch Phần 13 câu K2).
 - Luật thư mục trang (Phần chung C2):
   - Ngay trong thư mục trang chỉ để file trang chính (tên bắt đầu bằng "Trang", là file router/AppRouter.jsx gọi tới) và file .css của nó. Thư mục có nhiều trang chính (ví dụ chinh_sach_loi có TrangChinhSach và TrangLoi) thì để tất cả trang chính bên ngoài.
   - Các file là một phần của trang (mảnh giao diện, hộp thoại, mục) đặt trong thư mục con cac_phan, ví dụ pages/quan_tri/quan_tri_danh_muc/cac_phan/HopTenDanhMuc.jsx. Thư mục trang chưa có file phần thì không tạo cac_phan.
@@ -40,7 +40,7 @@ styles/               variables.css (màu, phông theo thiết kế), base.css (
 ## 3. Khung dùng chung chỉ viết một lần (Phần chung C2, C9)
 - Đầu trang công khai (4 kiểu theo người xem), chân trang, khung hồ sơ (menu bên trái), khung khu quản trị (đầu trang "Quản trị" và menu dọc 8 mục) mỗi thứ chỉ viết một lần rồi gọi lại ở các trang, không chép lại ở từng trang. Gắn khung bằng route lồng nhau của React Router và <Outlet />.
 - Trang có chân trang và trang không có chân trang theo đúng danh sách ở C9.
-- Thông báo sau khi làm xong một việc hiện thành ô nhỏ góc dưới bên phải, tự tắt sau khoảng 5 giây; lỗi dưới ô nhập hiện chữ đỏ ngay dưới ô (C9).
+- Thông báo sau khi làm xong một việc hiện thành ô nhỏ ở giữa, phía trên, ngay dưới đầu trang, tự tắt sau khoảng 5 giây; lỗi dưới ô nhập hiện chữ đỏ ngay dưới ô (C9).
 
 ## 4. Giao diện (Phần chung C8, C10)
 - Làm giống hệt file thiết kế: bố cục, màu, cỡ chữ, khoảng cách, chữ trên nút, nhãn, chữ gợi ý trong ô. Chỗ nào phần chức năng ghi khác thiết kế thì làm theo phần chức năng.

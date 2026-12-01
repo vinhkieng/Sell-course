@@ -8,7 +8,7 @@ Chức năng thêm, không có trong luận văn. Làm sau Phần 23. Trang Chí
 - Không lưu các bản cũ, không gửi thông báo cho ai, không ghi vào lich_su_khoa_hoc. Database giữ nguyên 23 bảng.
 
 ## 24.2 Màn thiết kế
-- thiet_ke/quan_tri_chinh_sach/chinh_sach.html (màn "Quản trị - Chính sách"): trang quản lý chính sách (danh sách các điều), kèm ô thông báo "Đã lưu điều" ở góc dưới phải.
+- thiet_ke/quan_tri_chinh_sach/chinh_sach.html (màn "Quản trị - Chính sách"): trang quản lý chính sách (danh sách các điều), kèm ô thông báo "Đã lưu điều" (thiết kế vẽ ở góc dưới phải; trang thật đặt ô ở giữa, phía trên, ngay dưới đầu trang theo Phần chung C9).
 - thiet_ke/quan_tri_chinh_sach/chinh_sach_sua_dieu.html (màn "Quản trị - Chính sách (sửa điều)"): hộp soạn khi bấm "Sửa" một điều (ví dụ Điều 7), có khung "Xem trước". Chữ trong ô Nội dung và khung "Xem trước" của màn này chỉ là dữ liệu mẫu (vẫn còn mục "7.6. Link giới thiệu" đã bỏ khỏi trang Chính sách); trang thật điền nội dung đang lưu trong chinh_sach.json.
 - thiet_ke/quan_tri_chinh_sach/chinh_sach_them_dieu_bao_loi.html (màn "Quản trị - Chính sách (thêm điều, báo lỗi)"): hộp soạn khi bấm "+ Thêm điều" rồi bấm "Lưu" lúc hai ô còn trống.
 - thiet_ke/quan_tri_chinh_sach/chinh_sach_hop_xoa.html (màn "Quản trị - Chính sách (hộp Xóa)"): hộp hỏi lại khi bấm "Xóa" một điều.

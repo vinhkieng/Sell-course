@@ -182,10 +182,10 @@
 - Nguồn: Phần 1 mục 1.3, 1.6; Phần chung C9
 
 ## P01-23 Ô thông báo nhỏ
-- Mục tiêu: ô thông báo dùng chung hiện ở góc dưới phải, tự tắt, hiện được cả sau khi chuyển trang.
+- Mục tiêu: ô thông báo dùng chung hiện ở giữa, phía trên, ngay dưới đầu trang, tự tắt, hiện được cả sau khi chuyển trang.
 - Dữ liệu: một chức năng có thông báo sau khi chuyển trang (ví dụ "Đã thêm vào giỏ hàng" ở Phần 11, 12).
 - Các bước: làm thao tác có thông báo; làm thao tác có thông báo rồi chuyển sang trang khác.
-- Kết quả mong đợi: ô nhỏ hiện ở góc dưới bên phải, tự tắt sau khoảng 5 giây; thông báo vẫn hiện ở trang mới.
+- Kết quả mong đợi: ô nhỏ hiện ở giữa, phía trên, ngay dưới đầu trang (trang không có đầu trang thì sát phía trên), tự tắt sau khoảng 5 giây; thông báo vẫn hiện ở trang mới.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 1 mục 1.3; Phần chung C9
 

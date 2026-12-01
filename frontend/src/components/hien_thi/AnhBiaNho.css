@@ -1,0 +1,76 @@
+/* Ảnh bìa nhỏ của khóa trong đơn hàng. Khối trang trí: nền, một hình tròn (::before) góc dưới trái, một khối bo góc
+   (::after) góc trên phải, theo thiet_ke/dat_hang_thanh_toan/ (thanh_toan_thanh_cong.html 72x54,
+   thong_tin_don_hang.html 84x56). */
+.anh-bia-nho {
+  display: block;
+  flex: none;
+  width: 72px;
+  height: 54px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.anh-bia-nho.lon {
+  width: 84px;
+  height: 56px;
+}
+
+.anh-bia-nho.mac-dinh {
+  position: relative;
+  overflow: hidden;
+  background: var(--nen-bia);
+}
+
+.anh-bia-nho.mac-dinh::before,
+.anh-bia-nho.mac-dinh::after {
+  content: '';
+  position: absolute;
+}
+
+.anh-bia-nho.mac-dinh::before {
+  left: 8px;
+  bottom: -16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tron-bia);
+}
+
+.anh-bia-nho.mac-dinh::after {
+  right: 8px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--vuong-bia);
+}
+
+.anh-bia-nho.mac-dinh.lon::before {
+  left: 10px;
+  width: 46px;
+  height: 46px;
+}
+
+.anh-bia-nho.kieu-0 {
+  --nen-bia: var(--mau-xanh-nhat);
+  --tron-bia: var(--mau-chinh);
+  --vuong-bia: var(--mau-nhan);
+}
+
+.anh-bia-nho.kieu-1 {
+  --nen-bia: var(--mau-vang-bia);
+  --tron-bia: var(--mau-nhan);
+  --vuong-bia: var(--mau-chu);
+}
+
+.anh-bia-nho.kieu-2 {
+  --nen-bia: var(--mau-lam-nen);
+  --tron-bia: var(--mau-lam);
+  --vuong-bia: var(--mau-nhan);
+}
+
+.anh-bia-nho.kieu-3 {
+  --nen-bia: var(--mau-tim-hong-nen);
+  --tron-bia: var(--mau-tim-hong);
+  --vuong-bia: var(--mau-nhan);
+}

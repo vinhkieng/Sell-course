@@ -22,7 +22,7 @@ chuc_nang/         mỗi chức năng một thư mục, tên theo thư mục thi
   tatCaDuongDan.js gom file .duongDan.js của mọi chức năng; chặn theo nhóm địa chỉ /quan-tri, /nguoi-cung-cap, /ho-so đặt ở đây
 repositories/      toàn bộ câu SQL, mỗi bảng một file <tên bảng>Repository.js (nguoiDungRepository.js, khoaHocRepository.js...); heThongRepository.js và quanTriRepository.js không thuộc riêng bảng nào
 middleware/        auth.js (docPhien, canDangNhap, canChuaDangNhap, canVaiTro), validate.js, checkOrigin.js, errorHandler.js (notFound, errorHandler)
-lib/               httpError.js, token.js (cookie ava_phien), ghiNhoGioiThieu.js (cookie ava_gioi_thieu), diaChiIp.js, logger.js, maGioiThieu.js, taoMa6So.js, chuViet.js, email.js, boDem.js, loaiFile.js, khoiDong.js
+lib/               httpError.js, token.js (cookie ava_phien), ghiNhoGioiThieu.js (cookie ava_gioi_thieu), diaChiIp.js, logger.js, maGioiThieu.js, taoMa6So.js, chuViet.js, email.js, boDem.js, loaiFile.js, khoiDong.js, vnpay.js (ký, kiểm chữ ký, querydr, VNPay giả khi kiểm thử), maDon.js (mã đơn và mã gửi VNPay)
 constants/         vaiTro.js, trangThai.js (ENUM chép đúng file SQL), nghiepVu.js (số chép đúng đặc tả)
 scripts/           seed.js, kiemThu.js
 du_lieu_mac_dinh/  chinh_sach.json, banner.json và thư mục anh_banner (3 ảnh banner) mặc định (đưa lên GitHub)
@@ -34,7 +34,8 @@ tests/             kiểm thử backend
   - .kiemTra.js: các schema Zod kiểm dữ liệu gửi lên.
   - .nhanYeuCau.js: nhận req, gọi xuLy, trả res; không chứa câu SQL. Phần nhận file bằng multer cũng đặt ở đây. Việc chỉ đọc database, không có luật (ví dụ menu danh mục) thì gọi thẳng repositories.
   - .xuLy.js: luật nghiệp vụ theo đặc tả; không dùng req, res.
-- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc, gioi_thieu (ghi nhớ link giới thiệu), gio_hang, tao_admin (phần lệnh npm run seed dùng).
+- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc, gioi_thieu (ghi nhớ link giới thiệu), gio_hang, dat_hang (xem trước đơn, tạo đơn), thanh_toan (kết quả VNPay trả về, IPN), don_hang (lịch sử, chi tiết, kiểm tra lại, chuyển đơn hết hạn), tao_admin (phần lệnh npm run seed dùng).
+- Phần 13 chia ba thư mục dat_hang, thanh_toan, don_hang theo việc (kế hoạch Phần 13 câu K2) dù thiết kế chỉ có một thư mục dat_hang_thanh_toan; các trang ở frontend nằm chung trong pages/hoc_vien/dat_hang_thanh_toan, file api cùng tên ba thư mục backend.
 - Chức năng mới: tạo backend/chuc_nang/<tên>, import file .duongDan.js vào tatCaDuongDan.js và thêm một dòng router.use. Một chức năng dùng lại phần của chức năng khác thì import thẳng từ thư mục kia (ví dụ ho_so lấy oGmail từ dang_ky/dangKy.kiemTra.js).
 - Trong file .xuLy.js và .nhanYeuCau.js, trước mỗi chức năng và mỗi bước lớn có khung tiêu đề (CHỨC NĂNG:, BƯỚC <số>:, DÙNG CHUNG:) như Phần chung C2. Biến trỏ tới file trong repositories đặt tên <tên bảng>Repo, ví dụ import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js'.
 
@@ -57,6 +58,7 @@ Luồng một yêu cầu: tatCaDuongDan.js, file .duongDan.js của chức năng
 
 ## 5. Phiên, quyền và dữ liệu gửi lên
 - docPhien chạy ở mọi đường (gắn trong app.js) và đặt req.nguoiDung (null là khách). Có sẵn id_hoc_vien, id_nguoi_cung_cap, id_quan_tri_vien, dia_chi_ip để dùng ở các bảng nghiệp vụ (C4).
+- Ngoại lệ C4 duy nhất (Phần 13 mục 13.7): ở đường /api/thanh-toan/vnpay-tra-ve, phiên bị khóa hoặc đã xác nhận đăng nhập nơi khác thì docPhien vẫn xóa cookie nhưng coi là khách (danh sách DUONG_PHIEN_HONG_LA_KHACH trong middleware/auth.js); đường này xử lý đơn trước rồi trả 401.
 - Đường cần đăng nhập gắn canDangNhap; đường theo vai trò gắn canVaiTro(VAI_TRO.HOC_VIEN) chẳng hạn. Mọi đường đều kiểm tra, không dựa vào việc ẩn nút (C5).
 - Tạo phiên bằng datPhien(res, nguoiDung, ipDaXacNhan) trong lib/token.js; với học viên truyền địa chỉ IP đã chuẩn hóa (lib/diaChiIp.js, hàm layIp).
 - Mọi dữ liệu từ req.body, req.query, req.params qua validate({ body, query, params }) (middleware/validate.js) với schema Zod. Dữ liệu đã kiểm nằm ở req.validated. Câu báo lỗi trong schema đúng nguyên văn đặc tả. Zod 4: ô bị thiếu hẳn thì đặt câu cho cả trường hợp này, ví dụ z.string({ error: 'Vui lòng nhập tên đăng nhập' }).trim().min(1, 'Vui lòng nhập tên đăng nhập'). Chữ người dùng gõ thì trim trước khi kiểm, trừ mật khẩu.

@@ -1,4 +1,4 @@
-// Ô thông báo nhỏ góc dưới bên phải, tự tắt sau 5 giây (Phần chung C9).
+// Ô thông báo nhỏ giữa, phía trên, ngay dưới đầu trang, tự tắt sau 5 giây (Phần chung C9).
 // Kiểu xanh lấy từ khung "Đã gửi báo cáo" (thiet_ke/danh_gia_bao_cao/bao_cao_thanh_cong.html), thêm kiểu đỏ cho lỗi.
 import { useCallback, useState } from 'react'
 import { ThongBaoContext } from './thongBaoContext.js'

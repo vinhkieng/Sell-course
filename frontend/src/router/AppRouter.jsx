@@ -17,6 +17,9 @@ import TrangQuenMatKhau from '../pages/chung/quen_mat_khau/TrangQuenMatKhau.jsx'
 import TrangDatLaiMatKhau from '../pages/chung/quen_mat_khau/TrangDatLaiMatKhau.jsx'
 import TrangHoSo from '../pages/chung/ho_so/TrangHoSo.jsx'
 import TrangGioHang from '../pages/chung/gio_hang/TrangGioHang.jsx'
+import TrangThongTinDonHang from '../pages/hoc_vien/dat_hang_thanh_toan/TrangThongTinDonHang.jsx'
+import TrangKetQuaThanhToan from '../pages/hoc_vien/dat_hang_thanh_toan/TrangKetQuaThanhToan.jsx'
+import TrangChiTietDonHang from '../pages/hoc_vien/dat_hang_thanh_toan/TrangChiTietDonHang.jsx'
 import TrangQuanTriDanhMuc from '../pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx'
 import TrangTaoKhoaHoc from '../pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx'
 import TrangQuanLyKhoaHoc from '../pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx'
@@ -46,6 +49,26 @@ function AppRouter() {
           element={
             <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN]} choKhach>
               <TrangGioHang />
+            </ChanTheoVaiTro>
+          }
+        />
+        {/* Chỉ học viên; khách sang đăng nhập rồi quay lại, người cung cấp, admin thấy 403 (Phần 13 mục 13.1) */}
+        <Route
+          path="thong-tin-don-hang"
+          element={
+            <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN]}>
+              <TrangThongTinDonHang />
+            </ChanTheoVaiTro>
+          }
+        />
+        {/* Trang tự xét người xem: với ?vnp_... phải gửi máy chủ xử lý đơn trước rồi mới chặn (Phần 13 mục 13.7) */}
+        <Route path="thanh-toan/ket-qua" element={<TrangKetQuaThanhToan />} />
+        {/* Chi tiết đơn của học viên (Phần 13 mục 13.10); đơn người khác thì trang tự hiện 404 */}
+        <Route
+          path="don-hang/:id"
+          element={
+            <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN]}>
+              <TrangChiTietDonHang />
             </ChanTheoVaiTro>
           }
         />

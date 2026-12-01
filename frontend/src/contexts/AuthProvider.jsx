@@ -28,7 +28,11 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     datXuLyBiDayRa((loi) => {
       setNguoiDung(null)
-      navigate('/dang-nhap', { state: { cauBao: loi.message, boQuaHoiRoiTrang: true } })
+      // Đang ở trang kết quả thanh toán: đăng nhập xong quay lại đúng trang đó, kể cả tham số vnp_ (Phần 13 mục 13.7)
+      const { pathname, search } = window.location
+      const quayLai =
+        pathname === '/thanh-toan/ket-qua' ? `?quay_lai=${encodeURIComponent(pathname + search)}` : ''
+      navigate(`/dang-nhap${quayLai}`, { state: { cauBao: loi.message, boQuaHoiRoiTrang: true } })
     })
     taiLai()
   }, [navigate, taiLai])

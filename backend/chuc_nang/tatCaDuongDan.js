@@ -20,6 +20,9 @@ import danhSachKhoaHoc from './danh_sach_khoa_hoc/danhSachKhoaHoc.duongDan.js';
 import chiTietKhoaHoc from './chi_tiet_khoa_hoc/chiTietKhoaHoc.duongDan.js';
 import gioiThieu from './gioi_thieu/gioiThieu.duongDan.js';
 import gioHang from './gio_hang/gioHang.duongDan.js';
+import datHang from './dat_hang/datHang.duongDan.js';
+import thanhToan from './thanh_toan/thanhToan.duongDan.js';
+import donHang from './don_hang/donHang.duongDan.js';
 
 const router = Router();
 
@@ -28,6 +31,9 @@ const router = Router();
 router.use('/quan-tri', canVaiTro(VAI_TRO.ADMIN));
 router.use('/nguoi-cung-cap', canVaiTro(VAI_TRO.NGUOI_CUNG_CAP));
 router.use('/ho-so', canDangNhap);
+// Đặt hàng, đơn hàng của học viên (Phần 13 mục 13.11); hai đường VNPay gọi về nằm ở nhóm /thanh-toan, không chặn
+router.use('/dat-hang', canVaiTro(VAI_TRO.HOC_VIEN));
+router.use('/don-hang', canVaiTro(VAI_TRO.HOC_VIEN));
 
 router.use(khungTrang);
 router.use(chinhSach);
@@ -45,5 +51,8 @@ router.use(danhSachKhoaHoc);
 router.use(chiTietKhoaHoc);
 router.use(gioiThieu);
 router.use(gioHang);
+router.use(datHang);
+router.use(thanhToan);
+router.use(donHang);
 
 export default router;

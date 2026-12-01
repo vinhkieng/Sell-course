@@ -168,6 +168,27 @@ export async function layTheKhoaHoc({ boLoc, sapXep, soKhoa, boQua = 0, idHocVie
   return rows.map((k) => ({ ...k, la_moi: k.la_moi === 1, da_so_huu: k.da_so_huu === 1 }));
 }
 
+// ===== Chi tiết khóa học (Phần 11) =====
+
+// Một khóa theo id ở mọi trạng thái, kể cả đã xóa (xuLy tự xét quyền xem theo Phần 11 mục 11.4), kèm tên danh mục,
+// họ tên, cờ khóa tài khoản và mã giới thiệu của người cung cấp (để xét "link của chủ khóa", mục 11.5; không trả
+// ra API), số bài chưa xóa, số học viên. Không có thì trả null.
+export async function timChiTiet(idKhoaHoc) {
+  const [[dong]] = await pool.query(
+    `SELECT kh.id, kh.id_nguoi_cung_cap, kh.id_danh_muc, dm.ten AS ten_danh_muc, kh.ten_khoa_hoc, kh.mo_ta,
+            kh.anh_bia, kh.gia_ban, kh.hoc_duoc_gi, kh.yeu_cau, kh.danh_cho_ai, kh.trang_thai, kh.da_xoa,
+            nd.ho_ten AS ho_ten_nguoi_cung_cap, nd.khoa AS nguoi_cung_cap_bi_khoa,
+            nd.ma_gioi_thieu AS ma_nguoi_cung_cap,
+            (SELECT COUNT(*) FROM bai_hoc bh WHERE bh.id_khoa_hoc = kh.id AND bh.da_xoa = 0) AS so_bai,
+            COALESCE(hv.so_hoc_vien, 0) AS so_hoc_vien
+       ${TU_BANG_CONG_KHAI}
+       LEFT JOIN (${SQL_SO_HOC_VIEN_MOI_KHOA}) hv ON hv.id_khoa_hoc = kh.id
+      WHERE kh.id = ?`,
+    [TRANG_THAI_DON_HANG.DA_THANH_TOAN, idKhoaHoc],
+  );
+  return dong ?? null;
+}
+
 // Số khóa công khai thỏa bộ lọc: ô "Khóa học" ở trang chủ (Phần 9 mục 9.3, không lọc) và dòng
 // "Hiển thị N khóa học" ở trang danh sách (Phần 10 mục 10.3)
 export async function demKhoaCongKhai(boLoc) {

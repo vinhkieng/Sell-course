@@ -1,0 +1,163 @@
+// Trang Chi tiết khóa học, địa chỉ /khoa-hoc/:id
+// Phần 11, theo thiet_ke/chi_tiet_khoa_hoc/ (8 màn). Dữ liệu lấy từ GET /api/khoa-hoc/:id; máy chủ đã xét ai xem được
+// khóa nào và trả vai trò người xem, trang chỉ chọn khối hiện theo vai trò đó.
+// Máy tính: cột nội dung bên trái, cột phải (khung mua, khối chia sẻ) dính ở trên khi cuộn. Dưới 1024px: khung mua lên
+// ngay dưới khối đầu, khối chia sẻ xuống cuối cột nội dung (kế hoạch câu U6).
+// Mở trang từ ngoài vào bằng link có ?ref=<mã> thì gọi POST /api/gioi-thieu để ghi nhớ link giới thiệu (mục 11.5).
+import { useCallback, useEffect, useState } from 'react'
+import { useLocation, useParams } from 'react-router-dom'
+import { layChiTietKhoaHoc } from '../../../api/chiTietKhoaHoc.js'
+import { ghiNhoGioiThieu } from '../../../api/gioiThieu.js'
+import { useAuth } from '../../../hooks/useAuth.js'
+import { useThongBao } from '../../../hooks/useThongBao.js'
+import { maCanGhiNho, tachDong } from '../../../utils/chiTietKhoaHoc.js'
+import TrangLoi from '../chinh_sach_loi/TrangLoi.jsx'
+import KhoaHocKhongKhaDung from '../../../components/khoa_hoc/KhoaHocKhongKhaDung.jsx'
+import KhoiThongTinKhoa from './cac_phan/KhoiThongTinKhoa.jsx'
+import DanhSachBaiHoc from './cac_phan/DanhSachBaiHoc.jsx'
+import KhungMuaHang from './cac_phan/KhungMuaHang.jsx'
+import KhoiChiaSe from './cac_phan/KhoiChiaSe.jsx'
+import KhoiCungDanhMuc from './cac_phan/KhoiCungDanhMuc.jsx'
+import KhoiDanhGia from './cac_phan/KhoiDanhGia.jsx'
+import HopXemTracNghiem from './cac_phan/HopXemTracNghiem.jsx'
+import './TrangChiTietKhoaHoc.css'
+
+const MAU_ID = /^[1-9]\d{0,9}$/
+
+// Đã xét lần hiện trang đầu tiên sau khi trình duyệt tải trang mới chưa. Biến nằm ngoài trang nên giữ nguyên khi chuyển
+// trang bên trong web; quay lại đúng địa chỉ mở đầu bằng nút Quay lại cũng không ghi nhớ lần nữa (kế hoạch câu K5).
+let daXetLanMoDau = false
+
+// Khối có tiêu đề và mỗi dòng một ý; ô trống thì không hiện (mục 11.3)
+function KhoiCacY({ tieuDe, chu, nho }) {
+  const cacY = tachDong(chu)
+  if (cacY.length === 0) return null
+  return (
+    <div className={`hop ctk-khoi-y${nho ? ' nho' : ''}`}>
+      <h2>{tieuDe}</h2>
+      <div className="ctk-luoi-y">
+        {cacY.map((y, i) => (
+          <div key={i} className="ctk-y">
+            {y}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function TrangChiTietKhoaHoc() {
+  const { id } = useParams()
+  const { search, key } = useLocation()
+  const { nguoiDung } = useAuth()
+  const hienThongBao = useThongBao()
+  // Kết quả gắn với id đã tải: bấm sang khóa khác thì chưa hiện gì cho tới khi có dữ liệu mới (kế hoạch câu U14)
+  const [ketQua, setKetQua] = useState({ id: null, duLieu: null, khongThay: false })
+  const idNguoiXem = nguoiDung?.id ?? null
+  const idHopLe = MAU_ID.test(id)
+
+  useEffect(() => {
+    if (!idHopLe) return undefined
+    let conDung = true
+    layChiTietKhoaHoc(id).then(
+      (duLieu) => conDung && setKetQua({ id, duLieu, khongThay: false }),
+      (loi) => {
+        if (!conDung) return
+        if (loi.status === 404 || loi.status === 400) setKetQua({ id, duLieu: null, khongThay: true })
+        else hienThongBao(loi.message, 'loi')
+      },
+    )
+    return () => {
+      conDung = false
+    }
+    // Đăng nhập, đăng xuất ngay trên trang thì tải lại để khung mua, khối chia sẻ đúng người xem mới
+  }, [id, idHopLe, idNguoiXem, hienThongBao])
+
+  // Ghi nhớ link giới thiệu một lần, khi trang này là trang đầu tiên hiện ra (React Router đặt key 'default' cho địa chỉ
+  // lúc tải trang) và trang trước không thuộc website. Máy chủ tự bỏ qua mã sai hoặc khóa không đang bán.
+  useEffect(() => {
+    if (daXetLanMoDau) return
+    daXetLanMoDau = true
+    const ma = maCanGhiNho({
+      search,
+      referrer: document.referrer,
+      origin: window.location.origin,
+      laLanMoDau: key === 'default',
+    })
+    if (ma && idHopLe) ghiNhoGioiThieu(Number(id), ma).catch(() => {})
+  }, [id, idHopLe, search, key])
+
+  // Bài trắc nghiệm đang mở trong hộp xem câu hỏi (chủ khóa, admin)
+  const [baiTracNghiem, setBaiTracNghiem] = useState(null)
+  const dongHopTracNghiem = useCallback(() => setBaiTracNghiem(null), [])
+
+  const duLieu = ketQua.id === id ? ketQua.duLieu : null
+
+  // Tên thẻ trình duyệt là tên khóa; rời trang thì trả lại tên cũ (kế hoạch câu U14)
+  const tenKhoa = duLieu?.khoa_hoc?.ten_khoa_hoc
+  useEffect(() => {
+    if (!tenKhoa) return undefined
+    const tenCu = document.title
+    document.title = tenKhoa
+    return () => {
+      document.title = tenCu
+    }
+  }, [tenKhoa])
+
+  if (!idHopLe || (ketQua.id === id && ketQua.khongThay)) return <TrangLoi ma={404} />
+  if (!duLieu) return null
+  if (duLieu.khong_kha_dung) return <KhoaHocKhongKhaDung />
+
+  const { khoa_hoc: khoa, bai_hoc: baiHoc, vai_tro_nguoi_xem: vaiTro, tien_do: tienDo } = duLieu
+  const cacDoanMoTa = tachDong(khoa.mo_ta)
+
+  return (
+    <main className="trang-ctk">
+      <KhoiThongTinKhoa khoa={khoa} danhGia={duLieu.danh_gia} />
+
+      <section className="ctk-than">
+        <div className="ctk-cot-chinh">
+          <KhoiCacY tieuDe="Bạn sẽ học được gì" chu={khoa.hoc_duoc_gi} />
+          <div className="hop ctk-mo-ta">
+            <h2>Mô tả khóa học</h2>
+            {cacDoanMoTa.map((doan, i) => (
+              <p key={i}>{doan}</p>
+            ))}
+          </div>
+          <DanhSachBaiHoc
+            key={khoa.id}
+            khoa={khoa}
+            baiHoc={baiHoc}
+            vaiTro={vaiTro}
+            tienDo={tienDo}
+            onXemTracNghiem={setBaiTracNghiem}
+          />
+          <div className="ctk-hai-khoi">
+            <KhoiCacY tieuDe="Yêu cầu trước khi học" chu={khoa.yeu_cau} nho />
+            <KhoiCacY tieuDe="Khóa học dành cho ai" chu={khoa.danh_cho_ai} nho />
+          </div>
+          <KhoiDanhGia danhGia={duLieu.danh_gia} />
+        </div>
+
+        <div className="ctk-ben-phai">
+          <KhungMuaHang
+            khoa={khoa}
+            baiHoc={baiHoc}
+            vaiTro={vaiTro}
+            tienDo={tienDo}
+            coTrongGio={duLieu.co_trong_gio}
+          />
+          {duLieu.link_chia_se && <KhoiChiaSe link={duLieu.link_chia_se} />}
+        </div>
+      </section>
+
+      <KhoiCungDanhMuc cacKhoa={duLieu.khoa_cung_danh_muc} />
+
+      {baiTracNghiem && (
+        <HopXemTracNghiem key={baiTracNghiem.id} idKhoa={khoa.id} bai={baiTracNghiem} onDong={dongHopTracNghiem} />
+      )}
+    </main>
+  )
+}
+
+export default TrangChiTietKhoaHoc

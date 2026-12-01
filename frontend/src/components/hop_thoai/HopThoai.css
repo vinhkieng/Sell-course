@@ -61,6 +61,29 @@
   margin-bottom: 24px;
 }
 
+/* Hộp rộng (thiet_ke/chi_tiet_khoa_hoc/chu_khoa_xem_bai_trac_nghiem.html): phần giữa cuộn bên trong hộp */
+.hop-thoai.rong {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 80px);
+}
+
+.hop-thoai-phu:has(.hop-thoai.rong) {
+  padding-top: 40px;
+}
+
+.hop-thoai.rong h2 {
+  font-size: 22px;
+  line-height: 1.35;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.hop-thoai.rong .hop-thoai-nut {
+  margin-top: 24px;
+}
+
 @media (max-width: 600px) {
   .hop-thoai {
     padding: 24px;

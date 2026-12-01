@@ -12,6 +12,7 @@ import {
   dinhDangSo,
   dinhDangDiemTrungBinh,
   tenCongKhai,
+  dinhDangDiemTracNghiem,
 } from './dinhDang.js'
 
 describe('dinhDangTien', () => {
@@ -60,4 +61,11 @@ test('Phần 9: số có dấu chấm, điểm trung bình, tên công khai', ()
   expect(tenCongKhai('Trần Thị Bích')).toBe('Trần Thị Bích')
   expect(tenCongKhai('   ')).toBe('Học viên AVA')
   expect(tenCongKhai(null)).toBe('Học viên AVA')
+})
+
+test('Phần 11: điểm trắc nghiệm', () => {
+  expect(dinhDangDiemTracNghiem(8)).toBe('8,00/10')
+  expect(dinhDangDiemTracNghiem(7.5)).toBe('7,50/10')
+  expect(dinhDangDiemTracNghiem(10)).toBe('10,00/10')
+  expect(dinhDangDiemTracNghiem(0)).toBe('0,00/10')
 })

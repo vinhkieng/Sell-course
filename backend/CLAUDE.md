@@ -22,7 +22,7 @@ chuc_nang/         mỗi chức năng một thư mục, tên theo thư mục thi
   tatCaDuongDan.js gom file .duongDan.js của mọi chức năng; chặn theo nhóm địa chỉ /quan-tri, /nguoi-cung-cap, /ho-so đặt ở đây
 repositories/      toàn bộ câu SQL, mỗi bảng một file <tên bảng>Repository.js (nguoiDungRepository.js, khoaHocRepository.js...); heThongRepository.js và quanTriRepository.js không thuộc riêng bảng nào
 middleware/        auth.js (docPhien, canDangNhap, canChuaDangNhap, canVaiTro), validate.js, checkOrigin.js, errorHandler.js (notFound, errorHandler)
-lib/               httpError.js, token.js (cookie ava_phien), diaChiIp.js, logger.js, maGioiThieu.js, taoMa6So.js, chuViet.js, email.js, boDem.js, loaiFile.js, khoiDong.js
+lib/               httpError.js, token.js (cookie ava_phien), ghiNhoGioiThieu.js (cookie ava_gioi_thieu), diaChiIp.js, logger.js, maGioiThieu.js, taoMa6So.js, chuViet.js, email.js, boDem.js, loaiFile.js, khoiDong.js
 constants/         vaiTro.js, trangThai.js (ENUM chép đúng file SQL), nghiepVu.js (số chép đúng đặc tả)
 scripts/           seed.js, kiemThu.js
 du_lieu_mac_dinh/  chinh_sach.json, banner.json và thư mục anh_banner (3 ảnh banner) mặc định (đưa lên GitHub)
@@ -34,7 +34,7 @@ tests/             kiểm thử backend
   - .kiemTra.js: các schema Zod kiểm dữ liệu gửi lên.
   - .nhanYeuCau.js: nhận req, gọi xuLy, trả res; không chứa câu SQL. Phần nhận file bằng multer cũng đặt ở đây. Việc chỉ đọc database, không có luật (ví dụ menu danh mục) thì gọi thẳng repositories.
   - .xuLy.js: luật nghiệp vụ theo đặc tả; không dùng req, res.
-- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, danh_sach_khoa_hoc, tao_admin (phần lệnh npm run seed dùng).
+- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc, gioi_thieu (ghi nhớ link giới thiệu), tao_admin (phần lệnh npm run seed dùng).
 - Chức năng mới: tạo backend/chuc_nang/<tên>, import file .duongDan.js vào tatCaDuongDan.js và thêm một dòng router.use. Một chức năng dùng lại phần của chức năng khác thì import thẳng từ thư mục kia (ví dụ ho_so lấy oGmail từ dang_ky/dangKy.kiemTra.js).
 - Trong file .xuLy.js và .nhanYeuCau.js, trước mỗi chức năng và mỗi bước lớn có khung tiêu đề (CHỨC NĂNG:, BƯỚC <số>:, DÙNG CHUNG:) như Phần chung C2. Biến trỏ tới file trong repositories đặt tên <tên bảng>Repo, ví dụ import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js'.
 

@@ -100,3 +100,8 @@ export function dinhDangDiemTrungBinh(diem) {
 export function tenCongKhai(hoTen) {
   return (hoTen ?? '').trim() || 'Học viên AVA'
 }
+
+// Điểm trắc nghiệm 2 chữ số thập phân, dấu phẩy, trên thang 10: 8 -> "8,00/10" (Phần chung C10)
+export function dinhDangDiemTracNghiem(diem) {
+  return `${Number(diem).toFixed(2).replace('.', ',')}/10`
+}

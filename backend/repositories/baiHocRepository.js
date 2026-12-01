@@ -115,6 +115,16 @@ export async function layCauHoi(idsBai, conn = pool) {
   return rows;
 }
 
+// Số câu của từng bài trắc nghiệm: [{ id_bai_hoc, so_cau }] (nhãn "Trắc nghiệm, N câu, M phút", Phần 11 mục 11.3)
+export async function demCauHoi(idsBai) {
+  if (idsBai.length === 0) return [];
+  const [rows] = await pool.query(
+    'SELECT id_bai_hoc, COUNT(*) AS so_cau FROM cau_hoi_bai_tap WHERE id_bai_hoc IN (?) GROUP BY id_bai_hoc',
+    [idsBai],
+  );
+  return rows;
+}
+
 // cot: { tên cột: giá trị } của bảng bai_hoc
 export async function capNhat(idBai, cot, conn) {
   await conn.query('UPDATE bai_hoc SET ? WHERE id = ?', [cot, idBai]);

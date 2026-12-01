@@ -28,6 +28,7 @@ Phần "Cách dùng file này" và C1 đến C18 bên dưới chép nguyên văn
 - Không chắc thì nói là không chắc. Không bịa tên file, đường dẫn hay chức năng không có trong đặc tả.
 - Làm xong một phần: viết code kiểm thử theo docs/kiem_thu của phần đó và chạy cho tới khi qua hết (mục C2); chạy npm run lint ở bên đã sửa; rồi tóm tắt ngắn đã làm gì, ở file nào, và hướng dẫn người dùng chạy thử từng bước (mở trang nào, bấm gì, thấy gì là đúng), kể cả các trường hợp có "Cách kiểm: bấm tay".
 - Danh sách bấm tay còn chờ nằm ở docs/kiem_thu/cho_bam_tay.md; làm xong mỗi phần thì cập nhật file này như ghi ở đầu file.
+- Trong hướng dẫn bấm tay và báo cáo, không gọi tài khoản hay khóa học bằng chữ cái (H, A, B, K...). Gọi rõ bằng vai trò hoặc tên, ví dụ "tài khoản người cung cấp chủ khóa (ví dụ ncc01)", "học viên (ví dụ hv01)", "người cung cấp khác", "khóa đang bán dùng để thử".
 - Chỉ lưu code bằng Git (commit) hoặc đẩy lên GitHub khi người dùng bảo. Lời nhắn commit viết bằng tiếng Việt, ngắn, nói rõ đã làm gì. Không bao giờ đưa file backend/.env, mật khẩu hay khóa bí mật lên GitHub.
 - Trên giao diện và trong tài liệu chỉ dùng gạch ngắn "-", không dùng gạch dài.
 

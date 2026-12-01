@@ -81,38 +81,46 @@
 - Mục tiêu: chỉ chủ khóa và admin.
 - Dữ liệu: bài 4 của K1.
 - Các bước: gọi GET /api/khoa-hoc/<K1>/bai/<bài 4>/trac-nghiem-xem bằng ncc01, admin, hvmua, ncc02, khách.
-- Kết quả mong đợi: ncc01 và admin nhận câu hỏi kèm đáp án đúng; hvmua và ncc02 bị từ chối; khách 401.
+- Kết quả mong đợi: ncc01 và admin nhận câu hỏi kèm đáp án đúng; hvmua bị từ chối 403, ncc02 404; khách 401; bài không phải trắc nghiệm 404. K1 bị gỡ vĩnh viễn: ncc01 nhận 404, admin vẫn xem được.
 - Cách kiểm: Tự động
-- Nguồn: Phần 11 mục 11.6, 11.9
+- Nguồn: Phần 11 mục 11.6, 11.9; kế hoạch Phần 11 câu N1, K6
 
 ## P11-11 Giao diện theo từng người xem
 - Mục tiêu: khung mua, khối chia sẻ, danh sách bài đúng 11.3.
 - Dữ liệu: K1.
 - Các bước: mở /khoa-hoc/<K1> bằng sáu người xem.
-- Kết quả mong đợi: khách và hvchua thấy giá, "Mua ngay", "Thêm vào giỏ hàng", các dòng "Học thử miễn phí bài đầu tiên", "Học mãi mãi sau khi mua", "N bài học", "Tiến độ học tự động cập nhật"; hvmua thấy "Đã sở hữu", "Đã học x/y bài", thanh tiến độ, "Vào học", nhãn "Đã học" ở bài 1 và "8,00/10, trắc nghiệm, 5 câu, 15 phút" ở bài 4; ncc02 và admin thấy dòng "Tài khoản người cung cấp và quản trị viên không thể mua khóa học."; bài 1 có nhãn "Học thử miễn phí" và nút "Xem thử" với người chưa có quyền học, không có với chủ khóa và admin; khối "Chia sẻ khóa học" có nút "Sao chép link" đổi thành "Đã sao chép"; tên trang trình duyệt là tên khóa; giống các màn thiet_ke/chi_tiet_khoa_hoc/.
+- Kết quả mong đợi: khách và hvchua thấy giá, "Mua ngay", "Thêm vào giỏ hàng", các dòng "Học thử miễn phí bài đầu tiên", "Học mãi mãi sau khi mua", "N bài học", "Tiến độ học tự động cập nhật"; hvmua thấy "Đã sở hữu", "Đã học x/y bài", thanh tiến độ, "Vào học", nhãn "Đã học" ở bài 1 và "8,00/10, trắc nghiệm, 5 câu, 15 phút" ở bài 4; ncc02, ncc01 và admin thấy dòng "Tài khoản người cung cấp và quản trị viên không thể mua khóa học." và ba dòng "Học mãi mãi sau khi mua", "N bài học", "Tiến độ học tự động cập nhật", không có nút mua (hvmua cũng có ba dòng này dưới "Vào học"); bài 1 có nhãn "Học thử miễn phí" và nút "Xem thử" với người chưa có quyền học, không có với chủ khóa và admin; khối "Chia sẻ khóa học" có nút "Sao chép link" đổi thành "Đã sao chép" trong 2 giây; khối "Đánh giá khóa học" chỉ xem (điểm, phân bố sao, 3 đánh giá đầu, "Hiển thị 3 trên N đánh giá", chưa có đánh giá thì "Chưa có đánh giá"); tên trang trình duyệt là tên khóa; ở 1280px cột phải dính khi cuộn, ở 768px và 375px khung mua nằm ngay dưới phần thông tin, khối chia sẻ ở cuối cột nội dung, không phải kéo ngang; giống các màn thiet_ke/chi_tiet_khoa_hoc/.
 - Cách kiểm: Bấm tay
-- Nguồn: Phần 11 mục 11.3, 11.8, 11.9
+- Nguồn: Phần 11 mục 11.3, 11.8, 11.9; kế hoạch Phần 11 câu U4, U6, U11
 
 ## P11-12 Bấm vào một bài
 - Mục tiêu: dòng nhắc đúng theo người xem.
 - Dữ liệu: K1 bài 2.
-- Các bước: khách bấm bài 2; hvchua bấm bài 2; ncc02 bấm bài 2; mọi người bấm bài 1; ncc01 bấm bài 4.
-- Kết quả mong đợi: khách thấy "Vui lòng đăng nhập và mua khóa học để xem bài học này" kèm nút "Đăng nhập" (mở /dang-nhap?quay_lai=<trang này>) và nút ✕; hvchua thấy "Bạn cần mua khóa học này để xem bài học"; ncc02 thấy "Bạn không thể xem nội dung khóa học của người cung cấp khác"; bài 1 mở được trang học với mọi người; ncc01 bấm bài trắc nghiệm mở hộp xem câu hỏi có nhãn "Đáp án đúng" và nút "Đóng", không làm bài được.
+- Các bước: khách bấm bài 2 rồi bấm bài 3; hvchua bấm bài 2; ncc02 bấm bài 2; mọi người bấm bài 1; ncc01 bấm bài 4; K1 bị gỡ vĩnh viễn, ncc01 bấm các bài.
+- Kết quả mong đợi: khách thấy "Vui lòng đăng nhập và mua khóa học để xem bài học này" ngay dưới dòng bài, kèm nút "Đăng nhập" (mở /dang-nhap?quay_lai=<trang này>, giữ cả ?ref) và nút ✕; bấm bài 3 thì dòng nhắc chuyển xuống dưới bài 3, chỉ còn một dòng; hvchua thấy "Bạn cần mua khóa học này để xem bài học"; ncc02 thấy "Bạn không thể xem nội dung khóa học của người cung cấp khác"; bài 1 mở được trang học với mọi người; ncc01 bấm bài trắc nghiệm mở hộp xem câu hỏi có nhãn "Đáp án đúng" và nút "Đóng", không làm bài được; K1 bị gỡ thì mọi bài của ncc01 không bấm được, không có dòng nhắc.
 - Cách kiểm: Bấm tay
-- Nguồn: Phần 11 mục 11.3, 11.8
+- Nguồn: Phần 11 mục 11.3, 11.8; kế hoạch Phần 11 câu N1, U10
 
 ## P11-13 Ghi nhớ link chỉ khi mở từ ngoài vào
 - Mục tiêu: bấm link bên trong AVA không gọi POST /api/gioi-thieu.
 - Dữ liệu: link /khoa-hoc/<K1>?ref=MAINCC01.
-- Các bước: dán link vào thẻ trình duyệt mới; rồi bấm link đó từ một trang bên trong AVA (ví dụ dán trong mô tả khóa); xem tab Network và cookie trong công cụ của Chrome.
+- Các bước: dán link vào thẻ trình duyệt mới; rồi bấm thẻ một khóa khác ở "Khóa học cùng danh mục" và bấm Quay lại của trình duyệt (chuyển trang bên trong AVA); xem tab Network và cookie trong công cụ của Chrome (F12). Mô tả khóa hiện chữ thường nên không có link bấm được trong mô tả.
 - Kết quả mong đợi: mở từ ngoài vào thì có lời gọi POST /api/gioi-thieu và cookie ava_gioi_thieu; bấm từ trong AVA thì không có lời gọi; đăng ký hay đăng nhập giữa chừng cookie vẫn còn.
 - Cách kiểm: Bấm tay
-- Nguồn: Phần 11 mục 11.5, 11.9
+- Nguồn: Phần 11 mục 11.5, 11.9; kế hoạch Phần 11 câu K5, U16
 
 ## P11-14 Trang "Khóa học không khả dụng" và khối cùng danh mục
 - Mục tiêu: hiện đúng màn và ẩn khối khi trống.
 - Dữ liệu: K1 bị gỡ; một khóa là khóa duy nhất trong danh mục.
 - Các bước: hvmua mở /khoa-hoc/<K1>; mở khóa duy nhất trong danh mục.
-- Kết quả mong đợi: hvmua thấy trang như thiet_ke/trang_hoc/khoa_hoc_khong_kha_dung.html; khóa duy nhất không có khối "Khóa học cùng danh mục"; ô "Yêu cầu trước khi học" trống thì cả khối bị ẩn.
+- Kết quả mong đợi: hvmua thấy trang như thiet_ke/trang_hoc/khoa_hoc_khong_kha_dung.html (có chân trang, tên thẻ trình duyệt "Khóa học không khả dụng", nút "Về Khóa học của tôi" mở /ho-so#khoa-hoc-cua-toi); khóa duy nhất không có khối "Khóa học cùng danh mục"; ô "Yêu cầu trước khi học" trống thì cả khối bị ẩn.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 11 mục 11.3, 11.4
+
+## P11-15 Ghi nhớ bị bỏ qua khi khóa không mua được hoặc dữ liệu sai dạng
+- Mục tiêu: chỉ ghi nhớ khi khóa mua được lúc đó; đường luôn trả 200.
+- Dữ liệu: K1, mã MAINCC01; học viên A bị khóa tài khoản.
+- Các bước: gọi POST /api/gioi-thieu khi K1 bị ẩn, bị gỡ vĩnh viễn, khi ncc01 bị khóa tài khoản; gửi dữ liệu sai dạng (thiếu, id chữ, mã sai mẫu, khóa không tồn tại); gửi mã chữ thường "maincc01"; gửi mã của A khi A bị khóa; gửi không có tiêu đề Origin.
+- Kết quả mong đợi: ba trường hợp khóa không mua được và các dữ liệu sai dạng đều trả 200, không ghi cookie; mã chữ thường được ghi là MAINCC01; mã của A vẫn được ghi; thiếu Origin bị chặn 403.
+- Cách kiểm: Tự động
+- Nguồn: Phần 11 mục 11.5, 11.6; kế hoạch Phần 11 câu N2, N3, K4

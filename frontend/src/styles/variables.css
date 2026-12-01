@@ -59,6 +59,10 @@
   --mau-so-lieu: #a8650f; /* ba con số */
   --mau-cham-banner: #b8ccc6; /* chấm của banner không hiện */
 
+  /* Chi tiết khóa học (thiet_ke/chi_tiet_khoa_hoc/chu_khoa_xem_bai_trac_nghiem.html): đáp án đúng */
+  --mau-dung: #3e9b6a;
+  --mau-dung-nen: #e8f5ee;
+
   /* Chân trang */
   --mau-chan-nen: #1f3a3d;
   --mau-chan-chu: #b9cfc9;

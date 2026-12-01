@@ -96,6 +96,13 @@ export async function capNhatDiaChiIp(idHocVien, ip, conn = pool) {
   await conn.query('UPDATE hoc_vien SET dia_chi_ip = ? WHERE id = ?', [ip, idHocVien]);
 }
 
+// Tài khoản có mã giới thiệu này, kể cả tài khoản đang bị khóa (Phần 11 mục 11.5, kế hoạch câu N3). So không phân
+// biệt hoa thường nhờ collation của bảng; trả mã đúng như đang lưu. Không có thì trả null.
+export async function timTheoMaGioiThieu(ma) {
+  const [[dong]] = await pool.query('SELECT id, ma_gioi_thieu FROM nguoi_dung WHERE ma_gioi_thieu = ?', [ma]);
+  return dong ?? null;
+}
+
 export async function maGioiThieuDaCo(ma, conn = pool) {
   const [rows] = await conn.query('SELECT 1 FROM nguoi_dung WHERE ma_gioi_thieu = ? LIMIT 1', [ma]);
   return rows.length > 0;

@@ -1,6 +1,19 @@
 // Câu SQL của bảng tien_do_hoc. Phần 14, 15 thêm vào đây.
 import pool from '../database/db.js';
 
+// Tiến độ của học viên ở các bài chưa xóa của một khóa: bài đã học xong và điểm cao nhất bài trắc nghiệm
+// (Phần 11 mục 11.6). Bài chưa mở lần nào thì không có dòng.
+export async function layTheoKhoa(idHocVien, idKhoaHoc) {
+  const [rows] = await pool.query(
+    `SELECT td.id_bai_hoc, td.da_hoc_xong, td.diem_cao_nhat
+       FROM tien_do_hoc td JOIN bai_hoc bh ON bh.id = td.id_bai_hoc
+      WHERE td.id_hoc_vien = ? AND bh.id_khoa_hoc = ? AND bh.da_xoa = 0
+      ORDER BY td.id_bai_hoc`,
+    [idHocVien, idKhoaHoc],
+  );
+  return rows;
+}
+
 // Thay video một bài: học viên chưa xong bài đó xem lại từ đầu; bài đã xong vẫn xong (Phần 8 mục 8.4)
 export async function datLaiViTriVideo(idBaiHoc, conn = pool) {
   await conn.query(

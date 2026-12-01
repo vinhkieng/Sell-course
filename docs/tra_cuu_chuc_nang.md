@@ -694,6 +694,61 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
   - don_hang, chi_tiet_don_hang: số học viên, nhãn "Đã sở hữu".
   - danh_gia: điểm trung bình và số lượt đánh giá.
 
+## Chi tiết khóa học
+- Người dùng làm gì: Bấm một thẻ khóa (hoặc mở link chia sẻ) để xem trang chi tiết: thông tin khóa, danh sách bài, khung mua, khối chia sẻ, đánh giá, khóa cùng danh mục; bấm một bài; chủ khóa, admin bấm bài trắc nghiệm để xem câu hỏi kèm đáp án.
+- Địa chỉ trang: /khoa-hoc/:id
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Chia sẻ khóa học"
+- Thư mục trang: frontend > src > pages > chung > chi_tiet_khoa_hoc
+- File api: frontend > src > api > chiTietKhoaHoc.js
+- Thư mục backend: backend > chuc_nang > chi_tiet_khoa_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangChiTietKhoaHoc.jsx | frontend > src > pages > chung > chi_tiet_khoa_hoc | `function TrangChiTietKhoaHoc` | Xin dữ liệu khóa, hiện trang 404 hoặc màn "Khóa học không khả dụng" khi cần, ghép các khối của trang và đặt tên thẻ trình duyệt là tên khóa. |
+| 2. Gửi lên máy chủ | chiTietKhoaHoc.js | frontend > src > api | `export const layChiTietKhoaHoc` | Xin máy chủ dữ liệu một khóa theo người đang xem; có thêm lời xin câu hỏi trắc nghiệm `layTracNghiemXem`. |
+| 3. Địa chỉ API (duongDan) | chiTietKhoaHoc.duongDan.js | backend > chuc_nang > chi_tiet_khoa_hoc | `router.get('/khoa-hoc/:id'` | Đưa yêu cầu tới đúng chỗ xử lý; đường xem câu hỏi chỉ cho người cung cấp và admin. |
+| 4. Kiểm dữ liệu (kiemTra) | chiTietKhoaHoc.kiemTra.js | backend > chuc_nang > chi_tiet_khoa_hoc | `export const schemaIdBai` | Kiểm id khóa và id bài trên địa chỉ là số. |
+| 5. Nhận yêu cầu (nhanYeuCau) | chiTietKhoaHoc.nhanYeuCau.js | backend > chuc_nang > chi_tiet_khoa_hoc | `export async function chiTiet` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | chiTietKhoaHoc.xuLy.js | backend > chuc_nang > chi_tiet_khoa_hoc | `export async function layChiTiet` | Xét người đang xem là ai, có được xem khóa không, rồi gom bài, tiến độ, giỏ, link chia sẻ, đánh giá và khóa cùng danh mục. |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function timChiTiet` | Đọc một khóa kèm danh mục, người cung cấp, số bài, số học viên. |
+
+- File phụ: KhoiThongTinKhoa.jsx, DanhSachBaiHoc.jsx, KhungMuaHang.jsx, KhoiChiaSe.jsx, KhoiDanhGia.jsx, KhoiCungDanhMuc.jsx, HopXemTracNghiem.jsx (frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan) vẽ từng khối của trang, tìm `function DanhSachBaiHoc`.
+- File phụ: chiTietKhoaHoc.js (frontend > src > utils) chọn nhãn bài, ai bấm bài được, câu dòng nhắc, phần trăm sao, tìm `export function cachBamBai`.
+- File phụ: KhoaHocKhongKhaDung.jsx (frontend > src > components > khoa_hoc) vẽ màn "Khóa học không khả dụng", Phần 14 dùng lại, tìm `function KhoaHocKhongKhaDung`.
+- File phụ: danhGiaRepository.js (backend > repositories) tính điểm, số lượt từng mức sao và lấy 3 đánh giá đầu, tìm `export async function thongKeKhoa`.
+- File phụ: donHangRepository.js (backend > repositories) xét học viên đã mua khóa, tìm `export async function hocVienDaMuaKhoa`.
+- Bảng database dùng:
+  - khoa_hoc, bai_hoc, cau_hoi_bai_tap, danh_muc: thông tin khóa, danh sách bài, số câu và câu hỏi trắc nghiệm.
+  - nguoi_dung, nguoi_cung_cap: họ tên người cung cấp, tài khoản có bị khóa không, mã giới thiệu của người xem.
+  - don_hang, chi_tiet_don_hang: học viên đã mua chưa, số học viên.
+  - gio_hang: khóa đã có trong giỏ chưa.
+  - tien_do_hoc: bài đã học xong, điểm cao nhất bài trắc nghiệm.
+  - danh_gia: điểm trung bình, phân bố sao, 3 đánh giá đầu.
+
+## Ghi nhớ link giới thiệu
+- Người dùng làm gì: Mở link khóa học có ?ref=<mã> mà người khác gửi (dán vào thanh địa chỉ, bấm từ trang web khác); trình duyệt tự ghi nhớ mã đó cho khóa trong 24 giờ để Phần 13 chia tiền đúng.
+- Địa chỉ trang: /khoa-hoc/:id?ref=<mã>
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "ava_gioi_thieu"
+- Thư mục trang: frontend > src > pages > chung > chi_tiet_khoa_hoc
+- File api: frontend > src > api > gioiThieu.js
+- Thư mục backend: backend > chuc_nang > gioi_thieu
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangChiTietKhoaHoc.jsx | frontend > src > pages > chung > chi_tiet_khoa_hoc | `daXetLanMoDau` | Lần đầu hiện trang sau khi trình duyệt tải trang, nếu mở từ ngoài vào và có ?ref thì gửi mã lên máy chủ. |
+| 2. Gửi lên máy chủ | gioiThieu.js | frontend > src > api | `export const ghiNhoGioiThieu` | Gửi id khóa và mã giới thiệu lên máy chủ. |
+| 3. Địa chỉ API (duongDan) | gioiThieu.duongDan.js | backend > chuc_nang > gioi_thieu | `router.post('/gioi-thieu'` | Đưa yêu cầu tới đúng chỗ xử lý, ai cũng gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | gioiThieu.kiemTra.js | backend > chuc_nang > gioi_thieu | `export const schemaGhiNho` | Dữ liệu sai dạng thì đổi thành trống để bỏ qua, vẫn trả thành công. |
+| 5. Nhận yêu cầu (nhanYeuCau) | gioiThieu.nhanYeuCau.js | backend > chuc_nang > gioi_thieu | `export async function ghiNho` | Đọc cookie ghi nhớ cũ, giao cho phần luật, có thay đổi thì ghi lại cookie. |
+| 6. Luật nghiệp vụ (xuLy) | gioiThieu.xuLy.js | backend > chuc_nang > gioi_thieu | `export async function ghiNho` | Chỉ ghi khi khóa đang bán và mã thuộc một tài khoản; link chủ khóa luôn ghi đè, link người khác chỉ ghi đè khi được phép; bỏ mục quá 24 giờ, giữ tối đa 40 khóa. |
+| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function timTheoMaGioiThieu` | Tìm tài khoản có mã giới thiệu đó; giờ ghi nhớ lấy từ MySQL ở heThongRepository.js `layGioVaMoc`. |
+
+- File phụ: ghiNhoGioiThieu.js (backend > lib) đọc và ghi cookie ava_gioi_thieu có chữ ký, Phần 13 dùng lại, tìm `export function docGhiNho`.
+- File phụ: chiTietKhoaHoc.js (frontend > src > utils) xét có cần ghi nhớ không (mở từ ngoài vào, có ?ref), tìm `export function maCanGhiNho`.
+- Bảng database dùng:
+  - nguoi_dung: mã giới thiệu thuộc tài khoản nào.
+  - khoa_hoc, nguoi_cung_cap: khóa có đang bán không, mã của chủ khóa.
+
 ## Banner trang chủ
 - Người dùng làm gì: Xem các banner tự chuyển ở đầu trang chủ, bấm chấm tròn để nhảy tới một banner, bấm banner để mở trang khóa học.
 - Địa chỉ trang: / (khối đầu trang chủ)

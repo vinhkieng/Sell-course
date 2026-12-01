@@ -5,7 +5,7 @@ File này giải thích toàn bộ thư mục Do_An: có những thư mục và 
 - Ngày soát: 28/11/2026, theo code ở commit "tao khoa hoc done".
 - Cập nhật 29/11/2026: code được sắp xếp lại theo chức năng (backend/chuc_nang; hai thư mục repositories và middleware giữ tên cũ; frontend đổi tên một số file và tách api theo chức năng). Tài liệu này đã ghi theo tên mới.
 - Cập nhật 30/11/2026, Phần 9 (trang chủ): mục "Phần 9 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới trang chủ đã sửa theo code mới.
-- Tình trạng: Phần 1 đến Phần 10 đã làm xong (cả máy chủ và trang), người dùng đã báo đạt bấm tay Phần 10. Phần 10 xong ngày 30/11/2026 (docs/ke_hoach/phan_10_ke_hoach.md). Phần 11 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
+- Tình trạng: Phần 1 đến Phần 11 đã làm xong (cả máy chủ và trang). Phần 11 xong ngày 01/12/2026, người dùng đã báo đạt bấm tay (docs/ke_hoach/phan_11_ke_hoach.md). Phần 12 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
 - Các thư mục chỉ nói là gì, không liệt kê bên trong: node_modules, .git, dist, backend/luu_tru.
 - File backend/.env chỉ nêu tên biến, không ghi giá trị.
 
@@ -217,7 +217,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_08_quan_ly_khoa_hoc.md          Đặc tả Phần 8
       phan_09_trang_chu.md                 Đặc tả Phần 9 (đã làm)
       phan_10_danh_sach_khoa_hoc.md        Đặc tả Phần 10 (đã làm)
-      phan_11_chi_tiet_khoa_hoc.md         Đặc tả Phần 11 (chưa làm)
+      phan_11_chi_tiet_khoa_hoc.md         Đặc tả Phần 11 (đã làm)
       phan_12_gio_hang.md                  Đặc tả Phần 12 (chưa làm)
       phan_13_dat_hang_thanh_toan.md       Đặc tả Phần 13 (chưa làm)
       phan_14_trang_hoc.md                 Đặc tả Phần 14 (chưa làm)
@@ -245,7 +245,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_08_quan_ly_khoa_hoc.md          Kiểm thử Phần 8
       phan_09_trang_chu.md                 Kiểm thử Phần 9 (đã làm)
       phan_10_danh_sach_khoa_hoc.md        Kiểm thử Phần 10 (đã làm)
-      phan_11_chi_tiet_khoa_hoc.md         Kiểm thử Phần 11 (chưa làm)
+      phan_11_chi_tiet_khoa_hoc.md         Kiểm thử Phần 11 (đã làm)
       phan_12_gio_hang.md                  Kiểm thử Phần 12 (chưa làm)
       phan_13_dat_hang_thanh_toan.md       Kiểm thử Phần 13 (chưa làm)
       phan_14_trang_hoc.md                 Kiểm thử Phần 14 (chưa làm)
@@ -1714,7 +1714,7 @@ Thư mục chứa toàn bộ tài liệu chữ. Chia ba nhóm: dac_ta (đặc t�
 | phan_08_quan_ly_khoa_hoc.md | Sửa, ẩn, đăng lại, xóa khóa | quan_ly_khoa_hoc/ (10), ho_so_nguoi_cung_cap.html | Đã làm |
 | phan_09_trang_chu.md | Trang chủ | trang_chu/ (1 màn và 3 ảnh banner) | Đã làm |
 | phan_10_danh_sach_khoa_hoc.md | Danh sách, tìm kiếm, lọc, sắp xếp | danh_sach_khoa_hoc/ (4) | Đã làm |
-| phan_11_chi_tiet_khoa_hoc.md | Chi tiết khóa học, link giới thiệu | chi_tiet_khoa_hoc/ (8), trang_hoc/khoa_hoc_khong_kha_dung.html | Chưa làm |
+| phan_11_chi_tiet_khoa_hoc.md | Chi tiết khóa học, link giới thiệu | chi_tiet_khoa_hoc/ (8), trang_hoc/khoa_hoc_khong_kha_dung.html | Đã làm |
 | phan_12_gio_hang.md | Giỏ hàng | gio_hang/ (5) | Chưa làm |
 | phan_13_dat_hang_thanh_toan.md | Đặt hàng, VNPay, lịch sử và chi tiết đơn | dat_hang_thanh_toan/ (11), ho_so_hoc_vien.html | Chưa làm |
 | phan_14_trang_hoc.md | Trang học, tiến độ, khóa học của tôi | trang_hoc/ (5), ho_so_hoc_vien.html | Chưa làm |
@@ -1863,14 +1863,14 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 ### thiet_ke/chi_tiet_khoa_hoc (Phần 11; Phần 16 dùng thêm)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| chua_dang_nhap.html | Chi tiết khóa khi chưa đăng nhập | Chưa làm |
-| da_dang_nhap_chua_mua.html | Đã đăng nhập, chưa mua | Chưa làm |
-| da_co_trong_gio.html | Đã có trong giỏ | Chưa làm |
-| da_mua.html | Đã mua | Chưa làm |
-| da_mua_chua_hoc_xong_bai_nao.html | Đã mua, chưa học xong bài nào | Chưa làm |
-| nguoi_cung_cap_khac_xem.html | Người cung cấp khác xem | Chưa làm |
-| chu_khoa_hoac_admin_xem.html | Chủ khóa hoặc admin xem | Chưa làm |
-| chu_khoa_xem_bai_trac_nghiem.html | Chủ khóa xem bài trắc nghiệm | Chưa làm |
+| chua_dang_nhap.html | Chi tiết khóa khi chưa đăng nhập | pages/chung/chi_tiet_khoa_hoc/TrangChiTietKhoaHoc.jsx (cac_phan: KhoiThongTinKhoa, DanhSachBaiHoc, KhungMuaHang, KhoiChiaSe, KhoiDanhGia, KhoiCungDanhMuc); dòng nhắc nằm ngay dưới dòng bài theo đặc tả |
+| da_dang_nhap_chua_mua.html | Đã đăng nhập, chưa mua | TrangChiTietKhoaHoc.jsx (link chia sẻ có ?ref) |
+| da_co_trong_gio.html | Đã có trong giỏ | cac_phan/KhungMuaHang.jsx (nút "Đã có trong giỏ - Xem giỏ hàng"; hành vi thêm vào giỏ chờ Phần 12) |
+| da_mua.html | Đã mua | cac_phan/KhungMuaHang.jsx ("Đã sở hữu", tiến độ), DanhSachBaiHoc.jsx ("Đã học"); khối báo cáo vi phạm và viết đánh giá chờ Phần 16 |
+| da_mua_chua_hoc_xong_bai_nao.html | Đã mua, chưa học xong bài nào | cac_phan/KhungMuaHang.jsx ("Đã học 0/y bài"); dòng nhắc viết đánh giá chờ Phần 16 |
+| nguoi_cung_cap_khac_xem.html | Người cung cấp khác xem | cac_phan/KhungMuaHang.jsx (dòng "không thể mua"), DanhSachBaiHoc.jsx (dòng nhắc người cung cấp khác) |
+| chu_khoa_hoac_admin_xem.html | Chủ khóa hoặc admin xem | TrangChiTietKhoaHoc.jsx (không có khối chia sẻ, không có nhãn học thử) |
+| chu_khoa_xem_bai_trac_nghiem.html | Chủ khóa xem bài trắc nghiệm | cac_phan/HopXemTracNghiem.jsx (dùng components/hop_thoai/HopThoai.jsx kiểu rong) |
 
 ### thiet_ke/gio_hang (Phần 12)
 | File | Màn | Trang thật |
@@ -1903,7 +1903,7 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | bai_video_an_danh_sach.html | Bài video, đã ẩn danh sách bài | Chưa làm |
 | bai_tai_lieu.html | Bài tài liệu PDF | Chưa làm |
 | bai_hoc_thu_chua_mua.html | Bài học thử khi chưa mua | Chưa làm |
-| khoa_hoc_khong_kha_dung.html | Khóa học không khả dụng | Chưa làm |
+| khoa_hoc_khong_kha_dung.html | Khóa học không khả dụng | components/khoa_hoc/KhoaHocKhongKhaDung.jsx (Phần 11 dùng ở /khoa-hoc/:id; Phần 14 dùng lại ở trang học) |
 
 ### thiet_ke/trac_nghiem (Phần 15)
 | File | Màn | Trang thật |
@@ -1990,7 +1990,7 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 
 # PHẦN C. Bảng tra ngược theo chức năng
 
-## Bảng tất cả đường API đang có (35 đường)
+## Bảng tất cả đường API đang có (41 đường)
 
 Mọi đường bắt đầu bằng /api. Cột "Ai dùng": Công khai là ai cũng gọi được (kể cả khách); Khách là chỉ người chưa đăng nhập; Đã đăng nhập là cả ba vai trò.
 
@@ -2031,6 +2031,12 @@ Mọi đường bắt đầu bằng /api. Cột "Ai dùng": Công khai là ai c�
 | POST /api/nguoi-cung-cap/khoa-hoc/:id/an | Người cung cấp chủ khóa | quan_ly_khoa_hoc | quanLyKhoaHoc.nhanYeuCau.tuAnKhoa | quanLyKhoaHoc.xuLy.tuAnKhoa | 8 |
 | POST /api/nguoi-cung-cap/khoa-hoc/:id/dang-lai | Người cung cấp chủ khóa | quan_ly_khoa_hoc | quanLyKhoaHoc.nhanYeuCau.dangLaiKhoa | quanLyKhoaHoc.xuLy.dangLaiKhoa | 8 |
 | DELETE /api/nguoi-cung-cap/khoa-hoc/:id | Người cung cấp chủ khóa | quan_ly_khoa_hoc | quanLyKhoaHoc.nhanYeuCau.xoaKhoa | quanLyKhoaHoc.xuLy.xoaKhoa | 8 |
+| GET /api/trang-chu | Công khai | trang_chu | trangChu.nhanYeuCau.duLieuTrangChu | trangChu.xuLy.layDuLieuTrangChu | 9 |
+| GET /api/trang-chu/banner | Công khai | trang_chu | trangChu.nhanYeuCau.danhSachBanner | trangChu.xuLy.layBanner | 9 |
+| GET /api/khoa-hoc | Công khai | danh_sach_khoa_hoc | danhSachKhoaHoc.nhanYeuCau.danhSach | danhSachKhoaHoc.xuLy.layDanhSach | 10 |
+| GET /api/khoa-hoc/:id | Công khai (máy chủ tự xét ai xem được khóa nào) | chi_tiet_khoa_hoc | chiTietKhoaHoc.nhanYeuCau.chiTiet | chiTietKhoaHoc.xuLy.layChiTiet | 11 |
+| GET /api/khoa-hoc/:id/bai/:idBai/trac-nghiem-xem | Chủ khóa, admin | chi_tiet_khoa_hoc | chiTietKhoaHoc.nhanYeuCau.xemTracNghiem | chiTietKhoaHoc.xuLy.layTracNghiemXem | 11 |
+| POST /api/gioi-thieu | Công khai | gioi_thieu | gioiThieu.nhanYeuCau.ghiNho | gioiThieu.xuLy.ghiNho; đọc, ghi cookie ở lib/ghiNhoGioiThieu.js | 11 |
 
 ## Bảng tất cả địa chỉ trang đang có
 
@@ -2040,6 +2046,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 | --- | --- | --- | --- | --- |
 | / | Mọi người | TrangChu.jsx (pages/chung/trang_chu) | KhungCongKhai | Phần 9 |
 | /khoa-hoc | Mọi người | TrangDanhSachKhoaHoc.jsx (pages/chung/danh_sach_khoa_hoc) | KhungCongKhai | Phần 10 |
+| /khoa-hoc/:id | Mọi người (máy chủ xét quyền xem) | TrangChiTietKhoaHoc.jsx (pages/chung/chi_tiet_khoa_hoc) | KhungCongKhai | Phần 11 |
 | /chinh-sach | Mọi người | pages/chung/chinh_sach_loi/TrangChinhSach.jsx | KhungCongKhai | Đã làm (Phần 1) |
 | /dang-ky | Khách | pages/chung/dang_ky/TrangDangKy.jsx | KhungTaiKhoan | Đã làm (Phần 2) |
 | /dang-nhap | Khách | pages/chung/dang_nhap/TrangDangNhap.jsx | KhungTaiKhoan | Đã làm (Phần 3) |
@@ -2395,7 +2402,8 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
 - frontend/src/router/AppRouter.jsx: /gio-hang tạm hiện 404 (chờ Phần 12); 7 mục khu quản trị tạm chỉ có tiêu đề (chờ Phần 19 đến 24).
 - frontend/src/pages/chung/ho_so/TrangHoSo.jsx: các mục "Khóa học của tôi", "Tiến độ học", "Lịch sử đơn hàng", "Ví", "Rút tiền" mới có khung và tiêu đề (chờ Phần 13, 14, 17).
 - frontend/src/components/khung_trang/DauTrang.jsx: bấm chuông thông báo chưa mở gì (chờ Phần 18).
-- Đầu trang có liên kết "Khóa học nổi bật" và menu danh mục mở /khoa-hoc..., chân trang có liên kết danh mục; trang /khoa-hoc đã có từ Phần 10; địa chỉ /khoa-hoc/<id> (bấm thẻ khóa) hiện ra trang 404 cho tới Phần 11.
+- frontend/src/pages/chung/chi_tiet_khoa_hoc/cac_phan/KhungMuaHang.jsx: "Mua ngay", "Thêm vào giỏ hàng" bấm chưa làm gì (chờ Phần 12); "Vào học" tạm mở bài số 1 (Phần 14 đổi sang gọi GET /api/khoa-hoc/:id/vao-hoc).
+- Trang chi tiết khóa học: tên bài, "Xem thử", "Vào học" mở /khoa-hoc/:id/hoc/:idBai, địa chỉ này hiện trang 404 cho tới Phần 14.
 - backend/lib/boDem.js: chú thích "tạm" ghi các Map không tự dọn tên và địa chỉ cũ (đủ cho đồ án).
 
 ## 6. Chi tiết nhỏ
@@ -2426,3 +2434,17 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - components/khoa_hoc/TheKhoaHoc.jsx, TheKhoaHoc.css: nhãn "Đã sở hữu".
   - components/khung_trang/KhungCongKhai.jsx: đưa danh sách danh mục xuống trang con (useOutletContext). DauTrang.jsx: ô tìm kiếm hiện từ khóa đang tìm, gộp dấu cách, cắt 200 ký tự.
   - router/AppRouter.jsx: địa chỉ /khoa-hoc.
+
+## Phần 11 đã thêm những file nào (01/12/2026)
+- Backend:
+  - chuc_nang/chi_tiet_khoa_hoc: chiTietKhoaHoc.duongDan.js (GET /api/khoa-hoc/:id ai cũng gọi được; GET /api/khoa-hoc/:id/bai/:idBai/trac-nghiem-xem chỉ chủ khóa và admin), chiTietKhoaHoc.kiemTra.js (id khóa, id bài trên địa chỉ), chiTietKhoaHoc.nhanYeuCau.js, chiTietKhoaHoc.xuLy.js (ai xem được khóa nào, vai trò người xem, tiến độ, link chia sẻ, câu hỏi kèm đáp án).
+  - chuc_nang/gioi_thieu: gioiThieu.duongDan.js (POST /api/gioi-thieu, ai cũng gọi được), gioiThieu.kiemTra.js (dữ liệu sai dạng đổi thành null, luôn trả 200), gioiThieu.nhanYeuCau.js, gioiThieu.xuLy.js (khóa phải đang bán, mã phải thuộc một tài khoản, luật ghi đè, giữ tối đa 40 khóa).
+  - lib/ghiNhoGioiThieu.js: đọc, ghi cookie ava_gioi_thieu (có chữ ký, httpOnly, 24 giờ); Phần 13 đọc lại để chốt nguồn bán. lib/token.js xuất tuyChonCookie để dùng chung.
+  - repositories: khoaHocRepository.js thêm timChiTiet; danhGiaRepository.js tách điều kiện đánh giá hợp lệ, thêm thongKeKhoa, layDanhSachHopLe (Phần 16 dùng lại cho "Xem thêm đánh giá"); donHangRepository.js thêm hocVienDaMuaKhoa; baiHocRepository.js thêm demCauHoi; tienDoHocRepository.js thêm layTheoKhoa; gioHangRepository.js thêm coTrongGio; nguoiDungRepository.js thêm timTheoMaGioiThieu; heThongRepository.js thêm layGioVaMoc.
+  - constants/nghiepVu.js thêm SO_KHOA_CUNG_DANH_MUC.
+  - tests/phan_11_chi_tiet_khoa_hoc.test.js; tests/phan_08_quan_ly_khoa_hoc.test.js (P08-21 thêm bước trang chi tiết trả 404).
+- Frontend:
+  - pages/chung/chi_tiet_khoa_hoc: TrangChiTietKhoaHoc.jsx, TrangChiTietKhoaHoc.css; cac_phan/KhoiThongTinKhoa.jsx (khối đầu), DanhSachBaiHoc.jsx (danh sách bài, dòng nhắc), KhungMuaHang.jsx (khung mua 3 kiểu), KhoiChiaSe.jsx (chia sẻ, sao chép link), KhoiDanhGia.jsx (đánh giá chỉ xem), KhoiCungDanhMuc.jsx (thẻ khóa cùng danh mục), HopXemTracNghiem.jsx (hộp xem câu hỏi của chủ khóa, admin).
+  - components/khoa_hoc/KhoaHocKhongKhaDung.jsx, .css: màn "Khóa học không khả dụng" (Phần 14 dùng lại). components/hop_thoai/HopThoai.jsx, .css: thêm kiểu rong (hộp rộng 780px, phần giữa tự cuộn).
+  - api/chiTietKhoaHoc.js, api/gioiThieu.js; utils/chiTietKhoaHoc.js và chiTietKhoaHoc.test.js (tách ý, nhãn loại bài, cách bấm bài, câu dòng nhắc, phần trăm sao, xét ghi nhớ link); utils/dinhDang.js thêm dinhDangDiemTracNghiem ("8,00/10").
+  - styles/variables.css thêm --mau-dung, --mau-dung-nen (đáp án đúng); router/AppRouter.jsx: địa chỉ /khoa-hoc/:id.

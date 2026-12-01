@@ -10,7 +10,8 @@ import { HIEU_LUC_MA_XAC_NHAN_PHUT } from '../constants/nghiepVu.js';
 export const TEN_COOKIE_PHIEN = 'ava_phien';
 const HAN_PHIEN_MS = 7 * 24 * 60 * 60 * 1000;
 
-const tuyChonCookie = {
+// Tùy chọn chung của các cookie AVA; lib/ghiNhoGioiThieu.js dùng lại
+export const tuyChonCookie = {
   httpOnly: true,
   sameSite: 'lax',
   secure: config.laProduction,

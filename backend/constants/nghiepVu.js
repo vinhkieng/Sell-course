@@ -81,3 +81,6 @@ export const LY_DO_XOA_BAI_TOI_DA = 255;
 // Trang chủ (Phần 9 mục 9.3)
 export const SO_KHOA_TRANG_CHU = 4; // "Khóa học nổi bật" và "Khóa học mới nhất" mỗi khối 4 khóa
 export const SO_CHUYEN_GIA_TRANG_CHU = 6;
+
+// Chi tiết khóa học (Phần 11 mục 11.3)
+export const SO_KHOA_CUNG_DANH_MUC = 4; // khối "Khóa học cùng danh mục"

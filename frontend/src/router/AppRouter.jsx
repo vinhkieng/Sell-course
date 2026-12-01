@@ -9,6 +9,7 @@ import TrangLoi from '../pages/chung/chinh_sach_loi/TrangLoi.jsx'
 import TrangChinhSach from '../pages/chung/chinh_sach_loi/TrangChinhSach.jsx'
 import TrangChu from '../pages/chung/trang_chu/TrangChu.jsx'
 import TrangDanhSachKhoaHoc from '../pages/chung/danh_sach_khoa_hoc/TrangDanhSachKhoaHoc.jsx'
+import TrangChiTietKhoaHoc from '../pages/chung/chi_tiet_khoa_hoc/TrangChiTietKhoaHoc.jsx'
 import TrangDangKy from '../pages/chung/dang_ky/TrangDangKy.jsx'
 import TrangDangNhap from '../pages/chung/dang_nhap/TrangDangNhap.jsx'
 import TrangXacNhanDangNhap from '../pages/chung/dang_nhap/TrangXacNhanDangNhap.jsx'
@@ -36,6 +37,7 @@ function AppRouter() {
       <Route element={<KhungCongKhai />}>
         <Route index element={<TrangChu />} />
         <Route path="khoa-hoc" element={<TrangDanhSachKhoaHoc />} />
+        <Route path="khoa-hoc/:id" element={<TrangChiTietKhoaHoc />} />
         <Route path="chinh-sach" element={<TrangChinhSach />} />
         {/* tạm: chỉ có bộ chặn vai trò, khách và học viên thấy 404 cho tới Phần 12 */}
         <Route

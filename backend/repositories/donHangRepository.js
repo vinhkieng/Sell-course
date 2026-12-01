@@ -58,6 +58,17 @@ export const SQL_HOC_VIEN_DA_MUA_KHOA = `
       JOIN don_hang dhm ON dhm.id = ctm.id_don_hang
      WHERE ctm.id_khoa_hoc = kh.id AND dhm.id_hoc_vien = ? AND dhm.trang_thai = ? AND ctm.da_hoan_tien = 0)`;
 
+// "Học viên đã mua" một khóa (Phần chung C5): có dòng chi tiết của khóa trong đơn 'Đã thanh toán' của chính học viên,
+// chưa hoàn tiền; không xét trạng thái khóa và tài khoản người cung cấp (Phần 11 mục 11.4)
+export async function hocVienDaMuaKhoa(idHocVien, idKhoaHoc) {
+  const [[dong]] = await pool.query(`SELECT ${SQL_HOC_VIEN_DA_MUA_KHOA} AS co FROM khoa_hoc kh WHERE kh.id = ?`, [
+    idHocVien,
+    TRANG_THAI_DON_HANG.DA_THANH_TOAN,
+    idKhoaHoc,
+  ]);
+  return dong?.co === 1;
+}
+
 // Số học viên khác nhau còn ít nhất một lượt mua chưa hoàn tiền trong đơn 'Đã thanh toán', không tính tài khoản
 // bị khóa (Phần 9 mục 9.3, ô "Học viên" ở trang chủ)
 export async function demHocVienDaMua() {

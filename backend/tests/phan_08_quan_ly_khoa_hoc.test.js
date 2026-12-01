@@ -741,6 +741,8 @@ test('P08-21 Xóa khóa thành công', async () => {
   assert.equal(await tonTai(anhHienTai), false);
   assert.ok(await tonTai(dongAnh.duong_dan_file_cu));
   assert.equal((await layChiTiet(k.id)).status, 404);
+  // Trang chi tiết công khai (Phần 11): khóa đã xóa thì chủ khóa cũng nhận 404
+  assert.equal((await request(app).get(`/api/khoa-hoc/${k.id}`).set('Cookie', ncc01.cookie)).status, 404);
   assert.ok(!(await goi('get', '')).body.khoa_hoc.some((kh) => kh.id === k.id));
 });
 

@@ -84,3 +84,6 @@ export const SO_CHUYEN_GIA_TRANG_CHU = 6;
 
 // Chi tiết khóa học (Phần 11 mục 11.3)
 export const SO_KHOA_CUNG_DANH_MUC = 4; // khối "Khóa học cùng danh mục"
+
+// Giỏ hàng (Phần 12, kế hoạch câu N1): không giới hạn số khóa trong giỏ; mỗi lần gửi danh sách id tối đa 200 id
+export const SO_ID_GIO_TOI_DA = 200;

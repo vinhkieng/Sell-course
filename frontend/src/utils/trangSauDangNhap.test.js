@@ -19,3 +19,12 @@ test('Loại mọi đường dẫn không bắt đầu bằng đúng một "/"',
     expect(trangSauDangNhap(sai, 2)).toBe('/')
   }
 })
+
+test('Đến từ nút mua: học viên về quay_lai, người cung cấp và admin về trang theo vai trò (Phần 12 mục 12.3)', () => {
+  expect(trangSauDangNhap('/gio-hang', 2, true)).toBe('/gio-hang')
+  expect(trangSauDangNhap('/thong-tin-don-hang?mua_ngay=12', 2, true)).toBe('/thong-tin-don-hang?mua_ngay=12')
+  expect(trangSauDangNhap('/gio-hang', 3, true)).toBe('/ho-so#quan-ly-khoa-hoc')
+  expect(trangSauDangNhap('/thong-tin-don-hang?mua_ngay=12', 1, true)).toBe('/quan-tri/khoa-hoc')
+  // Không đến từ nút mua thì người cung cấp vẫn về quay_lai như bình thường
+  expect(trangSauDangNhap('/khoa-hoc/5', 3, false)).toBe('/khoa-hoc/5')
+})

@@ -2,22 +2,23 @@
 // Trang "Xác nhận đăng nhập" /xac-nhan-dang-nhap (Phần 3 mục 3.3), theo thiet_ke/dang_nhap/xac_nhan_dang_nhap.html.
 // Gmail đã che và thời điểm hết đếm ngược lấy từ state của bộ chuyển trang, không có thì từ sessionStorage;
 // cả hai đều không có thì về /dang-nhap. Giữ nguyên ?quay_lai và ?tu=mua để dùng sau khi xác nhận xong.
+// Xác nhận xong: xử lý giỏ tạm và chọn trang đi tiếp ở hooks/useHoanTatDangNhap.js (Phần 12 mục 12.3).
 import { useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../../hooks/useAuth.js'
 import { useDemNguoc } from '../../../hooks/useDemNguoc.js'
+import { useHoanTatDangNhap } from '../../../hooks/useHoanTatDangNhap.js'
 import { xacNhanDangNhap, guiLaiMaDangNhap } from '../../../api/dangNhap.js'
-import { trangSauDangNhap } from '../../../utils/trangSauDangNhap.js'
 import { docLuotCho, luuLuotCho, xoaLuotCho, LUOT_XAC_NHAN_DANG_NHAP as KHOA } from '../../../utils/thoiGianChoGuiLaiMa.js'
 import KhungTaiKhoan, { DongBao } from '../../../components/khung_trang/KhungTaiKhoan.jsx'
 import ONhapChung from '../../../components/bieu_mau/ONhapChung.jsx'
 import './TrangXacNhanDangNhap.css'
 
 function TrangXacNhanDangNhap() {
-  const { nguoiDung, dangTai, setNguoiDung } = useAuth()
+  const { nguoiDung, dangTai } = useAuth()
+  const hoanTat = useHoanTatDangNhap()
   const navigate = useNavigate()
   const { state, search } = useLocation()
-  const [thamSo] = useSearchParams()
   const [luot, setLuot] = useState(() => (state?.gmail ? state : docLuotCho(KHOA)))
   const [ma, setMa] = useState('')
   const [loi, setLoi] = useState('')
@@ -42,8 +43,7 @@ function TrangXacNhanDangNhap() {
     try {
       const kq = await xacNhanDangNhap(ma)
       xoaLuotCho(KHOA)
-      navigate(trangSauDangNhap(thamSo.get('quay_lai'), kq.vai_tro), { replace: true })
-      setNguoiDung(kq)
+      await hoanTat(kq)
     } catch (loiGoi) {
       if (loiGoi.ma === 'KHONG_CO_LUOT_CHO_XAC_NHAN') return veDangNhap()
       setLoi(loiGoi.cacO.ma ?? loiGoi.message)

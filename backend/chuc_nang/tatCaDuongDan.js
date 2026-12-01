@@ -19,6 +19,7 @@ import trangChu from './trang_chu/trangChu.duongDan.js';
 import danhSachKhoaHoc from './danh_sach_khoa_hoc/danhSachKhoaHoc.duongDan.js';
 import chiTietKhoaHoc from './chi_tiet_khoa_hoc/chiTietKhoaHoc.duongDan.js';
 import gioiThieu from './gioi_thieu/gioiThieu.duongDan.js';
+import gioHang from './gio_hang/gioHang.duongDan.js';
 
 const router = Router();
 
@@ -43,5 +44,6 @@ router.use(trangChu);
 router.use(danhSachKhoaHoc);
 router.use(chiTietKhoaHoc);
 router.use(gioiThieu);
+router.use(gioHang);
 
 export default router;

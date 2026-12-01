@@ -55,6 +55,9 @@ function TrangChiTietKhoaHoc() {
   const [ketQua, setKetQua] = useState({ id: null, duLieu: null, khongThay: false })
   const idNguoiXem = nguoiDung?.id ?? null
   const idHopLe = MAU_ID.test(id)
+  // Tăng lên thì tải lại dữ liệu (thêm vào giỏ mà máy chủ báo đã sở hữu, kế hoạch Phần 12 câu U4)
+  const [lanTai, setLanTai] = useState(0)
+  const taiLai = useCallback(() => setLanTai((n) => n + 1), [])
 
   useEffect(() => {
     if (!idHopLe) return undefined
@@ -71,7 +74,7 @@ function TrangChiTietKhoaHoc() {
       conDung = false
     }
     // Đăng nhập, đăng xuất ngay trên trang thì tải lại để khung mua, khối chia sẻ đúng người xem mới
-  }, [id, idHopLe, idNguoiXem, hienThongBao])
+  }, [id, idHopLe, idNguoiXem, hienThongBao, lanTai])
 
   // Ghi nhớ link giới thiệu một lần, khi trang này là trang đầu tiên hiện ra (React Router đặt key 'default' cho địa chỉ
   // lúc tải trang) và trang trước không thuộc website. Máy chủ tự bỏ qua mã sai hoặc khóa không đang bán.
@@ -141,11 +144,13 @@ function TrangChiTietKhoaHoc() {
 
         <div className="ctk-ben-phai">
           <KhungMuaHang
+            key={khoa.id}
             khoa={khoa}
             baiHoc={baiHoc}
             vaiTro={vaiTro}
             tienDo={tienDo}
             coTrongGio={duLieu.co_trong_gio}
+            onTaiLai={taiLai}
           />
           {duLieu.link_chia_se && <KhoiChiaSe link={duLieu.link_chia_se} />}
         </div>

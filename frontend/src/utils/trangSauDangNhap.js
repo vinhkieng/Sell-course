@@ -12,7 +12,10 @@ const TRANG_THEO_VAI_TRO = {
 // eslint-disable-next-line no-control-regex -- cố ý tìm ký tự điều khiển
 const DUONG_DAN_NOI_BO = /^\/(?![/\\])[^\\\u0000-\u001f\u007f]*$/
 
-export function trangSauDangNhap(quayLai, vaiTro) {
-  if (typeof quayLai === 'string' && DUONG_DAN_NOI_BO.test(quayLai)) return quayLai
+// tuMua: đến từ nút "Mua", "Mua ngay" (?tu=mua). Người cung cấp, admin không mua được nên bỏ quay_lai, về trang theo
+// vai trò (Phần 12 mục 12.3, kế hoạch Phần 12 câu U7).
+export function trangSauDangNhap(quayLai, vaiTro, tuMua = false) {
+  const boQuayLai = tuMua && vaiTro !== VAI_TRO.HOC_VIEN
+  if (!boQuayLai && typeof quayLai === 'string' && DUONG_DAN_NOI_BO.test(quayLai)) return quayLai
   return TRANG_THEO_VAI_TRO[vaiTro] ?? '/'
 }

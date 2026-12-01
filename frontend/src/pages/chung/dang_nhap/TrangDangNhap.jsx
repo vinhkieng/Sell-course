@@ -2,11 +2,12 @@
 // Trang đăng nhập /dang-nhap (Phần 3), theo thiet_ke/dang_nhap/.
 // Nhận ?quay_lai=<đường dẫn nội bộ> và ?tu=mua. Câu báo khi bị đẩy ra (tài khoản bị khóa, đăng nhập nơi khác)
 // đến qua state.cauBao của bộ chuyển trang (Phần 1) và hiện thành dòng đỏ phía trên nút.
+// Đăng nhập xong: xử lý giỏ tạm và chọn trang đi tiếp ở hooks/useHoanTatDangNhap.js (Phần 12 mục 12.3).
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../../hooks/useAuth.js'
+import { useHoanTatDangNhap } from '../../../hooks/useHoanTatDangNhap.js'
 import { dangNhap } from '../../../api/dangNhap.js'
-import { trangSauDangNhap } from '../../../utils/trangSauDangNhap.js'
 import { luuLuotCho, LUOT_XAC_NHAN_DANG_NHAP } from '../../../utils/thoiGianChoGuiLaiMa.js'
 import KhungTaiKhoan, { DongBao } from '../../../components/khung_trang/KhungTaiKhoan.jsx'
 import ONhapChung from '../../../components/bieu_mau/ONhapChung.jsx'
@@ -22,7 +23,8 @@ function kiemTraHaiO({ ten_dang_nhap, mat_khau }) {
 }
 
 function TrangDangNhap() {
-  const { nguoiDung, dangTai, setNguoiDung } = useAuth()
+  const { nguoiDung, dangTai } = useAuth()
+  const hoanTat = useHoanTatDangNhap()
   const navigate = useNavigate()
   const { state, search } = useLocation()
   const [thamSo] = useSearchParams()
@@ -52,8 +54,7 @@ function TrangDangNhap() {
         })
         return
       }
-      navigate(trangSauDangNhap(thamSo.get('quay_lai'), kq.vai_tro), { replace: true })
-      setNguoiDung(kq)
+      await hoanTat(kq)
     } catch (loiGoi) {
       if (Object.keys(loiGoi.cacO).length > 0) setLoi(loiGoi.cacO)
       else setLoiMayChu(loiGoi.message)

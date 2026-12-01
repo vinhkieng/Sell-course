@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
+import { useGioHang } from '../../hooks/useGioHang.js'
 import { VAI_TRO, TEN_VAI_TRO } from '../../constants/vaiTro.js'
 import { tenHienThi } from '../../utils/dinhDang.js'
 import { chuanHoaTuKhoa } from '../../utils/danhSachKhoaHoc.js'
@@ -42,6 +43,8 @@ const boChon = () => document.activeElement?.blur()
 
 function DauTrang({ danhMuc }) {
   const { nguoiDung, dangXuat } = useAuth()
+  // Khách đếm theo giỏ tạm trong trình duyệt, học viên đếm theo giỏ của tài khoản (Phần 12 mục 12.3)
+  const { soKhoaTrongGio } = useGioHang()
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const tuKhoaDangTim = pathname === '/khoa-hoc' ? chuanHoaTuKhoa(new URLSearchParams(search).get('tu_khoa') ?? '') : ''
@@ -128,7 +131,7 @@ function DauTrang({ danhMuc }) {
       {coGio && (
         <Link to="/gio-hang" aria-label="Giỏ hàng" className="dt-tron">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.4a1 1 0 0 0 1-.8L19 8H6" /><circle cx="9" cy="19.5" r="1.5" /><circle cx="17" cy="19.5" r="1.5" /></svg>
-          {nguoiDung?.so_khoa_trong_gio > 0 && <span className="so-tron">{nguoiDung.so_khoa_trong_gio}</span>}
+          {soKhoaTrongGio > 0 && <span className="so-tron">{soKhoaTrongGio}</span>}
         </Link>
       )}
 

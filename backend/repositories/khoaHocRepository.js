@@ -196,3 +196,58 @@ export async function demKhoaCongKhai(boLoc) {
   const [[dong]] = await pool.query(`SELECT COUNT(*) AS so ${TU_BANG_CONG_KHAI} WHERE ${where}`, thamSo);
   return dong.so;
 }
+
+// ===== Giỏ hàng (Phần 12) =====
+
+// Tình trạng của khóa trong giỏ (Phần 12 mục 12.3): 'da_so_huu' khi học viên đang có quyền học (đã mua, khóa không
+// bị gỡ, người cung cấp không bị khóa; khóa bị ẩn vẫn tính, kế hoạch Phần 12 câu U3), 'mua_duoc' khi khóa công khai
+// (câu K2), còn lại 'khong_con_ban'. Câu gọi lọc kh.da_xoa = 0. Tham số đi kèm: thamSoTinhTrangGio(idHocVien).
+const SQL_COT_GIO_HANG = `
+  kh.id, kh.ten_khoa_hoc, kh.anh_bia, kh.gia_ban, nd.ho_ten AS ho_ten_nguoi_cung_cap,
+  (SELECT COUNT(*) FROM bai_hoc bh WHERE bh.id_khoa_hoc = kh.id AND bh.da_xoa = 0) AS so_bai,
+  CASE
+    WHEN ${SQL_HOC_VIEN_DA_MUA_KHOA} AND kh.trang_thai <> ? AND nd.khoa = 0 THEN 'da_so_huu'
+    WHEN kh.trang_thai = ? AND nd.khoa = 0 THEN 'mua_duoc'
+    ELSE 'khong_con_ban'
+  END AS tinh_trang`;
+
+// idHocVien null (khách) thì không khóa nào ra 'da_so_huu'
+const thamSoTinhTrangGio = (idHocVien) => [
+  idHocVien,
+  TRANG_THAI_DON_HANG.DA_THANH_TOAN,
+  TRANG_THAI_KHOA_HOC.BI_GO_VINH_VIEN,
+  TRANG_THAI_KHOA_HOC.DANG_BAN,
+];
+
+// Các khóa chưa xóa trong giỏ của học viên, khóa thêm sau đứng trước (kế hoạch Phần 12 câu U5)
+export async function layKhoaTrongGio(idHocVien) {
+  const [rows] = await pool.query(
+    `SELECT ${SQL_COT_GIO_HANG}
+       ${TU_BANG_CONG_KHAI}
+       JOIN gio_hang g ON g.id_khoa_hoc = kh.id
+      WHERE g.id_hoc_vien = ? AND kh.da_xoa = 0
+      ORDER BY g.id DESC`,
+    [...thamSoTinhTrangGio(idHocVien), idHocVien],
+  );
+  return rows;
+}
+
+// Thông tin hiện tại của các khóa chưa xóa trong giỏ tạm của khách (Phần 12 mục 12.4); id không có thì bị bỏ.
+// Thứ tự do trang tự xếp theo giỏ tạm.
+export async function layKhoaGioTam(ids) {
+  if (ids.length === 0) return [];
+  const [rows] = await pool.query(
+    `SELECT ${SQL_COT_GIO_HANG} ${TU_BANG_CONG_KHAI} WHERE kh.id IN (?) AND kh.da_xoa = 0`,
+    [...thamSoTinhTrangGio(null), ids],
+  );
+  return rows;
+}
+
+// Tình trạng một khóa đối với học viên khi thêm vào giỏ; khóa không có hoặc đã xóa thì trả null
+export async function tinhTrangTrongGio(idKhoaHoc, idHocVien) {
+  const [[dong]] = await pool.query(
+    `SELECT ${SQL_COT_GIO_HANG} ${TU_BANG_CONG_KHAI} WHERE kh.id = ? AND kh.da_xoa = 0`,
+    [...thamSoTinhTrangGio(idHocVien), idKhoaHoc],
+  );
+  return dong?.tinh_trang ?? null;
+}

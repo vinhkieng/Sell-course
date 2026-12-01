@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 26 chức năng đã làm (Phần 1 đến Phần 9), xếp theo thứ tự người dùng gặp.
+Có 32 chức năng đã làm (Phần 1 đến Phần 12), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -85,6 +85,7 @@ Ngoài 7 bước, mọi lần gửi lên máy chủ còn đi qua hai chỗ dùng
 - File phụ: boDem.js (backend > lib) đếm số lần nhập sai để tạm chặn, tìm `export function ghiSaiDangNhap`.
 - File phụ: token.js (backend > lib) tạo thẻ đăng nhập cất trong trình duyệt, tìm `export function datPhien`.
 - File phụ: khungTrang.xuLy.js (backend > chuc_nang > khung_trang) gom thông tin người vừa đăng nhập để trả về trang, tìm `export async function thongTinNguoiXem`.
+- File phụ: useHoanTatDangNhap.js (frontend > src > hooks) sau khi đăng nhập xử lý giỏ tạm (Phần 12) rồi mở trang tiếp theo, tìm `export function useHoanTatDangNhap`; trang nhập mã xác nhận cũng dùng file này.
 - File phụ: trangSauDangNhap.js (frontend > src > utils) chọn trang mở ra sau khi đăng nhập, tìm `export function trangSauDangNhap`.
 - Bảng database dùng:
   - nguoi_dung: lưu tài khoản, mật khẩu đã mã hóa, tài khoản có bị khóa không.
@@ -748,6 +749,81 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 - Bảng database dùng:
   - nguoi_dung: mã giới thiệu thuộc tài khoản nào.
   - khoa_hoc, nguoi_cung_cap: khóa có đang bán không, mã của chủ khóa.
+
+## Thêm vào giỏ hàng và Mua ngay
+- Người dùng làm gì: Ở trang chi tiết khóa học, bấm "Thêm vào giỏ hàng" (học viên lưu vào giỏ của tài khoản, khách lưu vào giỏ tạm trong trình duyệt) hoặc "Mua ngay" (học viên sang trang Thông tin đơn hàng, khách sang trang đăng nhập).
+- Địa chỉ trang: /khoa-hoc/:id
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Đã thêm vào giỏ hàng", "Đã có trong giỏ - Xem giỏ hàng"
+- Thư mục trang: frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan (KhungMuaHang.jsx)
+- File api: frontend > src > api > gioHang.js
+- Thư mục backend: backend > chuc_nang > gio_hang
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | KhungMuaHang.jsx | frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan | `async function themVaoGioHang` | Khách thì thêm vào giỏ tạm, học viên thì gửi lên máy chủ; hiện ô thông báo và đổi nút; "Mua ngay" mở trang đơn hàng hoặc trang đăng nhập. |
+| 2. Gửi lên máy chủ | gioHang.js | frontend > src > api | `export const themVaoGio` | Gửi id khóa cần thêm lên máy chủ. |
+| 3. Địa chỉ API (duongDan) | gioHang.duongDan.js | backend > chuc_nang > gio_hang | `router.post('/gio-hang'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | gioHang.kiemTra.js | backend > chuc_nang > gio_hang | `export const schemaThem` | Kiểm id khóa là số nguyên dương. |
+| 5. Nhận yêu cầu (nhanYeuCau) | gioHang.nhanYeuCau.js | backend > chuc_nang > gio_hang | `export async function them` | Nhận yêu cầu, giao cho phần luật rồi trả số khóa trong giỏ. |
+| 6. Luật nghiệp vụ (xuLy) | gioHang.xuLy.js | backend > chuc_nang > gio_hang | `export async function them` | Chỉ thêm khóa đang bán; báo "Bạn đã sở hữu khóa học này", "Không còn bán", "Khóa học đã có trong giỏ hàng" khi không thêm được. |
+| 7. Đọc ghi database (repositories) | gioHangRepository.js | backend > repositories | `export async function them` | Thêm một dòng giỏ; tình trạng khóa đọc ở khoaHocRepository.js `tinhTrangTrongGio`. |
+
+- File phụ: GioHangProvider.jsx (frontend > src > contexts) giữ giỏ tạm của khách và số trên biểu tượng giỏ ở đầu trang, tìm `export function GioHangProvider`.
+- File phụ: gioTam.js (frontend > src > utils) đọc, ghi giỏ tạm trong trình duyệt (localStorage "ava_gio_tam"), tìm `export function docGioTam`.
+- File phụ: gioHang.js (frontend > src > utils) đường dẫn khi bấm "Mua ngay", tìm `export const duongMuaNgay`.
+- Bảng database dùng:
+  - gio_hang: khóa trong giỏ của học viên.
+  - khoa_hoc, nguoi_dung: khóa có đang bán không, người cung cấp có bị khóa không.
+  - don_hang, chi_tiet_don_hang: học viên đã sở hữu khóa chưa.
+
+## Trang giỏ hàng
+- Người dùng làm gì: Mở giỏ hàng, tích các khóa muốn mua, xem tổng tiền, xóa một khóa hoặc xóa tất cả, bấm "Mua".
+- Địa chỉ trang: /gio-hang
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Tóm tắt đơn hàng", "Hãy chọn ít nhất một khóa học", "Giỏ hàng của bạn đang trống"
+- Thư mục trang: frontend > src > pages > chung > gio_hang
+- File api: frontend > src > api > gioHang.js
+- Thư mục backend: backend > chuc_nang > gio_hang
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangGioHang.jsx | frontend > src > pages > chung > gio_hang | `function TrangGioHang` | Xin giỏ (học viên) hoặc thông tin các khóa trong giỏ tạm (khách), giữ các khóa đã tích, xóa, bấm "Mua". |
+| 2. Gửi lên máy chủ | gioHang.js | frontend > src > api | `export const layGioHang` | Xin giỏ của học viên; khách dùng `xemGioTam`; xóa dùng `xoaKhoiGio`, `xoaTatCaGio`. |
+| 3. Địa chỉ API (duongDan) | gioHang.duongDan.js | backend > chuc_nang > gio_hang | `router.get('/gio-hang'` | Đưa yêu cầu tới đúng chỗ xử lý; đường xem giỏ tạm ai cũng gọi được, các đường khác chỉ học viên. |
+| 4. Kiểm dữ liệu (kiemTra) | gioHang.kiemTra.js | backend > chuc_nang > gio_hang | `export const schemaDanhSachId` | Kiểm danh sách id khóa (tối đa 200 id mỗi lần) và id trên địa chỉ khi xóa. |
+| 5. Nhận yêu cầu (nhanYeuCau) | gioHang.nhanYeuCau.js | backend > chuc_nang > gio_hang | `export async function xemGio` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | gioHang.xuLy.js | backend > chuc_nang > gio_hang | `export async function xemGio` | Bỏ khóa đã xóa khỏi giỏ rồi trả các khóa kèm tình trạng mua được, không còn bán, đã sở hữu. |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function layKhoaTrongGio` | Đọc các khóa trong giỏ kèm giá hiện tại, số bài, họ tên người cung cấp và tình trạng; khách dùng `layKhoaGioTam`. |
+
+- File phụ: DongKhoaTrongGio.jsx, KhungTomTatDonHang.jsx, GioHangTrong.jsx (frontend > src > pages > chung > gio_hang > cac_phan) vẽ một dòng khóa, khung tóm tắt và giỏ trống, tìm `function DongKhoaTrongGio`.
+- File phụ: gioHang.js (frontend > src > utils) chọn khóa tích được, tính tổng tiền, xếp giỏ tạm, tìm `export const tongTien`.
+- File phụ: gioHangRepository.js (backend > repositories) xóa một khóa, xóa hết, bỏ khóa đã xóa, tìm `export async function xoaKhoaDaXoa`.
+- Bảng database dùng:
+  - gio_hang: các khóa trong giỏ của học viên.
+  - khoa_hoc, bai_hoc, nguoi_dung: giá hiện tại, số bài, họ tên người cung cấp, khóa còn bán không.
+  - don_hang, chi_tiet_don_hang: học viên đã sở hữu khóa chưa.
+
+## Gộp giỏ tạm sau khi đăng nhập
+- Người dùng làm gì: Khách thêm khóa vào giỏ rồi đăng nhập (cả khi phải nhập mã xác nhận). Học viên: các khóa được gộp vào giỏ tài khoản; đến từ "Mua" thì về /gio-hang, từ "Mua ngay" thì về trang Thông tin đơn hàng. Người cung cấp, admin: giỏ tạm bị xóa, hiện "Tài khoản này không mua được khóa học".
+- Địa chỉ trang: /dang-nhap, /xac-nhan-dang-nhap (có ?tu=mua&quay_lai=... khi đến từ nút mua)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Tài khoản này không mua được khóa học"
+- Thư mục trang: frontend > src > pages > chung > dang_nhap
+- File api: frontend > src > api > gioHang.js
+- Thư mục backend: backend > chuc_nang > gio_hang
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | useHoanTatDangNhap.js | frontend > src > hooks | `export function useHoanTatDangNhap` | Sau khi đăng nhập xong: gộp hoặc xóa giỏ tạm, báo câu khi cần, rồi mở trang tiếp theo; TrangDangNhap.jsx và TrangXacNhanDangNhap.jsx cùng gọi. |
+| 2. Gửi lên máy chủ | gioHang.js | frontend > src > api | `export const gopGioTam` | Gửi danh sách id khóa trong giỏ tạm lên máy chủ. |
+| 3. Địa chỉ API (duongDan) | gioHang.duongDan.js | backend > chuc_nang > gio_hang | `router.post('/gio-hang/gop'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | gioHang.kiemTra.js | backend > chuc_nang > gio_hang | `export const schemaDanhSachId` | Kiểm danh sách id khóa, bỏ id trùng, tối đa 200 id. |
+| 5. Nhận yêu cầu (nhanYeuCau) | gioHang.nhanYeuCau.js | backend > chuc_nang > gio_hang | `export async function gop` | Nhận yêu cầu, giao cho phần luật rồi trả số khóa trong giỏ. |
+| 6. Luật nghiệp vụ (xuLy) | gioHang.xuLy.js | backend > chuc_nang > gio_hang | `export async function gop` | Thêm các khóa của giỏ tạm vào giỏ, không trùng khóa đã có. |
+| 7. Đọc ghi database (repositories) | gioHangRepository.js | backend > repositories | `export async function gop` | Thêm các khóa chưa xóa theo đúng thứ tự; id không có, khóa đã xóa, khóa đã có trong giỏ thì bỏ qua. |
+
+- File phụ: trangSauDangNhap.js (frontend > src > utils) chọn trang mở ra sau khi đăng nhập; người cung cấp, admin đến từ nút mua thì về trang của vai trò, tìm `export function trangSauDangNhap`.
+- Bảng database dùng:
+  - gio_hang: giỏ của học viên sau khi gộp.
+  - khoa_hoc: bỏ khóa đã xóa.
 
 ## Banner trang chủ
 - Người dùng làm gì: Xem các banner tự chuyển ở đầu trang chủ, bấm chấm tròn để nhảy tới một banner, bấm banner để mở trang khóa học.

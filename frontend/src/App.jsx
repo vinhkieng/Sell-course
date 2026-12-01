@@ -3,6 +3,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthProvider.jsx'
 import { ThongBaoProvider } from './contexts/ThongBaoProvider.jsx'
+import { GioHangProvider } from './contexts/GioHangProvider.jsx'
 import AppRouter from './router/AppRouter.jsx'
 import TuCuonTrang from './components/he_thong/TuCuonTrang.jsx'
 import BatLoiTrang from './components/he_thong/BatLoiTrang.jsx'
@@ -13,9 +14,11 @@ function Goc() {
       <TuCuonTrang />
       <AuthProvider>
         <ThongBaoProvider>
-          <BatLoiTrang>
-            <AppRouter />
-          </BatLoiTrang>
+          <GioHangProvider>
+            <BatLoiTrang>
+              <AppRouter />
+            </BatLoiTrang>
+          </GioHangProvider>
         </ThongBaoProvider>
       </AuthProvider>
     </>

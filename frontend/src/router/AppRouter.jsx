@@ -16,6 +16,7 @@ import TrangXacNhanDangNhap from '../pages/chung/dang_nhap/TrangXacNhanDangNhap.
 import TrangQuenMatKhau from '../pages/chung/quen_mat_khau/TrangQuenMatKhau.jsx'
 import TrangDatLaiMatKhau from '../pages/chung/quen_mat_khau/TrangDatLaiMatKhau.jsx'
 import TrangHoSo from '../pages/chung/ho_so/TrangHoSo.jsx'
+import TrangGioHang from '../pages/chung/gio_hang/TrangGioHang.jsx'
 import TrangQuanTriDanhMuc from '../pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx'
 import TrangTaoKhoaHoc from '../pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx'
 import TrangQuanLyKhoaHoc from '../pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx'
@@ -39,12 +40,12 @@ function AppRouter() {
         <Route path="khoa-hoc" element={<TrangDanhSachKhoaHoc />} />
         <Route path="khoa-hoc/:id" element={<TrangChiTietKhoaHoc />} />
         <Route path="chinh-sach" element={<TrangChinhSach />} />
-        {/* tạm: chỉ có bộ chặn vai trò, khách và học viên thấy 404 cho tới Phần 12 */}
+        {/* Khách và học viên có giỏ; người cung cấp, admin thấy 403 (Phần 12 mục 12.1) */}
         <Route
           path="gio-hang"
           element={
             <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN]} choKhach>
-              <TrangLoi ma={404} />
+              <TrangGioHang />
             </ChanTheoVaiTro>
           }
         />

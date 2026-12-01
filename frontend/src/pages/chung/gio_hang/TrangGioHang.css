@@ -1,0 +1,412 @@
+/* Trang giỏ hàng, theo thiet_ke/gio_hang/. Máy tính: danh sách bên trái, khung "Tóm tắt đơn hàng" 340px bên phải dính khi
+   cuộn. Dưới 1024px: khung tóm tắt xuống dưới danh sách, không dính (kế hoạch Phần 12 câu U1). Dưới 600px: mỗi dòng khóa
+   có ô tích, ảnh nhỏ, tên trên một hàng; giá và nút "Xóa" xuống hàng dưới. */
+.trang-gio-hang {
+  max-width: var(--rong-toi-da);
+  margin: 0 auto;
+  padding: 16px 24px 72px;
+}
+
+.trang-gio-hang h1 {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+
+.gh-so-khoa {
+  margin: 0 0 24px;
+  color: var(--mau-chu-phu);
+}
+
+.trang-gio-hang input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--mau-chinh);
+  margin: 0;
+  flex: none;
+}
+
+.gh-than {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+/* ===== Danh sách ===== */
+.gh-danh-sach {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 32px;
+}
+
+.gh-dau-ds {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+}
+
+.gh-chon-het {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.gh-nut-xoa {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mau-chu-phu);
+}
+
+.gh-nut-xoa:hover:not(:disabled) {
+  color: var(--mau-loi);
+}
+
+.gh-dong {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--mau-chinh-nhat);
+}
+
+.gh-o-bia {
+  flex: none;
+}
+
+.gh-bia {
+  width: 150px;
+  height: 100px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.gh-thong-tin {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gh-chu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+  overflow-wrap: anywhere;
+}
+
+.gh-ten {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--mau-chu);
+}
+
+a.gh-ten:hover {
+  color: var(--mau-chinh);
+}
+
+.gh-nhan {
+  align-self: flex-start;
+  white-space: normal;
+}
+
+.gh-nhan.khong-ban {
+  background: var(--mau-loi-nen);
+  color: var(--mau-loi-dam);
+}
+
+.gh-nhan.so-huu {
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+}
+
+.gh-gia-xoa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.gh-gia {
+  font-size: 20px;
+  color: var(--mau-chinh);
+  white-space: nowrap;
+}
+
+.gh-gia.khong-ban {
+  color: var(--mau-chu-mo);
+  text-decoration: line-through;
+}
+
+.gh-gia.so-huu {
+  opacity: 0.55;
+}
+
+/* Khóa không tích được: ảnh và chữ mờ, nhãn giữ rõ */
+.gh-dong.mo .gh-o-bia {
+  opacity: 0.45;
+}
+
+.gh-dong.mo .gh-chu {
+  opacity: 0.55;
+}
+
+/* Ảnh bìa mặc định: nền, một hình tròn (::before) góc dưới trái, một khối bo góc (::after) góc trên phải.
+   4 kiểu màu như các dòng mẫu của thiết kế, chọn theo id khóa. */
+.gh-bia.mac-dinh {
+  position: relative;
+  overflow: hidden;
+  background: var(--nen-bia);
+}
+
+.gh-bia.mac-dinh::before,
+.gh-bia.mac-dinh::after {
+  content: '';
+  position: absolute;
+}
+
+.gh-bia.mac-dinh::before {
+  left: 18px;
+  bottom: -26px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--tron-bia);
+}
+
+.gh-bia.mac-dinh::after {
+  right: 16px;
+  top: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--vuong-bia);
+}
+
+.gh-bia.kieu-0 {
+  --nen-bia: var(--mau-xanh-nhat);
+  --tron-bia: var(--mau-chinh);
+  --vuong-bia: var(--mau-nhan);
+}
+
+.gh-bia.kieu-1 {
+  --nen-bia: var(--mau-vang-bia);
+  --tron-bia: var(--mau-nhan);
+  --vuong-bia: var(--mau-chu);
+}
+
+.gh-bia.kieu-2 {
+  --nen-bia: var(--mau-lam-nen);
+  --tron-bia: var(--mau-lam);
+  --vuong-bia: var(--mau-nhan);
+}
+
+.gh-bia.kieu-3 {
+  --nen-bia: var(--mau-tim-hong-nen);
+  --tron-bia: var(--mau-tim-hong);
+  --vuong-bia: var(--mau-nhan);
+}
+
+/* ===== Tóm tắt đơn hàng ===== */
+.gh-tom-tat {
+  flex: 0 0 340px;
+  width: 340px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 16px;
+}
+
+.gh-tom-tat h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.gh-tt-dong {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--mau-chu-phu);
+}
+
+.gh-tt-dong b {
+  color: var(--mau-chu);
+}
+
+.gh-tt-ten {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gh-tt-dong span:last-child {
+  white-space: nowrap;
+}
+
+.gh-tt-tong {
+  border-top: 1px solid var(--mau-chinh-nhat);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.gh-tt-tien {
+  font-size: 30px;
+  color: var(--mau-chinh);
+  letter-spacing: -1px;
+}
+
+.gh-nut-mua {
+  height: 54px;
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.gh-nut-mua:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.gh-nut-mua:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gh-tt-nhac {
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+  text-align: center;
+}
+
+/* ===== Giỏ trống ===== */
+.gh-trong {
+  padding: 72px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.gh-trong-tron {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--mau-nen);
+  color: var(--mau-chinh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gh-trong b {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.gh-kham-pha {
+  margin-top: 8px;
+}
+
+/* ===== Màn hẹp ===== */
+@media (max-width: 1023px) {
+  .gh-than {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .gh-tom-tat {
+    flex: none;
+    width: auto;
+    position: static;
+  }
+}
+
+@media (max-width: 599px) {
+  .trang-gio-hang {
+    padding: 8px 16px 48px;
+  }
+
+  .trang-gio-hang h1 {
+    font-size: 32px;
+  }
+
+  .gh-danh-sach,
+  .gh-tom-tat {
+    padding: 20px;
+  }
+
+  .gh-dong {
+    display: grid;
+    grid-template-columns: auto 96px minmax(0, 1fr);
+    gap: 12px 14px;
+    padding: 16px 0;
+  }
+
+  .gh-bia {
+    width: 96px;
+    height: 64px;
+    border-radius: 12px;
+  }
+
+  .gh-bia.mac-dinh::before {
+    left: 10px;
+    bottom: -18px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .gh-bia.mac-dinh::after {
+    right: 10px;
+    top: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  .gh-ten {
+    font-size: 16px;
+  }
+
+  .gh-gia-xoa {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .gh-gia {
+    font-size: 18px;
+  }
+
+  .gh-tt-tien {
+    font-size: 26px;
+  }
+
+  .gh-trong {
+    padding: 48px 20px;
+  }
+}

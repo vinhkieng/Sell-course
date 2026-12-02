@@ -1,5 +1,9 @@
 // Hàm tạo dữ liệu nhanh cho kiểm thử, các phần sau dùng lại.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { randomBytes, randomUUID } from 'node:crypto';
 import bcrypt from 'bcrypt';
+import config from '../config.js';
 import pool from '../database/db.js';
 import { TEN_COOKIE_PHIEN, taoMaPhien } from '../lib/token.js';
 import { sinhMaGioiThieu } from '../lib/maGioiThieu.js';
@@ -149,4 +153,52 @@ export async function taoDonHang(
     );
   }
   return don.insertId;
+}
+
+// File giả rất nhỏ, đúng mấy byte đầu như Phần chung C12: video có "ftyp" ở byte thứ 4, PDF bắt đầu bằng "%PDF-".
+// Mỗi byte sau phần đầu mang số thứ tự (chia 256) để kiểm được từng đoạn khi phát theo Range.
+function noiDungFileGia(loai, soByte) {
+  const dau = loai === LOAI_BAI_HOC.VIDEO ? Buffer.from([0, 0, 0, 24, ...Buffer.from('ftypisom')]) : Buffer.from('%PDF-1.4\n');
+  const duLieu = Buffer.alloc(soByte, 0);
+  for (let i = 0; i < soByte; i += 1) duLieu[i] = i % 256;
+  dau.copy(duLieu);
+  return duLieu;
+}
+
+// Thêm một bài theo loại vào khóa, đủ ràng buộc của file SQL. Bài video, tài liệu có file giả nằm thật trong thư mục
+// lưu trữ tạm của npm test (không dùng file thật của người dùng). Trả { id, duongDan }.
+export async function taoBaiTheoLoai(
+  idKhoaHoc,
+  soThuTu,
+  loai,
+  { ten = `Bài ${soThuTu}`, thoiLuong = 300, tenFile, soByte = 1000, daXoa = 0 } = {},
+) {
+  let duongDan = null;
+  if (loai !== LOAI_BAI_HOC.TRAC_NGHIEM) {
+    const laVideo = loai === LOAI_BAI_HOC.VIDEO;
+    duongDan = `${laVideo ? 'video' : 'tai_lieu'}/${randomUUID()}.${laVideo ? 'mp4' : 'pdf'}`;
+    await fs.mkdir(path.join(config.thuMucLuuTru, path.dirname(duongDan)), { recursive: true });
+    await fs.writeFile(path.join(config.thuMucLuuTru, duongDan), noiDungFileGia(loai, soByte));
+  }
+  const coFile = duongDan !== null;
+  const [kq] = await pool.query(
+    `INSERT INTO bai_hoc
+       (id_khoa_hoc, ten_bai_hoc, so_thu_tu, loai, duong_dan_file, ten_file, dung_luong, thoi_luong, ma_bam_file,
+        thoi_gian_lam_bai, da_xoa)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      idKhoaHoc,
+      ten,
+      soThuTu,
+      loai,
+      duongDan,
+      coFile ? (tenFile ?? path.basename(duongDan)) : null,
+      coFile ? soByte : null,
+      loai === LOAI_BAI_HOC.VIDEO ? thoiLuong : null,
+      coFile ? randomBytes(32).toString('hex') : null,
+      coFile ? null : 10,
+      daXoa,
+    ],
+  );
+  return { id: kq.insertId, duongDan };
 }

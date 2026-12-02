@@ -10,6 +10,7 @@ import TrangChinhSach from '../pages/chung/chinh_sach_loi/TrangChinhSach.jsx'
 import TrangChu from '../pages/chung/trang_chu/TrangChu.jsx'
 import TrangDanhSachKhoaHoc from '../pages/chung/danh_sach_khoa_hoc/TrangDanhSachKhoaHoc.jsx'
 import TrangChiTietKhoaHoc from '../pages/chung/chi_tiet_khoa_hoc/TrangChiTietKhoaHoc.jsx'
+import TrangHoc from '../pages/chung/trang_hoc/TrangHoc.jsx'
 import TrangDangKy from '../pages/chung/dang_ky/TrangDangKy.jsx'
 import TrangDangNhap from '../pages/chung/dang_nhap/TrangDangNhap.jsx'
 import TrangXacNhanDangNhap from '../pages/chung/dang_nhap/TrangXacNhanDangNhap.jsx'
@@ -89,6 +90,12 @@ function AppRouter() {
           }
         />
         <Route path="*" element={<TrangLoi ma={404} />} />
+      </Route>
+
+      {/* Trang học: đầu trang công khai, không có chân trang (Phần chung C9, Phần 14 mục 14.4). Ai cũng mở được; máy chủ
+          tự xét chế độ (đầy đủ, học thử, chủ khóa hoặc admin) hoặc từ chối */}
+      <Route element={<KhungCongKhai khongChanTrang />}>
+        <Route path="khoa-hoc/:id/hoc/:idBai" element={<TrangHoc />} />
       </Route>
 
       {/* Trang tài khoản: không có đầu trang công khai, không có chân trang (Phần chung C9) */}

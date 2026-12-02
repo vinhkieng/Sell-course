@@ -6,16 +6,13 @@
 //   người cung cấp, admin: giá, dòng "không thể mua", ba dòng thông tin (giữ theo thiết kế, kế hoạch câu U11).
 // Phần 12 mục 12.3: "Thêm vào giỏ hàng" (học viên lưu vào giỏ của tài khoản, khách lưu vào giỏ tạm), "Mua ngay"
 // (học viên sang Thông tin đơn hàng của đúng khóa này, khách sang đăng nhập). Khách thì cờ "đã có trong giỏ" lấy từ giỏ tạm.
-// Thêm lỗi thì hiện ô thông báo đỏ; máy chủ báo đã có trong giỏ thì đổi nút, báo đã sở hữu thì tải lại trang
-// (kế hoạch Phần 12 câu U4).
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+// Việc của hai nút này dùng chung với dải học thử ở trang học (hooks/useMuaKhoaHoc.js, Phần 14 kế hoạch câu K7).
+// "Vào học" hỏi máy chủ bài cần mở (bài mở gần nhất) qua hooks/useVaoHoc.js (Phần 14 mục 14.3).
+import { Link } from 'react-router-dom'
 import { dinhDangSo, dinhDangTien } from '../../../../utils/dinhDang.js'
-import { NGUOI_XEM, duongBaiHoc } from '../../../../utils/chiTietKhoaHoc.js'
-import { duongMuaNgay, duongDangNhapDeMua } from '../../../../utils/gioHang.js'
-import { themVaoGio } from '../../../../api/gioHang.js'
-import { useGioHang } from '../../../../hooks/useGioHang.js'
-import { useThongBao } from '../../../../hooks/useThongBao.js'
+import { NGUOI_XEM } from '../../../../utils/chiTietKhoaHoc.js'
+import { useMuaKhoaHoc } from '../../../../hooks/useMuaKhoaHoc.js'
+import { useVaoHoc } from '../../../../hooks/useVaoHoc.js'
 
 function DongThongTin({ soBai, coHocThu }) {
   return (
@@ -29,39 +26,14 @@ function DongThongTin({ soBai, coHocThu }) {
 }
 
 function KhungMuaHang({ khoa, baiHoc, vaiTro, tienDo, coTrongGio, onTaiLai }) {
-  const navigate = useNavigate()
-  const hienThongBao = useThongBao()
-  const { gioTam, themGioTam, datSoKhoaHocVien } = useGioHang()
-  const [daThem, setDaThem] = useState(false)
-  const [dangGui, setDangGui] = useState(false)
+  const { daCoTrongGio, dangGui, themVaoGioHang, muaNgay } = useMuaKhoaHoc({
+    idKhoa: khoa.id,
+    vaiTro,
+    coTrongGio,
+    onTaiLai,
+  })
+  const { vaoHocKhoa, dangMo } = useVaoHoc()
   const soBai = baiHoc.length
-  const laKhach = vaiTro === NGUOI_XEM.KHACH
-  const daCoTrongGio = laKhach ? gioTam.includes(khoa.id) : coTrongGio || daThem
-
-  async function themVaoGioHang() {
-    if (laKhach) {
-      themGioTam(khoa.id)
-      hienThongBao('Đã thêm vào giỏ hàng')
-      return
-    }
-    setDangGui(true)
-    try {
-      const kq = await themVaoGio(khoa.id)
-      datSoKhoaHocVien(kq.so_khoa_trong_gio)
-      setDaThem(true)
-      hienThongBao('Đã thêm vào giỏ hàng')
-    } catch (loi) {
-      hienThongBao(loi.message, 'loi')
-      if (loi.ma === 'DA_CO_TRONG_GIO') setDaThem(true)
-      else if (loi.ma === 'DA_SO_HUU') onTaiLai()
-    } finally {
-      setDangGui(false)
-    }
-  }
-
-  // "Mua ngay" không đụng tới giỏ (mục 12.3)
-  const muaNgay = () =>
-    navigate(laKhach ? duongDangNhapDeMua(duongMuaNgay(khoa.id)) : duongMuaNgay(khoa.id))
 
   if (vaiTro === NGUOI_XEM.HOC_VIEN_CO_QUYEN_HOC) {
     return (
@@ -81,12 +53,9 @@ function KhungMuaHang({ khoa, baiHoc, vaiTro, tienDo, coTrongGio, onTaiLai }) {
             <div style={{ width: `${tienDo.phan_tram}%` }} />
           </div>
         </div>
-        {/* tạm: mở bài số 1; Phần 14 đổi sang gọi GET /api/khoa-hoc/:id/vao-hoc để mở bài học gần nhất */}
-        {baiHoc[0] && (
-          <Link className="ctk-nut-vao-hoc" to={duongBaiHoc(khoa.id, baiHoc[0].id)}>
-            Vào học
-          </Link>
-        )}
+        <button type="button" className="ctk-nut-vao-hoc" onClick={() => vaoHocKhoa(khoa.id)} disabled={dangMo}>
+          Vào học
+        </button>
         <DongThongTin soBai={soBai} />
       </aside>
     )

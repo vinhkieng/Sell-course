@@ -19,7 +19,7 @@ app.js             helmet, cors, đọc JSON (1MB), cookie, kiểm Origin, đọ
 config.js          đọc .env một lần, kiểm tra bằng Zod; mọi nơi lấy cấu hình từ đây
 database/db.js     nhóm kết nối mysql2 (giờ +07:00, cột DATE trả chuỗi yyyy-mm-dd) và withTransaction(congViec)
 chuc_nang/         mỗi chức năng một thư mục, tên theo thư mục thiết kế (xem bên dưới)
-  tatCaDuongDan.js gom file .duongDan.js của mọi chức năng; chặn theo nhóm địa chỉ /quan-tri, /nguoi-cung-cap, /ho-so đặt ở đây
+  tatCaDuongDan.js gom file .duongDan.js của mọi chức năng; chặn theo nhóm địa chỉ /quan-tri, /nguoi-cung-cap, /ho-so, /dat-hang, /don-hang, /hoc-vien đặt ở đây
 repositories/      toàn bộ câu SQL, mỗi bảng một file <tên bảng>Repository.js (nguoiDungRepository.js, khoaHocRepository.js...); heThongRepository.js và quanTriRepository.js không thuộc riêng bảng nào
 middleware/        auth.js (docPhien, canDangNhap, canChuaDangNhap, canVaiTro), validate.js, checkOrigin.js, errorHandler.js (notFound, errorHandler)
 lib/               httpError.js, token.js (cookie ava_phien), ghiNhoGioiThieu.js (cookie ava_gioi_thieu), diaChiIp.js, logger.js, maGioiThieu.js, taoMa6So.js, chuViet.js, email.js, boDem.js, loaiFile.js, khoiDong.js, vnpay.js (ký, kiểm chữ ký, querydr, VNPay giả khi kiểm thử), maDon.js (mã đơn và mã gửi VNPay)
@@ -34,7 +34,7 @@ tests/             kiểm thử backend
   - .kiemTra.js: các schema Zod kiểm dữ liệu gửi lên.
   - .nhanYeuCau.js: nhận req, gọi xuLy, trả res; không chứa câu SQL. Phần nhận file bằng multer cũng đặt ở đây. Việc chỉ đọc database, không có luật (ví dụ menu danh mục) thì gọi thẳng repositories.
   - .xuLy.js: luật nghiệp vụ theo đặc tả; không dùng req, res.
-- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc, gioi_thieu (ghi nhớ link giới thiệu), gio_hang, dat_hang (xem trước đơn, tạo đơn), thanh_toan (kết quả VNPay trả về, IPN), don_hang (lịch sử, chi tiết, kiểm tra lại, chuyển đơn hết hạn), tao_admin (phần lệnh npm run seed dùng).
+- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 8 tạo sớm, mới có hàm chấm lượt), trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc, gioi_thieu (ghi nhớ link giới thiệu), gio_hang, dat_hang (xem trước đơn, tạo đơn), thanh_toan (kết quả VNPay trả về, IPN), don_hang (lịch sử, chi tiết, kiểm tra lại, chuyển đơn hết hạn), trang_hoc (vào học, mở bài, ghi vị trí video, phát video và PDF, Khóa học của tôi), tao_admin (phần lệnh npm run seed dùng).
 - Phần 13 chia ba thư mục dat_hang, thanh_toan, don_hang theo việc (kế hoạch Phần 13 câu K2) dù thiết kế chỉ có một thư mục dat_hang_thanh_toan; các trang ở frontend nằm chung trong pages/hoc_vien/dat_hang_thanh_toan, file api cùng tên ba thư mục backend.
 - Chức năng mới: tạo backend/chuc_nang/<tên>, import file .duongDan.js vào tatCaDuongDan.js và thêm một dòng router.use. Một chức năng dùng lại phần của chức năng khác thì import thẳng từ thư mục kia (ví dụ ho_so lấy oGmail từ dang_ky/dangKy.kiemTra.js).
 - Trong file .xuLy.js và .nhanYeuCau.js, trước mỗi chức năng và mỗi bước lớn có khung tiêu đề (CHỨC NĂNG:, BƯỚC <số>:, DÙNG CHUNG:) như Phần chung C2. Biến trỏ tới file trong repositories đặt tên <tên bảng>Repo, ví dụ import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js'.

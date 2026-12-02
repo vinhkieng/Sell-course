@@ -16,8 +16,8 @@
 main.jsx, App.jsx     điểm khởi động: CSS chung, bộ chuyển trang, TuCuonTrang, AuthProvider, ThongBaoProvider, GioHangProvider, BatLoiTrang, AppRouter
 api/client.js         Axios dùng chung (baseURL '/api', withCredentials); thành công trả thẳng dữ liệu, lỗi đổi thành ApiError
 api/ApiError.js       lỗi: status, message (câu loi), ma, cacO ({ ten_o: câu lỗi }), them (các trường khác)
-api/<tênChứcNăng>.js  mỗi chức năng một file, cùng tên thư mục backend/chuc_nang/<tên>: khungTrang, chinhSach, dangKy, dangNhap, dangXuat, quenMatKhau, hoSo, quanTriDanhMuc, taoKhoaHoc, quanLyKhoaHoc, trangChu, danhSachKhoaHoc, chiTietKhoaHoc, gioiThieu, gioHang, datHang, thanhToan, donHang
-contexts/, hooks/     authContext.js, AuthProvider.jsx (nguoiDung, null là khách), useAuth.js; GioHangProvider.jsx, useGioHang.js (giỏ tạm của khách, số trên biểu tượng giỏ); useHoanTatDangNhap.js (việc sau khi đăng nhập); useKiemTraLai.js (nút "Kiểm tra lại thanh toán", Phần 13)
+api/<tênChứcNăng>.js  mỗi chức năng một file, cùng tên thư mục backend/chuc_nang/<tên>: khungTrang, chinhSach, dangKy, dangNhap, dangXuat, quenMatKhau, hoSo, quanTriDanhMuc, taoKhoaHoc, quanLyKhoaHoc, trangChu, danhSachKhoaHoc, chiTietKhoaHoc, gioiThieu, gioHang, datHang, thanhToan, donHang, trangHoc
+contexts/, hooks/     authContext.js, AuthProvider.jsx (nguoiDung, null là khách), useAuth.js; GioHangProvider.jsx, useGioHang.js (giỏ tạm của khách, số trên biểu tượng giỏ); useHoanTatDangNhap.js (việc sau khi đăng nhập); useKiemTraLai.js (nút "Kiểm tra lại thanh toán", Phần 13); useMuaKhoaHoc.js (nút "Mua ngay", "Thêm vào giỏ hàng" của trang chi tiết và dải học thử), useVaoHoc.js (nút "Vào học"), Phần 14
 components/           thành phần dùng chung từ hai nơi trở lên, chia thư mục con theo công dụng (xem luật bên dưới)
 router/AppRouter.jsx  khai báo đường dẫn (C7)
 pages/                chung/ (dùng chung nhiều vai trò), hoc_vien/, nguoi_cung_cap/, quan_tri/; trang ai cũng vào được (công khai, tài khoản, trang lỗi) đặt trong pages/chung/; mỗi vai trò chia tiếp thư mục con theo thiet_ke/

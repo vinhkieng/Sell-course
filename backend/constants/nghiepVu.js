@@ -92,3 +92,7 @@ export const SO_ID_GIO_TOI_DA = 200;
 export const GHI_CHU_DON_TOI_DA = 500; // ô "Ghi chú (không bắt buộc)", cột don_hang.ghi_chu
 export const HAN_KIEM_TRA_LAI_GIO = 24; // nút "Kiểm tra lại thanh toán" chỉ có với đơn tạo chưa quá 24 giờ
 export const CHO_VNPAY_GIAY = 10; // chờ VNPay trả lời tra cứu giao dịch tối đa 10 giây
+
+// Trang học (Phần 14 mục 14.5)
+export const KHOANG_XEM_LIEN_MACH_GIAY = 15; // vị trí mới cách mốc không quá 15 giây thì nâng mốc
+export const NGUONG_HOC_XONG_VIDEO_PHAN_TRAM = 90; // mốc đạt 90% thời lượng thì bài video học xong

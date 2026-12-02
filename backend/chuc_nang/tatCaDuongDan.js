@@ -23,6 +23,7 @@ import gioHang from './gio_hang/gioHang.duongDan.js';
 import datHang from './dat_hang/datHang.duongDan.js';
 import thanhToan from './thanh_toan/thanhToan.duongDan.js';
 import donHang from './don_hang/donHang.duongDan.js';
+import trangHoc from './trang_hoc/trangHoc.duongDan.js';
 
 const router = Router();
 
@@ -34,6 +35,8 @@ router.use('/ho-so', canDangNhap);
 // Đặt hàng, đơn hàng của học viên (Phần 13 mục 13.11); hai đường VNPay gọi về nằm ở nhóm /thanh-toan, không chặn
 router.use('/dat-hang', canVaiTro(VAI_TRO.HOC_VIEN));
 router.use('/don-hang', canVaiTro(VAI_TRO.HOC_VIEN));
+// Khóa học của tôi, tiến độ học của học viên (Phần 14 mục 14.8)
+router.use('/hoc-vien', canVaiTro(VAI_TRO.HOC_VIEN));
 
 router.use(khungTrang);
 router.use(chinhSach);
@@ -54,5 +57,6 @@ router.use(gioHang);
 router.use(datHang);
 router.use(thanhToan);
 router.use(donHang);
+router.use(trangHoc);
 
 export default router;

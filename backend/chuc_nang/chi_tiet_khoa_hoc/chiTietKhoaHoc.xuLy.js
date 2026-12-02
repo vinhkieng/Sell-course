@@ -40,17 +40,12 @@ async function xetNguoiXem(khoa, nguoiDung) {
 }
 
 // ==========================================
-// CHỨC NĂNG: CHI TIẾT KHÓA HỌC (Phần 11 mục 11.3, 11.4, 11.6)
-// Trả dữ liệu trang theo người xem. Không được xem thì 404; học viên đã mua khóa bị gỡ vĩnh viễn hoặc khóa của
-// người cung cấp bị khóa tài khoản thì trả { khong_kha_dung: true }.
+// DÙNG CHUNG: AI XEM ĐƯỢC KHÓA (mục 11.4; trang học Phần 14 dùng lại)
+// Khóa đã xóa: không ai xem được, kể cả admin. Người cung cấp bị khóa tài khoản: admin xem, học viên đã mua thấy
+// "không khả dụng". Bị gỡ: admin và chủ khóa xem, học viên đã mua thấy "không khả dụng". Bị ẩn: admin, chủ khóa,
+// học viên đã mua xem. Người khác 404. Trả { khoa, vaiTro, khongKhaDung }.
 // ==========================================
-export async function layChiTiet(idKhoaHoc, nguoiDung) {
-  // ==========================================
-  // BƯỚC 1: TÌM KHÓA VÀ XÉT QUYỀN XEM (mục 11.4)
-  // Khóa đã xóa: không ai xem được, kể cả admin. Người cung cấp bị khóa tài khoản: admin xem, học viên đã mua thấy
-  // "không khả dụng". Bị gỡ: admin và chủ khóa xem, học viên đã mua thấy "không khả dụng". Bị ẩn: admin, chủ khóa,
-  // học viên đã mua xem. Người khác 404.
-  // ==========================================
+export async function xetXemKhoa(idKhoaHoc, nguoiDung) {
   const khoa = await khoaHocRepo.timChiTiet(idKhoaHoc);
   if (!khoa || khoa.da_xoa) throw loi404();
   let { vaiTro, daMua } = await xetNguoiXem(khoa, nguoiDung);
@@ -60,7 +55,7 @@ export async function layChiTiet(idKhoaHoc, nguoiDung) {
   if (khoa.nguoi_cung_cap_bi_khoa || khoa.trang_thai === BI_GO_VINH_VIEN) {
     const duocXem = laAdmin || (laChu && !khoa.nguoi_cung_cap_bi_khoa);
     if (!duocXem) {
-      if (daMua) return { khong_kha_dung: true };
+      if (daMua) return { khoa, vaiTro, khongKhaDung: true };
       throw loi404();
     }
   } else if (khoa.trang_thai === BI_AN && !(laAdmin || laChu || daMua)) {
@@ -68,6 +63,20 @@ export async function layChiTiet(idKhoaHoc, nguoiDung) {
   }
   // Tới đây khóa không bị gỡ và người cung cấp không bị khóa, nên học viên đã mua là có quyền học (Phần chung C5)
   if (daMua) vaiTro = V.HOC_VIEN_CO_QUYEN_HOC;
+  return { khoa, vaiTro, khongKhaDung: false };
+}
+
+// ==========================================
+// CHỨC NĂNG: CHI TIẾT KHÓA HỌC (Phần 11 mục 11.3, 11.4, 11.6)
+// Trả dữ liệu trang theo người xem. Không được xem thì 404; học viên đã mua khóa bị gỡ vĩnh viễn hoặc khóa của
+// người cung cấp bị khóa tài khoản thì trả { khong_kha_dung: true }.
+// ==========================================
+export async function layChiTiet(idKhoaHoc, nguoiDung) {
+  // ==========================================
+  // BƯỚC 1: TÌM KHÓA VÀ XÉT QUYỀN XEM (mục 11.4)
+  // ==========================================
+  const { khoa, vaiTro, khongKhaDung } = await xetXemKhoa(idKhoaHoc, nguoiDung);
+  if (khongKhaDung) return { khong_kha_dung: true };
   const laHocVien = vaiTro === V.HOC_VIEN_CHUA_MUA || vaiTro === V.HOC_VIEN_CO_QUYEN_HOC;
 
   // ==========================================
@@ -133,9 +142,9 @@ export async function layChiTiet(idKhoaHoc, nguoiDung) {
 }
 
 // ==========================================
-// DÙNG CHUNG: TIẾN ĐỘ VÀ LINK CHIA SẺ
+// DÙNG CHUNG: TIẾN ĐỘ VÀ LINK CHIA SẺ (tinhTienDo dùng lại ở trang học, Phần 14)
 // ==========================================
-function tinhTienDo(cacDong, tongBai) {
+export function tinhTienDo(cacDong, tongBai) {
   const baiDaXong = cacDong.filter((d) => d.da_hoc_xong === 1).map((d) => d.id_bai_hoc);
   const diemCaoNhat = {};
   for (const d of cacDong) if (d.diem_cao_nhat !== null) diemCaoNhat[d.id_bai_hoc] = Number(d.diem_cao_nhat);

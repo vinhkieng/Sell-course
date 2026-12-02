@@ -495,6 +495,15 @@ test('P08-11 Xóa bài khi khóa đã có người mua', async () => {
       [3, k.bai[4].id],
     ],
   );
+
+  // Học viên đã mua không còn thấy bài 2 ở trang học (Phần 14), mở thẳng bài 2 thì 404
+  const trangHoc = await request(app).get(`/api/khoa-hoc/${k.id}/hoc/${k.bai[1].id}`).set('Cookie', hv01.cookie);
+  assert.equal(trangHoc.status, 200);
+  assert.deepEqual(
+    trangHoc.body.bai_hoc.map((b) => b.id),
+    [k.bai[1].id, k.bai[3].id, k.bai[4].id],
+  );
+  assert.equal((await request(app).get(`/api/khoa-hoc/${k.id}/hoc/${b2.id}`).set('Cookie', hv01.cookie)).status, 404);
 });
 
 test('P08-12 Xóa bài khi chưa có người mua', async () => {

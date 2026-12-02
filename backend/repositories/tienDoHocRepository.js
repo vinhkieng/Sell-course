@@ -1,11 +1,11 @@
 // Câu SQL của bảng tien_do_hoc. Phần 14, 15 thêm vào đây.
 import pool from '../database/db.js';
 
-// Tiến độ của học viên ở các bài chưa xóa của một khóa: bài đã học xong và điểm cao nhất bài trắc nghiệm
-// (Phần 11 mục 11.6). Bài chưa mở lần nào thì không có dòng.
+// Tiến độ của học viên ở các bài chưa xóa của một khóa: bài đã học xong, điểm cao nhất bài trắc nghiệm
+// (Phần 11 mục 11.6) và vị trí xem cũ (Phần 14). Bài chưa mở lần nào thì không có dòng.
 export async function layTheoKhoa(idHocVien, idKhoaHoc) {
   const [rows] = await pool.query(
-    `SELECT td.id_bai_hoc, td.da_hoc_xong, td.diem_cao_nhat
+    `SELECT td.id_bai_hoc, td.da_hoc_xong, td.diem_cao_nhat, td.vi_tri_xem_cu
        FROM tien_do_hoc td JOIN bai_hoc bh ON bh.id = td.id_bai_hoc
       WHERE td.id_hoc_vien = ? AND bh.id_khoa_hoc = ? AND bh.da_xoa = 0
       ORDER BY td.id_bai_hoc`,
@@ -32,4 +32,52 @@ export async function luuKetQuaTracNghiem(idHocVien, idBaiHoc, diem, conn = pool
        diem_cao_nhat = GREATEST(COALESCE(tien_do_hoc.diem_cao_nhat, 0), moi.diem_cao_nhat)`,
     [idHocVien, idBaiHoc, diem],
   );
+}
+
+// ===== Trang học (Phần 14) =====
+
+// Mở một bài: tạo hoặc cập nhật dòng, lan_mo_gan_nhat = NOW(); xongNgay (bài tài liệu) thì đánh dấu học xong.
+// Đã xong thì giữ xong (mục 14.5).
+export async function ghiLanMo(idHocVien, idBaiHoc, xongNgay) {
+  await pool.query(
+    `INSERT INTO tien_do_hoc (id_hoc_vien, id_bai_hoc, da_hoc_xong) VALUES (?, ?, ?) AS moi
+     ON DUPLICATE KEY UPDATE lan_mo_gan_nhat = NOW(), da_hoc_xong = GREATEST(tien_do_hoc.da_hoc_xong, moi.da_hoc_xong)`,
+    [idHocVien, idBaiHoc, xongNgay ? 1 : 0],
+  );
+}
+
+// Bài chưa xóa có lần mở gần nhất của học viên trong khóa, bỏ qua bài boQuaIdBai (mục 14.3, 14.4).
+// Cùng giây thì lấy dòng tạo sau. Chưa mở bài nào thì null.
+export async function baiMoGanNhat(idHocVien, idKhoaHoc, boQuaIdBai = 0) {
+  const [[dong]] = await pool.query(
+    `SELECT td.id_bai_hoc
+       FROM tien_do_hoc td JOIN bai_hoc bh ON bh.id = td.id_bai_hoc
+      WHERE td.id_hoc_vien = ? AND bh.id_khoa_hoc = ? AND bh.da_xoa = 0 AND td.id_bai_hoc <> ?
+      ORDER BY td.lan_mo_gan_nhat DESC, td.id DESC
+      LIMIT 1`,
+    [idHocVien, idKhoaHoc, boQuaIdBai],
+  );
+  return dong?.id_bai_hoc ?? null;
+}
+
+// Ghi vị trí video: tạo dòng nếu chưa có rồi khóa dòng trong giao dịch, để hai lần gửi sát nhau không ghi đè mốc
+export async function khoaDongViTri(idHocVien, idBaiHoc, conn) {
+  await conn.query('INSERT INTO tien_do_hoc (id_hoc_vien, id_bai_hoc) VALUES (?, ?) ON DUPLICATE KEY UPDATE id = id', [
+    idHocVien,
+    idBaiHoc,
+  ]);
+  const [[dong]] = await conn.query(
+    'SELECT id, moc_luu_video, da_hoc_xong FROM tien_do_hoc WHERE id_hoc_vien = ? AND id_bai_hoc = ? FOR UPDATE',
+    [idHocVien, idBaiHoc],
+  );
+  return dong;
+}
+
+export async function capNhatViTri(id, { viTri, moc, daHocXong }, conn) {
+  await conn.query('UPDATE tien_do_hoc SET vi_tri_xem_cu = ?, moc_luu_video = ?, da_hoc_xong = ? WHERE id = ?', [
+    viTri,
+    moc,
+    daHocXong ? 1 : 0,
+    id,
+  ]);
 }

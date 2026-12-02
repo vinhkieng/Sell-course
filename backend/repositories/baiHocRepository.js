@@ -137,3 +137,11 @@ export async function xoaMem(idsBai, conn) {
 export async function xoaCauHoi(idBai, conn) {
   await conn.query('DELETE FROM cau_hoi_bai_tap WHERE id_bai_hoc = ?', [idBai]);
 }
+
+// ===== Trang học (Phần 14) =====
+
+// Khóa của một bài, kể cả bài đã xóa (bước sau tự loại bài đã xóa); không có bài thì null
+export async function timIdKhoa(idBai) {
+  const [[dong]] = await pool.query('SELECT id_khoa_hoc FROM bai_hoc WHERE id = ?', [idBai]);
+  return dong?.id_khoa_hoc ?? null;
+}

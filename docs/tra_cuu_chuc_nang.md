@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 36 chức năng đã làm (Phần 1 đến Phần 13), xếp theo thứ tự người dùng gặp.
+Có 40 chức năng đã làm (Phần 1 đến Phần 14), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -921,6 +921,98 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 - Bảng database dùng:
   - don_hang, chi_tiet_don_hang, giao_dich_thanh_toan, cong_thanh_toan: thông tin đơn, khóa, thời điểm thanh toán, tên cổng.
   - nguoi_dung, khoa_hoc: thông tin người đặt hiện tại, ảnh bìa hiện tại.
+
+## Vào học và mở một bài (trang học)
+- Người dùng làm gì: Học viên đã mua bấm "Vào học" (trang chi tiết hoặc hồ sơ) để mở bài học gần nhất, hoặc bấm thẳng tên bài; khách, học viên chưa mua, người cung cấp khác chỉ xem thử bài 1; chủ khóa và admin mở mọi bài.
+- Địa chỉ trang: /khoa-hoc/:id/hoc/:idBai
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Quay lại khóa học", "Nội dung khóa học", "Đang xem", "Học đến đây", "Bạn đang xem thử miễn phí bài đầu tiên", "Bài tiếp theo", "Học bài tiếp theo"
+- Thư mục trang: frontend > src > pages > chung > trang_hoc
+- File api: frontend > src > api > trangHoc.js
+- Thư mục backend: backend > chuc_nang > trang_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangHoc.jsx | frontend > src > pages > chung > trang_hoc | `function TrangHoc` | Xin dữ liệu bài, vẽ khung tối, cột bài, tên bài; bị từ chối thì hiện ô đỏ và về trang chi tiết. |
+| 2. Gửi lên máy chủ | trangHoc.js | frontend > src > api | `export const layBaiHoc` | Xin dữ liệu một bài; nút "Vào học" dùng `vaoHoc`. |
+| 3. Địa chỉ API (duongDan) | trangHoc.duongDan.js | backend > chuc_nang > trang_hoc | `router.get('/khoa-hoc/:id/hoc/:idBai'` | Đưa yêu cầu tới đúng chỗ xử lý, ai cũng gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | trangHoc.kiemTra.js | backend > chuc_nang > trang_hoc | `export { schemaIdKhoaHoc, schemaIdBai }` | Kiểm id khóa và id bài trên địa chỉ. |
+| 5. Nhận yêu cầu (nhanYeuCau) | trangHoc.nhanYeuCau.js | backend > chuc_nang > trang_hoc | `export async function moBai` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | trangHoc.xuLy.js | backend > chuc_nang > trang_hoc | `async function xetMoBai` | Xét ai mở được bài nào (đầy đủ, học thử, chủ khóa hoặc admin, không khả dụng), ghi lần mở, bài tài liệu xong ngay. |
+| 7. Đọc ghi database (repositories) | tienDoHocRepository.js | backend > repositories | `export async function ghiLanMo` | Ghi lần mở bài và tìm bài mở gần nhất. |
+
+- File phụ: chiTietKhoaHoc.xuLy.js (backend > chuc_nang > chi_tiet_khoa_hoc) chứa luật ai xem được khóa dùng chung, tìm `export async function xetXemKhoa`.
+- File phụ: CotNoiDungKhoaHoc.jsx, DaiHocThu.jsx, PhanDuoiBaiHoc.jsx, KhoiBaiTiepTheo.jsx (frontend > src > pages > chung > trang_hoc > cac_phan); useVaoHoc.js và useMuaKhoaHoc.js (frontend > src > hooks).
+- Bảng database dùng:
+  - bai_hoc, khoa_hoc, nguoi_dung, don_hang, chi_tiet_don_hang: bài của khóa, ai xem được, quyền học.
+  - tien_do_hoc: lần mở gần nhất, bài đã học xong.
+  - bao_cao_khoa_hoc: học viên đã có phiếu báo cáo chờ ở bài này chưa.
+
+## Xem video và ghi tiến độ
+- Người dùng làm gì: Học viên xem video; trang tự gửi vị trí đang xem, xem liền mạch tới 90% thì bài thành đã học xong ngay trên cột bài; mở lại thì phát tiếp từ chỗ dừng.
+- Địa chỉ trang: /khoa-hoc/:id/hoc/:idBai (bài video)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Lần trước bạn dừng ở"
+- Thư mục trang: frontend > src > pages > chung > trang_hoc > cac_phan (KhungPhatVideo.jsx)
+- File api: frontend > src > api > trangHoc.js
+- Thư mục backend: backend > chuc_nang > trang_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | KhungPhatVideo.jsx | frontend > src > pages > chung > trang_hoc > cac_phan | `function KhungPhatVideo` | Phát video, đặt sẵn vị trí cũ, gửi vị trí mỗi 10 giây video, khi tua, tạm dừng, rời bài, ẩn thẻ. |
+| 2. Gửi lên máy chủ | trangHoc.js | frontend > src > api | `export const guiViTri` | Gửi số giây đang xem; video tự tải từ `duongVideo`. |
+| 3. Địa chỉ API (duongDan) | trangHoc.duongDan.js | backend > chuc_nang > trang_hoc | `'/bai-hoc/:id/vi-tri'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | trangHoc.kiemTra.js | backend > chuc_nang > trang_hoc | `export const schemaViTri` | Kiểm số giây là số nguyên từ 0 đến 21600. |
+| 5. Nhận yêu cầu (nhanYeuCau) | trangHoc.nhanYeuCau.js | backend > chuc_nang > trang_hoc | `export async function ghiViTri` | Nhận yêu cầu, trả bài đã học xong chưa; đường video gửi file theo từng đoạn ở `export async function phatVideo`. |
+| 6. Luật nghiệp vụ (xuLy) | trangHoc.xuLy.js | backend > chuc_nang > trang_hoc | `export async function ghiViTri` | Nâng mốc xem liền mạch khi cách không quá 15 giây, mốc tới 90% thời lượng thì học xong. |
+| 7. Đọc ghi database (repositories) | tienDoHocRepository.js | backend > repositories | `export async function khoaDongViTri` | Khóa dòng tiến độ rồi ghi vị trí, mốc, đã học xong. |
+
+- File phụ: trangHoc.js (frontend > src > utils), tìm `export const canGuiViTri` (khi nào gửi vị trí) và `export function themBaiDaXong` (cột bài đổi ngay khi bài vừa xong).
+- Bảng database dùng:
+  - tien_do_hoc: vi_tri_xem_cu, moc_luu_video, da_hoc_xong.
+  - bai_hoc: thời lượng video, đường dẫn file (không gửi về trang).
+
+## Xem tài liệu PDF và tải về
+- Người dùng làm gì: Mở bài tài liệu để đọc PDF ngay trong trang (phóng to, thu nhỏ, chuyển trang), bấm "Tải về" để lấy file đúng tên gốc; mở bài là bài học xong ngay.
+- Địa chỉ trang: /khoa-hoc/:id/hoc/:idBai (bài tài liệu)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Tải về", "Trang ", "Phóng to"
+- Thư mục trang: frontend > src > pages > chung > trang_hoc > cac_phan (KhungXemTaiLieu.jsx)
+- File api: frontend > src > api > trangHoc.js
+- Thư mục backend: backend > chuc_nang > trang_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | KhungXemTaiLieu.jsx | frontend > src > pages > chung > trang_hoc > cac_phan | `function KhungXemTaiLieu` | Dùng thư viện pdfjs-dist vẽ từng trang, thanh công cụ, hàng chấm, nút "Tải về". |
+| 2. Gửi lên máy chủ | trangHoc.js | frontend > src > api | `export const duongTaiLieu` | Đường dẫn file để xem và để tải về (?tai_ve=1). |
+| 3. Địa chỉ API (duongDan) | trangHoc.duongDan.js | backend > chuc_nang > trang_hoc | `'/bai-hoc/:id/tai-lieu'` | Đưa yêu cầu tới đúng chỗ xử lý, ai cũng gọi được (máy chủ tự xét quyền). |
+| 4. Kiểm dữ liệu (kiemTra) | trangHoc.kiemTra.js | backend > chuc_nang > trang_hoc | `export const schemaTaiLieu` | Chỉ nhận ?tai_ve=1. |
+| 5. Nhận yêu cầu (nhanYeuCau) | trangHoc.nhanYeuCau.js | backend > chuc_nang > trang_hoc | `function guiFile` | Gửi file PDF để xem, hoặc kèm tên gốc để tải về. |
+| 6. Luật nghiệp vụ (xuLy) | trangHoc.xuLy.js | backend > chuc_nang > trang_hoc | `export async function layFileBai` | Không được mở bài thì 404, không lộ đường dẫn file. |
+| 7. Đọc ghi database (repositories) | baiHocRepository.js | backend > repositories | `export async function timIdKhoa` | Tìm khóa của bài để xét quyền. |
+
+- Bảng database dùng:
+  - bai_hoc: đường dẫn file, tên file gốc, dung lượng.
+
+## Khóa học của tôi và Tiến độ học
+- Người dùng làm gì: Học viên xem các khóa đã mua (mua gần nhất ở trên, khóa không khả dụng có nhãn), bấm "Vào học"; xem số bài đã học và phần trăm từng khóa.
+- Địa chỉ trang: /ho-so#khoa-hoc-cua-toi, /ho-so#tien-do-hoc
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Khóa học của tôi", "Tiến độ học", "Không khả dụng", "Bạn chưa mua khóa học nào", "Khám phá khóa học"
+- Thư mục trang: frontend > src > pages > chung > ho_so > cac_phan (MucKhoaHocCuaToi.jsx, MucTienDoHoc.jsx)
+- File api: frontend > src > api > trangHoc.js
+- Thư mục backend: backend > chuc_nang > trang_hoc
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | MucKhoaHocCuaToi.jsx | frontend > src > pages > chung > ho_so > cac_phan | `function MucKhoaHocCuaToi` | Vẽ thẻ từng khóa (ảnh bìa, tên, nhãn, "Vào học"); MucTienDoHoc.jsx vẽ dòng tiến độ. |
+| 2. Gửi lên máy chủ | trangHoc.js | frontend > src > api | `export const layKhoaHocCuaToi` | Xin hai danh sách một lần cho cả hai mục (gọi ở TrangHoSo.jsx). |
+| 3. Địa chỉ API (duongDan) | trangHoc.duongDan.js | backend > chuc_nang > trang_hoc | `router.get('/hoc-vien/khoa-hoc-cua-toi'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | Không có | Không có | Không có | Không gửi ô nào lên nên không có gì để kiểm. |
+| 5. Nhận yêu cầu (nhanYeuCau) | trangHoc.nhanYeuCau.js | backend > chuc_nang > trang_hoc | `export async function khoaHocCuaToi` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | trangHoc.xuLy.js | backend > chuc_nang > trang_hoc | `export async function layKhoaHocCuaToi` | Tách khóa không khả dụng khỏi Tiến độ học, tính phần trăm làm tròn xuống. |
+| 7. Đọc ghi database (repositories) | donHangRepository.js | backend > repositories | `export async function layKhoaDaMua` | Đọc khóa đã mua chưa hoàn tiền, xếp theo lúc thanh toán, kèm số bài và số bài đã học xong. |
+
+- Bảng database dùng:
+  - don_hang, chi_tiet_don_hang, giao_dich_thanh_toan: khóa đã mua, đã hoàn tiền chưa, lúc thanh toán.
+  - khoa_hoc, nguoi_dung: trạng thái khóa, tài khoản người cung cấp có bị khóa không.
+  - bai_hoc, tien_do_hoc: số bài và số bài đã học xong.
 
 ## Banner trang chủ
 - Người dùng làm gì: Xem các banner tự chuyển ở đầu trang chủ, bấm chấm tròn để nhảy tới một banner, bấm banner để mở trang khóa học.

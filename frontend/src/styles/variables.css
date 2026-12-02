@@ -71,6 +71,26 @@
   --mau-vong-xam: #f0f2f1; /* vòng ngoài biểu tượng "hết hạn" */
   --mau-loi-dai-vien: #e9b7b0; /* viền dải "Không kết nối được với VNPay" */
 
+  /* Trang học (thiet_ke/trang_hoc/): khung tối kiểu rạp, cột bài, xem PDF */
+  --mau-rap-video: #17302f; /* nền khung video */
+  --mau-rap-cot: rgba(255, 255, 255, 0.06); /* nền cột "Nội dung khóa học" */
+  --mau-rap-vien: rgba(255, 255, 255, 0.09); /* đường kẻ giữa các bài */
+  --mau-rap-nhan: rgba(255, 255, 255, 0.1); /* nền nhãn loại bài */
+  --mau-rap-thanh: rgba(255, 255, 255, 0.14); /* nền thanh tiến độ */
+  --mau-rap-thanh-cuon: rgba(255, 255, 255, 0.28); /* thanh cuộn của cột bài */
+  --mau-rap-dang-mo: rgba(233, 162, 59, 0.16); /* nền bài đang mở */
+  --mau-rap-vong-cam: rgba(233, 162, 59, 0.28); /* vòng quanh chấm cam */
+  --mau-rap-phan-tram: #6fc9b0; /* số phần trăm và thanh tiến độ */
+  --mau-rap-xong: #4e9c8d; /* vòng tròn bài đã học xong */
+  --mau-rap-bao-cao: #f4a8a0; /* liên kết "Báo cáo bài học này" */
+  --mau-rap-nut-hien: rgba(31, 58, 61, 0.94); /* nút "Hiện" */
+  --mau-rap-vien-nut: rgba(255, 255, 255, 0.18);
+  --mau-pdf-nen: #efe9da; /* nền khung xem PDF */
+  --mau-pdf-bong: #e3dcc8; /* bóng dưới trang PDF */
+  --mau-pdf-cham: #cbc3ae; /* chấm trang */
+  --mau-pdf-chu: #6b6554; /* dòng "Trang x / y" */
+  --bong-trang-pdf: 0 24px 60px rgba(31, 58, 61, 0.28);
+
   /* Chân trang */
   --mau-chan-nen: #1f3a3d;
   --mau-chan-chu: #b9cfc9;

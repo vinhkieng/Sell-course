@@ -242,3 +242,30 @@ export async function docChiTiet(idDonHang, idHocVien) {
   );
   return { ...don, khoa_hoc: cacKhoa };
 }
+
+// ===== Khóa học của tôi (Phần 14 mục 14.7) =====
+
+// Mỗi khóa học viên đang có lượt mua trong đơn 'Đã thanh toán' chưa hoàn tiền, khóa mua gần nhất ở trên (theo thời
+// điểm AVA ghi nhận kết quả thanh toán của đơn). Kèm cờ không khả dụng (khóa bị gỡ hoặc người cung cấp bị khóa), số bài
+// chưa xóa và số bài chưa xóa đã học xong.
+export async function layKhoaDaMua(idHocVien, trangThaiBiGo) {
+  const [rows] = await pool.query(
+    `SELECT kh.id, kh.ten_khoa_hoc, kh.anh_bia, (kh.trang_thai = ? OR nd.khoa = 1) AS khong_kha_dung,
+            (SELECT COUNT(*) FROM bai_hoc bh WHERE bh.id_khoa_hoc = kh.id AND bh.da_xoa = 0) AS so_bai,
+            (SELECT COUNT(*) FROM tien_do_hoc td JOIN bai_hoc bh ON bh.id = td.id_bai_hoc
+              WHERE td.id_hoc_vien = ? AND bh.id_khoa_hoc = kh.id AND bh.da_xoa = 0 AND td.da_hoc_xong = 1) AS so_bai_xong
+       FROM (SELECT ct.id_khoa_hoc, MAX(gd.thoi_diem_nhan_ket_qua) AS ngay_mua
+               FROM chi_tiet_don_hang ct
+               JOIN don_hang dh ON dh.id = ct.id_don_hang
+               JOIN giao_dich_thanh_toan gd ON gd.id = dh.id_giao_dich_thanh_toan
+              WHERE dh.id_hoc_vien = ? AND dh.trang_thai = ? AND ct.da_hoan_tien = 0
+              GROUP BY ct.id_khoa_hoc) mua
+       JOIN khoa_hoc kh ON kh.id = mua.id_khoa_hoc
+       JOIN nguoi_cung_cap ncc ON ncc.id = kh.id_nguoi_cung_cap
+       JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung
+      WHERE kh.da_xoa = 0
+      ORDER BY mua.ngay_mua DESC, kh.id DESC`,
+    [trangThaiBiGo, idHocVien, idHocVien, TRANG_THAI_DON_HANG.DA_THANH_TOAN],
+  );
+  return rows;
+}

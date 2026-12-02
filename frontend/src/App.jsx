@@ -12,15 +12,16 @@ function Goc() {
   return (
     <>
       <TuCuonTrang />
-      <AuthProvider>
-        <ThongBaoProvider>
+      {/* Ô thông báo bọc ngoài để AuthProvider hiện được "Bạn đã đăng xuất." (Phần 3 mục 3.5) */}
+      <ThongBaoProvider>
+        <AuthProvider>
           <GioHangProvider>
             <BatLoiTrang>
               <AppRouter />
             </BatLoiTrang>
           </GioHangProvider>
-        </ThongBaoProvider>
-      </AuthProvider>
+        </AuthProvider>
+      </ThongBaoProvider>
     </>
   )
 }

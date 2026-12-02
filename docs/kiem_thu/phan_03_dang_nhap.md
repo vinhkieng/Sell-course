@@ -194,7 +194,7 @@
 - Mục tiêu: quay_lai hợp lệ thì về đó, không thì về trang theo vai trò.
 - Dữ liệu: học viên, người cung cấp, admin.
 - Các bước: đăng nhập không có quay_lai; đăng nhập với ?quay_lai=/gio-hang; đăng nhập với ?quay_lai=https://trang-la.vn.
-- Kết quả mong đợi: không có quay_lai thì học viên về trang chủ, người cung cấp về /ho-so#quan-ly-khoa-hoc, admin về /quan-tri/khoa-hoc; có /gio-hang thì về /gio-hang; địa chỉ trang khác không được nhận, về trang theo vai trò.
+- Kết quả mong đợi: không có quay_lai thì học viên về trang chủ, người cung cấp về /ho-so#quan-ly-khoa-hoc, admin về /quan-tri/khoa-hoc; có /gio-hang thì về /gio-hang; địa chỉ trang khác không được nhận, về trang theo vai trò; mỗi lần trang được chuyển tới đều hiện ô thông báo nhỏ xanh "Đăng nhập thành công." ở giữa, phía trên.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 3 mục 3.3; Phần chung C5
 
@@ -202,7 +202,7 @@
 - Mục tiêu: trang hiện đúng và chạy đúng.
 - Dữ liệu: thử bằng điện thoại cùng wifi theo Phần chung C4 (đổi CLIENT_ORIGIN thành địa chỉ wifi của máy tính, chạy lại backend và frontend).
 - Các bước: đăng nhập học viên từ điện thoại; nhìn trang; gõ 5 chữ số; đợi đếm ngược; nhập mã sai; nhập đúng mã trong Gmail thật.
-- Kết quả mong đợi: dòng "Bạn đang đăng nhập từ một địa chỉ mạng mới. Chúng tôi đã gửi mã gồm 6 chữ số tới Gmail a***@gmail.com. Vui lòng nhập mã để tiếp tục." với Gmail che đúng; nút "Xác nhận" mờ khi chưa đủ 6 chữ số; "Gửi lại mã sau N giây" đếm ngược 60 giây; mã sai báo chữ đỏ dưới ô; gửi lại được thì dòng xanh "Đã gửi mã mới tới Gmail a***@gmail.com."; mã đúng thì vào được; máy tính bấm trang bất kỳ thì bị đẩy về đăng nhập với câu "Tài khoản của bạn vừa đăng nhập ở một địa chỉ mạng khác."
+- Kết quả mong đợi: dòng "Bạn đang đăng nhập từ một địa chỉ mạng mới. Chúng tôi đã gửi mã gồm 6 chữ số tới Gmail a***@gmail.com. Vui lòng nhập mã để tiếp tục." với Gmail che đúng; nút "Xác nhận" mờ khi chưa đủ 6 chữ số; "Gửi lại mã sau N giây" đếm ngược 60 giây; mã sai báo chữ đỏ dưới ô; gửi lại được thì dòng xanh "Đã gửi mã mới tới Gmail a***@gmail.com."; ở trang nhập mã chưa có ô "Đăng nhập thành công."; mã đúng thì vào được và trang được chuyển tới mới hiện ô "Đăng nhập thành công."; máy tính bấm trang bất kỳ thì bị đẩy về đăng nhập với câu "Tài khoản của bạn vừa đăng nhập ở một địa chỉ mạng khác.", không có ô "Bạn đã đăng xuất."
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 3 mục 3.3, 3.7, 3.8
 
@@ -226,6 +226,14 @@
 - Mục tiêu: hai chỗ đăng xuất đều chạy.
 - Dữ liệu: học viên đã đăng nhập.
 - Các bước: bấm "Đăng xuất" ở menu ảnh đại diện; đăng nhập lại rồi bấm "Đăng xuất" ở menu trái trang hồ sơ.
-- Kết quả mong đợi: mỗi lần về trang chủ, đầu trang kiểu khách.
+- Kết quả mong đợi: mỗi lần về trang chủ, đầu trang kiểu khách, có ô thông báo nhỏ xanh "Bạn đã đăng xuất." ở giữa, phía trên, tự tắt sau khoảng 5 giây. Admin bấm "Đăng xuất" ở đầu trang khu quản trị cũng vậy.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 3 mục 3.3
+
+## P03-29 Bị buộc đăng xuất không có câu "Bạn đã đăng xuất."
+- Mục tiêu: chỉ bấm "Đăng xuất" mới có câu "Bạn đã đăng xuất."; bị buộc đăng xuất theo Phần chung C4 thì chỉ có câu báo riêng ở trang đăng nhập.
+- Dữ liệu: học viên đang đăng nhập trên máy tính.
+- Các bước: admin khóa tài khoản học viên đó (Phần 21); học viên bấm một trang bất kỳ. Trường hợp đăng nhập ở địa chỉ mạng khác kiểm ở P03-25.
+- Kết quả mong đợi: về trang đăng nhập với dòng đỏ "Tài khoản đã bị khóa. Lý do: [lý do]. Liên hệ hỗ trợ nếu bạn cho rằng có nhầm lẫn.", không có ô "Bạn đã đăng xuất.".
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 3 mục 3.3; Phần chung C4

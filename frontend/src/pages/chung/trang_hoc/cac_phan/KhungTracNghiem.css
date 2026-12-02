@@ -1,0 +1,309 @@
+/* Kiểu của bài trắc nghiệm trên trang học (Phần 15), theo thiet_ke/trac_nghiem/; dùng cho KhungTracNghiem và các phần nó gọi (ManGioiThieuTracNghiem, ManLamBai, DanhSachDapAn, HopKetQuaTracNghiem) */
+
+/* Khung trắng bên trái cột bài */
+.tn-khung {
+  background: var(--mau-trang);
+  border-radius: 20px;
+  color: var(--mau-chu);
+}
+
+/* ===== Màn giới thiệu (gioi_thieu_chua_lam, gioi_thieu_da_lam) ===== */
+.tn-gioi-thieu {
+  padding: 48px 44px;
+  min-height: 560px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+}
+
+.tn-gioi-thieu h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tn-so-cau {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mau-chu-phu);
+}
+
+.tn-diem-cao {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--mau-chinh);
+}
+
+.tn-gioi-thieu p {
+  margin: 4px 0 10px;
+  color: var(--mau-chu-mo);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ===== Màn làm bài (dang_lam): thanh trên dính khi cuộn ===== */
+.tn-thanh-tren {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--mau-trang);
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.tn-dong-ho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tn-da-lam {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mau-chu-phu);
+}
+
+.tn-noi-dung {
+  padding: 24px 28px 32px;
+}
+
+.tn-tieu-de-lam,
+.tn-tieu-de-dap-an {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+
+.tn-ds-cau {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.tn-cau {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.tn-cau-hoi {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 12px;
+  padding: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tn-ds-lua-chon {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tn-lua-chon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--mau-vien);
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
+  background: var(--mau-trang);
+  overflow-wrap: anywhere;
+}
+
+.tn-lua-chon input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--mau-chinh);
+  flex: none;
+}
+
+.tn-lua-chon.dang-chon {
+  background: var(--mau-chon-nen);
+  border-color: var(--mau-chinh);
+}
+
+.tn-cau:disabled .tn-lua-chon {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.tn-nut-cuoi {
+  margin-top: 32px;
+}
+
+.tn-hoi-nop.tn-hoi-nop {
+  font-size: 17px;
+  color: var(--mau-chu);
+}
+
+/* ===== Màn đáp án (xem_dap_an); chủ khóa và admin dùng cùng kiểu ===== */
+.tn-khung.tn-noi-dung {
+  padding: 32px 28px;
+}
+
+.tn-tieu-de-dap-an {
+  margin-bottom: 6px;
+}
+
+.tn-dong-phu {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mau-chu-phu);
+  margin: 0 0 28px;
+}
+
+.tn-cau-hoi.dung {
+  color: var(--mau-chinh);
+}
+
+.tn-cau-hoi.sai {
+  color: var(--mau-loi);
+}
+
+.tn-dau {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  vertical-align: -5px;
+  margin-right: 8px;
+  color: var(--mau-trang);
+}
+
+.tn-dau.dung {
+  background: var(--mau-dung);
+}
+
+.tn-dau.sai {
+  background: var(--mau-loi);
+}
+
+.tn-dap-an {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--mau-chinh-nhat);
+  border-radius: 14px;
+  font-size: 16px;
+  background: var(--mau-trang);
+}
+
+.tn-dap-an.dung {
+  background: var(--mau-dung-nen);
+  border-color: var(--mau-dung);
+}
+
+.tn-dap-an.sai {
+  background: var(--mau-sai-nen);
+  border-color: var(--mau-sai-vien);
+}
+
+.tn-chu-cai {
+  font-weight: 800;
+  color: var(--mau-chu-phu);
+  width: 22px;
+  flex: none;
+}
+
+.tn-noi-dung-chon {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tn-nhan-dung {
+  margin-left: auto;
+  background: var(--mau-dung);
+  color: var(--mau-trang);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tn-chua-chon {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}
+
+/* ===== Hộp "Hoàn thành bài tập" (hoan_thanh) ===== */
+.tn-het-gio {
+  margin: -8px 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mau-loi);
+}
+
+.tn-diem-lan-nay {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--mau-chinh);
+  letter-spacing: -0.5px;
+  margin: 0 0 12px;
+}
+
+.tn-ket-qua-dong {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--mau-chu-phu);
+}
+
+@media (max-width: 599px) {
+  .tn-gioi-thieu {
+    padding: 32px 20px;
+    min-height: 360px;
+  }
+
+  .tn-gioi-thieu h1 {
+    font-size: 24px;
+  }
+
+  .tn-thanh-tren {
+    padding: 14px 18px;
+  }
+
+  .tn-noi-dung,
+  .tn-khung.tn-noi-dung {
+    padding: 20px 18px 24px;
+  }
+
+  .tn-tieu-de-lam,
+  .tn-tieu-de-dap-an {
+    font-size: 21px;
+  }
+
+  .tn-lua-chon,
+  .tn-dap-an {
+    padding: 12px 14px;
+  }
+
+  .tn-dap-an {
+    flex-wrap: wrap;
+  }
+}

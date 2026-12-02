@@ -62,6 +62,9 @@
   /* Chi tiết khóa học (thiet_ke/chi_tiet_khoa_hoc/chu_khoa_xem_bai_trac_nghiem.html): đáp án đúng */
   --mau-dung: #3e9b6a;
   --mau-dung-nen: #e8f5ee;
+  /* Bài trắc nghiệm (thiet_ke/trac_nghiem/xem_dap_an.html): lựa chọn học viên chọn sai */
+  --mau-sai-nen: #fdf0ee;
+  --mau-sai-vien: #d9675a;
 
   /* Đặt hàng, thanh toán (thiet_ke/dat_hang_thanh_toan/): dải vàng "có thay đổi", "chưa ghi nhận", vòng ngoài biểu tượng */
   --mau-vang-dai: #fff6e3;

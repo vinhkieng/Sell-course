@@ -26,10 +26,10 @@ Làm sau Phần 2.
 - Đường dẫn trang đăng nhập nhận ?quay_lai=<đường dẫn nội bộ> và ?tu=mua. Có ?tu=mua thì hiện dòng "Vui lòng đăng nhập để mua khóa học" như màn thiet_ke/dang_nhap/tu_nut_mua.html.
 - Bấm "Đăng nhập": trang kiểm tra hai ô trước (để trống, mật khẩu không đủ 6 chữ số), sai thì báo dưới ô và chưa gửi. Lỗi do máy chủ trả về (sai tên hoặc mật khẩu, bị chặn, bị khóa) hiện thành một dòng báo lỗi đỏ phía trên nút như các màn thiết kế.
 - Máy chủ trả "cần xác nhận địa chỉ mạng" thì chuyển sang /xac-nhan-dang-nhap (giữ nguyên quay_lai và tu=mua để dùng sau khi xác nhận xong).
-- Đăng nhập xong (hoặc xác nhận mã xong): nếu có quay_lai hợp lệ thì về đó (trừ người cung cấp, admin đến từ nút "Mua", "Mua ngay" với ?tu=mua, Phần 12 mục 12.3); nếu không thì học viên về trang chủ, người cung cấp về /ho-so#quan-ly-khoa-hoc, admin về /quan-tri/khoa-hoc. Việc gộp giỏ tạm và việc đi tiếp khi đến từ nút "Mua", "Mua ngay" làm theo Phần 12 mục 12.3.
+- Đăng nhập xong (hoặc xác nhận mã xong): nếu có quay_lai hợp lệ thì về đó (trừ người cung cấp, admin đến từ nút "Mua", "Mua ngay" với ?tu=mua, Phần 12 mục 12.3); nếu không thì học viên về trang chủ, người cung cấp về /ho-so#quan-ly-khoa-hoc, admin về /quan-tri/khoa-hoc. Việc gộp giỏ tạm và việc đi tiếp khi đến từ nút "Mua", "Mua ngay" làm theo Phần 12 mục 12.3. Trang được chuyển tới hiện ô thông báo nhỏ kiểu thành công (giữa, phía trên) "Đăng nhập thành công."; học viên phải nhập mã 6 số do đăng nhập từ địa chỉ mạng mới thì chỉ hiện câu này sau khi nhập đúng mã.
 - Trang "Xác nhận đăng nhập": dòng "Bạn đang đăng nhập từ một địa chỉ mạng mới. Chúng tôi đã gửi mã gồm 6 chữ số tới Gmail a***@gmail.com. Vui lòng nhập mã để tiếp tục." (Gmail che bớt: giữ ký tự đầu, phần còn lại trước @ thành ***), ô "Mã xác nhận" (6 chữ số), nút "Xác nhận" mờ khi chưa đủ 6 chữ số, liên kết "Gửi lại mã" (đếm ngược "Gửi lại mã sau N giây" trong 60 giây kể từ lần gửi gần nhất, hết đếm mới bấm được), liên kết "Quay lại đăng nhập". Lỗi hiện chữ đỏ dưới ô mã; gửi lại thành công hiện dòng xanh.
 - Mở thẳng /xac-nhan-dang-nhap khi không có lượt đăng nhập đang chờ xác nhận thì chuyển về /dang-nhap.
-- Đăng xuất (mục "Đăng xuất" ở menu ảnh đại diện và ở menu trái trang hồ sơ): hủy phiên, về trang chủ. Giỏ hàng của học viên vẫn còn vì nằm trong cơ sở dữ liệu.
+- Đăng xuất (mục "Đăng xuất" ở menu ảnh đại diện và ở menu trái trang hồ sơ): hủy phiên, về trang chủ, trang chủ hiện ô thông báo nhỏ kiểu thành công "Bạn đã đăng xuất.". Bị buộc đăng xuất theo Phần chung C4 (tài khoản bị khóa, đăng nhập ở địa chỉ mạng khác) thì không hiện câu này vì trang đăng nhập đã có câu báo riêng. Giỏ hàng của học viên vẫn còn vì nằm trong cơ sở dữ liệu.
 
 ## 3.4 Quy tắc
 - Thứ tự kiểm tra ở máy chủ khi bấm "Đăng nhập", gặp lỗi đầu tiên thì dừng:
@@ -73,6 +73,7 @@ POST /api/tai-khoan/dang-xuat
 - "Tài khoản đã bị khóa. Lý do: [lý do]. Liên hệ hỗ trợ nếu bạn cho rằng có nhầm lẫn."
 - Trang xác nhận: "Mã xác nhận không đúng."; "Mã đã hết hạn, vui lòng bấm Gửi lại mã."; "Bạn đã nhập sai quá nhiều lần, vui lòng bấm Gửi lại mã."; "Bạn đã yêu cầu gửi mã quá nhiều lần. Vui lòng thử lại sau."; dòng xanh khi gửi lại được "Đã gửi mã mới tới Gmail a***@gmail.com.".
 - Bị đẩy ra: "Tài khoản của bạn vừa đăng nhập ở một địa chỉ mạng khác."
+- Ô thông báo nhỏ kiểu thành công: "Đăng nhập thành công.", "Bạn đã đăng xuất.".
 
 ## 3.8 Kiểm tra khi làm xong
 - Học viên mới đăng ký đăng nhập lần đầu: không bị hỏi mã, hoc_vien.dia_chi_ip được lưu.

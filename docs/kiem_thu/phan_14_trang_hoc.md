@@ -158,3 +158,11 @@
 - Nguồn: Phần 14 mục 14.5, 14.11
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 14 mục 14.3, 14.7, 14.10, 14.11
+
+## P14-20 Lưới thẻ "Khóa học của tôi"
+- Mục tiêu: lưới cố định 3 cột, thẻ không giãn ra khi có ít khóa; ảnh bìa cùng chiều cao, không méo.
+- Dữ liệu: một học viên đã mua 1 khóa; một học viên đã mua 4 khóa, trong đó có khóa có ảnh bìa thật và khóa chưa có ảnh bìa.
+- Các bước: mở /ho-so#khoa-hoc-cua-toi với từng học viên ở bề rộng 1280px, 768px và 375px.
+- Kết quả mong đợi: 1280px: luôn 3 cột; 1 khóa thì 1 thẻ nằm bên trái, 2 chỗ còn lại để trống, thẻ không giãn hết hàng; 4 khóa thì hàng đầu 3 thẻ, hàng dưới 1 thẻ bên trái cùng kích thước với các thẻ trên. 768px: 2 cột. 375px: 1 cột. Ảnh bìa mọi thẻ cao bằng khối màu trang trí; ảnh thật cắt vừa khung, giữ đúng tỉ lệ, không méo; không phải kéo ngang.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 14 mục 14.7

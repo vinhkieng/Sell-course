@@ -8,11 +8,13 @@ import { AuthContext } from './authContext.js'
 import { layNguoiXem } from '../api/khungTrang.js'
 import { dangXuat as goiDangXuat } from '../api/dangXuat.js'
 import { datXuLyBiDayRa } from '../api/client.js'
+import { useThongBao } from '../hooks/useThongBao.js'
 
 export function AuthProvider({ children }) {
   const [nguoiDung, setNguoiDung] = useState(null) // null = khách (chưa đăng nhập)
   const [dangTai, setDangTai] = useState(true) // true khi chưa biết người xem là ai
   const navigate = useNavigate()
+  const hienThongBao = useThongBao()
 
   const taiLai = useCallback(
     () =>
@@ -37,7 +39,8 @@ export function AuthProvider({ children }) {
     taiLai()
   }, [navigate, taiLai])
 
-  // Đăng xuất (Phần 3 mục 3.3): hủy phiên, về trang chủ. Máy chủ lỗi thì trang vẫn về khách.
+  // Đăng xuất (Phần 3 mục 3.3, 3.5): hủy phiên, về trang chủ, ô thông báo "Bạn đã đăng xuất.". Máy chủ lỗi thì trang vẫn
+  // về khách. Bị buộc đăng xuất theo C4 (ở trên) thì không có câu này vì trang đăng nhập đã có câu báo riêng.
   const dangXuat = useCallback(async () => {
     try {
       await goiDangXuat()
@@ -47,7 +50,8 @@ export function AuthProvider({ children }) {
     // boQuaHoiRoiTrang: đăng xuất luôn, không hỏi "Rời trang?" ở trang đang tạo khóa (Phần 7)
     navigate('/', { state: { boQuaHoiRoiTrang: true } })
     setNguoiDung(null)
-  }, [navigate])
+    hienThongBao('Bạn đã đăng xuất.')
+  }, [navigate, hienThongBao])
 
   const giaTri = useMemo(
     () => ({ nguoiDung, setNguoiDung, dangTai, taiLai, dangXuat }),

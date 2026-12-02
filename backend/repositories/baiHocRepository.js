@@ -115,6 +115,16 @@ export async function layCauHoi(idsBai, conn = pool) {
   return rows;
 }
 
+// Câu hỏi gửi cho học viên đang làm bài (Phần 15 mục 15.5): cố ý không SELECT cột dap_an_dung để không bao giờ lộ đáp án
+export async function layCauHoiLamBai(idBai, conn = pool) {
+  const [rows] = await conn.query(
+    `SELECT so_thu_tu, noi_dung, lua_chon_a, lua_chon_b, lua_chon_c, lua_chon_d
+       FROM cau_hoi_bai_tap WHERE id_bai_hoc = ? ORDER BY so_thu_tu`,
+    [idBai],
+  );
+  return rows;
+}
+
 // Số câu của từng bài trắc nghiệm: [{ id_bai_hoc, so_cau }] (nhãn "Trắc nghiệm, N câu, M phút", Phần 11 mục 11.3)
 export async function demCauHoi(idsBai) {
   if (idsBai.length === 0) return [];

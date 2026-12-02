@@ -24,6 +24,7 @@ import datHang from './dat_hang/datHang.duongDan.js';
 import thanhToan from './thanh_toan/thanhToan.duongDan.js';
 import donHang from './don_hang/donHang.duongDan.js';
 import trangHoc from './trang_hoc/trangHoc.duongDan.js';
+import tracNghiem from './trac_nghiem/tracNghiem.duongDan.js';
 
 const router = Router();
 
@@ -58,5 +59,6 @@ router.use(datHang);
 router.use(thanhToan);
 router.use(donHang);
 router.use(trangHoc);
+router.use(tracNghiem);
 
 export default router;

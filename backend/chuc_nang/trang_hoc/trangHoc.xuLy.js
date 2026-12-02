@@ -27,9 +27,9 @@ const CAN_MUA = 'Bạn cần mua khóa học này để vào học.';
 // DÙNG CHUNG: XÉT QUYỀN MỞ MỘT BÀI (mục 14.3)
 // Khóa phải xem được như trang chi tiết (Phần 11 mục 11.4). Học viên đã mua khóa bị gỡ hoặc của người cung cấp bị khóa
 // thì { khongKhaDung: true }. Chủ khóa của khóa bị gỡ: 404. Bài đã xóa hoặc không thuộc khóa: 404. Trả thêm cheDo;
-// cheDo null nghĩa là khóa xem được nhưng người này không được mở bài này.
+// cheDo null nghĩa là khóa xem được nhưng người này không được mở bài này. Phần 15 dùng lại khi học viên làm bài trắc nghiệm.
 // ==========================================
-async function xetMoBai(idKhoaHoc, idBai, nguoiDung) {
+export async function xetMoBai(idKhoaHoc, idBai, nguoiDung) {
   const { khoa, vaiTro, khongKhaDung } = await xetXemKhoa(idKhoaHoc, nguoiDung);
   if (khongKhaDung) return { khongKhaDung: true };
   if (vaiTro === V.CHU_KHOA && khoa.trang_thai === TRANG_THAI_KHOA_HOC.BI_GO_VINH_VIEN) throw loi404();

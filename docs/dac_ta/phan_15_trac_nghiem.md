@@ -32,19 +32,20 @@ Làm sau Phần 14.
 ## 15.4 Quy tắc
 - Mỗi học viên ở mỗi bài chỉ có một lượt đang làm (luot_lam_bai không trùng id_hoc_vien và id_bai_hoc). Bấm bắt đầu khi đang có lượt còn giờ thì trả lại lượt đó; có lượt đã hết giờ thì chấm lượt đó trước rồi mới tạo lượt mới.
 - Thời gian còn lại = thoi_gian_lam_bai (phút) nhân 60 trừ số giây từ thoi_diem_bat_dau tới NOW(), tính ở máy chủ. Trang chỉ hiển thị đồng hồ theo số máy chủ trả về.
-- Chấm bài theo các câu trả lời đã lưu trong luot_lam_bai (lệnh nộp không mang theo đáp án; trang phải chờ các lần lưu đang gửi xong rồi mới gửi lệnh nộp). Lưu câu trả lời khi đã hết giờ thì máy chủ từ chối (409) và trang tự nộp.
+- Chấm bài theo các câu trả lời đã lưu trong luot_lam_bai (lệnh nộp không mang theo đáp án; trang phải chờ các lần lưu đang gửi xong rồi mới gửi lệnh nộp). Lưu câu trả lời khi đã hết giờ thì máy chủ từ chối (409 mã HET_GIO) và trang tự nộp.
 - Câu chưa làm tính sai. Điểm = số câu đúng chia tổng số câu nhân 10, làm tròn 2 chữ số thập phân (tính bằng số nguyên: Math.round(dung * 1000 / tong) / 100 để tránh sai số).
 - Thời gian làm = số giây từ thoi_diem_bat_dau tới lúc nộp, không vượt quá thời gian làm bài.
 - Nộp xong, trong một giao dịch: thêm hoặc cập nhật tien_do_hoc (da_hoc_xong = 1, diem_cao_nhat = điểm lớn hơn giữa điểm cũ và điểm lần này, lan_mo_gan_nhat = NOW()), xóa dòng luot_lam_bai. Chỉ lưu điểm cao nhất, không lưu từng lần làm.
 - Nộp lần đầu là bài tính học xong, tính vào tiến độ và mốc 30% khi xét hoàn tiền.
 - Người cung cấp đăng bản sửa của bài khi học viên đang làm: lượt hết giờ được chấm theo đề cũ rồi xóa; lượt còn giờ bị xóa (Phần 8). Học viên đang làm mà lượt bị xóa thì lần lưu câu trả lời hoặc lần nộp kế tiếp nhận 409 mã LUOT_DA_HUY; trang báo "Bài trắc nghiệm vừa được người cung cấp cập nhật, lượt làm này đã bị hủy. Vui lòng làm lại." rồi về trang giới thiệu.
+- Lần lưu câu trả lời và lần nộp gửi kèm mã lượt (id_luot) mà trang đang làm. Lượt đó không còn hoặc lượt đang có đã là lượt khác (ví dụ đã nộp hoặc đã bấm "Làm lại" ở thẻ trình duyệt khác) thì cũng nhận 409 mã LUOT_DA_HUY với cùng câu báo trên, rồi về trang giới thiệu.
 - Học viên mất quyền học giữa chừng (hoàn tiền, khóa bị gỡ, tài khoản người cung cấp bị khóa): lưu và nộp đều bị từ chối, trang đi theo Phần 14 mục 14.3.
 
 ## 15.5 Đường xử lý ở máy chủ (chỉ học viên có quyền học, trừ đường xem của chủ khóa và admin)
-- GET /api/bai-hoc/:id/trac-nghiem: thông tin trang giới thiệu (tên, số câu, thời gian, điểm cao nhất), và trạng thái lượt: không có lượt; có lượt còn giờ (kèm câu hỏi không có đáp án đúng, câu đã chọn, số giây còn lại); hoặc lượt vừa được chấm do hết giờ (kèm kết quả như đường nộp).
-- POST /api/bai-hoc/:id/lam-bai: bắt đầu hoặc làm lại. Trả câu hỏi (không có đáp án đúng), câu đã chọn, số giây còn lại.
-- PUT /api/bai-hoc/:id/lam-bai/cau-tra-loi: nhận { so_thu_tu, lua_chon: "A" | "B" | "C" | "D" }.
-- POST /api/bai-hoc/:id/lam-bai/nop: chấm và trả { diem, so_cau_dung, tong_so_cau, diem_cao_nhat, thoi_gian_lam_giay, het_gio, dap_an: [ { so_thu_tu, noi_dung, cac_lua_chon, dap_an_dung, lua_chon_cua_ban } ] }.
+- GET /api/bai-hoc/:id/trac-nghiem: thông tin trang giới thiệu (tên, số câu, thời gian, điểm cao nhất), và trạng thái lượt: không có lượt; có lượt còn giờ (kèm mã lượt id_luot, câu hỏi không có đáp án đúng, câu đã chọn, số giây còn lại); hoặc lượt vừa được chấm do hết giờ (kèm kết quả như đường nộp).
+- POST /api/bai-hoc/:id/lam-bai: bắt đầu hoặc làm lại. Trả mã lượt id_luot, câu hỏi (không có đáp án đúng), câu đã chọn, số giây còn lại.
+- PUT /api/bai-hoc/:id/lam-bai/cau-tra-loi: nhận { id_luot, so_thu_tu, lua_chon: "A" | "B" | "C" | "D" }.
+- POST /api/bai-hoc/:id/lam-bai/nop: nhận { id_luot }; chấm và trả { diem, so_cau_dung, tong_so_cau, diem_cao_nhat, thoi_gian_lam_giay, het_gio, dap_an: [ { so_thu_tu, noi_dung, cac_lua_chon, dap_an_dung, lua_chon_cua_ban } ] }.
 - GET /api/khoa-hoc/:id/bai/:idBai/trac-nghiem-xem: chủ khóa và admin xem câu hỏi kèm đáp án (đã có ở Phần 11).
 - Máy chủ không bao giờ gửi đáp án đúng cho học viên trước khi bài được nộp.
 

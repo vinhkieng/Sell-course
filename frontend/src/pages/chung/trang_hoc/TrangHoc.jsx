@@ -4,6 +4,8 @@
 // khóa hoặc admin) và ghi lần mở bài. Đầu trang công khai, không có chân trang (khung đặt ở router/AppRouter.jsx).
 // Máy chủ từ chối (mã CAN_MUA_KHOA_HOC) thì hiện ô thông báo đỏ và thay địa chỉ bằng trang chi tiết khóa (mục 14.3, kế hoạch
 // câu U8, K3). Khóa không khả dụng thì hiện màn "Khóa học không khả dụng" ngay tại đây (câu U9).
+// Bài trắc nghiệm (Phần 15): KhungTracNghiem; chấm xong thì cột bài đổi ngay dấu đã học và điểm (kế hoạch Phần 15 câu U7);
+// mất quyền học giữa chừng thì tải lại dữ liệu để đi theo mục 14.3.
 // Máy tính: khung tối kiểu rạp, nội dung bài bên trái, cột bài 320px bên phải. Dưới 1024px: cột bài xuống dưới tên bài.
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -12,6 +14,7 @@ import { useAuth } from '../../../hooks/useAuth.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
 import { LOAI_BAI } from '../../../utils/soanKhoaHoc.js'
 import { CHE_DO, docAnDanhSach, ghiAnDanhSach, themBaiDaXong, tieuDeBai } from '../../../utils/trangHoc.js'
+import { ghiDiemVaoTienDo } from '../../../utils/tracNghiem.js'
 import TrangLoi from '../chinh_sach_loi/TrangLoi.jsx'
 import KhoaHocKhongKhaDung from '../../../components/khoa_hoc/KhoaHocKhongKhaDung.jsx'
 import DaiHocThu from './cac_phan/DaiHocThu.jsx'
@@ -19,6 +22,7 @@ import KhungPhatVideo from './cac_phan/KhungPhatVideo.jsx'
 import CotNoiDungKhoaHoc from './cac_phan/CotNoiDungKhoaHoc.jsx'
 import PhanDuoiBaiHoc from './cac_phan/PhanDuoiBaiHoc.jsx'
 import KhoiBaiTiepTheo from './cac_phan/KhoiBaiTiepTheo.jsx'
+import KhungTracNghiem from './cac_phan/KhungTracNghiem.jsx'
 import './TrangHoc.css'
 
 const MAU_ID = /^[1-9]\d{0,9}$/
@@ -47,6 +51,17 @@ function TrangHoc() {
         if (!tienDoCu) return cu
         const tienDoMoi = themBaiDaXong(tienDoCu, idBaiXong, cu.duLieu.bai_hoc.length)
         return tienDoMoi === tienDoCu ? cu : { ...cu, duLieu: { ...cu.duLieu, tien_do: tienDoMoi } }
+      }),
+    [],
+  )
+  // Bài trắc nghiệm đang mở vừa được chấm: học xong, điểm cao nhất mới
+  const ghiDiemTracNghiem = useCallback(
+    (diemCaoNhat) =>
+      setKetQua((cu) => {
+        const tienDoCu = cu.duLieu?.tien_do
+        if (!tienDoCu) return cu
+        const tienDo = ghiDiemVaoTienDo(tienDoCu, cu.duLieu.bai.id, diemCaoNhat, cu.duLieu.bai_hoc.length)
+        return { ...cu, duLieu: { ...cu.duLieu, tien_do: tienDo } }
       }),
     [],
   )
@@ -142,8 +157,16 @@ function TrangHoc() {
                 <KhungXemTaiLieu key={bai.id} bai={bai} />
               </Suspense>
             )}
-            {/* tạm: nội dung bài trắc nghiệm làm ở Phần 15, tới lúc đó vùng này để trống (kế hoạch câu U5) */}
-            {bai.loai === LOAI_BAI.TRAC_NGHIEM && <div className="th-trac-nghiem-tam" />}
+            {bai.loai === LOAI_BAI.TRAC_NGHIEM && (
+              <KhungTracNghiem
+                key={bai.id}
+                idKhoa={khoa.id}
+                bai={bai}
+                cheDo={cheDo}
+                onDaCham={ghiDiemTracNghiem}
+                onMatQuyen={taiLai}
+              />
+            )}
           </div>
 
           {!anDanhSach && <CotNoiDungKhoaHoc key={bai.id} duLieu={duLieu} onAn={() => doiAnDanhSach(true)} />}

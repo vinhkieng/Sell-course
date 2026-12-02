@@ -5,8 +5,8 @@ File này giải thích toàn bộ thư mục Do_An: có những thư mục và 
 - Ngày soát: 28/11/2026, theo code ở commit "tao khoa hoc done".
 - Cập nhật 29/11/2026: code được sắp xếp lại theo chức năng (backend/chuc_nang; hai thư mục repositories và middleware giữ tên cũ; frontend đổi tên một số file và tách api theo chức năng). Tài liệu này đã ghi theo tên mới.
 - Cập nhật 30/11/2026, Phần 9 (trang chủ): mục "Phần 9 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới trang chủ đã sửa theo code mới.
-- Cập nhật 02/12/2026, Phần 14 (trang học, tiến độ, Khóa học của tôi): mục "Phần 14 đã thêm những file nào" ở cuối file liệt kê các file mới; bảng đường API, bảng địa chỉ trang và các dòng có nhắc tới tiến độ, trang học đã sửa theo code mới. Trước đó, cập nhật 01/12/2026, Phần 13 (đặt hàng, thanh toán VNPay, lịch sử và chi tiết đơn): mục "Phần 13 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới đơn hàng, VNPay, việc chạy mỗi phút đã sửa theo code mới. Trước đó: Phần 12 (giỏ hàng).
-- Tình trạng: Phần 1 đến Phần 14 đã làm xong (cả máy chủ và trang). Phần 14 làm xong 3 đợt ngày 02/12/2026, người dùng đã báo đạt bấm tay cả 3 đợt (docs/ke_hoach/phan_14_ke_hoach.md). Phần 15 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
+- Cập nhật 02/12/2026, Phần 15 (bài trắc nghiệm) kèm hai sửa nhỏ (ô thông báo đăng nhập, đăng xuất; lưới "Khóa học của tôi"): mục "Phần 15 đã thêm những file nào" ở cuối file liệt kê các file mới. Trước đó, cập nhật 02/12/2026, Phần 14 (trang học, tiến độ, Khóa học của tôi): mục "Phần 14 đã thêm những file nào" ở cuối file liệt kê các file mới; bảng đường API, bảng địa chỉ trang và các dòng có nhắc tới tiến độ, trang học đã sửa theo code mới. Trước đó, cập nhật 01/12/2026, Phần 13 (đặt hàng, thanh toán VNPay, lịch sử và chi tiết đơn): mục "Phần 13 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới đơn hàng, VNPay, việc chạy mỗi phút đã sửa theo code mới. Trước đó: Phần 12 (giỏ hàng).
+- Tình trạng: Phần 1 đến Phần 15 đã làm xong (cả máy chủ và trang); Phần 15 làm 2 đợt ngày 02/12/2026, đang chờ người dùng bấm tay (docs/ke_hoach/phan_15_ke_hoach.md). Phần 14 làm xong 3 đợt ngày 02/12/2026, người dùng đã báo đạt bấm tay cả 3 đợt (docs/ke_hoach/phan_14_ke_hoach.md). Phần 15 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
 - Các thư mục chỉ nói là gì, không liệt kê bên trong: node_modules, .git, dist, backend/luu_tru.
 - File backend/.env chỉ nêu tên biến, không ghi giá trị.
 
@@ -140,8 +140,11 @@ Do_An/                                     Thư mục gốc của đồ án
         taoKhoaHoc.kiemTra.js              Luật bước 1, bài học, câu trắc nghiệm, file tạm
         taoKhoaHoc.nhanYeuCau.js           Nhận yêu cầu, nhận file gửi lên bằng multer
         taoKhoaHoc.xuLy.js                 Hai khu: tải file khi tạo khóa, đăng khóa học; dọn file tạm quá 24 giờ
-      trac_nghiem/                         Bài trắc nghiệm (Phần 15; Phần 8 tạo sớm)
-        tracNghiem.xuLy.js                 Chấm một lượt làm bài (Phần 8 dùng khi sửa bài trắc nghiệm)
+      trac_nghiem/                         Bài trắc nghiệm (Phần 15; Phần 8 tạo sớm hàm chấm)
+        tracNghiem.duongDan.js             4 đường làm bài của học viên
+        tracNghiem.kiemTra.js              Luật mã lượt, số thứ tự câu, lựa chọn A B C D
+        tracNghiem.nhanYeuCau.js           Nhận yêu cầu, trả kết quả
+        tracNghiem.xuLy.js                 Giờ còn lại, bắt đầu, lưu câu, nộp, chấm một lượt (Phần 8 dùng khi sửa bài trắc nghiệm)
     constants/
       nghiepVu.js                          Các con số nghiệp vụ (90%, 60%, 7 ngày, 5 lần, 300MB...)
       trangThai.js                         Các giá trị ENUM chép đúng file SQL
@@ -179,7 +182,7 @@ Do_An/                                     Thư mục gốc của đồ án
       heThongRepository.js                 Thử kết nối MySQL, so ngày với hôm nay
       khoaHocRepository.js                 Câu SQL bảng khoa_hoc
       lichSuKhoaHocRepository.js           Ghi dòng vào bảng lich_su_khoa_hoc, xét luật đổi giá 24 giờ
-      luotLamBaiRepository.js              Câu SQL bảng luot_lam_bai (lượt trắc nghiệm đang làm)
+      luotLamBaiRepository.js              Câu SQL bảng luot_lam_bai (tạo, khóa, lưu từng câu, xóa lượt trắc nghiệm)
       maDatLaiMatKhauRepository.js         Câu SQL bảng ma_dat_lai_mat_khau
       nguoiDungRepository.js               Câu SQL bảng nguoi_dung và ba bảng con
       quanTriRepository.js                 Đếm số chờ xử lý cho menu quản trị
@@ -223,7 +226,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_12_gio_hang.md                  Đặc tả Phần 12 (đã làm)
       phan_13_dat_hang_thanh_toan.md       Đặc tả Phần 13 (đã làm)
       phan_14_trang_hoc.md                 Đặc tả Phần 14 (đã làm)
-      phan_15_trac_nghiem.md               Đặc tả Phần 15 (chưa làm)
+      phan_15_trac_nghiem.md               Đặc tả Phần 15 (đã làm)
       phan_16_danh_gia_bao_cao.md          Đặc tả Phần 16 (chưa làm)
       phan_17_vi_rut_tien.md               Đặc tả Phần 17 (chưa làm)
       phan_18_thong_bao.md                 Đặc tả Phần 18 (chưa làm)
@@ -251,7 +254,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_12_gio_hang.md                  Kiểm thử Phần 12 (đã làm)
       phan_13_dat_hang_thanh_toan.md       Kiểm thử Phần 13 (đã làm)
       phan_14_trang_hoc.md                 Kiểm thử Phần 14 (đã làm)
-      phan_15_trac_nghiem.md               Kiểm thử Phần 15 (chưa làm)
+      phan_15_trac_nghiem.md               Kiểm thử Phần 15 (đã làm)
       phan_16_danh_gia_bao_cao.md          Kiểm thử Phần 16 (chưa làm)
       phan_17_vi_rut_tien.md               Kiểm thử Phần 17 (chưa làm)
       phan_18_thong_bao.md                 Kiểm thử Phần 18 (chưa làm)
@@ -831,9 +834,10 @@ Chức năng nào không cần file nào thì không có file đó. Trong file .
 - Thuộc: Phần 7 (hạ tầng C13 dọn file tạm). Phần 8 (quan_ly_khoa_hoc) dùng lại khu file tạm, luật kiểm, layDanhMuc, duongDanChinhThuc, loiTrungFile, loiFileTam.
 
 #### chuc_nang/trac_nghiem
-- Chưa có đường API (Phần 15 làm). File: tracNghiem.xuLy.js với chamLuot (chấm một lượt theo câu đã lưu, câu chưa làm tính sai, điểm làm tròn 2 chữ số, lưu học xong và điểm cao nhất vào tien_do_hoc).
-- Dùng ở: quanLyKhoaHoc.xuLy.js (chấm lượt đã hết giờ khi người cung cấp sửa bài trắc nghiệm).
-- Thuộc: Phần 15 (Phần 8 tạo sớm, kế hoạch Phần 8 câu K2).
+- Đường API: GET /api/bai-hoc/:id/trac-nghiem, POST /api/bai-hoc/:id/lam-bai, PUT /api/bai-hoc/:id/lam-bai/cau-tra-loi, POST /api/bai-hoc/:id/lam-bai/nop (chỉ học viên có quyền học).
+- File: tracNghiem.xuLy.js có chamLuot (chấm một lượt theo câu đã lưu, câu chưa làm tính sai, điểm làm tròn 2 chữ số bằng tinhDiem, lưu học xong và điểm cao nhất vào tien_do_hoc), layTracNghiem, batDauLamBai, luuCauTraLoi, nopBai; xét quyền bằng xetMoBai của trang học.
+- Dùng ở: quanLyKhoaHoc.xuLy.js (chamLuot, khi người cung cấp sửa bài trắc nghiệm); trang học (KhungTracNghiem.jsx).
+- Thuộc: Phần 15 (Phần 8 tạo sớm hàm chấm, kế hoạch Phần 8 câu K2).
 
 #### chuc_nang/tao_admin
 - Không có đường API; lệnh npm run seed (scripts/seed.js) và lệnh npm test (scripts/kiemThu.js) gọi tới.
@@ -1035,10 +1039,10 @@ Mỗi file chứa câu SQL của một bảng, tên file là <tên bảng>Reposi
 - Thuộc: Phần 6, 7, 8.
 
 #### repositories/luotLamBaiRepository.js
-- Hàm: layTheoBai (lượt đang làm của một bài kèm cờ hết giờ tính bằng NOW(), khóa dòng), xoaTheoBai.
+- Hàm: layTheoBai (lượt đang làm của một bài kèm cờ hết giờ tính bằng NOW(), khóa dòng), xoaTheoBai; Phần 15 thêm taoNeuChuaCo, khoaLuot (kèm số giây đã qua), luuMotCau, xoa.
 - Bảng: luot_lam_bai, bai_hoc.
-- Dùng ở: quanLyKhoaHoc.xuLy.js (sửa hoặc xóa bài trắc nghiệm).
-- Thuộc: Phần 8. Chừa sẵn cho Phần 15.
+- Dùng ở: quanLyKhoaHoc.xuLy.js (sửa hoặc xóa bài trắc nghiệm), trac_nghiem/tracNghiem.xuLy.js.
+- Thuộc: Phần 8, 15.
 
 #### repositories/maDatLaiMatKhauRepository.js
 - Hàm: giayChoGuiLai (còn mấy giây mới gửi được mã mới), huyMaChuaDung, themMa, khoaMaMoiNhatChuaDung (khóa dòng để hai lần bấm cùng lúc không dùng một mã hai lần, kèm cờ đã quá 10 phút), ghiLanSai, danhDauDaDung. Mọi phép so thời gian dùng NOW() của MySQL (C10).
@@ -1071,7 +1075,7 @@ Mỗi file chứa câu SQL của một bảng, tên file là <tên bảng>Reposi
 - Hàm: datLaiViTriVideo (thay video: học viên chưa xong bài xem lại từ đầu), luuKetQuaTracNghiem (học xong, giữ điểm cao nhất), layTheoKhoa (tiến độ các bài của một khóa, kèm vị trí xem cũ), ghiLanMo (mở bài; bài tài liệu xong ngay), baiMoGanNhat ("Vào học", "Học đến đây"), khoaDongViTri và capNhatViTri (ghi vị trí video trong giao dịch).
 - Bảng: tien_do_hoc.
 - Dùng ở: quanLyKhoaHoc.xuLy.js, trac_nghiem/tracNghiem.xuLy.js, chiTietKhoaHoc.xuLy.js, trangHoc.xuLy.js.
-- Thuộc: Phần 8, 11, 14. Chừa sẵn cho Phần 15.
+- Thuộc: Phần 8, 11, 14, 15 (layDiemCaoNhat).
 
 #### repositories/xacMinhIpRepository.js
 - Hàm: ghiMa (thêm hoặc ghi đè mã của học viên, mỗi học viên tối đa một dòng), timTheoHocVien (kèm Gmail, cờ quá 10 phút, số giây chờ gửi lại), tangLanSai, xoaTheoHocVien.
@@ -1192,7 +1196,7 @@ Chia như vậy để đầu trang, chân trang, khung hồ sơ, khung quản tr
 - Thuộc: khung dự án.
 
 #### src/App.jsx
-- Làm gì: tạo bộ chuyển trang dạng createBrowserRouter (để dùng được useBlocker, hỏi lại khi rời trang ở Phần 7), rồi bọc toàn web theo thứ tự: TuCuonTrang, AuthProvider, ThongBaoProvider, BatLoiTrang, AppRouter.
+- Làm gì: tạo bộ chuyển trang dạng createBrowserRouter (để dùng được useBlocker, hỏi lại khi rời trang ở Phần 7), rồi bọc toàn web theo thứ tự: TuCuonTrang, ThongBaoProvider, AuthProvider, GioHangProvider, BatLoiTrang, AppRouter (ThongBaoProvider bọc ngoài để AuthProvider hiện được "Bạn đã đăng xuất.", Phần 15 sửa nhỏ).
 - Thuộc: khung dự án; Phần 1 thêm ThongBaoProvider; Phần 7 đổi sang createBrowserRouter.
 
 ### frontend/src/api (gọi máy chủ)
@@ -1283,7 +1287,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Dùng ở: TrangQuanTriDanhMuc.jsx (Phần 6). Chừa sẵn: các bảng quản trị Phần 19 đến 23.
 
 #### components/hop_thoai/HopThoai.jsx và HopThoai.css
-- Làm gì: hộp thoại dùng chung có lớp tối phủ trang, tiêu đề, nội dung, hàng nút. Bấm "Hủy", phím Esc hoặc bấm ra ngoài đều đóng (trừ khi đang gửi). Có kiểu "gon" cho các hộp của trang tạo khóa.
+- Làm gì: hộp thoại dùng chung có lớp tối phủ trang, tiêu đề, nội dung, hàng nút. Bấm "Hủy", phím Esc hoặc bấm ra ngoài đều đóng (trừ khi đang gửi). Có kiểu "gon" cho các hộp của trang tạo khóa, "rong" cho hộp xem bài trắc nghiệm; Phần 15 thêm nutX (nút ✕ góc phải) và chiDongBangNut (Esc và bấm ra ngoài không đóng).
 - Dùng ở: TrangQuanTriDanhMuc.jsx, HopTenDanhMuc.jsx (Phần 6); TrangTaoKhoaHoc.jsx, Buoc2BaiHoc.jsx (Phần 7).
 
 #### components/khung_trang/ChanTrang.jsx và ChanTrang.css
@@ -1733,7 +1737,7 @@ Thư mục chứa toàn bộ tài liệu chữ. Chia ba nhóm: dac_ta (đặc t�
 | phan_12_gio_hang.md | Giỏ hàng | gio_hang/ (5) | Đã làm |
 | phan_13_dat_hang_thanh_toan.md | Đặt hàng, VNPay, lịch sử và chi tiết đơn | dat_hang_thanh_toan/ (11), ho_so_hoc_vien.html | Đã làm |
 | phan_14_trang_hoc.md | Trang học, tiến độ, khóa học của tôi | trang_hoc/ (5), ho_so_hoc_vien.html | Đã làm |
-| phan_15_trac_nghiem.md | Học viên làm bài trắc nghiệm | trac_nghiem/ (6) | Chưa làm |
+| phan_15_trac_nghiem.md | Học viên làm bài trắc nghiệm | trac_nghiem/ (6) | Đã làm |
 | phan_16_danh_gia_bao_cao.md | Đánh giá, báo cáo đánh giá, báo cáo khóa | danh_gia_bao_cao/ (4), chi_tiet_khoa_hoc/da_mua*.html | Chưa làm |
 | phan_17_vi_rut_tien.md | Ví và rút tiền | vi_rut_tien/ (4), ho_so_nguoi_cung_cap.html | Chưa làm |
 | phan_18_thong_bao.md | Chuông thông báo của người cung cấp | thong_bao/ (4) | Chưa làm |
@@ -1922,12 +1926,12 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 ### thiet_ke/trac_nghiem (Phần 15)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| gioi_thieu_chua_lam.html | Giới thiệu bài, chưa làm | Chưa làm |
-| gioi_thieu_da_lam.html | Giới thiệu bài, đã làm | Chưa làm |
-| dang_lam.html | Đang làm bài | Chưa làm |
-| hoi_lai_khi_nop.html | Hỏi lại khi nộp | Chưa làm |
-| hoan_thanh.html | Hoàn thành, hiện điểm | Chưa làm |
-| xem_dap_an.html | Xem đáp án | Chưa làm |
+| gioi_thieu_chua_lam.html | Giới thiệu bài, chưa làm | cac_phan/ManGioiThieuTracNghiem.jsx (trang học) |
+| gioi_thieu_da_lam.html | Giới thiệu bài, đã làm | cac_phan/ManGioiThieuTracNghiem.jsx |
+| dang_lam.html | Đang làm bài | cac_phan/ManLamBai.jsx |
+| hoi_lai_khi_nop.html | Hỏi lại khi nộp | cac_phan/ManLamBai.jsx (HopThoai) |
+| hoan_thanh.html | Hoàn thành, hiện điểm | cac_phan/HopKetQuaTracNghiem.jsx |
+| xem_dap_an.html | Xem đáp án | cac_phan/DanhSachDapAn.jsx (chủ khóa và admin dùng lại) |
 
 ### thiet_ke/danh_gia_bao_cao (Phần 16)
 | File | Màn | Trang thật |
@@ -2070,6 +2074,10 @@ Mọi đường bắt đầu bằng /api. Cột "Ai dùng": Công khai là ai c�
 | GET /api/bai-hoc/:id/video | Công khai (không được mở bài thì 404; trả theo đoạn, mã 206) | trang_hoc | trangHoc.nhanYeuCau.phatVideo | trangHoc.xuLy.layFileBai | 14 |
 | GET /api/bai-hoc/:id/tai-lieu | Công khai (như trên; ?tai_ve=1 tải về tên gốc) | trang_hoc | trangHoc.nhanYeuCau.phatTaiLieu | trangHoc.xuLy.layFileBai | 14 |
 | GET /api/hoc-vien/khoa-hoc-cua-toi | Học viên | trang_hoc | trangHoc.nhanYeuCau.khoaHocCuaToi | trangHoc.xuLy.layKhoaHocCuaToi | 14 |
+| GET /api/bai-hoc/:id/trac-nghiem | Học viên có quyền học (khách 401, người cung cấp và admin 403, khác 404) | trac_nghiem | tracNghiem.nhanYeuCau.layTracNghiem | tracNghiem.xuLy.layTracNghiem | 15 |
+| POST /api/bai-hoc/:id/lam-bai | Như trên | trac_nghiem | tracNghiem.nhanYeuCau.batDauLamBai | tracNghiem.xuLy.batDauLamBai | 15 |
+| PUT /api/bai-hoc/:id/lam-bai/cau-tra-loi | Như trên (409 HET_GIO, LUOT_DA_HUY) | trac_nghiem | tracNghiem.nhanYeuCau.luuCauTraLoi | tracNghiem.xuLy.luuCauTraLoi | 15 |
+| POST /api/bai-hoc/:id/lam-bai/nop | Như trên (409 LUOT_DA_HUY) | trac_nghiem | tracNghiem.nhanYeuCau.nopBai | tracNghiem.xuLy.nopBai | 15 |
 
 ## Bảng tất cả địa chỉ trang đang có
 
@@ -2275,7 +2283,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Đặc tả: phan_07 mục 7.3, 7.4, 7.7.
 - Kiểm thử: P07-14, P07-15 (backend); soanKhoaHoc.test.js (bài trắc nghiệm hợp lệ, biên, thời gian, dưới 5 câu, lỗi từng câu, bài số 1).
 - Thiết kế: thiet_ke/tao_khoa_hoc/them_bai_trac_nghiem.html, them_bai_trac_nghiem_bao_loi.html.
-- Lưu ý: học viên làm bài trắc nghiệm là Phần 15, chưa làm.
+- Lưu ý: học viên làm bài trắc nghiệm là Phần 15 (backend > chuc_nang > trac_nghiem, trang học KhungTracNghiem.jsx).
 
 ### 19. Đăng khóa học (Phần 7)
 - Trang người dùng thấy: nút "Đăng" ở bước 2 mở hộp cam kết (Buoc2BaiHoc.jsx, HopCamKet.jsx trong components/khoa_hoc); xong báo "Đã đăng khóa học" và về /ho-so#quan-ly-khoa-hoc. Logic gửi ở TrangTaoKhoaHoc.jsx.
@@ -2532,3 +2540,15 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - hooks/useMuaKhoaHoc.js (tách từ KhungMuaHang, dải học thử dùng chung), hooks/useVaoHoc.js (nút "Vào học" ở trang chi tiết và hồ sơ). pages/chung/chi_tiet_khoa_hoc/cac_phan/KhungMuaHang.jsx dùng hai hook này.
   - api/trangHoc.js; utils/trangHoc.js và trangHoc.test.js (tiêu đề bài, nhãn loại bài, "Lần trước bạn dừng ở", dải học thử, "Đang xem", "Học đến đây", khi nào gửi vị trí, phóng to PDF, cập nhật tiến độ khi bài vừa xong, nhớ lựa chọn Ẩn).
   - components/khung_trang/KhungCongKhai.jsx thêm lựa chọn khongChanTrang; router/AppRouter.jsx thêm /khoa-hoc/:id/hoc/:idBai; styles/variables.css thêm màu khung tối kiểu rạp và khung xem PDF.
+
+## Phần 15 đã thêm những file nào (02/12/2026)
+- Backend:
+  - chuc_nang/trac_nghiem: tracNghiem.duongDan.js (4 đường của mục 15.5, chỉ học viên), tracNghiem.kiemTra.js ({ id_luot, so_thu_tu 1 đến 50, lua_chon A B C D }, { id_luot }), tracNghiem.nhanYeuCau.js, tracNghiem.xuLy.js thêm tinhDiem, layTracNghiem, batDauLamBai, luuCauTraLoi, nopBai (giờ còn lại tính bằng NOW() của MySQL; chấm lượt hết giờ khi mở lại, khi bắt đầu, khi nộp; 409 HET_GIO, 409 LUOT_DA_HUY khi mã lượt không còn hoặc đã là lượt khác).
+  - chuc_nang/trang_hoc/trangHoc.xuLy.js: export xetMoBai để trắc nghiệm xét quyền như trang học.
+  - repositories: luotLamBaiRepository.js thêm taoNeuChuaCo, khoaLuot (kèm số giây đã qua), luuMotCau (JSON_SET), xoa; baiHocRepository.js thêm layCauHoiLamBai (không có cột đáp án đúng); tienDoHocRepository.js thêm layDiemCaoNhat.
+  - tatCaDuongDan.js gắn trac_nghiem. tests/phan_15_trac_nghiem.test.js (P15-01 đến P15-12, P15-17).
+- Frontend:
+  - pages/chung/trang_hoc/cac_phan: KhungTracNghiem.jsx và .css (điều phối; chủ khóa và admin xem câu hỏi kèm đáp án), ManGioiThieuTracNghiem.jsx, ManLamBai.jsx (đồng hồ theo hạn chót, hàng đợi lưu, hộp hỏi lại khi nộp, tự nộp khi hết giờ), DanhSachDapAn.jsx, HopKetQuaTracNghiem.jsx. TrangHoc.jsx gọi KhungTracNghiem, cột bài đổi ngay sau khi chấm; PhanDuoiBaiHoc.jsx không lặp tên bài với bài trắc nghiệm.
+  - api/tracNghiem.js; utils/tracNghiem.js và tracNghiem.test.js (chữ "N câu, M phút", đồng hồ, giây còn lại, màu đáp án, cập nhật tiến độ sau khi chấm).
+  - components/hop_thoai/HopThoai.jsx, .css thêm lựa chọn nutX (nút ✕ góc phải) và chiDongBangNut; styles/variables.css thêm màu lựa chọn sai.
+- Sửa nhỏ ngoài Phần 15 (cùng ngày): ô thông báo "Đăng nhập thành công." (hooks/useHoanTatDangNhap.js) và "Bạn đã đăng xuất." (contexts/AuthProvider.jsx); App.jsx đổi thứ tự cho ThongBaoProvider bọc ngoài AuthProvider. Lưới "Khóa học của tôi" cố định 3 cột, 2 cột dưới 1024px, 1 cột ở điện thoại (pages/chung/ho_so/cac_phan/MucKhoaHocCuaToi.css).

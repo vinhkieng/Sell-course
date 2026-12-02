@@ -34,6 +34,15 @@ export async function luuKetQuaTracNghiem(idHocVien, idBaiHoc, diem, conn = pool
   );
 }
 
+// Điểm cao nhất của học viên ở một bài trắc nghiệm (số), chưa có thì null (Phần 15)
+export async function layDiemCaoNhat(idHocVien, idBaiHoc, conn = pool) {
+  const [[dong]] = await conn.query(
+    'SELECT diem_cao_nhat FROM tien_do_hoc WHERE id_hoc_vien = ? AND id_bai_hoc = ?',
+    [idHocVien, idBaiHoc],
+  );
+  return dong?.diem_cao_nhat == null ? null : Number(dong.diem_cao_nhat);
+}
+
 // ===== Trang học (Phần 14) =====
 
 // Mở một bài: tạo hoặc cập nhật dòng, lan_mo_gan_nhat = NOW(); xongNgay (bài tài liệu) thì đánh dấu học xong.

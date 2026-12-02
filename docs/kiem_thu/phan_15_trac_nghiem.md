@@ -3,7 +3,7 @@
 - Đặc tả: docs/dac_ta/phan_15_trac_nghiem.md
 - Code kiểm thử tự động: backend/tests/phan_15_trac_nghiem.test.js; hàm tính điểm và hàm hiện điểm (nếu là hàm thuần ở frontend) kiểm bằng vitest.
 - Cách kiểm: "Tự động" là Claude Code viết code kiểm thử và chạy bằng npm test; "Bấm tay" là người dùng mở web và làm theo các bước.
-- Dữ liệu chung: bài T (trắc nghiệm, 5 câu, 10 phút, đáp án đúng câu 1 đến 5 là A, B, C, D, A) của khóa K1; học viên "hvmua" đã mua K1; "hvchua" chưa mua; chủ khóa "ncc01"; admin. Muốn giả hết giờ thì lùi luot_lam_bai.thoi_diem_bat_dau trong database.
+- Dữ liệu chung: bài T (trắc nghiệm, 5 câu, 10 phút, đáp án đúng câu 1 đến 5 là A, B, C, D, A) của khóa K1; học viên "hvmua" đã mua K1; "hvchua" chưa mua; chủ khóa "ncc01"; admin. Muốn giả hết giờ thì lùi luot_lam_bai.thoi_diem_bat_dau trong database. Mọi lần lưu câu trả lời và lần nộp gửi kèm id_luot của lượt đang làm (kế hoạch Phần 15 câu U6).
 
 ## P15-01 Trang giới thiệu khi chưa làm
 - Mục tiêu: không có lượt, không có điểm.
@@ -65,7 +65,7 @@
 - Mục tiêu: máy chủ chấm lượt hết giờ khi mở lại; lưu khi đã hết giờ bị từ chối.
 - Dữ liệu: lượt đã chọn câu 1 A, 2 B; lùi thoi_diem_bat_dau 11 phút.
 - Các bước: gọi PUT lưu câu 3; gọi GET /api/bai-hoc/<T>/trac-nghiem.
-- Kết quả mong đợi: lưu bị 409; GET trả lượt vừa được chấm: diem 4, het_gio true, thoi_gian_lam_giay 600; tien_do_hoc cập nhật; lượt bị xóa.
+- Kết quả mong đợi: lưu bị 409 mã HET_GIO; GET trả lượt vừa được chấm: diem 4, het_gio true, thoi_gian_lam_giay 600; tien_do_hoc cập nhật; lượt bị xóa.
 - Cách kiểm: Tự động
 - Nguồn: Phần 15 mục 15.3, 15.4, 15.8
 
@@ -105,7 +105,7 @@
 - Mục tiêu: giao diện trang giới thiệu, làm bài, hộp kết quả, xem đáp án.
 - Dữ liệu: hvmua, bài T.
 - Các bước: mở bài T; bấm "Bắt đầu làm bài"; chọn 3 câu; bấm "Nộp bài"; bấm "Làm tiếp" rồi "Nộp bài"; bấm "Xem đáp án"; bấm "Làm lại".
-- Kết quả mong đợi: trang giới thiệu có "06. <tên bài>" (theo số thứ tự thật), "5 câu, 10 phút", dòng "Đồng hồ bắt đầu chạy khi bạn bấm nút bên dưới. Tắt trang thì thời gian vẫn chạy."; trang làm bài có "Còn lại mm:ss", "Đã làm x/5 câu", "Câu 1." với 4 nút tròn; hộp "Bạn còn 2 câu chưa làm. Câu chưa làm sẽ tính là sai. Nộp bài?" với "Làm tiếp" và "Nộp bài"; hộp "Hoàn thành bài tập" có "Điểm lần này", "Đúng x/5 câu", "Điểm cao nhất", "Thời gian làm", "Xem đáp án", "Làm lại", nút ✕; trang đáp án tô xanh đáp án đúng kèm "Đáp án đúng", tô đỏ câu chọn sai, câu bỏ trống có "Bạn chưa chọn"; "Làm lại" vào thẳng trang làm bài; giống các màn thiet_ke/trac_nghiem/; không có chân trang.
+- Kết quả mong đợi: trang giới thiệu có "06. <tên bài>" (theo số thứ tự thật), "5 câu, 10 phút", dòng "Đồng hồ bắt đầu chạy khi bạn bấm nút bên dưới. Tắt trang thì thời gian vẫn chạy."; trang làm bài có "Còn lại mm:ss", "Đã làm x/5 câu", "Câu 1." với 4 nút tròn; hộp "Bạn còn 2 câu chưa làm. Câu chưa làm sẽ tính là sai. Nộp bài?" với "Làm tiếp" và "Nộp bài"; hộp "Hoàn thành bài tập" có "Điểm lần này", "Đúng x/5 câu", "Điểm cao nhất", "Thời gian làm", "Xem đáp án", "Làm lại", nút ✕ (bấm phím Esc hoặc bấm ra nền tối không đóng hộp, chỉ nút ✕ đóng); nộp xong thì cột bài đổi ngay dấu đã học, "Đã học x/y bài", phần trăm và nhãn điểm của bài; dưới khung trắng chỉ có "Báo cáo bài học này", không lặp tên bài; trang đáp án tô xanh đáp án đúng kèm "Đáp án đúng", tô đỏ câu chọn sai, câu bỏ trống có "Bạn chưa chọn"; "Làm lại" vào thẳng trang làm bài; giống các màn thiet_ke/trac_nghiem/; không có chân trang.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 15 mục 15.3, 15.7
 
@@ -114,14 +114,14 @@
 - Dữ liệu: bài 1 phút (tạo riêng để thử nhanh).
 - Các bước: bắt đầu, chọn 2 câu, đóng trang, mở lại khi còn giờ; làm lại, đóng trang, đợi quá 1 phút rồi mở lại; mở tab Network xem dữ liệu nhận về khi đang làm.
 - Kết quả mong đợi: mở lại khi còn giờ thấy 2 câu đã chọn, đồng hồ chạy tiếp; quá giờ thì hộp kết quả có "Đã hết giờ, bài được tự nộp.", thời gian làm 01:00; dữ liệu nhận về khi đang làm không có đáp án đúng.
-- Cách kiểm: Bấm tay
+- Cách kiểm: Bấm tay. Phần tự động (sửa lỗi sau bấm tay 02/12/2026): máy chủ, hai yêu cầu GET cùng lúc khi lượt bài 1 phút đã quá giờ, đúng một lần nhận ket_qua có het_gio true và thoi_gian_lam_giay 60 (backend/tests/phan_15_trac_nghiem.test.js); trang, lần gọi mang kết quả chấm luôn được dùng kể cả khi là lần cũ, hộp có dòng "Đã hết giờ, bài được tự nộp." và "Thời gian làm: 01:00" (frontend/src/utils/tracNghiem.test.js)
 - Nguồn: Phần 15 mục 15.3, 15.8
 
 ## P15-15 Chủ khóa và admin mở bài trắc nghiệm
 - Mục tiêu: xem đáp án, không làm bài.
 - Dữ liệu: ncc01, admin.
 - Các bước: mở bài T trên trang học.
-- Kết quả mong đợi: thấy câu hỏi kèm nhãn "Đáp án đúng", không có nút làm bài, không thấy điểm học viên; không có dòng luot_lam_bai.
+- Kết quả mong đợi: trong khung trắng thấy tên bài, "5 câu, 10 phút" và từng câu với lựa chọn đúng tô xanh kèm nhãn "Đáp án đúng" (bố cục như màn xem đáp án, không tô đỏ), không có nút làm bài, không thấy điểm học viên; không có dòng luot_lam_bai.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 15 mục 15.1, 15.8
 
@@ -132,3 +132,11 @@
 - Kết quả mong đợi: câu "Bài trắc nghiệm vừa được người cung cấp cập nhật, lượt làm này đã bị hủy. Vui lòng làm lại." rồi về trang giới thiệu.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 15 mục 15.4, 15.7, 15.8
+
+## P15-17 Lượt đã kết thúc ở thẻ khác
+- Mục tiêu: lưu và nộp bằng mã lượt cũ bị từ chối, không ghi vào lượt mới.
+- Dữ liệu: hvmua đang làm T (lượt cũ).
+- Các bước: nộp lượt cũ; lưu một câu bằng id_luot cũ; bắt đầu lượt mới; lưu một câu và nộp bằng id_luot cũ.
+- Kết quả mong đợi: mọi lần dùng id_luot cũ đều 409, ma "LUOT_DA_HUY"; lượt mới vẫn còn và cau_tra_loi của lượt mới vẫn trống.
+- Cách kiểm: Tự động
+- Nguồn: Phần 15 mục 15.4, 15.5; kế hoạch Phần 15 câu U6

@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 40 chức năng đã làm (Phần 1 đến Phần 14), xếp theo thứ tự người dùng gặp.
+Có 41 chức năng đã làm (Phần 1 đến Phần 15), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -67,7 +67,7 @@ Ngoài 7 bước, mọi lần gửi lên máy chủ còn đi qua hai chỗ dùng
 ## Đăng nhập
 - Người dùng làm gì: Gõ tên đăng nhập, mật khẩu rồi bấm nút Đăng nhập.
 - Địa chỉ trang: /dang-nhap
-- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Nhập tên đăng nhập và mật khẩu để vào học.", "Tên đăng nhập hoặc mật khẩu không đúng", "Quên mật khẩu?"
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Nhập tên đăng nhập và mật khẩu để vào học.", "Tên đăng nhập hoặc mật khẩu không đúng", "Quên mật khẩu?", "Đăng nhập thành công." (ô thông báo ở trang được chuyển tới, hiện trong frontend > src > hooks > useHoanTatDangNhap.js)
 - Thư mục trang: frontend > src > pages > chung > dang_nhap
 - File api: frontend > src > api > dangNhap.js
 - Thư mục backend: backend > chuc_nang > dang_nhap
@@ -120,7 +120,7 @@ Ngoài 7 bước, mọi lần gửi lên máy chủ còn đi qua hai chỗ dùng
 ## Đăng xuất
 - Người dùng làm gì: Bấm ảnh đại diện trên đầu trang (hoặc menu bên trái trang hồ sơ) rồi bấm Đăng xuất.
 - Địa chỉ trang: Không có trang riêng; nút nằm trên đầu trang của mọi trang và ở khung trang hồ sơ, bấm xong về trang chủ /.
-- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Đăng xuất" (nút này chỉ có đúng một chữ, không có câu báo).
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Đăng xuất", "Bạn đã đăng xuất." (ô thông báo ở trang chủ sau khi bấm; bị buộc đăng xuất theo C4 thì không có câu này).
 - Thư mục trang: Không có (nút nằm ở frontend > src > components > khung_trang)
 - File api: frontend > src > api > dangXuat.js
 - Thư mục backend: backend > chuc_nang > dang_xuat
@@ -135,7 +135,7 @@ Ngoài 7 bước, mọi lần gửi lên máy chủ còn đi qua hai chỗ dùng
 | 6. Luật nghiệp vụ (xuLy) | Không có | Không có | Không có | Đăng xuất không có luật gì, chỉ xóa thẻ đăng nhập nên làm luôn ở bước 5. |
 | 7. Đọc ghi database (repositories) | Không có | Không có | Không có | Đăng xuất không đụng database, vì thẻ đăng nhập chỉ nằm trong trình duyệt. |
 
-- File phụ: AuthProvider.jsx (frontend > src > contexts) là chỗ nút gọi tới: gửi yêu cầu đăng xuất rồi đưa về trang chủ, tìm `const dangXuat = useCallback`.
+- File phụ: AuthProvider.jsx (frontend > src > contexts) là chỗ nút gọi tới: gửi yêu cầu đăng xuất, đưa về trang chủ và hiện "Bạn đã đăng xuất.", tìm `const dangXuat = useCallback`.
 - File phụ: nút Đăng xuất còn nằm ở DauTrangQuanTri.jsx (đầu trang khu quản trị) và KhungHoSo.jsx (menu trái trang hồ sơ), cùng thư mục frontend > src > components > khung_trang, tìm `onClick={dangXuat}`.
 - File phụ: token.js (backend > lib) xóa thẻ đăng nhập, tìm `export function xoaPhien`.
 - Bảng database dùng: Không có.
@@ -1013,6 +1013,31 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
   - don_hang, chi_tiet_don_hang, giao_dich_thanh_toan: khóa đã mua, đã hoàn tiền chưa, lúc thanh toán.
   - khoa_hoc, nguoi_dung: trạng thái khóa, tài khoản người cung cấp có bị khóa không.
   - bai_hoc, tien_do_hoc: số bài và số bài đã học xong.
+
+## Làm bài trắc nghiệm
+- Người dùng làm gì: Học viên đã mua mở bài trắc nghiệm, bấm "Bắt đầu làm bài" (hoặc "Làm lại"), chọn đáp án từng câu (lưu ngay mỗi lần chọn), bấm "Nộp bài" hoặc để hết giờ tự nộp, xem điểm và đáp án; chủ khóa và admin mở bài chỉ thấy câu hỏi kèm đáp án đúng.
+- Địa chỉ trang: /khoa-hoc/:id/hoc/:idBai (bài trắc nghiệm)
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Bắt đầu làm bài", "Đồng hồ bắt đầu chạy khi bạn bấm nút bên dưới", "Còn lại", "Đã làm", "Nộp bài", "Làm tiếp", "Hoàn thành bài tập", "Điểm lần này", "Xem đáp án", "Đáp án đúng", "Bạn chưa chọn", "Đã hết giờ, bài được tự nộp."
+- Thư mục trang: frontend > src > pages > chung > trang_hoc > cac_phan (KhungTracNghiem.jsx và các phần nó gọi)
+- File api: frontend > src > api > tracNghiem.js
+- Thư mục backend: backend > chuc_nang > trac_nghiem
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | KhungTracNghiem.jsx | frontend > src > pages > chung > trang_hoc > cac_phan | `function LamBaiTracNghiem` | Chọn màn giới thiệu, làm bài hay đáp án, mở hộp kết quả; chủ khóa và admin xem câu hỏi ở `function XemCauHoiChuKhoa`. |
+| 2. Gửi lên máy chủ | tracNghiem.js | frontend > src > api | `export const luuCauTraLoi` | Xin thông tin bài, bắt đầu, lưu một câu, nộp bài. |
+| 3. Địa chỉ API (duongDan) | tracNghiem.duongDan.js | backend > chuc_nang > trac_nghiem | `router.put(` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | tracNghiem.kiemTra.js | backend > chuc_nang > trac_nghiem | `export const schemaCauTraLoi` | Kiểm mã lượt, số thứ tự câu (1 đến 50), lựa chọn chỉ A, B, C, D. |
+| 5. Nhận yêu cầu (nhanYeuCau) | tracNghiem.nhanYeuCau.js | backend > chuc_nang > trac_nghiem | `export async function nopBai` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | tracNghiem.xuLy.js | backend > chuc_nang > trac_nghiem | `export async function nopBai` | Tính giờ còn lại bằng giờ của máy chủ, chấm theo câu đã lưu, giữ điểm cao nhất, tự chấm lượt hết giờ, báo lượt đã hủy. |
+| 7. Đọc ghi database (repositories) | luotLamBaiRepository.js | backend > repositories | `export async function khoaLuot` | Tạo, khóa, lưu từng câu và xóa lượt làm bài. |
+
+- File phụ: ManGioiThieuTracNghiem.jsx, ManLamBai.jsx (đồng hồ, hàng đợi lưu, hộp "Bạn còn N câu chưa làm"), DanhSachDapAn.jsx, HopKetQuaTracNghiem.jsx, KhungTracNghiem.css (frontend > src > pages > chung > trang_hoc > cac_phan); tracNghiem.js (frontend > src > utils) chứa các hàm tính đồng hồ, chữ, màu đáp án.
+- File phụ: baiHocRepository.js (backend > repositories), tìm `export async function layCauHoiLamBai` (câu hỏi gửi học viên, cố ý không lấy cột đáp án đúng).
+- Bảng database dùng:
+  - luot_lam_bai: lượt đang làm, giờ bắt đầu, các câu đã chọn.
+  - cau_hoi_bai_tap, bai_hoc: câu hỏi, đáp án đúng, thời gian làm bài.
+  - tien_do_hoc: đã học xong, điểm cao nhất.
 
 ## Banner trang chủ
 - Người dùng làm gì: Xem các banner tự chuyển ở đầu trang chủ, bấm chấm tròn để nhảy tới một banner, bấm banner để mở trang khóa học.

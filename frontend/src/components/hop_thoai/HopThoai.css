@@ -89,3 +89,31 @@
     padding: 24px;
   }
 }
+
+/* Nút ✕ tròn ở góc phải trên (thiet_ke/trac_nghiem/hoan_thanh.html); tiêu đề chừa chỗ để không đè lên nút */
+.hop-thoai.co-nut-x {
+  position: relative;
+}
+
+.hop-thoai.co-nut-x h2 {
+  padding-right: 48px;
+}
+
+.hop-thoai-x {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--mau-vien-o);
+  background: var(--mau-trang);
+  color: var(--mau-chu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hop-thoai-x:hover {
+  background: var(--mau-nen);
+}

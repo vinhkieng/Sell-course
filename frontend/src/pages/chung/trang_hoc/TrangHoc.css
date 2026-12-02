@@ -99,13 +99,6 @@
   line-height: 1.5;
 }
 
-/* tạm: chỗ của bài trắc nghiệm tới Phần 15 */
-.th-trac-nghiem-tam {
-  aspect-ratio: 16 / 9;
-  border-radius: 20px;
-  background: var(--mau-rap-video);
-}
-
 /* ===== Dải học thử ===== */
 .th-dai-thu {
   display: flex;

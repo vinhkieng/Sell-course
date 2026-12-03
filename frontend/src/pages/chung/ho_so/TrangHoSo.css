@@ -376,3 +376,8 @@
     width: 100%;
   }
 }
+
+/* Các mục hiện mờ dần khi có dữ liệu hồ sơ (Phần chung C9) */
+.khs-cac-muc > .ho-so-muc {
+  animation: hien-dan 180ms ease-out;
+}

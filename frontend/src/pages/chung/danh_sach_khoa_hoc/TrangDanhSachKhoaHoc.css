@@ -82,6 +82,8 @@
   flex: 1;
   min-width: 0;
   order: 1;
+  /* Danh sách mới về thì sáng lại từ từ sau khi hơi mờ lúc đang tải (Phần chung C9) */
+  transition: opacity 150ms;
 }
 
 .dsk-bang {

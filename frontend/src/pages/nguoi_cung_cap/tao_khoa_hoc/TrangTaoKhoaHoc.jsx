@@ -152,11 +152,12 @@ function TrangTaoKhoaHoc() {
     }
   }
 
-  if (!hoSo) return null
+  // Đang tải: giữ chiều cao để chân trang không nhảy; có dữ liệu thì trang hiện mờ dần (Phần chung C9)
+  if (!hoSo) return <div className="cho-trang" aria-busy="true" />
 
   if (!hoSo.ho_ten || !hoSo.so_dien_thoai) {
     return (
-      <main className="tkh-trang">
+      <main className="tkh-trang hien-dan">
         <div className="hop tkh-hop tkh-thieu-ho-so">
           <p>{THIEU_HO_SO}</p>
           <Link to="/ho-so#thong-tin-ca-nhan" className="tkh-lien-ket">Cập nhật hồ sơ</Link>
@@ -210,7 +211,7 @@ function TrangTaoKhoaHoc() {
   }
 
   return (
-    <main className={`tkh-trang${buoc === 2 ? ' rong' : ''}`}>
+    <main className={`tkh-trang hien-dan${buoc === 2 ? ' rong' : ''}`}>
       {buoc === 2 && (
         <button type="button" className="tkh-quay-lai" onClick={() => chuyen(1)}>Quay lại</button>
       )}

@@ -80,3 +80,16 @@ export function ghiAnDanhSach(an) {
     // Trình duyệt chặn bộ nhớ: lần sau mở lại thì cột hiện như mặc định
   }
 }
+
+// Bài đang hiện ở trang học (Phần chung C9, dòng "Chuyển trang"). ketQua: { diaChi, duLieu } của lần tải gần nhất; diaChi:
+// "<id khóa>/<id bài>" đang mở trên thanh địa chỉ. Đang tải bài khác của cùng khóa (dangTaiMoi) thì giữ dữ liệu bài cũ để hiện
+// mờ tới khi có bài mới; khác khóa thì không giữ (trang hiện khung chờ).
+export function chonBaiDangHien(ketQua, diaChi, idKhoa) {
+  const dangTaiMoi = ketQua.diaChi !== diaChi
+  const giuBaiCu = !dangTaiMoi || ketQua.duLieu?.khoa_hoc?.id === idKhoa
+  return { duLieu: giuBaiCu ? ketQua.duLieu : null, dangTaiMoi }
+}
+
+// Kết quả về muộn của một bài (video vừa học xong, bài trắc nghiệm vừa chấm) chỉ được ghi vào tiến độ đang hiện khi bài đó
+// thuộc khóa đang hiện, để tiến độ của khóa khác không bị đếm thêm một bài lạ
+export const baiThuocKhoaDangHien = (duLieu, idBai) => Boolean(duLieu?.bai_hoc?.some((b) => b.id === idBai))

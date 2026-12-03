@@ -272,3 +272,24 @@
     gap: 20px;
   }
 }
+
+/* Khung chờ lúc đang tải (cac_phan/ManChoTrangChu.jsx), cùng cỡ các khối thật */
+.tc-cho-so {
+  align-items: center;
+}
+
+.tc-cho-tieu-de {
+  margin: 0 auto 32px;
+}
+
+.tc-cho-o-danh-muc {
+  width: 200px;
+  height: 270px;
+}
+
+@media (max-width: 600px) {
+  .tc-cho-o-danh-muc {
+    width: 160px;
+    height: 216px;
+  }
+}

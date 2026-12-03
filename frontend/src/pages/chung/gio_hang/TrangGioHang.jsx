@@ -73,7 +73,8 @@ function TrangGioHang() {
     }
   }, [laHocVien, idNguoiXem, datSoKhoaHocVien, boKhoiGioTam, hienThongBao])
 
-  if (ketQua.nguoiXem !== idNguoiXem || !ketQua.khoaHoc) return null
+  // Đang tải: giữ chiều cao để chân trang không nhảy; có dữ liệu thì trang hiện mờ dần (Phần chung C9)
+  if (ketQua.nguoiXem !== idNguoiXem || !ketQua.khoaHoc) return <div className="cho-trang" aria-busy="true" />
 
   // Khách: thứ tự và việc xóa theo giỏ tạm; học viên: theo danh sách máy chủ trả
   const khoaHoc = laHocVien ? ketQua.khoaHoc : xepTheoGioTam(ketQua.khoaHoc, gioTam)
@@ -118,7 +119,7 @@ function TrangGioHang() {
     navigate(laHocVien ? duongMuaTuGio(daChonKhoa.map((k) => k.id)) : duongDangNhapDeMua('/gio-hang'))
 
   return (
-    <main className="trang-gio-hang">
+    <main className="trang-gio-hang hien-dan">
       <h1>Giỏ hàng</h1>
       <p className="gh-so-khoa">Bạn có {dinhDangSo(khoaHoc.length)} khóa học trong giỏ hàng.</p>
 

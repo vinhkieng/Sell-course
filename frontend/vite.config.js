@@ -21,6 +21,23 @@ export default defineConfig({
       },
     },
   },
+  // npm run preview (chạy thử bản dựng thật) dùng cùng cổng 5173 để khớp CLIENT_ORIGIN, nếu không backend chặn mọi thao
+  // tác ghi dữ liệu (Phần chung C6). Chuyển /api sang backend và mở cho máy cùng wifi thì preview tự lấy theo server ở trên.
+  // Tắt npm run dev trước khi chạy preview vì hai lệnh cùng cổng.
+  preview: {
+    port: 5173,
+  },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Chia nhỏ code (việc riêng "Chuyển trang mượt", đợt 3): các thư viện (react, react-dom, react-router, axios) ít đổi
+        // nên tách thành một gói riêng "thu-vien", trình duyệt giữ lâu được. Trừ pdfjs-dist: chỉ tải khi mở bài tài liệu.
+        codeSplitting: {
+          groups: [{ name: 'thu-vien', test: /node_modules[\\/](?!pdfjs-dist[\\/])/ }],
+        },
+      },
+    },
+  },
   test: {
     // Kiểm thử frontend chỉ kiểm hàm thuần tính toán và định dạng (Phần chung C2), đặt cạnh file hàm, đuôi .test.js
     include: ['src/**/*.test.js'],

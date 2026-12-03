@@ -1,0 +1,33 @@
+/* Khối xám của khung chờ (Phần chung C9): có vệt sáng chạy qua từ trái sang phải.
+   Máy bật giảm chuyển động thì vệt sáng tắt, khối đứng yên (luật chung ở styles/base.css). */
+.khoi-cho {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  border-radius: 8px;
+  background-color: var(--mau-cho);
+  background-image: linear-gradient(90deg, transparent, var(--mau-cho-sang), transparent);
+  background-repeat: no-repeat;
+  background-size: 50% 100%;
+  background-position: -100% 0;
+  animation: khoi-cho-sang 1.4s ease-in-out infinite;
+}
+
+/* Trên nền tối của trang học */
+.khoi-cho.toi {
+  background-color: var(--mau-rap-cot);
+  background-image: linear-gradient(90deg, transparent, var(--mau-rap-thanh), transparent);
+}
+
+@keyframes khoi-cho-sang {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* Nhiều khối xếp dọc, cách nhau 12px */
+.cot-cho {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

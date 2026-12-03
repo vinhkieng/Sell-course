@@ -1,6 +1,6 @@
 // Khung khu quản trị: đầu trang "Quản trị" và menu dọc 8 mục, không có chân trang (Phần chung C9).
 // Theo thiet_ke/quan_tri_khoa_hoc/danh_sach_khoa_hoc.html.
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { laySoChoXuLy } from '../../api/khungTrang.js'
 import DauTrangQuanTri from './DauTrangQuanTri.jsx'
@@ -44,7 +44,10 @@ function KhungQuanTri() {
           </nav>
         </aside>
         <main className="kqt-giua">
-          <Outlet />
+          {/* Mở thẳng một mục mà code trang đó chưa tải xong thì menu vẫn hiện, phần giữa để trống (router/AppRouter.jsx) */}
+          <Suspense fallback={null}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>

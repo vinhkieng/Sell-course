@@ -190,3 +190,64 @@ img {
 [id] {
   scroll-margin-top: 24px;
 }
+
+/* Chuyển trang mượt (Phần chung C9): nội dung mới hiện mờ dần, ảnh đang tải có nền giữ chỗ */
+@keyframes hien-dan {
+  from {
+    opacity: 0;
+  }
+}
+
+.hien-dan {
+  animation: hien-dan 180ms ease-out;
+}
+
+/* Ảnh (components/hien_thi/AnhGiuCho.jsx): đang tải thì nền màu nhạt, vừa tải xong thì mờ dần */
+.anh-giu-cho.cho {
+  background-color: var(--mau-cho);
+}
+
+.anh-giu-cho.moi {
+  animation: hien-dan 200ms ease-out;
+}
+
+/* Chỗ trống giữ chiều cao lúc trang đang tải (trang không có khung chờ riêng), để chân trang không nhảy lên rồi tụt xuống */
+.cho-trang {
+  min-height: 100vh;
+}
+
+/* Chuyển giữa hai trang cùng loại: nội dung cũ hơi mờ, không bấm được (thuộc tính inert) tới khi có nội dung mới */
+.dang-tai-moi {
+  opacity: 0.55;
+  transition: opacity 150ms;
+}
+
+/* Vòng xoay báo đang xử lý, ví dụ "Đang kiểm tra với VNPay" (components/hien_thi/DaiKiemTraLai.jsx).
+   Mọi vòng xoay mới dùng lớp này để có ngoại lệ giảm chuyển động bên dưới. */
+@keyframes vong-xoay {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vong-xoay {
+  animation: vong-xoay 1s linear infinite;
+}
+
+/* Máy bật chế độ giảm chuyển động: tắt mọi hiệu ứng (mờ dần, vệt sáng khung chờ, đổi banner, trượt khi cuộn).
+   Riêng vòng xoay vẫn quay, chậm hơn, vì đứng yên trông như web bị treo (Phần chung C9). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .vong-xoay {
+    animation-duration: 2s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

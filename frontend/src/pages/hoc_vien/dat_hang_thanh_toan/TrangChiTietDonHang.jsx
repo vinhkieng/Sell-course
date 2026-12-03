@@ -39,12 +39,13 @@ function TrangChiTietDonHang() {
   }, [id, idHopLe, hienThongBao])
 
   if (!idHopLe) return <TrangLoi ma={404} />
-  if (!ketQua || ketQua.id !== id) return null
+  // Đang tải: giữ chiều cao để chân trang không nhảy; có dữ liệu thì trang hiện mờ dần (Phần chung C9)
+  if (!ketQua || ketQua.id !== id) return <div className="cho-trang" aria-busy="true" />
   if (ketQua.khongCo) return <TrangLoi ma={404} />
 
   const { don } = ketQua
   return (
-    <main className="ctdh">
+    <main className="ctdh hien-dan">
       <div className="hop ctdh-hop">
         <h1>Chi tiết đơn hàng</h1>
         <KhungThongTinDon khoaHoc={don.khoa_hoc} tongTien={don.tong_tien}>

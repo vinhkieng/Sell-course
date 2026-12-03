@@ -2,15 +2,17 @@
 // Phần 9 mục 9.3: mỗi banner là nguyên một ảnh (chữ và nút vẽ sẵn trong ảnh), bấm cả banner thì mở địa chỉ của nó.
 // Cứ 5 giây chuyển banner kế (mờ dần), rê chuột thì tạm dừng; chấm tròn để nhảy tới banner, bấm chấm thì đếm lại
 // 5 giây; 1 banner thì không có chấm, không tự chuyển; danh sách rỗng hoặc lỗi thì ẩn cả khối.
+// Lúc đang tải vẽ sẵn khung 3:1 và hàng chấm để trang không bị đẩy xuống khi banner về (Phần chung C9).
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { layBanner } from '../../../../api/trangChu.js'
+import AnhGiuCho from '../../../../components/hien_thi/AnhGiuCho.jsx'
 import './KhoiBanner.css'
 
 const CHUYEN_SAU_MS = 5000
 
 function KhoiBanner() {
-  const [cacBanner, setCacBanner] = useState([])
+  const [cacBanner, setCacBanner] = useState(null) // null: đang tải
   const [dangHien, setDangHien] = useState(0)
   const [tamDung, setTamDung] = useState(false)
   // Tăng lên mỗi lần bấm chấm để hẹn giờ chạy lại từ đầu
@@ -23,13 +25,21 @@ function KhoiBanner() {
     )
   }, [])
 
-  const soBanner = cacBanner.length
+  const soBanner = cacBanner?.length ?? 0
   useEffect(() => {
     if (soBanner < 2 || tamDung) return undefined
     const hen = setInterval(() => setDangHien((i) => (i + 1) % soBanner), CHUYEN_SAU_MS)
     return () => clearInterval(hen)
   }, [soBanner, tamDung, lanBamCham])
 
+  if (!cacBanner) {
+    return (
+      <section className="khoi-banner" aria-hidden="true">
+        <div className="kb-khung" />
+        <div className="kb-cac-cham" />
+      </section>
+    )
+  }
   if (soBanner === 0) return null
 
   // Chỉ chuột mới tạm dừng; chạm trên điện thoại cũng sinh sự kiện "rê vào" nhưng không có "rời ra"
@@ -48,7 +58,7 @@ function KhoiBanner() {
             aria-hidden={i !== dangHien}
             tabIndex={i === dangHien ? 0 : -1}
           >
-            <img src={banner.anh} alt={banner.chu_thay_the} />
+            <AnhGiuCho src={banner.anh} alt={banner.chu_thay_the} />
           </Link>
         ))}
       </div>

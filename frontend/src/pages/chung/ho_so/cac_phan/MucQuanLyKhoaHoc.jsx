@@ -7,15 +7,19 @@ import { Link } from 'react-router-dom'
 import { useThongBao } from '../../../../hooks/useThongBao.js'
 import { layKhoaCuaToi } from '../../../../api/quanLyKhoaHoc.js'
 import TheKhoaHocCuaToi from './TheKhoaHocCuaToi.jsx'
+import KhoiCho from '../../../../components/hien_thi/KhoiCho.jsx'
 
 function MucQuanLyKhoaHoc({ hoSo }) {
   const hienThongBao = useThongBao()
-  const [cacKhoa, setCacKhoa] = useState([])
+  const [cacKhoa, setCacKhoa] = useState(null) // null: đang tải (thẻ chờ, Phần chung C9)
 
   useEffect(() => {
     layKhoaCuaToi().then(
       (kq) => setCacKhoa(kq.khoa_hoc),
-      (loi) => hienThongBao(loi.message, 'loi'),
+      (loi) => {
+        setCacKhoa((cu) => cu ?? [])
+        hienThongBao(loi.message, 'loi')
+      },
     )
   }, [hienThongBao])
 
@@ -33,7 +37,14 @@ function MucQuanLyKhoaHoc({ hoSo }) {
       {thieuThongTin && (
         <p className="hs-ghi-chu">Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học.</p>
       )}
-      {cacKhoa.map((khoa) => (
+      {cacKhoa === null && (
+        <div className="cot-cho">
+          {[0, 1].map((i) => (
+            <KhoiCho key={i} cao={130} bo={16} />
+          ))}
+        </div>
+      )}
+      {cacKhoa?.map((khoa) => (
         <TheKhoaHocCuaToi key={khoa.id} khoa={khoa} />
       ))}
     </section>

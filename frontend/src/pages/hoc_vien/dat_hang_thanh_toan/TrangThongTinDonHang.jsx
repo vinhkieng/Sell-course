@@ -78,7 +78,8 @@ function TrangThongTinDonHang() {
     return () => window.removeEventListener('pageshow', khiHienLai)
   }, [])
 
-  if (!duLieu || duLieu.chuoi !== search) return null
+  // Đang tải: giữ chiều cao để chân trang không nhảy; có dữ liệu thì trang hiện mờ dần (Phần chung C9)
+  if (!duLieu || duLieu.chuoi !== search) return <div className="cho-trang" aria-busy="true" />
 
   const { nguoi_dat: nguoiDat, ho_so_du: hoSoDu, ten_cong: tenCong } = duLieu
 
@@ -115,7 +116,7 @@ function TrangThongTinDonHang() {
   const coDaiVang = coThayDoi || khoaBiBo.length > 0
 
   return (
-    <main className="ttdh">
+    <main className="ttdh hien-dan">
       <nav className="ttdh-vi-tri" aria-label="Vị trí">
         <Link to="/">Trang chủ</Link> /{' '}
         {datHang.tu === 'mua_ngay' ? (

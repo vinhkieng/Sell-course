@@ -8,6 +8,7 @@
 import { Link } from 'react-router-dom'
 import { dinhDangTien, dinhDangNgay, dinhDangSo, dinhDangDiemTrungBinh, tenCongKhai } from '../../utils/dinhDang.js'
 import { duongAnhBia } from '../../utils/quanLyKhoaHoc.js'
+import AnhGiuCho from '../hien_thi/AnhGiuCho.jsx'
 import './TheKhoaHoc.css'
 
 function TheKhoaHoc({ khoa, kieu = 'doc' }) {
@@ -17,7 +18,7 @@ function TheKhoaHoc({ khoa, kieu = 'doc' }) {
       {khoa.da_so_huu && <span className="the-khoa-so-huu">Đã sở hữu</span>}
       {khoa.la_khoa_cua_toi && <span className="the-khoa-so-huu">Khóa học của tôi</span>}
       {khoa.anh_bia ? (
-        <img className="the-khoa-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
+        <AnhGiuCho className="the-khoa-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
       ) : (
         <div className={`the-khoa-bia mac-dinh kieu-${khoa.id % 4}`} aria-hidden="true" />
       )}

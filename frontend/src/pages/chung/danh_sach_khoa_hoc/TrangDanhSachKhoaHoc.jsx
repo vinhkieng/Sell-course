@@ -2,6 +2,8 @@
 // Phần 10, theo thiet_ke/danh_sach_khoa_hoc/ (chua_dang_nhap, da_dang_nhap, dang_loc, khong_co_ket_qua).
 // Mọi lựa chọn nằm trên đường dẫn (?tu_khoa=&danh_muc=&gia=&sap_xep=&trang=) nên tải lại hoặc chia sẻ vẫn giữ.
 // Dữ liệu lấy từ GET /api/khoa-hoc; danh mục của bảng lọc lấy từ khung trang công khai (useOutletContext).
+// Mở trang lần đầu thì vùng thẻ khóa hiện khung chờ; đổi bộ lọc, đổi trang thì danh sách cũ hơi mờ, không bấm được
+// tới khi có danh sách mới (Phần chung C9).
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useOutletContext } from 'react-router-dom'
 import { layDanhSachKhoaHoc } from '../../../api/danhSachKhoaHoc.js'
@@ -20,6 +22,7 @@ import BangBoLoc from './cac_phan/BangBoLoc.jsx'
 import ChonSapXep from './cac_phan/ChonSapXep.jsx'
 import NhanBoLoc from './cac_phan/NhanBoLoc.jsx'
 import PhanTrangDanhSach from './cac_phan/PhanTrangDanhSach.jsx'
+import ManChoDanhSach from './cac_phan/ManChoDanhSach.jsx'
 import './TrangDanhSachKhoaHoc.css'
 
 function TrangDanhSachKhoaHoc() {
@@ -30,8 +33,10 @@ function TrangDanhSachKhoaHoc() {
   const { nguoiDung } = useAuth()
   const idNguoiXem = nguoiDung?.id ?? null
   const boLoc = useMemo(() => docBoLoc(new URLSearchParams(search)), [search])
-  // { khoa_hoc, tong } của lần tải gần nhất; đang tải lần mới thì vẫn hiện danh sách cũ (kế hoạch Phần 10 câu U11)
+  // { khoa_hoc, tong, boLoc } của lần tải gần nhất; đang tải lần mới thì vẫn hiện danh sách cũ (kế hoạch Phần 10 câu U11).
+  // null: đang tải lần đầu (khung chờ); false: tải lỗi
   const [ketQua, setKetQua] = useState(null)
+  const dangTaiMoi = Boolean(ketQua) && ketQua.boLoc !== boLoc
   // Màn hẹp: bảng lọc mặc định gập, bấm nút "Bộ lọc" thì mở (kế hoạch Phần 10 câu U3)
   const [moBoLoc, setMoBoLoc] = useState(false)
 
@@ -47,11 +52,11 @@ function TrangDanhSachKhoaHoc() {
           navigate(taoDuongDan({ ...boLoc, trang: soTrang }), { replace: true })
           return
         }
-        setKetQua(kq)
+        setKetQua({ ...kq, boLoc })
       },
       (loi) => {
         if (!conDung) return
-        setKetQua(null)
+        setKetQua(false)
         hienThongBao(loi.message, 'loi')
       },
     )
@@ -101,9 +106,10 @@ function TrangDanhSachKhoaHoc() {
           />
         </aside>
 
-        <div className="dsk-chinh">
+        <div className={`dsk-chinh${dangTaiMoi ? ' dang-tai-moi' : ''}`} inert={dangTaiMoi}>
+          {ketQua === null && <ManChoDanhSach />}
           {ketQua && (
-            <>
+            <div className="hien-dan">
               <div className="dsk-thanh">
                 <span className="dsk-dem">
                   Hiển thị <b>{dinhDangSo(ketQua.tong)}</b> khóa học
@@ -142,7 +148,7 @@ function TrangDanhSachKhoaHoc() {
                   </Link>
                 </div>
               )}
-            </>
+            </div>
           )}
         </div>
       </section>

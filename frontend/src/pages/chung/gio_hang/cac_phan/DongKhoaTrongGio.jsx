@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import { dinhDangSo, dinhDangTien, tenCongKhai } from '../../../../utils/dinhDang.js'
 import { duongAnhBia } from '../../../../utils/quanLyKhoaHoc.js'
 import { TINH_TRANG } from '../../../../utils/gioHang.js'
+import AnhGiuCho from '../../../../components/hien_thi/AnhGiuCho.jsx'
 
 const NHAN = {
   [TINH_TRANG.KHONG_CON_BAN]: ['Không còn bán', 'khong-ban'],
@@ -21,7 +22,7 @@ function DongKhoaTrongGio({ khoa, daChon, onChon, onXoa, dangGui }) {
   const duongKhoa = `/khoa-hoc/${khoa.id}`
 
   const anh = khoa.anh_bia ? (
-    <img className="gh-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
+    <AnhGiuCho className="gh-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
   ) : (
     <div className={`gh-bia mac-dinh kieu-${khoa.id % 4}`} aria-hidden="true" />
   )

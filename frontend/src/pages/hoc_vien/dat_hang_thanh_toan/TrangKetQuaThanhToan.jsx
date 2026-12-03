@@ -94,11 +94,12 @@ function TrangKetQuaThanhToan() {
 
   if (!thamSo) return <TrangLoi ma={404} />
   if (!laVnpay) {
-    if (dangTai) return null
+    if (dangTai) return <div className="cho-trang" aria-busy="true" />
     if (!nguoiDung) return <Navigate to={`/dang-nhap?quay_lai=${encodeURIComponent(pathname + search)}`} replace />
     if (!laHocVien) return <TrangLoi ma={403} />
   }
-  if (!hien || hien.chuoi !== search) return null
+  // Đang tải: giữ chiều cao để chân trang không nhảy; có kết quả thì màn hiện mờ dần (Phần chung C9)
+  if (!hien || hien.chuoi !== search) return <div className="cho-trang" aria-busy="true" />
   if (hien.maLoi) return <TrangLoi ma={hien.maLoi} />
   return <ManKetQuaThanhToan ketQua={hien.ket_qua} don={hien.don_hang} kiemTraLai={kiemTraLai} />
 }

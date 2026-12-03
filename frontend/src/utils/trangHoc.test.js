@@ -12,6 +12,8 @@ import {
   tieuDeBai,
   baiBiKhoa,
   themBaiDaXong,
+  chonBaiDangHien,
+  baiThuocKhoaDangHien,
 } from './trangHoc.js'
 
 // Trình duyệt báo vị trí 4 lần mỗi giây đồng hồ ở tốc độ tocDo, từ tu tới den; trả các vị trí trang gửi
@@ -122,5 +124,32 @@ describe('Thanh công cụ PDF', () => {
   test('hàng chấm chỉ khi tối đa 20 trang', () => {
     expect(coHangCham(20)).toBe(true)
     expect(coHangCham(21)).toBe(false)
+  })
+})
+
+// Lỗi bấm tay đợt 2 việc riêng "Chuyển trang mượt": chuyển bài thì vùng nội dung chỉ có đúng một bài, tiến độ không đếm sai
+describe('Chuyển bài ở trang học (Phần chung C9)', () => {
+  const baiCu = { khoa_hoc: { id: 7 }, bai: { id: 21 }, bai_hoc: [{ id: 21 }, { id: 22 }, { id: 23 }] }
+
+  test('đang ở đúng bài đã tải: hiện bài đó, không ở trạng thái chờ', () => {
+    expect(chonBaiDangHien({ diaChi: '7/21', duLieu: baiCu }, '7/21', 7)).toEqual({ duLieu: baiCu, dangTaiMoi: false })
+  })
+
+  test('bấm sang bài khác cùng khóa (cột bài, "Học bài tiếp theo", "Bài trước", nút quay lại của trình duyệt): giữ bài cũ chờ bài mới', () => {
+    expect(chonBaiDangHien({ diaChi: '7/21', duLieu: baiCu }, '7/22', 7)).toEqual({ duLieu: baiCu, dangTaiMoi: true })
+  })
+
+  test('sang bài của khóa khác: không giữ bài cũ, hiện khung chờ cả trang', () => {
+    expect(chonBaiDangHien({ diaChi: '7/21', duLieu: baiCu }, '9/40', 9)).toEqual({ duLieu: null, dangTaiMoi: true })
+  })
+
+  test('mở trang lần đầu: chưa có bài nào', () => {
+    expect(chonBaiDangHien({ diaChi: null, duLieu: null }, '7/21', 7)).toEqual({ duLieu: null, dangTaiMoi: true })
+  })
+
+  test('kết quả về muộn chỉ ghi vào tiến độ khi bài thuộc khóa đang hiện', () => {
+    expect(baiThuocKhoaDangHien(baiCu, 22)).toBe(true)
+    expect(baiThuocKhoaDangHien(baiCu, 40)).toBe(false)
+    expect(baiThuocKhoaDangHien(null, 22)).toBe(false)
   })
 })

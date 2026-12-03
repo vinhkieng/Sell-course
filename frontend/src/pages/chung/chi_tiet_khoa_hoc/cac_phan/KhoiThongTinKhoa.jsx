@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { dinhDangDiemTrungBinh, dinhDangSo, tenCongKhai } from '../../../../utils/dinhDang.js'
 import { duongAnhBia } from '../../../../utils/quanLyKhoaHoc.js'
 import { doanDau } from '../../../../utils/chiTietKhoaHoc.js'
+import AnhGiuCho from '../../../../components/hien_thi/AnhGiuCho.jsx'
 
 function KhoiThongTinKhoa({ khoa, danhGia }) {
   return (
@@ -33,7 +34,7 @@ function KhoiThongTinKhoa({ khoa, danhGia }) {
           </div>
         </div>
         {khoa.anh_bia ? (
-          <img className="ctk-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
+          <AnhGiuCho className="ctk-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
         ) : (
           <div className="ctk-bia trang-tri" aria-hidden="true">
             <span className="ctk-bia-tron-lon" />

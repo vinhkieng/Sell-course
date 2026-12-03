@@ -20,8 +20,9 @@ import {
   giayConLai,
 } from '../../../../utils/tracNghiem.js'
 
-// onXong(kết quả nộp), onHuy() khi lượt bị hủy (LUOT_DA_HUY), onMatQuyen() khi máy chủ trả 404 (mất quyền học)
-function ManLamBai({ idBai, tieuDe, luot, onXong, onHuy, onMatQuyen }) {
+// onXong(kết quả nộp), onHuy() khi lượt bị hủy (LUOT_DA_HUY), onMatQuyen() khi máy chủ trả 404 (mất quyền học).
+// dangRoi: đã bấm sang bài khác, màn này còn hiện mờ chờ bài mới (Phần chung C9): dừng đồng hồ, không tự nộp, như rời trang.
+function ManLamBai({ idBai, tieuDe, luot, dangRoi = false, onXong, onHuy, onMatQuyen }) {
   const hienThongBao = useThongBao()
   const [traLoi, setTraLoi] = useState(luot.cau_tra_loi)
   const [hanChot] = useState(() => Date.now() + luot.giay_con_lai * 1000)
@@ -113,13 +114,14 @@ function ManLamBai({ idBai, tieuDe, luot, onXong, onHuy, onMatQuyen }) {
 
   // Đồng hồ: cập nhật hai lần mỗi giây cho mượt; về 00:00 thì chờ thêm 1 giây rồi tự nộp (kế hoạch câu K6)
   useEffect(() => {
+    if (dangRoi) return undefined
     if (conLai === 0) {
       const hen = setTimeout(nop, CHO_TU_NOP_MS)
       return () => clearTimeout(hen)
     }
     const nhip = setInterval(() => setBayGio(Date.now()), 500)
     return () => clearInterval(nhip)
-  }, [conLai, nop])
+  }, [conLai, nop, dangRoi])
 
   const bamNop = () => {
     if (soDaLam < luot.cau_hoi.length) setHoiNop(true)

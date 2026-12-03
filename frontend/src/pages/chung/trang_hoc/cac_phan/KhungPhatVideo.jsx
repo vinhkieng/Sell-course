@@ -3,17 +3,20 @@
 // theo từng đoạn nên tua được; không tự phát. Có vị trí cũ thì đặt sẵn vị trí đó để bấm phát là chạy tiếp (câu U6).
 // Chỉ học viên có quyền học (ghiTienDo) mới gửi vị trí: mỗi khi vị trí cách lần gửi trước từ 10 giây video, khi tua,
 // khi tạm dừng (kể cả khi phát hết), khi rời bài trong web và khi thẻ trình duyệt bị ẩn (câu N1, U7). Gửi lỗi thì im lặng.
+// dangRoi: học viên đã bấm sang bài khác, khung này còn hiện mờ chờ bài mới (Phần chung C9): gửi vị trí lần cuối nếu đang
+// phát, dừng video, từ đó không gửi gì nữa. Quay lại đúng bài này trước khi bài mới về thì gửi lại bình thường.
 import { useEffect, useRef } from 'react'
 import { duongVideo, guiViTri } from '../../../../api/trangHoc.js'
 import { canGuiViTri, cauLanTruoc } from '../../../../utils/trangHoc.js'
 
 // onDaHocXong: máy chủ báo bài đã học xong sau một lần gửi, để cột bài đổi ngay dấu đã học và tiến độ (kế hoạch câu S1)
-function KhungPhatVideo({ bai, viTriCu, ghiTienDo, onDaHocXong }) {
+function KhungPhatVideo({ bai, viTriCu, ghiTienDo, dangRoi = false, onDaHocXong }) {
   const videoRef = useRef(null)
   const daGuiRef = useRef(viTriCu ?? 0)
+  const daRoiRef = useRef(false) // đã rời bài: không gửi vị trí nữa
 
   const ghi = (giay) => {
-    if (!ghiTienDo) return
+    if (!ghiTienDo || daRoiRef.current) return
     daGuiRef.current = giay
     guiViTri(bai.id, giay).then(
       (kq) => kq.da_hoc_xong && onDaHocXong(),
@@ -28,7 +31,7 @@ function KhungPhatVideo({ bai, viTriCu, ghiTienDo, onDaHocXong }) {
     if (!ghiTienDo) return undefined
     const video = videoRef.current
     const guiNeuDangPhat = () => {
-      if (video.paused) return
+      if (video.paused || daRoiRef.current) return
       daGuiRef.current = Math.floor(video.currentTime)
       guiViTri(bai.id, daGuiRef.current).catch(() => {})
     }
@@ -41,6 +44,19 @@ function KhungPhatVideo({ bai, viTriCu, ghiTienDo, onDaHocXong }) {
       guiNeuDangPhat()
     }
   }, [ghiTienDo, bai.id])
+
+  // Rời bài khi bài mới còn đang tải: gửi lần cuối trước, đánh dấu đã rời rồi mới dừng để sự kiện tạm dừng không gửi thêm
+  useEffect(() => {
+    const video = videoRef.current
+    if (!dangRoi) {
+      daRoiRef.current = false
+      return
+    }
+    if (daRoiRef.current) return
+    if (ghiTienDo && !video.paused) guiViTri(bai.id, Math.floor(video.currentTime)).catch(() => {})
+    daRoiRef.current = true
+    video.pause()
+  }, [dangRoi, ghiTienDo, bai.id])
 
   const lanTruoc = ghiTienDo ? cauLanTruoc(viTriCu) : null
 

@@ -11,6 +11,7 @@ import NhanTrangThaiKhoa from '../../../../components/khoa_hoc/NhanTrangThaiKhoa
 import { dinhDangTien } from '../../../../utils/dinhDang.js'
 import { duongAnhBia, laBiGo } from '../../../../utils/quanLyKhoaHoc.js'
 import { saoChepChu } from '../../../../utils/saoChepChu.js'
+import AnhGiuCho from '../../../../components/hien_thi/AnhGiuCho.jsx'
 
 const GIU_DA_SAO_CHEP_MS = 2000
 
@@ -28,10 +29,10 @@ function TheKhoaHocCuaToi({ khoa }) {
   }
 
   return (
-    <div className="hs-the-khoa">
+    <div className="hs-the-khoa hien-dan">
       <Link to={duongChiTiet} className="hs-the-khoa-lien-ket-bia" tabIndex={-1} aria-hidden="true">
         {khoa.anh_bia ? (
-          <img className="hs-the-khoa-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
+          <AnhGiuCho className="hs-the-khoa-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
         ) : (
           <div className="hs-the-khoa-bia trong" />
         )}

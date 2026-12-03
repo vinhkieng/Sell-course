@@ -306,6 +306,9 @@ Do_An/                                     Thư mục gốc của đồ án
           TuCuonTrang.jsx                  Cuộn tới neo #ten-muc hoặc lên đầu trang khi chuyển trang
         hien_thi/
           AnhDaiDien.jsx                   Ảnh đại diện tròn hoặc chữ cái đầu
+          AnhGiuCho.jsx                    Ảnh có nền giữ chỗ lúc đang tải, tải xong hiện mờ dần
+          KhoiCho.jsx                      Một khối xám của khung chờ (vệt sáng chạy qua)
+          KhoiCho.css                      Kiểu khối chờ, lớp .cot-cho xếp các khối dọc
           NoiDungChinhSach.jsx             Dựng nội dung một điều chính sách thành đoạn, danh sách
           NoiDungChinhSach.css             Kiểu nội dung chính sách
           PhanTrang.jsx                    Thanh phân trang "Trước", số trang, "Sau"
@@ -326,6 +329,7 @@ Do_An/                                     Thư mục gốc của đồ án
           NhanTrangThaiKhoa.jsx            Nhãn trạng thái khóa ("Đang bán", "Bị ẩn (tự ẩn)"...)
           NhanTrangThaiKhoa.css            Kiểu nhãn trạng thái khóa
           SoanKhoaHoc.css                  Kiểu dùng chung của trang tạo khóa, trang quản lý khóa (trước tên là TrangTaoKhoaHoc.css)
+          TheKhoaHocCho.jsx                Thẻ khóa học dạng chờ, cùng cỡ TheKhoaHoc (trang chủ, danh sách)
         khung_trang/
           ChanTrang.jsx                    Chân trang chuẩn
           ChanTrang.css                    Kiểu chân trang
@@ -1269,7 +1273,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Thuộc: Phần 1.
 
 #### components/he_thong/TuCuonTrang.jsx
-- Làm gì: khi chuyển trang, địa chỉ có #ten-muc thì cuộn tới phần có id đó (ví dụ /chinh-sach#dieu-1, /ho-so#doi-mat-khau), không có thì cuộn lên đầu. Phần chưa hiện ngay thì thử lại vài lần. Bấm Quay lại của trình duyệt thì giữ vị trí cũ.
+- Làm gì: khi chuyển trang, địa chỉ có #ten-muc thì cuộn tới phần có id đó (ví dụ /chinh-sach#dieu-1, /ho-so#doi-mat-khau), không có thì cuộn lên đầu. Phần chưa hiện ngay thì thử lại vài lần. Bấm Quay lại của trình duyệt thì giữ vị trí cũ. Cuộn trước khi trình duyệt vẽ trang mới; bấm neo ngay trong trang thì trượt mượt, đến từ trang khác thì nhảy thẳng; máy bật giảm chuyển động thì không trượt (việc riêng "Chuyển trang mượt").
 - Dùng ở: App.jsx (một lần cho toàn web).
 - Thuộc: khung dự án; Phần 1 thêm cuộn tới neo.
 
@@ -1282,6 +1286,11 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Làm gì: ảnh đại diện tròn, có ảnh thì hiện ảnh (lấy qua /api/anh), chưa có thì hiện chữ cái đầu in hoa của họ tên (họ tên trống thì của tên đăng nhập) (C9).
 - Dùng ở: DauTrang.jsx, DauTrangQuanTri.jsx, KhungHoSo.jsx, MucThongTinCaNhan.jsx.
 - Thuộc: Phần 1; Phần 5 dùng thêm.
+
+#### components/hien_thi/AnhGiuCho.jsx
+- Làm gì: thay cho thẻ img với ảnh lấy từ máy chủ. Lúc đang tải có nền màu nhạt (biến --mau-cho) đúng kích thước ảnh; tải xong thì hiện mờ dần; ảnh đã có sẵn trong bộ nhớ trình duyệt thì hiện ngay. Kiểu nằm trong styles/base.css (Phần chung C9, dòng "Chuyển trang").
+- Dùng ở: AnhDaiDien.jsx, AnhBiaNho.jsx, TheKhoaHoc.jsx, KhoiBanner.jsx, KhoiThongTinKhoa.jsx, DongKhoaTrongGio.jsx, MucKhoaHocCuaToi.jsx, TheKhoaHocCuaToi.jsx.
+- Thuộc: việc riêng "Chuyển trang mượt" (docs/ke_hoach/chuyen_trang_muot_ke_hoach.md).
 
 #### components/hien_thi/NoiDungChinhSach.jsx và NoiDungChinhSach.css
 - Làm gì: dựng nội dung một điều chính sách (chữ thường do admin gõ) thành tiêu đề nhỏ, đoạn văn, danh sách khoản đánh số, gạch đầu dòng. Không dùng dangerouslySetInnerHTML nên admin gõ thẻ HTML chỉ hiện thành chữ (chống XSS).
@@ -1317,7 +1326,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Thuộc: Phần 1; Phần 5 dùng thêm.
 
 #### components/khung_trang/KhungCongKhai.jsx và KhungCongKhai.css
-- Làm gì: khung đầu trang + nội dung + chân trang. Lúc mở thì gọi API lấy menu danh mục và tên cổng thanh toán (lỗi mạng thì để trống phần dữ liệu, trang vẫn dùng được). Dùng làm route cha (nội dung là Outlet) hoặc bọc trực tiếp.
+- Làm gì: khung đầu trang + nội dung + chân trang. Lúc mở thì gọi API lấy menu danh mục và tên cổng thanh toán (lỗi mạng thì để trống phần dữ liệu, trang vẫn dùng được). Nhớ danh mục của lần tải gần nhất để khi khung bị dựng lại (đi qua hồ sơ, trang học) menu và chân trang có chữ ngay (việc riêng "Chuyển trang mượt"). Dùng làm route cha (nội dung là Outlet) hoặc bọc trực tiếp.
 - Dùng ở: AppRouter.jsx (bọc /, /chinh-sach, /gio-hang, /nguoi-cung-cap/tao-khoa-hoc, trang 404), ChanTheoVaiTro.jsx (trang 403 ở khu quản trị), TrangHoSo.jsx (học viên, người cung cấp).
 - Thuộc: Phần 1.
 
@@ -2574,4 +2583,21 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - pages/chung/chi_tiet_khoa_hoc/cac_phan: HangSao.jsx (tách từ KhoiDanhGia), ChonSao.jsx, MucDanhGiaCuaBan.jsx, KhoiBaoCaoViPham.jsx, ChonLyDoBaoCao.jsx; sửa KhoiDanhGia.jsx, DanhSachBaiHoc.jsx (ô tích báo cáo), TrangChiTietKhoaHoc.jsx, .css.
   - pages/chung/trang_hoc/cac_phan/PhanDuoiBaiHoc.jsx mở hộp "Báo cáo bài học này?"; TrangHoc.jsx truyền id khóa và hàm tải lại.
 - Sửa nhỏ ngoài Phần 16 (cùng ngày): nhãn "Khóa học của tôi" trên thẻ khóa của chính người cung cấp (components/khoa_hoc/TheKhoaHoc.jsx, backend trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc); trang chủ và trang danh sách tải lại khi đăng nhập, đăng xuất ngay tại trang; bấm tên khóa hoặc ảnh bìa ở mục "Quản lý khóa học" của hồ sơ mở /khoa-hoc/:id (pages/chung/ho_so/cac_phan/TheKhoaHocCuaToi.jsx, TrangHoSo.css).
+
+## Việc riêng "Chuyển trang mượt" đã thêm những file nào (03/12/2026)
+- Kế hoạch: docs/ke_hoach/chuyen_trang_muot_ke_hoach.md. Luật: dòng "Chuyển trang" cuối mục C9 của Phần chung. Chỉ sửa frontend.
+- Đợt 1 (nền chung):
+  - components/hien_thi/AnhGiuCho.jsx (mới); thay thẻ img ở AnhDaiDien, AnhBiaNho, TheKhoaHoc, KhoiBanner, KhoiThongTinKhoa, DongKhoaTrongGio, MucKhoaHocCuaToi, TheKhoaHocCuaToi.
+  - components/he_thong/TuCuonTrang.jsx cuộn trước khi vẽ trang mới, đến từ trang khác thì nhảy thẳng tới #mục; components/khung_trang/KhungCongKhai.jsx nhớ danh mục; KhoiBanner.jsx vẽ sẵn khung 3:1 lúc tải.
+  - styles/base.css: .hien-dan, nền ảnh giữ chỗ, .vong-xoay (vòng xoay báo đang xử lý, DaiKiemTraLai.jsx dùng), luật giảm chuyển động (tắt hiệu ứng, vòng xoay vẫn quay chậm hơn); styles/variables.css thêm --mau-cho, --mau-cho-sang.
+- Đợt 2 (khung chờ):
+  - components/hien_thi/KhoiCho.jsx, KhoiCho.css; components/khoa_hoc/TheKhoaHocCho.jsx (mới).
+  - Khung chờ cả trang: pages/chung/trang_chu/cac_phan/ManChoTrangChu.jsx, danh_sach_khoa_hoc/cac_phan/ManChoDanhSach.jsx, chi_tiet_khoa_hoc/cac_phan/ManChoChiTiet.jsx, ho_so/cac_phan/ManChoHoSo.jsx, trang_hoc/cac_phan/ManChoTrangHoc.jsx (mới); kiểu thêm ở TrangChu.css, TrangHoc.css, TrangHoSo.css, TrangDanhSachKhoaHoc.css.
+  - Giữ nội dung cũ hơi mờ (lớp .dang-tai-moi, thuộc tính inert) khi đổi bộ lọc (TrangDanhSachKhoaHoc.jsx), sang khóa khác (TrangChiTietKhoaHoc.jsx), sang bài khác cùng khóa (TrangHoc.jsx: giữ cột bài, bài cũ hơi mờ; KhungPhatVideo.jsx dừng video và thôi gửi vị trí, ManLamBai.jsx dừng đồng hồ khi rời bài; utils/trangHoc.js thêm chonBaiDangHien, baiThuocKhoaDangHien).
+  - Khối chờ trong mục hồ sơ: MucKhoaHocCuaToi.jsx, MucTienDoHoc.jsx, MucLichSuDonHang.jsx, MucQuanLyKhoaHoc.jsx.
+  - Các trang còn lại giữ chiều cao lúc tải (lớp .cho-trang) và hiện mờ dần: TrangGioHang, TrangThongTinDonHang, TrangKetQuaThanhToan (và ManKetQuaThanhToan), TrangChiTietDonHang, TrangTaoKhoaHoc, TrangQuanLyKhoaHoc; TrangQuanTriDanhMuc chỉ mờ dần các dòng bảng.
+- Đợt 3 (chia nhỏ code, hết cảnh báo 500KB):
+  - vite.config.js: build.rolldownOptions.output.codeSplitting tách thư viện (trừ pdfjs-dist) thành gói "thu-vien"; preview chạy cổng 5173 cho khớp CLIENT_ORIGIN.
+  - router/AppRouter.jsx: 14 trang tải khi cần qua hàm taiKhiCan (React lazy), tải trước lúc trình duyệt rảnh; Suspense ở AppRouter (trang ngoài khung), KhungCongKhai.jsx (đầu trang vẫn hiện), KhungQuanTri.jsx (menu vẫn hiện).
+  - Trang học: độ bo góc khối chờ truyền thẳng (ManChoTrangHoc.jsx, TrangHoc.jsx) để không phụ thuộc thứ tự nạp CSS.
 

@@ -50,7 +50,7 @@ function ManKetQuaThanhToan({ ketQua, don, kiemTraLai }) {
   const thanhCong = ketQua === 'thanh_cong'
   const coNutKiemTra = ketQua === 'het_han' && don?.co_kiem_tra_lai
   return (
-    <main className="tkq">
+    <main className="tkq hien-dan">
       <div className="hop tkq-hop">
         <div className={`tkq-bieu-tuong ${kieu}`}>{BIEU_TUONG[kieu]}</div>
         <h1>{tieuDe}</h1>

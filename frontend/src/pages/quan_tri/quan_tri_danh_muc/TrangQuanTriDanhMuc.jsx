@@ -134,7 +134,7 @@ function TrangQuanTriDanhMuc() {
             </thead>
             <tbody>
               {duLieu?.danh_sach.map((dm) => (
-                <tr key={dm.id}>
+                <tr key={dm.id} className="hien-dan">
                   <td>
                     {cheDoGop && (
                       <input

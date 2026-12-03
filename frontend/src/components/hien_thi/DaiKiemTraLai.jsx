@@ -8,7 +8,7 @@ function DaiKiemTraLai({ dangKiem, ketQua, tenCong }) {
   if (dangKiem) {
     return (
       <div className="dai-ktl dang" role="status">
-        <svg className="dai-ktl-xoay" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /><path d="M12 3a9 9 0 0 1 9 9" opacity=".25" /></svg>
+        <svg className="vong-xoay" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /><path d="M12 3a9 9 0 0 1 9 9" opacity=".25" /></svg>
         <span>Đang kiểm tra với {tenCong}</span>
       </div>
     )

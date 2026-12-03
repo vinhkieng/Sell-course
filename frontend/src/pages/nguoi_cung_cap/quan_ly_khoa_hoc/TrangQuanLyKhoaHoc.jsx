@@ -106,7 +106,8 @@ function TrangQuanLyKhoaHoc() {
   const chanRoiTrang = useHoiKhiRoiTrang(coThayDoi)
 
   if (khongThay) return <TrangLoi ma={404} />
-  if (!khoa || !thongTin) return null
+  // Đang tải: giữ chiều cao để chân trang không nhảy; có dữ liệu thì trang hiện mờ dần (Phần chung C9)
+  if (!khoa || !thongTin) return <div className="cho-trang" aria-busy="true" />
 
   const biGo = laBiGo(khoa)
   const chiXem = biGo || !duHoSo
@@ -281,7 +282,7 @@ function TrangQuanLyKhoaHoc() {
   }
 
   return (
-    <main className={`tkh-trang${buoc === 2 ? ' rong' : ''}`}>
+    <main className={`tkh-trang hien-dan${buoc === 2 ? ' rong' : ''}`}>
       {buoc === 2 && (
         <button type="button" className="tkh-quay-lai" onClick={() => chuyen(1)}>Quay lại</button>
       )}

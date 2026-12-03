@@ -34,12 +34,19 @@
   object-fit: contain;
 }
 
+/* Ảnh banner đang tải: để lộ màu nền của khung thay cho nền giữ chỗ chung */
+.kb-banner .anh-giu-cho.cho {
+  background-color: transparent;
+}
+
 /* Vùng bấm 20px cho dễ chạm, chấm thấy được 10px */
 .kb-cac-cham {
   display: flex;
   justify-content: center;
   gap: 4px;
   margin-top: 12px;
+  /* Giữ chỗ hàng chấm cả lúc đang tải (Phần chung C9) */
+  min-height: 20px;
 }
 
 .kb-cham {

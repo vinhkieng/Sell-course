@@ -14,6 +14,7 @@ import { dinhDangNgay, dinhDangTien } from '../../../../utils/dinhDang.js'
 import NhanTrangThaiDon from '../../../../components/hien_thi/NhanTrangThaiDon.jsx'
 import DaiKiemTraLai from '../../../../components/hien_thi/DaiKiemTraLai.jsx'
 import PhanTrang from '../../../../components/hien_thi/PhanTrang.jsx'
+import KhoiCho from '../../../../components/hien_thi/KhoiCho.jsx'
 import './MucLichSuDonHang.css'
 
 const SO_DON_MOI_TRANG = 10
@@ -21,13 +22,17 @@ const SO_DON_MOI_TRANG = 10
 function MucLichSuDonHang() {
   const hienThongBao = useThongBao()
   const [trang, setTrang] = useState(1)
+  // null: đang tải lần đầu (dòng chờ, Phần chung C9); false: tải lỗi
   const [duLieu, setDuLieu] = useState(null)
 
   const taiDanhSach = useCallback(
     () =>
       layLichSuDon(trang).then(
         (kq) => setDuLieu(kq),
-        (loi) => hienThongBao(loi.message, 'loi'),
+        (loi) => {
+          setDuLieu((cu) => cu ?? false)
+          hienThongBao(loi.message, 'loi')
+        },
       ),
     [trang, hienThongBao],
   )
@@ -40,13 +45,20 @@ function MucLichSuDonHang() {
   return (
     <section id="lich-su-don-hang" className="hop ho-so-muc">
       <h2>Lịch sử đơn hàng</h2>
+      {duLieu === null && (
+        <div className="cot-cho">
+          {[0, 1, 2, 3].map((i) => (
+            <KhoiCho key={i} cao={44} />
+          ))}
+        </div>
+      )}
       {duLieu && (
         <>
           <DaiKiemTraLai dangKiem={dangKiem} ketQua={ketQua} tenCong={duLieu.ten_cong} />
           {duLieu.tong === 0 ? (
-            <p className="lsdh-trong">Bạn chưa có đơn hàng nào.</p>
+            <p className="lsdh-trong hien-dan">Bạn chưa có đơn hàng nào.</p>
           ) : (
-            <table className="lsdh-bang">
+            <table className="lsdh-bang hien-dan">
               <thead>
                 <tr>
                   <th>Mã đơn</th>

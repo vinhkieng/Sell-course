@@ -29,16 +29,6 @@
   color: var(--mau-chinh);
 }
 
-.dai-ktl-xoay {
-  animation: dai-ktl-xoay 1s linear infinite;
-}
-
-@keyframes dai-ktl-xoay {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .dai-ktl.chua-ghi-nhan {
   background: var(--mau-vang-dai);
   border-color: var(--mau-vang-dai-vien);

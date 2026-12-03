@@ -19,7 +19,7 @@ api/ApiError.js       lỗi: status, message (câu loi), ma, cacO ({ ten_o: câu
 api/<tênChứcNăng>.js  mỗi chức năng một file, cùng tên thư mục backend/chuc_nang/<tên>: khungTrang, chinhSach, dangKy, dangNhap, dangXuat, quenMatKhau, hoSo, quanTriDanhMuc, taoKhoaHoc, quanLyKhoaHoc, trangChu, danhSachKhoaHoc, chiTietKhoaHoc, gioiThieu, gioHang, datHang, thanhToan, donHang, trangHoc, tracNghiem, danhGiaBaoCao
 contexts/, hooks/     authContext.js, AuthProvider.jsx (nguoiDung, null là khách), useAuth.js; GioHangProvider.jsx, useGioHang.js (giỏ tạm của khách, số trên biểu tượng giỏ); useHoanTatDangNhap.js (việc sau khi đăng nhập); useKiemTraLai.js (nút "Kiểm tra lại thanh toán", Phần 13); useMuaKhoaHoc.js (nút "Mua ngay", "Thêm vào giỏ hàng" của trang chi tiết và dải học thử), useVaoHoc.js (nút "Vào học"), Phần 14
 components/           thành phần dùng chung từ hai nơi trở lên, chia thư mục con theo công dụng (xem luật bên dưới)
-router/AppRouter.jsx  khai báo đường dẫn (C7)
+router/AppRouter.jsx  khai báo đường dẫn (C7); trang mới khai báo tải khi cần bằng taiKhiCan (mỗi trang một gói, tự tải trước lúc rảnh), trừ trang chủ, danh sách, chi tiết khóa học, Chính sách, trang lỗi nằm trong gói chính
 pages/                chung/ (dùng chung nhiều vai trò), hoc_vien/, nguoi_cung_cap/, quan_tri/; trang ai cũng vào được (công khai, tài khoản, trang lỗi) đặt trong pages/chung/; mỗi vai trò chia tiếp thư mục con theo thiet_ke/
 utils/dinhDang.js     hàm định dạng (C10): dinhDangTien, dinhDangNgay; Phần 1 thêm hàm định dạng ngày giờ, mã đơn, chữ trạng thái (Phần 1 mục 1.1); các hàm khác phần nào dùng thì phần đó thêm
 constants/vaiTro.js   VAI_TRO (1 admin, 2 học viên, 3 người cung cấp)
@@ -49,6 +49,7 @@ styles/               variables.css (màu, phông theo thiết kế), base.css (
 - Mọi trang hiển thị tốt ở 1280px, 768px và 375px, không vỡ bố cục, không phải kéo ngang (C8).
 - Chỉ dùng gạch ngắn "-". Số liệu, tên trong thiết kế chỉ là dữ liệu mẫu; trang thật lấy từ máy chủ.
 - Ngày theo giờ Việt Nam, dạng dd/mm/yyyy; tiền dạng 349.000đ (C10). Không dùng dangerouslySetInnerHTML (C6).
+- Chuyển trang mượt theo dòng "Chuyển trang" ở C9: khung chờ, nội dung mới hiện mờ dần (lớp .hien-dan trong styles/base.css), giữ nội dung cũ khi chuyển giữa hai trang cùng loại, máy bật giảm chuyển động thì tắt hiệu ứng (đã đặt sẵn một lần trong styles/base.css), riêng vòng xoay báo đang xử lý vẫn quay chậm hơn: mọi vòng xoay dùng lớp .vong-xoay trong styles/base.css, không tự viết hiệu ứng xoay riêng. Ảnh từ máy chủ dùng components/hien_thi/AnhGiuCho.jsx thay cho thẻ img (nền giữ chỗ lúc tải, tải xong mờ dần). Khung chờ ghép từ components/hien_thi/KhoiCho.jsx (một khối xám, lớp .cot-cho xếp dọc) và components/khoa_hoc/TheKhoaHocCho.jsx; trang chính đặt khung chờ trong cac_phan/ManCho<Tên trang>.jsx; trang không có khung chờ riêng thì lúc tải trả <div className="cho-trang" /> (giữ chiều cao); nội dung cũ đang chờ thay dùng lớp .dang-tai-moi kèm thuộc tính inert. Kế hoạch: docs/ke_hoach/chuyen_trang_muot_ke_hoach.md.
 
 ## 5. Gọi máy chủ và lỗi
 - Mọi lời gọi máy chủ đi qua api/client.js; mỗi chức năng một file api/<tênChứcNăng>.js, cùng tên thư mục chức năng ở backend (ví dụ api/dangNhap.js ứng với backend/chuc_nang/dang_nhap). Chức năng mới thì thêm file api mới, không gom vào file của chức năng khác.

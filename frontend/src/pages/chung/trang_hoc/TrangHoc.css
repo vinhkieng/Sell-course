@@ -751,3 +751,19 @@
     margin-left: 0;
   }
 }
+
+/* Ô bọc tên bài (PhanDuoiBaiHoc) để làm mờ, khóa bấm lúc đang chờ bài mới; ô bọc nằm ở vùng "duoi" của khung rạp */
+.th-o-duoi {
+  grid-area: duoi;
+  min-width: 0;
+}
+
+/* ===== Khung chờ (cac_phan/ManChoTrangHoc.jsx, lần đầu mở bài tài liệu): cùng cỡ khung video ===== */
+.th-cho-bai {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.th-cho-cot {
+  padding: 20px;
+}

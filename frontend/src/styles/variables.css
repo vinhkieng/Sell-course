@@ -46,6 +46,10 @@
   --mau-ly-do-go: #fbedea; /* khung "Lý do:" ở thẻ khóa bị gỡ (hồ sơ) */
   --mau-bia-nen: #cfe3dd; /* thẻ khóa chưa có ảnh bìa: khối màu trang trí */
 
+  /* Chuyển trang mượt (Phần chung C9): khối chờ và chỗ ảnh đang tải */
+  --mau-cho: #e3ebe8;
+  --mau-cho-sang: #f3f7f5; /* vệt sáng chạy qua khối chờ */
+
   /* Trang chủ (thiet_ke/trang_chu/trang_chu.html): khối màu trang trí của ô danh mục và ảnh bìa mặc định */
   --mau-vang-bia: #f6dfb5;
   --mau-lam-nen: #d5dcee;

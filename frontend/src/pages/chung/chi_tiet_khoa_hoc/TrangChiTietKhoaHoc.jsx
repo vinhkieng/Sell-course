@@ -4,6 +4,8 @@
 // Máy tính: cột nội dung bên trái, cột phải (khung mua, khối chia sẻ) dính ở trên khi cuộn. Dưới 1024px: khung mua lên
 // ngay dưới khối đầu, khối chia sẻ xuống cuối cột nội dung (kế hoạch câu U6).
 // Mở trang từ ngoài vào bằng link có ?ref=<mã> thì gọi POST /api/gioi-thieu để ghi nhớ link giới thiệu (mục 11.5).
+// Mở lần đầu thì hiện khung chờ (cac_phan/ManChoChiTiet.jsx); bấm sang khóa khác thì giữ trang khóa cũ hơi mờ, không bấm
+// được, tới khi có dữ liệu khóa mới rồi hiện mờ dần (Phần chung C9).
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
 import { layChiTietKhoaHoc } from '../../../api/chiTietKhoaHoc.js'
@@ -20,6 +22,7 @@ import KhoiChiaSe from './cac_phan/KhoiChiaSe.jsx'
 import KhoiCungDanhMuc from './cac_phan/KhoiCungDanhMuc.jsx'
 import KhoiDanhGia from './cac_phan/KhoiDanhGia.jsx'
 import HopXemTracNghiem from './cac_phan/HopXemTracNghiem.jsx'
+import ManChoChiTiet from './cac_phan/ManChoChiTiet.jsx'
 import './TrangChiTietKhoaHoc.css'
 
 const MAU_ID = /^[1-9]\d{0,9}$/
@@ -51,7 +54,8 @@ function TrangChiTietKhoaHoc() {
   const { search, key } = useLocation()
   const { nguoiDung } = useAuth()
   const hienThongBao = useThongBao()
-  // Kết quả gắn với id đã tải: bấm sang khóa khác thì chưa hiện gì cho tới khi có dữ liệu mới (kế hoạch câu U14)
+  // Kết quả gắn với id đã tải: bấm sang khóa khác thì vẫn hiện khóa cũ (hơi mờ) cho tới khi có dữ liệu mới (Phần chung C9).
+  // loiTai: lần tải đầu của id này lỗi (không phải 404), trang để trống như trước, đã có ô thông báo đỏ
   const [ketQua, setKetQua] = useState({ id: null, duLieu: null, khongThay: false })
   const idNguoiXem = nguoiDung?.id ?? null
   const idHopLe = MAU_ID.test(id)
@@ -68,7 +72,10 @@ function TrangChiTietKhoaHoc() {
       (loi) => {
         if (!conDung) return
         if (loi.status === 404 || loi.status === 400) setKetQua({ id, duLieu: null, khongThay: true })
-        else hienThongBao(loi.message, 'loi')
+        else {
+          setKetQua((cu) => (cu.id === id ? cu : { id, duLieu: null, khongThay: false, loiTai: true }))
+          hienThongBao(loi.message, 'loi')
+        }
       },
     )
     return () => {
@@ -95,7 +102,9 @@ function TrangChiTietKhoaHoc() {
   const [baiTracNghiem, setBaiTracNghiem] = useState(null)
   const dongHopTracNghiem = useCallback(() => setBaiTracNghiem(null), [])
 
-  const duLieu = ketQua.id === id ? ketQua.duLieu : null
+  // Dữ liệu đang hiện: có thể là của khóa trước khi đang tải khóa mới (dangTaiMoi)
+  const duLieu = ketQua.duLieu
+  const dangTaiMoi = ketQua.id !== id
 
   // Tên thẻ trình duyệt là tên khóa; rời trang thì trả lại tên cũ (kế hoạch câu U14)
   const tenKhoa = duLieu?.khoa_hoc?.ten_khoa_hoc
@@ -109,14 +118,21 @@ function TrangChiTietKhoaHoc() {
   }, [tenKhoa])
 
   if (!idHopLe || (ketQua.id === id && ketQua.khongThay)) return <TrangLoi ma={404} />
-  if (!duLieu) return null
+  if (ketQua.id === id && ketQua.loiTai) return null
+  if (!duLieu) return <ManChoChiTiet />
   if (duLieu.khong_kha_dung) return <KhoaHocKhongKhaDung />
 
   const { khoa_hoc: khoa, bai_hoc: baiHoc, vai_tro_nguoi_xem: vaiTro, tien_do: tienDo } = duLieu
   const cacDoanMoTa = tachDong(khoa.mo_ta)
 
   return (
-    <main className="trang-ctk">
+    // key: có dữ liệu khóa mới thì dựng lại cả trang (bỏ trạng thái của khóa cũ) và chạy hiệu ứng mờ dần
+    <main
+      key={khoa.id}
+      className={`trang-ctk hien-dan${dangTaiMoi ? ' dang-tai-moi' : ''}`}
+      inert={dangTaiMoi}
+      aria-busy={dangTaiMoi}
+    >
       <KhoiThongTinKhoa khoa={khoa} danhGia={duLieu.danh_gia} />
 
       <section className="ctk-than">

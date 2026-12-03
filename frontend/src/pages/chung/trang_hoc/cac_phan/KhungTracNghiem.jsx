@@ -54,7 +54,7 @@ function XemCauHoiChuKhoa({ idKhoa, bai }) {
 // HỌC VIÊN CÓ QUYỀN HỌC: LÀM BÀI
 // man: 'gioi_thieu' | 'lam_bai' | 'dap_an'. ketQua: kết quả lần nộp vừa rồi (kèm đáp án), giữ tới khi đóng hộp hoặc làm lại.
 // ==========================================
-function LamBaiTracNghiem({ bai, onDaCham, onMatQuyen }) {
+function LamBaiTracNghiem({ bai, dangRoi, onDaCham, onMatQuyen }) {
   const hienThongBao = useThongBao()
   const [gioiThieu, setGioiThieu] = useState(null)
   const [man, setMan] = useState('gioi_thieu')
@@ -71,9 +71,9 @@ function LamBaiTracNghiem({ bai, onDaCham, onMatQuyen }) {
       setMoHop(true)
       setMan('gioi_thieu')
       setGioiThieu((cu) => cu && { ...cu, diem_cao_nhat: kq.diem_cao_nhat })
-      onDaCham(kq.diem_cao_nhat)
+      onDaCham(bai.id, kq.diem_cao_nhat)
     },
-    [onDaCham],
+    [bai.id, onDaCham],
   )
 
   const xuLyLoi = useCallback(
@@ -146,6 +146,7 @@ function LamBaiTracNghiem({ bai, onDaCham, onMatQuyen }) {
         idBai={bai.id}
         tieuDe={tieuDe}
         luot={luot}
+        dangRoi={dangRoi}
         onXong={nhanKetQua}
         onHuy={luotBiHuy}
         onMatQuyen={onMatQuyen}
@@ -198,9 +199,12 @@ function LamBaiTracNghiem({ bai, onDaCham, onMatQuyen }) {
   )
 }
 
-function KhungTracNghiem({ idKhoa, bai, cheDo, onDaCham, onMatQuyen }) {
+// dangRoi: đã bấm sang bài khác, khung này còn hiện mờ chờ bài mới (Phần chung C9); onDaCham(id bài, điểm cao nhất)
+function KhungTracNghiem({ idKhoa, bai, cheDo, dangRoi = false, onDaCham, onMatQuyen }) {
   if (cheDo === CHE_DO.CHU_KHOA_ADMIN) return <XemCauHoiChuKhoa idKhoa={idKhoa} bai={bai} />
-  if (cheDo === CHE_DO.DAY_DU) return <LamBaiTracNghiem bai={bai} onDaCham={onDaCham} onMatQuyen={onMatQuyen} />
+  if (cheDo === CHE_DO.DAY_DU) {
+    return <LamBaiTracNghiem bai={bai} dangRoi={dangRoi} onDaCham={onDaCham} onMatQuyen={onMatQuyen} />
+  }
   return null
 }
 

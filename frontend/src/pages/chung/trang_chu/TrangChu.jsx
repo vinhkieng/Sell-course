@@ -2,6 +2,7 @@
 // Phần 9 mục 9.3, theo thiet_ke/trang_chu/trang_chu.html; khối mở đầu thay bằng khối banner (KhoiBanner, tải riêng).
 // Khối ba con số, danh mục, khóa nổi bật, khóa mới nhất, chuyên gia lấy từ GET /api/trang-chu. Khối không có dữ liệu
 // thì ẩn cả khối; không tải được thì hiện ô thông báo nhỏ với câu lỗi, các khối dữ liệu để trống.
+// Đang tải lần đầu thì hiện khung chờ (cac_phan/ManChoTrangChu.jsx), có dữ liệu thì các khối hiện mờ dần (Phần chung C9).
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { layTrangChu } from '../../../api/trangChu.js'
@@ -11,24 +12,29 @@ import { dinhDangSo, tenCongKhai } from '../../../utils/dinhDang.js'
 import TheKhoaHoc from '../../../components/khoa_hoc/TheKhoaHoc.jsx'
 import AnhDaiDien from '../../../components/hien_thi/AnhDaiDien.jsx'
 import KhoiBanner from './cac_phan/KhoiBanner.jsx'
+import ManChoTrangChu from './cac_phan/ManChoTrangChu.jsx'
 import './TrangChu.css'
 
 function TrangChu() {
-  const [duLieu, setDuLieu] = useState(null)
+  const [duLieu, setDuLieu] = useState(null) // null: đang tải lần đầu; false: tải lỗi
   const hienThongBao = useThongBao()
   const { nguoiDung } = useAuth()
   const idNguoiXem = nguoiDung?.id ?? null
 
   // Đăng nhập, đăng xuất ngay tại trang chủ thì tải lại để nhãn "Đã sở hữu", "Khóa học của tôi" đúng người xem
   useEffect(() => {
-    layTrangChu().then(setDuLieu, (loi) => hienThongBao(loi.message, 'loi'))
+    layTrangChu().then(setDuLieu, (loi) => {
+      setDuLieu((cu) => cu || false)
+      hienThongBao(loi.message, 'loi')
+    })
   }, [hienThongBao, idNguoiXem])
 
   return (
     <main className="trang-chu">
       <KhoiBanner />
+      {duLieu === null && <ManChoTrangChu />}
       {duLieu && (
-        <>
+        <div className="hien-dan">
           <section className="tc-khoi tc-so-lieu">
             <div className="tc-so-lieu-luoi">
               {[
@@ -109,7 +115,7 @@ function TrangChu() {
               </div>
             </section>
           )}
-        </>
+        </div>
       )}
     </main>
   )

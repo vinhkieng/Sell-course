@@ -155,3 +155,16 @@ export async function timIdKhoa(idBai) {
   const [[dong]] = await pool.query('SELECT id_khoa_hoc FROM bai_hoc WHERE id = ?', [idBai]);
   return dong?.id_khoa_hoc ?? null;
 }
+
+// ===== Báo cáo khóa học (Phần 16) =====
+
+// Id các bài trong danh sách idsBai thuộc khóa và chưa xóa, khóa đọc dòng (FOR SHARE) trong giao dịch gửi báo cáo
+// (mục 16.8)
+export async function khoaDocBaiChuaXoa(idsBai, idKhoaHoc, conn) {
+  if (idsBai.length === 0) return [];
+  const [rows] = await conn.query(
+    'SELECT id FROM bai_hoc WHERE id IN (?) AND id_khoa_hoc = ? AND da_xoa = 0 FOR SHARE',
+    [idsBai, idKhoaHoc],
+  );
+  return rows.map((b) => b.id);
+}

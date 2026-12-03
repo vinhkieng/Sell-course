@@ -136,14 +136,16 @@ function dieuKienLoc({ tuKhoa, danhMuc, giaTu, giaDen } = {}) {
 
 // Dữ liệu thẻ khóa học dùng chung (Phần 9 mục 9.3, Phần 10 mục 10.3): danh mục, tên khóa, họ tên người cung cấp,
 // số bài chưa xóa, số học viên, điểm và số lượt đánh giá hợp lệ, giá, ngày đăng, cờ đăng trong 7 ngày qua (la_moi),
-// cờ học viên đang xem đã sở hữu (da_so_huu; idHocVien null với khách và vai trò khác).
+// cờ học viên đang xem đã sở hữu (da_so_huu; idHocVien null với khách và vai trò khác), cờ khóa do chính người cung cấp
+// đang xem tạo (la_khoa_cua_toi, nhãn "Khóa học của tôi"; idNguoiCungCap null với vai trò khác).
 // sapXep: một khóa của THU_TU_THE_KHOA. boQua: số khóa bỏ qua ở đầu (phân trang).
-export async function layTheKhoaHoc({ boLoc, sapXep, soKhoa, boQua = 0, idHocVien = null }) {
+export async function layTheKhoaHoc({ boLoc, sapXep, soKhoa, boQua = 0, idHocVien = null, idNguoiCungCap = null }) {
   const { where, thamSo } = dieuKienLoc(boLoc);
   const [rows] = await pool.query(
     `SELECT kh.id, kh.ten_khoa_hoc, kh.anh_bia, kh.gia_ban, kh.ngay_tao,
             kh.ngay_tao >= NOW() - INTERVAL 7 DAY AS la_moi,
             ${SQL_HOC_VIEN_DA_MUA_KHOA} AS da_so_huu,
+            kh.id_nguoi_cung_cap <=> ? AS la_khoa_cua_toi,
             dm.ten AS ten_danh_muc, nd.ho_ten AS ho_ten_nguoi_cung_cap,
             (SELECT COUNT(*) FROM bai_hoc bh WHERE bh.id_khoa_hoc = kh.id AND bh.da_xoa = 0) AS so_bai,
             COALESCE(hv.so_hoc_vien, 0) AS so_hoc_vien,
@@ -157,6 +159,7 @@ export async function layTheKhoaHoc({ boLoc, sapXep, soKhoa, boQua = 0, idHocVie
     [
       idHocVien,
       TRANG_THAI_DON_HANG.DA_THANH_TOAN,
+      idNguoiCungCap,
       TRANG_THAI_DON_HANG.DA_THANH_TOAN,
       ...THAM_SO_DIEM_MOI_KHOA,
       ...thamSo,
@@ -165,7 +168,12 @@ export async function layTheKhoaHoc({ boLoc, sapXep, soKhoa, boQua = 0, idHocVie
     ],
   );
   // MySQL trả 0 hoặc 1, đổi thành đúng hoặc sai
-  return rows.map((k) => ({ ...k, la_moi: k.la_moi === 1, da_so_huu: k.da_so_huu === 1 }));
+  return rows.map((k) => ({
+    ...k,
+    la_moi: k.la_moi === 1,
+    da_so_huu: k.da_so_huu === 1,
+    la_khoa_cua_toi: k.la_khoa_cua_toi === 1,
+  }));
 }
 
 // ===== Chi tiết khóa học (Phần 11) =====
@@ -266,4 +274,13 @@ export async function layKhoaDeDat(ids, idHocVien, conn = pool, khoaDong = false
     [...thamSoTinhTrangGio(idHocVien), ids],
   );
   return rows;
+}
+
+// ===== Báo cáo khóa học (Phần 16) =====
+
+// Trạng thái của khóa, khóa đọc dòng (FOR SHARE) trong giao dịch gửi báo cáo để admin không đổi trạng thái giữa chừng
+// (mục 16.8). Không có thì null.
+export async function khoaDocTrangThai(idKhoaHoc, conn) {
+  const [[dong]] = await conn.query('SELECT trang_thai, da_xoa FROM khoa_hoc WHERE id = ? FOR SHARE', [idKhoaHoc]);
+  return dong ?? null;
 }

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { layTrangChu } from '../../../api/trangChu.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
+import { useAuth } from '../../../hooks/useAuth.js'
 import { dinhDangSo, tenCongKhai } from '../../../utils/dinhDang.js'
 import TheKhoaHoc from '../../../components/khoa_hoc/TheKhoaHoc.jsx'
 import AnhDaiDien from '../../../components/hien_thi/AnhDaiDien.jsx'
@@ -15,10 +16,13 @@ import './TrangChu.css'
 function TrangChu() {
   const [duLieu, setDuLieu] = useState(null)
   const hienThongBao = useThongBao()
+  const { nguoiDung } = useAuth()
+  const idNguoiXem = nguoiDung?.id ?? null
 
+  // Đăng nhập, đăng xuất ngay tại trang chủ thì tải lại để nhãn "Đã sở hữu", "Khóa học của tôi" đúng người xem
   useEffect(() => {
     layTrangChu().then(setDuLieu, (loi) => hienThongBao(loi.message, 'loi'))
-  }, [hienThongBao])
+  }, [hienThongBao, idNguoiXem])
 
   return (
     <main className="trang-chu">

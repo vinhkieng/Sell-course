@@ -92,3 +92,19 @@
 - Kết quả mong đợi: tham số sai trả 400 "Thông tin chưa hợp lệ, vui lòng kiểm tra lại."; từ khóa "%", "_", "\" ra 0 khóa; trang vượt số trang trả danh sách rỗng kèm tổng đúng; tham số để trống coi như không gửi.
 - Cách kiểm: Tự động
 - Nguồn: Phần 10 mục 10.5; kế hoạch Phần 10 câu K2, K3, U8
+
+## P10-12 Nhãn "Khóa học của tôi" trên thẻ khóa học
+- Mục tiêu: cờ "Khóa học của tôi" chỉ có ở khóa do chính người cung cấp đang xem tạo; khách, học viên, admin, người cung cấp khác không có.
+- Dữ liệu: người cung cấp chủ có hai khóa 'Đang bán' cùng danh mục; một người cung cấp khác có một khóa 'Đang bán' cùng danh mục.
+- Các bước: người cung cấp chủ gọi GET /api/khoa-hoc, GET /api/trang-chu và GET /api/khoa-hoc/<một khóa của mình> (khối "Khóa học cùng danh mục"); khách, học viên, admin, người cung cấp khác gọi lại.
+- Kết quả mong đợi: với người cung cấp chủ chỉ hai khóa của mình có la_khoa_cua_toi đúng (ở danh sách, khối nổi bật và khối mới nhất của trang chủ, khối cùng danh mục), không khóa nào có da_so_huu; người xem khác không có khóa nào có cờ la_khoa_cua_toi (người cung cấp khác chỉ có cờ ở khóa của chính họ).
+- Cách kiểm: Tự động
+- Nguồn: Phần 9 mục 9.3; Phần 10 mục 10.3; Phần 11 mục 11.3
+
+## P10-13 Nhãn "Khóa học của tôi" trên trang
+- Mục tiêu: nhãn hiện đúng chỗ, đúng kiểu, mất khi đăng xuất.
+- Dữ liệu: người cung cấp có khóa 'Đang bán'.
+- Các bước: đăng nhập người cung cấp, mở trang chủ, /khoa-hoc, trang chi tiết một khóa cùng danh mục; đăng xuất ngay tại trang chủ; đăng nhập học viên, admin, người cung cấp khác xem lại.
+- Kết quả mong đợi: thẻ khóa của mình có nhãn "Khóa học của tôi" ở góc trên bên trái ảnh bìa, cùng kiểu nhãn "Đã sở hữu"; đăng xuất thì nhãn mất ngay; người xem khác không thấy nhãn này.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 9 mục 9.3; Phần 10 mục 10.3; Phần 11 mục 11.3

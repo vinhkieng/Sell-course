@@ -171,7 +171,14 @@ function TrangHoc() {
 
           {!anDanhSach && <CotNoiDungKhoaHoc key={bai.id} duLieu={duLieu} onAn={() => doiAnDanhSach(true)} />}
 
-          <PhanDuoiBaiHoc bai={bai} cheDo={cheDo} diem={diemCaoNhat?.[bai.id]} coPhieuCho={duLieu.co_phieu_cho} />
+          <PhanDuoiBaiHoc
+            idKhoa={khoa.id}
+            bai={bai}
+            cheDo={cheDo}
+            diem={diemCaoNhat?.[bai.id]}
+            coPhieuCho={duLieu.co_phieu_cho}
+            onTaiLai={taiLai}
+          />
         </div>
       </section>
 

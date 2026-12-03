@@ -394,7 +394,196 @@
   color: var(--mau-trang);
 }
 
-/* ===== Đánh giá khóa học (chỉ xem) ===== */
+/* ===== Báo cáo khóa học vi phạm (Phần 16 mục 16.7, thiet_ke/chi_tiet_khoa_hoc/da_mua.html) ===== */
+/* Ô tích trước mỗi mục (.rk); mục đang chờ xử lý hoặc phần giới thiệu khi khóa bị ẩn thì mờ (.tp .rk) */
+.ctk-o-tich {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--mau-loi);
+  cursor: pointer;
+}
+
+.ctk-o-tich:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+label.ctk-bai {
+  cursor: pointer;
+}
+
+.ctk-bai-ten.ctk-gioi-thieu {
+  font-weight: 600;
+}
+
+label.ctk-bai:has(.ctk-o-tich:disabled) {
+  cursor: default;
+}
+
+/* Dòng "Bạn đã báo cáo, đang chờ xử lý" dưới mục, thẳng hàng với số bài (kế hoạch Phần 16 câu U2) */
+.ctk-dang-cho {
+  margin: -8px 0 0 36px;
+  padding-bottom: 14px;
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+}
+
+.ctk-loi-bc {
+  color: var(--mau-loi);
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.ctk-loi-bc.ctk-loi-muc {
+  margin-top: 12px;
+}
+
+.ctk-bao-cao {
+  margin-top: 20px;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  padding-top: 20px;
+}
+
+.ctk-bao-cao-tieu-de {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ctk-bao-cao > p {
+  margin: 0 0 12px;
+  color: var(--mau-chu-phu);
+  font-size: 14px;
+}
+
+.ctk-bao-cao-o {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ctk-da-gui {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--mau-xanh-nen);
+  color: var(--mau-xanh-dam);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-weight: 600;
+}
+
+.ctk-da-gui svg {
+  flex: none;
+}
+
+.ctk-bao-cao-o textarea {
+  display: block;
+  width: 100%;
+  min-height: 80px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--mau-chu);
+  resize: vertical;
+}
+
+.ctk-bao-cao-o textarea::placeholder {
+  color: var(--mau-chu-goi-y-o);
+}
+
+.ctk-bao-cao-o textarea:focus {
+  outline: 2px solid var(--mau-chinh);
+  border-color: var(--mau-chinh);
+}
+
+.ctk-bao-cao-o textarea.loi {
+  border-color: var(--mau-loi);
+  background: var(--mau-loi-nen-o);
+}
+
+.nut-dam.ctk-nut-bao-cao-vp {
+  gap: 8px;
+}
+
+/* Ô chọn xổ lý do (.rd): mở khi bấm (kế hoạch Phần 16 câu U1) */
+.ctk-chon-ly-do {
+  position: relative;
+  max-width: 420px;
+}
+
+.ctk-chon-ly-do-nut {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  background: var(--mau-trang);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--mau-chu);
+  font: inherit;
+  text-align: left;
+}
+
+.ctk-chon-ly-do-nut:hover:not(:disabled),
+.ctk-chon-ly-do-nut[aria-expanded='true'] {
+  border-color: var(--mau-chinh);
+  outline: 2px solid var(--mau-chinh);
+}
+
+.ctk-chon-ly-do-nut.loi {
+  border-color: var(--mau-loi);
+}
+
+.ctk-chon-ly-do-nut .chu-mo {
+  color: var(--mau-chu-mo);
+}
+
+.ctk-chon-ly-do-nut svg {
+  flex: none;
+}
+
+.ctk-chon-ly-do-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 16px;
+  box-shadow: var(--bong-menu);
+}
+
+.ctk-chon-ly-do-menu button {
+  width: 100%;
+  display: block;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  color: var(--mau-chu);
+}
+
+.ctk-chon-ly-do-menu button:hover,
+.ctk-chon-ly-do-menu button.dang-chon {
+  background: var(--mau-nen);
+  color: var(--mau-chinh);
+}
+
+/* ===== Đánh giá khóa học (Phần 11, 16) ===== */
 .ctk-danh-gia {
   display: flex;
   flex-direction: column;
@@ -549,9 +738,179 @@
 .ctk-hien-thi-danh-gia {
   border-top: 1px solid var(--mau-chinh-nhat);
   padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   text-align: center;
   font-size: 14px;
   color: var(--mau-chu-phu);
+}
+
+/* Nút viền cao 44px: "Xem thêm đánh giá", "Sửa đánh giá", "Hủy" (.ob của thiết kế) */
+.nut-vien.ctk-nut-vien-nho {
+  height: 44px;
+  background: transparent;
+  color: var(--mau-chu);
+}
+
+.nut-vien.ctk-nut-vien-nho:hover:not(:disabled) {
+  border-color: var(--mau-chinh);
+  color: var(--mau-chinh);
+}
+
+/* Nút "Báo cáo" dưới mỗi đánh giá (.rp2) và chữ mờ "Đã báo cáo" */
+.ctk-nut-bao-cao,
+.ctk-da-bao-cao {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctk-nut-bao-cao {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--mau-chu-mo);
+}
+
+.ctk-nut-bao-cao:hover {
+  color: var(--mau-loi);
+}
+
+.ctk-da-bao-cao {
+  color: var(--mau-chu-nhat);
+}
+
+/* Mục "Đánh giá của bạn" (Phần 16 mục 16.5) */
+.ctk-cua-ban {
+  border-top: 1px solid var(--mau-chinh-nhat);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ctk-cua-ban h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.ctk-cua-ban .ctk-nhac-dg {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+  line-height: 1.5;
+}
+
+.ctk-cua-ban .ctk-nhan-xet-cua-ban {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--mau-chu-phu);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.ctk-bieu-mau-dg {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Chưa học xong bài nào: biểu mẫu mờ, không bấm được */
+.ctk-bieu-mau-dg.tat {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ctk-chon-sao {
+  display: flex;
+  gap: 4px;
+}
+
+.ctk-chon-sao button {
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  cursor: pointer;
+}
+
+.ctk-chon-sao button:disabled {
+  cursor: default;
+}
+
+.ctk-chon-sao svg {
+  fill: none;
+  stroke: var(--mau-chu-nhat);
+}
+
+.ctk-chon-sao button.to svg {
+  fill: var(--mau-nhan);
+  stroke: var(--mau-nhan);
+}
+
+.ctk-o-nhan-xet {
+  position: relative;
+}
+
+.ctk-o-nhan-xet textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  padding: 12px 14px 34px;
+  font: inherit;
+  color: var(--mau-chu);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.ctk-o-nhan-xet textarea::placeholder {
+  color: var(--mau-chu-goi-y-o);
+}
+
+.ctk-o-nhan-xet textarea:focus {
+  outline: 2px solid var(--mau-chinh);
+  border-color: var(--mau-chinh);
+}
+
+.ctk-o-nhan-xet span {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+}
+
+.ctk-hang-nut-dg {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+
+/* Chưa chọn sao: nút "Gửi đánh giá" xám như thiết kế (.sb) nhưng vẫn bấm được để báo (kế hoạch câu U3) */
+.nut-dam.ctk-nut-chua-sao {
+  background: var(--mau-chinh-nhat);
+  color: var(--mau-chu-nhat);
+  cursor: not-allowed;
+  filter: none;
+}
+
+.ctk-goi-y-sao {
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+}
+
+.ctk-goi-y-sao.loi {
+  color: var(--mau-loi);
+  font-weight: 500;
 }
 
 /* ===== Hộp xem bài trắc nghiệm (chủ khóa, admin) ===== */

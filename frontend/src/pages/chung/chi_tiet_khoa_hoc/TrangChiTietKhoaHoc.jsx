@@ -55,7 +55,8 @@ function TrangChiTietKhoaHoc() {
   const [ketQua, setKetQua] = useState({ id: null, duLieu: null, khongThay: false })
   const idNguoiXem = nguoiDung?.id ?? null
   const idHopLe = MAU_ID.test(id)
-  // Tăng lên thì tải lại dữ liệu (thêm vào giỏ mà máy chủ báo đã sở hữu, kế hoạch Phần 12 câu U4)
+  // Tăng lên thì tải lại dữ liệu (thêm vào giỏ mà máy chủ báo đã sở hữu, kế hoạch Phần 12 câu U4; gửi đánh giá, báo
+  // cáo bị từ chối vì trạng thái vừa đổi, kế hoạch Phần 16 câu U5, U7)
   const [lanTai, setLanTai] = useState(0)
   const taiLai = useCallback(() => setLanTai((n) => n + 1), [])
 
@@ -133,13 +134,21 @@ function TrangChiTietKhoaHoc() {
             baiHoc={baiHoc}
             vaiTro={vaiTro}
             tienDo={tienDo}
+            baoCaoCho={duLieu.bao_cao_cho}
             onXemTracNghiem={setBaiTracNghiem}
+            onTaiLai={taiLai}
           />
           <div className="ctk-hai-khoi">
             <KhoiCacY tieuDe="Yêu cầu trước khi học" chu={khoa.yeu_cau} nho />
             <KhoiCacY tieuDe="Khóa học dành cho ai" chu={khoa.danh_cho_ai} nho />
           </div>
-          <KhoiDanhGia danhGia={duLieu.danh_gia} />
+          <KhoiDanhGia
+            idKhoa={khoa.id}
+            danhGia={duLieu.danh_gia}
+            vaiTro={vaiTro}
+            soBaiXong={tienDo?.so_bai_xong ?? 0}
+            onTaiLai={taiLai}
+          />
         </div>
 
         <div className="ctk-ben-phai">

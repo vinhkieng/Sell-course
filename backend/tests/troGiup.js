@@ -97,7 +97,7 @@ export async function taoBaiHoc(idKhoaHoc, soBai, { daXoa = 0 } = {}) {
   }
 }
 
-// Đánh giá chèn thẳng vào database (Phần 16 chưa làm). biAn = true thì cần id quản trị viên ẩn.
+// Đánh giá chèn thẳng vào database (nhanh hơn gọi API, dựng được cả đánh giá bị admin ẩn). biAn = true thì cần id quản trị viên ẩn.
 export async function taoDanhGia(idHocVien, idKhoaHoc, soSao, { biAn = false, idQuanTriVien = null } = {}) {
   await pool.query(
     `INSERT INTO danh_gia (id_hoc_vien, id_khoa_hoc, so_sao, bi_an, ly_do_an, id_quan_tri_vien)

@@ -49,6 +49,7 @@ const dm = {};
 const id = {}; // mã khóa (A, B...) sang id
 let idAn;
 let idCuaNguoiBiKhoa;
+let nccChinh; // người cung cấp của 12 khóa trong BANG_KHOA
 
 // Danh mục tên không phân biệt dấu nên file kiểm thử trước có thể đã tạo; có rồi thì dùng lại
 async function layHoacTaoDanhMuc(ten) {
@@ -64,6 +65,7 @@ before(async () => {
   await pool.query('UPDATE khoa_hoc SET da_xoa = 1 WHERE da_xoa = 0');
 
   const ncc = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP, { hoTen: 'Người Cung Cấp P10' });
+  nccChinh = ncc;
   for (const k of BANG_KHOA) {
     id[k.ma] = await taoKhoaHoc(ncc.id_nguoi_cung_cap, dm[k.danhMuc], {
       ten: k.ten,
@@ -283,4 +285,57 @@ test('P10-11 Tham số sai định dạng', async () => {
   }
   // Tham số để trống coi như không gửi
   assert.equal((await goi('?tu_khoa=&danh_muc=&gia_tu=&gia_den=&sap_xep=&trang=')).tong, 12);
+});
+
+test('P10-12 Nhãn "Khóa học của tôi" trên thẻ khóa học', async () => {
+  // Ba khóa mới cùng một danh mục riêng: hai của người cung cấp chủ, một của người cung cấp khác
+  const dmNhan = await taoDanhMuc('Nhãn P10');
+  const chu = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP);
+  const khac = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP);
+  const hv = await taoNguoiDung(VAI_TRO.HOC_VIEN);
+  const cua1 = await taoKhoaHoc(chu.id_nguoi_cung_cap, dmNhan, { ten: 'Nhãn P10 một' });
+  const cua2 = await taoKhoaHoc(chu.id_nguoi_cung_cap, dmNhan, { ten: 'Nhãn P10 hai' });
+  const cuaKhac = await taoKhoaHoc(khac.id_nguoi_cung_cap, dmNhan, { ten: 'Nhãn P10 ba' });
+  const coNhan = (cacKhoa) =>
+    cacKhoa
+      .filter((k) => k.la_khoa_cua_toi)
+      .map((k) => k.id)
+      .sort((a, b) => a - b);
+
+  try {
+    // Trang danh sách
+    const cuaChu = (await goi('?tu_khoa=Nhãn P10', chu.cookie)).khoa_hoc;
+    assert.equal(cuaChu.length, 3);
+    assert.deepEqual(coNhan(cuaChu), [cua1, cua2]);
+    assert.ok(cuaChu.every((k) => k.da_so_huu === false));
+    assert.deepEqual(coNhan((await goi('?tu_khoa=Nhãn P10', khac.cookie)).khoa_hoc), [cuaKhac]);
+    for (const cookie of [undefined, hv.cookie, admin.cookie]) {
+      assert.deepEqual(coNhan((await goi('?tu_khoa=Nhãn P10', cookie)).khoa_hoc), []);
+    }
+
+    // Trang chủ: khối nổi bật toàn khóa của người cung cấp chính
+    const tcChu = (await request(app).get('/api/trang-chu').set('Cookie', chu.cookie)).body;
+    assert.deepEqual(coNhan(tcChu.khoa_moi_nhat), [cua1, cua2]);
+    const tcChinh = (await request(app).get('/api/trang-chu').set('Cookie', nccChinh.cookie)).body;
+    assert.ok(tcChinh.khoa_noi_bat.length > 0 && tcChinh.khoa_noi_bat.every((k) => k.la_khoa_cua_toi));
+    // Khối mới nhất có 4 khóa: ba khóa vừa tạo và khóa A mới nhất của người cung cấp chính
+    assert.deepEqual(coNhan(tcChinh.khoa_moi_nhat), [id.A]);
+    for (const nguoiXem of [null, hv, admin]) {
+      const yc = request(app).get('/api/trang-chu');
+      const tc = (await (nguoiXem ? yc.set('Cookie', nguoiXem.cookie) : yc)).body;
+      assert.deepEqual(coNhan([...tc.khoa_moi_nhat, ...tc.khoa_noi_bat]), []);
+    }
+
+    // Khối "Khóa học cùng danh mục" ở trang chi tiết
+    const cungDanhMuc = (await request(app).get(`/api/khoa-hoc/${cua1}`).set('Cookie', chu.cookie)).body
+      .khoa_cung_danh_muc;
+    assert.deepEqual(cungDanhMuc.map((k) => k.id).sort((a, b) => a - b), [cua2, cuaKhac]);
+    assert.deepEqual(coNhan(cungDanhMuc), [cua2]);
+    const cungDanhMucHv = (await request(app).get(`/api/khoa-hoc/${cua1}`).set('Cookie', hv.cookie)).body
+      .khoa_cung_danh_muc;
+    assert.deepEqual(coNhan(cungDanhMucHv), []);
+  } finally {
+    // Không để ba khóa này làm lệch số liệu của các file kiểm thử sau
+    await pool.query('UPDATE khoa_hoc SET da_xoa = 1 WHERE id IN (?)', [[cua1, cua2, cuaKhac]]);
+  }
 });

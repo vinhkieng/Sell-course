@@ -4,7 +4,7 @@ Làm sau Phần 15. Các khối này nằm trên trang chi tiết khóa (Phần 
 
 ## 16.1 Mục đích và ai dùng
 - Mọi người, kể cả khách, xem điểm trung bình, phân bố sao và danh sách đánh giá.
-- Học viên có quyền học và đã học xong ít nhất 1 bài: viết và sửa đánh giá của mình.
+- Học viên có quyền học và đã học xong ít nhất 1 bài: viết đánh giá của mình. Đã có đánh giá thì chỉ cần còn quyền học là sửa được.
 - Học viên có quyền học: báo cáo đánh giá của người khác; báo cáo phần giới thiệu khóa và các bài.
 - Người cung cấp và admin chỉ xem, không có nút đánh giá hay báo cáo.
 
@@ -33,10 +33,10 @@ Làm sau Phần 15. Các khối này nằm trên trang chi tiết khóa (Phần 
 - Khối "Đánh giá của bạn":
   - Học viên có quyền học, đã học xong ít nhất 1 bài chưa xóa, chưa có đánh giá: 5 ngôi sao để chọn, ô nhận xét không bắt buộc (đếm "0/1000"), nút "Gửi đánh giá". Chưa chọn sao mà bấm gửi thì báo "Hãy chọn số sao trước khi gửi".
   - Có quyền học nhưng chưa học xong bài nào: dòng "Hãy học xong ít nhất 1 bài để viết đánh giá.".
-  - Đã có đánh giá: hiện số sao, ngày viết, nhận xét và nút "Sửa đánh giá". Bấm thì khối đổi thành biểu mẫu điền sẵn, có nút "Cập nhật đánh giá" và "Hủy".
+  - Đã có đánh giá: hiện số sao, ngày viết, nhận xét và nút "Sửa đánh giá" (chỉ cần còn quyền học, không xét đã học xong bài nào). Bấm thì khối đổi thành biểu mẫu điền sẵn, có nút "Cập nhật đánh giá" và "Hủy".
   - Đánh giá đã bị admin ẩn: hiện đánh giá kèm dòng "Đánh giá này đã bị ẩn khỏi trang khóa học.", không có nút sửa.
 - Khách thấy dòng "Đăng nhập và mua khóa học để viết đánh giá."; học viên chưa mua thấy "Mua khóa học này để viết đánh giá.". Người cung cấp và admin không thấy khối này.
-- Máy chủ kiểm lại quyền học và điều kiện đã học xong ít nhất 1 bài. Mỗi học viên mỗi khóa một đánh giá (danh_gia không trùng id_hoc_vien và id_khoa_hoc): chưa có thì thêm, có rồi thì chỉ sửa, không xóa được. Sửa không đổi ngay_tao (ngày hiển thị là ngày viết lần đầu, thứ tự theo ngày này).
+- Máy chủ kiểm lại quyền học. Khi viết lần đầu (chưa có đánh giá) kiểm thêm điều kiện đã học xong ít nhất 1 bài chưa xóa; khi sửa đánh giá đã có thì không xét điều kiện này (ví dụ các bài đã học xong bị người cung cấp xóa hết vẫn sửa được). Mỗi học viên mỗi khóa một đánh giá (danh_gia không trùng id_hoc_vien và id_khoa_hoc): chưa có thì thêm, có rồi thì chỉ sửa, không xóa được. Sửa không đổi ngay_tao (ngày hiển thị là ngày viết lần đầu, thứ tự theo ngày này).
 - Khóa đang 'Bị ẩn' mà học viên còn quyền học thì vẫn viết và sửa được.
 - Học viên được hoàn tiền rồi mua lại: đánh giá cũ hiện lại và sửa được.
 - Nhận xét để trống thì lưu NULL; tối đa 1000 ký tự.

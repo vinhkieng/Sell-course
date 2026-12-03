@@ -22,8 +22,8 @@
 - Nguồn: Phần 16 mục 16.5
 
 ## P16-03 Không đủ điều kiện viết đánh giá
-- Mục tiêu: máy chủ kiểm quyền học và đã học xong ít nhất 1 bài.
-- Dữ liệu: hvB; hvchua; ncc01; admin.
+- Mục tiêu: máy chủ kiểm quyền học và, khi viết lần đầu, đã học xong ít nhất 1 bài.
+- Dữ liệu: hvB (chưa có đánh giá); hvchua; ncc01; admin.
 - Các bước: gọi PUT với so_sao 5.
 - Kết quả mong đợi: đều bị từ chối, không thêm dòng.
 - Cách kiểm: Tự động
@@ -132,3 +132,11 @@
 - Kết quả mong đợi: ô đầu "Phần giới thiệu khóa học (tên, mô tả, ảnh bìa)"; lỗi như thiet_ke/danh_gia_bao_cao/bao_cao_loi.html; gửi xong dòng "Đã gửi báo cáo. Cảm ơn bạn." trong khối, các ô vừa báo cáo mờ kèm "Bạn đã báo cáo, đang chờ xử lý"; khóa bị ẩn thì ô phần giới thiệu mờ, ô bài vẫn tích được; hộp "Báo cáo bài học này?" ở trang học, gửi xong liên kết thành chữ mờ "Bạn đã báo cáo, đang chờ xử lý"; khách, hvchua, người cung cấp, admin không thấy khối báo cáo.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 16 mục 16.7, 16.10, 16.11
+
+## P16-17 Sửa đánh giá khi các bài đã học xong bị xóa hết
+- Mục tiêu: đã có đánh giá thì chỉ cần còn quyền học là sửa được, không xét đã học xong bài nào.
+- Dữ liệu: học viên đã mua K1, đã học xong đúng 1 bài và đã viết đánh giá 5 sao; người cung cấp xóa bài đó (bai_hoc.da_xoa = 1).
+- Các bước: học viên gọi PUT /api/khoa-hoc/<K1>/danh-gia-cua-toi với { so_sao 3, nhan_xet "Sửa lại" }; đọc GET /api/khoa-hoc/<K1>.
+- Kết quả mong đợi: sửa được (vẫn một dòng, so_sao 3, ngay_tao giữ nguyên); GET trả đánh giá của học viên đó và cho phép sửa.
+- Cách kiểm: Tự động
+- Nguồn: Phần 16 mục 16.1, 16.5 (kế hoạch Phần 16 câu N1)

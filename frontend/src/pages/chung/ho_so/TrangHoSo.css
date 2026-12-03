@@ -277,6 +277,28 @@
   overflow-wrap: anywhere;
 }
 
+/* Bấm ảnh bìa hoặc tên khóa mở trang chi tiết khóa (Phần 8 mục 8.3) */
+.hs-the-khoa-lien-ket-bia {
+  flex: none;
+  display: block;
+  border-radius: 14px;
+}
+
+.hs-the-khoa-lien-ket-bia img {
+  display: block;
+}
+
+.hs-the-khoa-lien-ket-ten {
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hs-the-khoa-lien-ket-ten:hover {
+  color: var(--mau-chinh);
+  text-decoration: underline;
+}
+
 /* "3 bài" và giá: hai phần cách nhau 12px, không có dấu phẩy (Phần 8 mục 8.3) */
 .hs-the-khoa-phu {
   display: flex;

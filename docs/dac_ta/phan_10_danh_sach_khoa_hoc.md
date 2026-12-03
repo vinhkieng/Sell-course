@@ -23,7 +23,7 @@ Làm sau Phần 9.
 - Mọi lựa chọn ghi lên đường dẫn (?tu_khoa=&danh_muc=1,3&gia=duoi-200|200-500|tren-500|<từ>-<đến>&sap_xep=&trang=) để tải lại trang hoặc chia sẻ vẫn giữ nguyên; mục trống và giá trị mặc định (Nhiều học viên nhất, trang 1) không ghi. Mỗi lần đổi bộ lọc, cách sắp hoặc trang thì trang cuộn lên đầu; nút quay lại của trình duyệt đưa về lựa chọn trước đó.
 - Đường dẫn có giá trị sai định dạng (danh mục không phải số, giá không đúng mẫu, cách sắp không có, trang không phải số nguyên từ 1) thì coi như không có giá trị đó, không báo lỗi. Id danh mục không tồn tại thì vẫn lọc theo (ra màn không có kết quả). Trang vượt số trang thì tự chuyển về trang cuối.
 - 9 khóa mỗi trang, có phân trang theo thiết kế: nút "Trang trước", các số trang hình tròn (trang đang xem tô xanh), nút "Trang tiếp theo", bên dưới dòng "Trang x trên y". Ở trang đầu nút "Trang trước" mờ, ở trang cuối nút "Trang tiếp theo" mờ. Nhiều trang thì hiện trang đầu, trang cuối, các trang quanh trang đang xem, chỗ lược ghi "..." (như phân trang khu quản trị). Có ít nhất một khóa thì hiện phân trang, kể cả khi chỉ có 1 trang.
-- Thẻ khóa học như Phần 9, kể cả nhãn "Đã sở hữu" (Phần 9 mục 9.3).
+- Thẻ khóa học như Phần 9, kể cả nhãn "Đã sở hữu" và "Khóa học của tôi" (Phần 9 mục 9.3).
 - Không có kết quả: dòng "Hiển thị 0 khóa học", không có ô "Sắp xếp" và phân trang; khung "Không tìm thấy khóa học phù hợp", "Hãy thử đổi từ khóa hoặc bỏ bớt bộ lọc", nút "Xóa bộ lọc". Nút "Xóa bộ lọc" bỏ từ khóa, danh mục và giá, giữ cách sắp.
 - Ô tìm kiếm trên đầu trang: đang ở /khoa-hoc có từ khóa thì ô hiện sẵn từ khóa đó, sang trang khác thì ô trống. Tìm từ ô này thì mở /khoa-hoc?tu_khoa=<chữ đã gõ> (Phần chung C9), các bộ lọc đang dùng bị bỏ.
 - Màn hẹp (dưới 1024px): bảng bộ lọc nằm trên danh sách, mặc định gập lại; phía trên có nút "Bộ lọc", bấm thì bảng mở ra ngay tại chỗ, bấm lần nữa thì gập; bấm "Áp dụng bộ lọc" thì bảng gập lại. Thẻ khóa xếp 2 cột (từ 600px đến dưới 1024px) hoặc 1 cột (dưới 600px); dòng "Hiển thị N khóa học" và ô "Sắp xếp" xuống hàng khi không đủ chỗ.
@@ -36,7 +36,7 @@ Làm sau Phần 9.
 - Số học viên, số bài, điểm: như Phần 9 mục 9.4.
 
 ## 10.5 Đường xử lý ở máy chủ
-- GET /api/khoa-hoc?tu_khoa=&danh_muc=&gia_tu=&gia_den=&sap_xep=nhieu-hoc-vien|moi-nhat|gia-tang|gia-giam|nhieu-bai&trang=: ai cũng gọi được, trả { khoa_hoc, tong }: 9 khóa của trang đó (mỗi khóa đủ dữ liệu cho thẻ khóa học như Phần 9, kể cả cờ "Đã sở hữu" khi người xem là học viên) và tổng số khóa thỏa điều kiện.
+- GET /api/khoa-hoc?tu_khoa=&danh_muc=&gia_tu=&gia_den=&sap_xep=nhieu-hoc-vien|moi-nhat|gia-tang|gia-giam|nhieu-bai&trang=: ai cũng gọi được, trả { khoa_hoc, tong }: 9 khóa của trang đó (mỗi khóa đủ dữ liệu cho thẻ khóa học như Phần 9, kể cả cờ "Đã sở hữu" khi người xem là học viên và cờ "Khóa học của tôi" khi người xem là người cung cấp chủ khóa) và tổng số khóa thỏa điều kiện.
   - danh_muc là các id cách nhau bằng dấu phẩy (ví dụ 1,3); gia_tu, gia_den là số nguyên đồng từ 0 (trang đổi "Dưới 200.000đ" thành gia_den=199999, "Trên 500.000đ" thành gia_tu=500001). Thiếu sap_xep thì là nhieu-hoc-vien, thiếu trang thì là 1. Tham số để trống coi như không gửi.
   - gia_tu lớn hơn gia_den thì không lọc theo giá, các điều kiện khác vẫn lọc.
   - Trang vượt số trang thì trả danh sách rỗng kèm tổng số đúng.
@@ -50,4 +50,5 @@ Làm sau Phần 9.
 - Lọc hai danh mục cùng khoảng giá cùng từ khóa cho đúng kết quả; tải lại trang vẫn giữ bộ lọc.
 - Ô tìm kiếm để trống bấm Enter không đổi trang.
 - Học viên đã mua một khóa thấy nhãn "Đã sở hữu" trên thẻ khóa đó ở trang danh sách và trang chủ; khách, người cung cấp, admin không thấy.
+- Người cung cấp thấy nhãn "Khóa học của tôi" trên thẻ các khóa của chính mình ở trang danh sách, trang chủ và khối "Khóa học cùng danh mục"; khách, học viên, admin, người cung cấp khác không thấy.
 - Danh sách kiểm thử đầy đủ: docs/kiem_thu/phan_10_danh_sach_khoa_hoc.md

@@ -244,3 +244,11 @@
 - Kết quả mong đợi: ẩn ngay không hỏi, thông báo "Đã ẩn khóa học"; đăng lại qua hộp cam kết, "Đã đăng lại khóa học"; khóa admin ẩn có nút ẩn mờ và thấy lý do; khóa có người mua thì nút xóa mờ kèm "Khóa đã có người mua chỉ được ẩn."; hộp xóa "Xóa khóa học này?" với "Khóa học và toàn bộ bài học sẽ bị xóa vĩnh viễn, không thể hoàn tác.", xóa xong về /ho-so#quan-ly-khoa-hoc với "Đã xóa khóa học"; khóa bị gỡ chỉ xem, mọi nút mờ.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 8 mục 8.3, 8.7
+
+## P08-26 Bấm khóa ở mục "Quản lý khóa học" mở trang chi tiết
+- Mục tiêu: tên khóa và ảnh bìa trên thẻ mở /khoa-hoc/:id; các nút giữ nguyên.
+- Dữ liệu: người cung cấp có một khóa 'Đang bán' có ảnh bìa, một khóa chưa có ảnh bìa, một khóa tự ẩn.
+- Các bước: ở /ho-so#quan-ly-khoa-hoc bấm tên khóa, bấm ảnh bìa (và khối màu khi chưa có ảnh); bấm "Quản lý khóa học", "Sao chép link giới thiệu".
+- Kết quả mong đợi: bấm tên hoặc ảnh bìa mở trang chi tiết của đúng khóa đó, kể cả khóa đang bị ẩn; "Quản lý khóa học" vẫn mở /nguoi-cung-cap/khoa-hoc/:id, "Sao chép link giới thiệu" vẫn chép như cũ.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 8 mục 8.3; Phần 11 mục 11.4

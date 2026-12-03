@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 41 chức năng đã làm (Phần 1 đến Phần 15), xếp theo thứ tự người dùng gặp.
+Có 44 chức năng đã làm (Phần 1 đến Phần 16), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -1038,6 +1038,77 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
   - luot_lam_bai: lượt đang làm, giờ bắt đầu, các câu đã chọn.
   - cau_hoi_bai_tap, bai_hoc: câu hỏi, đáp án đúng, thời gian làm bài.
   - tien_do_hoc: đã học xong, điểm cao nhất.
+
+## Viết và sửa đánh giá
+- Người dùng làm gì: Mọi người xem điểm trung bình, phân bố sao, danh sách đánh giá và bấm "Xem thêm đánh giá"; học viên đã mua và đã học xong ít nhất 1 bài chọn sao, gõ nhận xét, bấm "Gửi đánh giá"; đã có đánh giá thì bấm "Sửa đánh giá" (chỉ cần còn quyền học).
+- Địa chỉ trang: /khoa-hoc/:id (khối "Đánh giá khóa học")
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Đánh giá của bạn", "Gửi đánh giá", "Hãy chọn số sao trước khi gửi", "Sửa đánh giá", "Cập nhật đánh giá", "Hãy học xong ít nhất 1 bài để viết đánh giá.", "Xem thêm đánh giá", "Đánh giá này đã bị ẩn khỏi trang khóa học."
+- Thư mục trang: frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan (KhoiDanhGia.jsx, MucDanhGiaCuaBan.jsx)
+- File api: frontend > src > api > danhGiaBaoCao.js
+- Thư mục backend: backend > chuc_nang > danh_gia_bao_cao
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | MucDanhGiaCuaBan.jsx | frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan | `function BieuMauDanhGia` | Hiện dòng nhắc, biểu mẫu viết hoặc sửa, hay đánh giá của mình tùy người xem. |
+| 2. Gửi lên máy chủ | danhGiaBaoCao.js | frontend > src > api | `export const luuDanhGiaCuaToi` | Gửi số sao và nhận xét; tải thêm đánh giá ở `export const taiThemDanhGia`. |
+| 3. Địa chỉ API (duongDan) | danhGiaBaoCao.duongDan.js | backend > chuc_nang > danh_gia_bao_cao | `'/khoa-hoc/:id/danh-gia-cua-toi'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | danhGiaBaoCao.kiemTra.js | backend > chuc_nang > danh_gia_bao_cao | `export const schemaDanhGia` | Số sao từ 1 đến 5, nhận xét tối đa 1000 chữ, để trống thì lưu trống. |
+| 5. Nhận yêu cầu (nhanYeuCau) | danhGiaBaoCao.nhanYeuCau.js | backend > chuc_nang > danh_gia_bao_cao | `export async function luuDanhGia` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | danhGiaBaoCao.xuLy.js | backend > chuc_nang > danh_gia_bao_cao | `export async function luuDanhGia` | Kiểm quyền học, viết lần đầu thì phải học xong ít nhất 1 bài, đánh giá bị ẩn thì không sửa được. |
+| 7. Đọc ghi database (repositories) | danhGiaRepository.js | backend > repositories | `export async function luu` | Thêm hoặc sửa trong một câu, giữ ngày viết; câu "đánh giá hợp lệ" `const TU_DANH_GIA_HOP_LE` dùng chung cho mọi chỗ hiện điểm. |
+
+- File phụ: ChonSao.jsx, HangSao.jsx (frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan); danhGiaBaoCao.js (frontend > src > utils) chọn trạng thái mục "Đánh giá của bạn", ghép danh sách khi tải thêm.
+- File phụ: chiTietKhoaHoc.xuLy.js (backend > chuc_nang > chi_tiet_khoa_hoc) trả kèm đánh giá của tôi, tìm `cua_toi: cuaToi`.
+- Bảng database dùng:
+  - danh_gia: số sao, nhận xét, bị ẩn hay không, ngày viết.
+  - don_hang, chi_tiet_don_hang, nguoi_dung, khoa_hoc: lọc đánh giá hợp lệ (còn lượt mua chưa hoàn tiền, người viết không bị khóa, khóa không bị gỡ).
+  - tien_do_hoc, bai_hoc: đã học xong bài nào chưa xóa.
+
+## Báo cáo đánh giá
+- Người dùng làm gì: Học viên có quyền học bấm "Báo cáo" dưới đánh giá của người khác, chọn lý do, ghi chú nếu muốn, bấm "Gửi báo cáo"; nút đổi thành "Đã báo cáo".
+- Địa chỉ trang: /khoa-hoc/:id (khối "Đánh giá khóa học")
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Báo cáo đánh giá này?", "Chọn lý do để quản trị viên xem xét đánh giá này.", "Gửi báo cáo", "Đã báo cáo", "Đã gửi báo cáo. Cảm ơn bạn."
+- Thư mục trang: frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan (KhoiDanhGia.jsx) và frontend > src > components > hop_thoai (HopBaoCao.jsx)
+- File api: frontend > src > api > danhGiaBaoCao.js
+- Thư mục backend: backend > chuc_nang > danh_gia_bao_cao
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | HopBaoCao.jsx | frontend > src > components > hop_thoai | `function HopBaoCao` | Hộp chọn lý do và ghi chú, dùng chung với hộp báo cáo bài học. |
+| 2. Gửi lên máy chủ | danhGiaBaoCao.js | frontend > src > api | `export const baoCaoDanhGia` | Gửi lý do và ghi chú của một đánh giá. |
+| 3. Địa chỉ API (duongDan) | danhGiaBaoCao.duongDan.js | backend > chuc_nang > danh_gia_bao_cao | `'/danh-gia/:id/bao-cao'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | danhGiaBaoCao.kiemTra.js | backend > chuc_nang > danh_gia_bao_cao | `export const schemaBaoCaoDanhGia` | Lý do phải chọn trong danh sách, ghi chú tối đa 500 chữ. |
+| 5. Nhận yêu cầu (nhanYeuCau) | danhGiaBaoCao.nhanYeuCau.js | backend > chuc_nang > danh_gia_bao_cao | `export async function baoCaoDanhGia` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | danhGiaBaoCao.xuLy.js | backend > chuc_nang > danh_gia_bao_cao | `export async function baoCaoDanhGia` | Đánh giá phải đang hiện, người báo có quyền học, không phải đánh giá của mình, chưa từng báo cáo. |
+| 7. Đọc ghi database (repositories) | baoCaoDanhGiaRepository.js | backend > repositories | `export async function themPhieu` | Lưu phiếu và chụp lại số sao, nhận xét lúc báo cáo. |
+
+- Bảng database dùng:
+  - bao_cao_danh_gia: phiếu báo cáo, không trùng học viên và đánh giá (kể cả phiếu đã xử lý).
+  - danh_gia: nội dung chụp lại lúc báo cáo.
+
+## Báo cáo khóa học vi phạm
+- Người dùng làm gì: Học viên có quyền học tích phần giới thiệu khóa hoặc các bài ở "Nội dung khóa học", chọn lý do, ghi chú (bắt buộc khi "Lý do khác"), bấm "Báo cáo vi phạm"; ở trang học bấm "Báo cáo bài học này" dưới một bài.
+- Địa chỉ trang: /khoa-hoc/:id (khối "Thấy nội dung vi phạm?") và /khoa-hoc/:id/hoc/:idBai (liên kết "Báo cáo bài học này")
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Thấy nội dung vi phạm?", "Phần giới thiệu khóa học (tên, mô tả, ảnh bìa)", "Chọn lý do báo cáo", "Báo cáo vi phạm", "Bạn đã báo cáo, đang chờ xử lý", "Hãy chọn ít nhất một mục để báo cáo", "Vui lòng ghi chú khi chọn Lý do khác", "Báo cáo bài học này?"
+- Thư mục trang: frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan (DanhSachBaiHoc.jsx, KhoiBaoCaoViPham.jsx) và frontend > src > pages > chung > trang_hoc > cac_phan (PhanDuoiBaiHoc.jsx)
+- File api: frontend > src > api > danhGiaBaoCao.js
+- Thư mục backend: backend > chuc_nang > danh_gia_bao_cao
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | KhoiBaoCaoViPham.jsx | frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan | `async function gui` | Kiểm đã tích mục, đã chọn lý do, có ghi chú khi "Lý do khác" rồi gửi; ô tích nằm ở DanhSachBaiHoc.jsx. |
+| 2. Gửi lên máy chủ | danhGiaBaoCao.js | frontend > src > api | `export const baoCaoKhoaHoc` | Gửi phần giới thiệu có tích không, danh sách bài, lý do, ghi chú. |
+| 3. Địa chỉ API (duongDan) | danhGiaBaoCao.duongDan.js | backend > chuc_nang > danh_gia_bao_cao | `'/khoa-hoc/:id/bao-cao'` | Đưa yêu cầu tới đúng chỗ xử lý, chỉ học viên gọi được. |
+| 4. Kiểm dữ liệu (kiemTra) | danhGiaBaoCao.kiemTra.js | backend > chuc_nang > danh_gia_bao_cao | `export const schemaBaoCaoKhoaHoc` | Phải có ít nhất một mục, lý do trong danh sách, ghi chú bắt buộc khi "Lý do khác". |
+| 5. Nhận yêu cầu (nhanYeuCau) | danhGiaBaoCao.nhanYeuCau.js | backend > chuc_nang > danh_gia_bao_cao | `export async function baoCaoKhoaHoc` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | danhGiaBaoCao.xuLy.js | backend > chuc_nang > danh_gia_bao_cao | `export async function baoCaoKhoaHoc` | Kiểm quyền học, bài thuộc khóa và chưa xóa, khóa bị ẩn thì không báo phần giới thiệu, mục đang chờ thì từ chối; thêm mọi phiếu cùng lúc. |
+| 7. Đọc ghi database (repositories) | baoCaoKhoaHocRepository.js | backend > repositories | `export async function themNhieuPhieu` | Thêm nhiều phiếu một câu; `export async function layMucDangCho` đọc các mục đang chờ. |
+
+- File phụ: ChonLyDoBaoCao.jsx (frontend > src > pages > chung > chi_tiet_khoa_hoc > cac_phan) là ô chọn xổ lý do; HopBaoCao.jsx (frontend > src > components > hop_thoai) là hộp "Báo cáo bài học này?" ở trang học.
+- File phụ: khoaHocRepository.js tìm `export async function khoaDocTrangThai`, baiHocRepository.js tìm `export async function khoaDocBaiChuaXoa` (backend > repositories): khóa đọc khóa và các bài trong lúc gửi.
+- Bảng database dùng:
+  - bao_cao_khoa_hoc: phiếu, mỗi học viên mỗi mục chỉ một phiếu đang chờ (hai cột tự tính).
+  - khoa_hoc, bai_hoc: khóa có đang bị ẩn không, bài có thuộc khóa và chưa xóa không.
 
 ## Banner trang chủ
 - Người dùng làm gì: Xem các banner tự chuyển ở đầu trang chủ, bấm chấm tròn để nhảy tới một banner, bấm banner để mở trang khóa học.

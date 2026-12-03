@@ -11,6 +11,7 @@ import * as donHangRepo from '../../repositories/donHangRepository.js';
 import * as gioHangRepo from '../../repositories/gioHangRepository.js';
 import * as tienDoHocRepo from '../../repositories/tienDoHocRepository.js';
 import * as danhGiaRepo from '../../repositories/danhGiaRepository.js';
+import * as baoCaoKhoaHocRepo from '../../repositories/baoCaoKhoaHocRepository.js';
 
 // Vai trò người xem đối với khóa (mục 11.6)
 export const VAI_TRO_NGUOI_XEM = Object.freeze({
@@ -83,19 +84,24 @@ export async function layChiTiet(idKhoaHoc, nguoiDung) {
   // BƯỚC 2: LẤY DỮ LIỆU CÁC KHỐI CÙNG LÚC
   // Khối cùng danh mục: lấy 5 khóa nhiều học viên nhất rồi bỏ khóa đang xem, giữ 4 (kế hoạch câu K8).
   // ==========================================
+  // Đánh giá của tôi và các mục đang có phiếu chờ chỉ học viên có quyền học mới có (Phần 16 mục 16.5, 16.7)
   const idHocVien = laHocVien ? nguoiDung.id_hoc_vien : null;
-  const [cacBai, coTrongGio, tienDo, thongKe, danhGiaDau, cungDanhMuc] = await Promise.all([
+  const coQuyenHoc = vaiTro === V.HOC_VIEN_CO_QUYEN_HOC;
+  const [cacBai, coTrongGio, tienDo, thongKe, danhGiaDau, cungDanhMuc, cuaToi, baoCaoCho] = await Promise.all([
     baiHocRepo.layTheoKhoa(khoa.id),
     laHocVien ? gioHangRepo.coTrongGio(idHocVien, khoa.id) : false,
-    vaiTro === V.HOC_VIEN_CO_QUYEN_HOC ? tienDoHocRepo.layTheoKhoa(idHocVien, khoa.id) : null,
+    coQuyenHoc ? tienDoHocRepo.layTheoKhoa(idHocVien, khoa.id) : null,
     danhGiaRepo.thongKeKhoa(khoa.id),
-    danhGiaRepo.layDanhSachHopLe(khoa.id, 0, SO_DANH_GIA_DAU_TIEN),
+    danhGiaRepo.layDanhSachHopLe(khoa.id, 0, SO_DANH_GIA_DAU_TIEN, idHocVien),
     khoaHocRepo.layTheKhoaHoc({
       boLoc: { danhMuc: [khoa.id_danh_muc] },
       sapXep: 'nhieu-hoc-vien',
       soKhoa: SO_KHOA_CUNG_DANH_MUC + 1,
       idHocVien,
+      idNguoiCungCap: nguoiDung?.id_nguoi_cung_cap ?? null,
     }),
+    coQuyenHoc ? danhGiaRepo.layCuaHocVien(idHocVien, khoa.id) : null,
+    coQuyenHoc ? baoCaoKhoaHocRepo.layMucDangCho(idHocVien, khoa.id) : null,
   ]);
   const idsTracNghiem = cacBai.filter((b) => b.loai === LOAI_BAI_HOC.TRAC_NGHIEM).map((b) => b.id);
   const soCau = new Map((await baiHocRepo.demCauHoi(idsTracNghiem)).map((d) => [d.id_bai_hoc, d.so_cau]));
@@ -136,7 +142,10 @@ export async function layChiTiet(idKhoaHoc, nguoiDung) {
     co_trong_gio: coTrongGio,
     tien_do: tienDo && tinhTienDo(tienDo, cacBai.length),
     link_chia_se: taoLinkChiaSe(khoa, vaiTro, nguoiDung),
-    danh_gia: { ...thongKe, danh_sach: danhGiaDau },
+    // cua_toi: đánh giá của học viên có quyền học, kể cả đã bị ẩn (bi_an), chưa có thì null (Phần 16 mục 16.5)
+    danh_gia: { ...thongKe, danh_sach: danhGiaDau, cua_toi: cuaToi },
+    // Các mục học viên có quyền học đang có phiếu chờ: { gioi_thieu, bai: [id] }; người xem khác null (mục 16.7)
+    bao_cao_cho: baoCaoCho,
     khoa_cung_danh_muc: cungDanhMuc.filter((k) => k.id !== khoa.id).slice(0, SO_KHOA_CUNG_DANH_MUC),
   };
 }

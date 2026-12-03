@@ -263,7 +263,16 @@ test('P11-01 Xem khóa đang bán theo từng người xem', async () => {
       d.danh_gia.danh_sach.map((dg) => dg.so_sao),
       [3, 5, 4],
     );
-    assert.deepEqual(Object.keys(d.danh_gia.danh_sach[0]).sort(), ['ho_ten', 'id', 'ngay_tao', 'nhan_xet', 'so_sao']);
+    // Phần 16 thêm hai cờ da_bao_cao, la_cua_toi; không lộ id học viên viết
+    assert.deepEqual(Object.keys(d.danh_gia.danh_sach[0]).sort(), [
+      'da_bao_cao',
+      'ho_ten',
+      'id',
+      'la_cua_toi',
+      'ngay_tao',
+      'nhan_xet',
+      'so_sao',
+    ]);
 
     // 4 khóa cùng danh mục, trừ K1 và khóa bị ẩn, nhiều học viên nhất
     assert.deepEqual(

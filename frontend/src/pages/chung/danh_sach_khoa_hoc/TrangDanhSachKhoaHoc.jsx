@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useOutletContext } from 'react-router-dom'
 import { layDanhSachKhoaHoc } from '../../../api/danhSachKhoaHoc.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
+import { useAuth } from '../../../hooks/useAuth.js'
 import { dinhDangSo } from '../../../utils/dinhDang.js'
 import {
   SO_KHOA_MOI_TRANG,
@@ -26,6 +27,8 @@ function TrangDanhSachKhoaHoc() {
   const { search, key } = useLocation()
   const navigate = useNavigate()
   const hienThongBao = useThongBao()
+  const { nguoiDung } = useAuth()
+  const idNguoiXem = nguoiDung?.id ?? null
   const boLoc = useMemo(() => docBoLoc(new URLSearchParams(search)), [search])
   // { khoa_hoc, tong } của lần tải gần nhất; đang tải lần mới thì vẫn hiện danh sách cũ (kế hoạch Phần 10 câu U11)
   const [ketQua, setKetQua] = useState(null)
@@ -55,7 +58,8 @@ function TrangDanhSachKhoaHoc() {
     return () => {
       conDung = false
     }
-  }, [boLoc, navigate, hienThongBao])
+    // Đăng nhập, đăng xuất ngay tại trang thì tải lại để nhãn trên thẻ đúng người xem
+  }, [boLoc, navigate, hienThongBao, idNguoiXem])
 
   // Đổi cách lọc hoặc cách sắp thì về trang 1 (kế hoạch Phần 10 câu U4)
   function apDungBoLoc({ danhMuc: idsDanhMuc, gia }) {

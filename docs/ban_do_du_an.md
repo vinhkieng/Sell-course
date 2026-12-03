@@ -5,8 +5,8 @@ File này giải thích toàn bộ thư mục Do_An: có những thư mục và 
 - Ngày soát: 28/11/2026, theo code ở commit "tao khoa hoc done".
 - Cập nhật 29/11/2026: code được sắp xếp lại theo chức năng (backend/chuc_nang; hai thư mục repositories và middleware giữ tên cũ; frontend đổi tên một số file và tách api theo chức năng). Tài liệu này đã ghi theo tên mới.
 - Cập nhật 30/11/2026, Phần 9 (trang chủ): mục "Phần 9 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới trang chủ đã sửa theo code mới.
-- Cập nhật 02/12/2026, Phần 15 (bài trắc nghiệm) kèm hai sửa nhỏ (ô thông báo đăng nhập, đăng xuất; lưới "Khóa học của tôi"): mục "Phần 15 đã thêm những file nào" ở cuối file liệt kê các file mới. Trước đó, cập nhật 02/12/2026, Phần 14 (trang học, tiến độ, Khóa học của tôi): mục "Phần 14 đã thêm những file nào" ở cuối file liệt kê các file mới; bảng đường API, bảng địa chỉ trang và các dòng có nhắc tới tiến độ, trang học đã sửa theo code mới. Trước đó, cập nhật 01/12/2026, Phần 13 (đặt hàng, thanh toán VNPay, lịch sử và chi tiết đơn): mục "Phần 13 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới đơn hàng, VNPay, việc chạy mỗi phút đã sửa theo code mới. Trước đó: Phần 12 (giỏ hàng).
-- Tình trạng: Phần 1 đến Phần 15 đã làm xong (cả máy chủ và trang); Phần 15 làm 2 đợt ngày 02/12/2026, đang chờ người dùng bấm tay (docs/ke_hoach/phan_15_ke_hoach.md). Phần 14 làm xong 3 đợt ngày 02/12/2026, người dùng đã báo đạt bấm tay cả 3 đợt (docs/ke_hoach/phan_14_ke_hoach.md). Phần 15 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
+- Cập nhật 03/12/2026, Phần 16 (đánh giá, báo cáo đánh giá, báo cáo khóa học) kèm hai sửa nhỏ (nhãn "Khóa học của tôi" trên thẻ khóa; bấm tên, ảnh bìa ở mục "Quản lý khóa học" mở trang chi tiết): mục "Phần 16 đã thêm những file nào" ở cuối file liệt kê các file mới. Trước đó, cập nhật 02/12/2026, Phần 15 (bài trắc nghiệm) kèm hai sửa nhỏ (ô thông báo đăng nhập, đăng xuất; lưới "Khóa học của tôi"): mục "Phần 15 đã thêm những file nào" ở cuối file liệt kê các file mới. Trước đó, cập nhật 02/12/2026, Phần 14 (trang học, tiến độ, Khóa học của tôi): mục "Phần 14 đã thêm những file nào" ở cuối file liệt kê các file mới; bảng đường API, bảng địa chỉ trang và các dòng có nhắc tới tiến độ, trang học đã sửa theo code mới. Trước đó, cập nhật 01/12/2026, Phần 13 (đặt hàng, thanh toán VNPay, lịch sử và chi tiết đơn): mục "Phần 13 đã thêm những file nào" ở cuối file liệt kê các file mới; các dòng có nhắc tới đơn hàng, VNPay, việc chạy mỗi phút đã sửa theo code mới. Trước đó: Phần 12 (giỏ hàng).
+- Tình trạng: Phần 1 đến Phần 16 đã làm xong (cả máy chủ và trang); Phần 16 làm 3 đợt ngày 03/12/2026, người dùng đã báo đạt bấm tay, đã chốt (docs/ke_hoach/phan_16_ke_hoach.md). Phần 15 làm 2 đợt ngày 02/12/2026 (docs/ke_hoach/phan_15_ke_hoach.md). Phần 14 làm xong 3 đợt ngày 02/12/2026, người dùng đã báo đạt bấm tay cả 3 đợt (docs/ke_hoach/phan_14_ke_hoach.md). Phần 17 đến Phần 24 chưa làm; một số file đã chừa sẵn chỗ cho các phần đó và được ghi rõ là "chừa sẵn".
 - Các thư mục chỉ nói là gì, không liệt kê bên trong: node_modules, .git, dist, backend/luu_tru.
 - File backend/.env chỉ nêu tên biến, không ghi giá trị.
 
@@ -145,6 +145,11 @@ Do_An/                                     Thư mục gốc của đồ án
         tracNghiem.kiemTra.js              Luật mã lượt, số thứ tự câu, lựa chọn A B C D
         tracNghiem.nhanYeuCau.js           Nhận yêu cầu, trả kết quả
         tracNghiem.xuLy.js                 Giờ còn lại, bắt đầu, lưu câu, nộp, chấm một lượt (Phần 8 dùng khi sửa bài trắc nghiệm)
+      danh_gia_bao_cao/                    Đánh giá, báo cáo đánh giá, báo cáo khóa học (Phần 16)
+        danhGiaBaoCao.duongDan.js          4 đường: tải thêm đánh giá, viết hoặc sửa đánh giá, báo cáo đánh giá, báo cáo khóa học
+        danhGiaBaoCao.kiemTra.js           Luật số sao, nhận xét, lý do, ghi chú, mục báo cáo, tu và so
+        danhGiaBaoCao.nhanYeuCau.js        Nhận yêu cầu, trả kết quả
+        danhGiaBaoCao.xuLy.js              Quyền học, điều kiện viết lần đầu, chống báo cáo trùng, thêm phiếu trong một giao dịch
     constants/
       nghiepVu.js                          Các con số nghiệp vụ (90%, 60%, 7 ngày, 5 lần, 300MB...)
       trangThai.js                         Các giá trị ENUM chép đúng file SQL
@@ -227,7 +232,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_13_dat_hang_thanh_toan.md       Đặc tả Phần 13 (đã làm)
       phan_14_trang_hoc.md                 Đặc tả Phần 14 (đã làm)
       phan_15_trac_nghiem.md               Đặc tả Phần 15 (đã làm)
-      phan_16_danh_gia_bao_cao.md          Đặc tả Phần 16 (chưa làm)
+      phan_16_danh_gia_bao_cao.md          Đặc tả Phần 16 (đã làm)
       phan_17_vi_rut_tien.md               Đặc tả Phần 17 (chưa làm)
       phan_18_thong_bao.md                 Đặc tả Phần 18 (chưa làm)
       phan_19_quan_tri_khoa_hoc.md         Đặc tả Phần 19 (chưa làm)
@@ -255,7 +260,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_13_dat_hang_thanh_toan.md       Kiểm thử Phần 13 (đã làm)
       phan_14_trang_hoc.md                 Kiểm thử Phần 14 (đã làm)
       phan_15_trac_nghiem.md               Kiểm thử Phần 15 (đã làm)
-      phan_16_danh_gia_bao_cao.md          Kiểm thử Phần 16 (chưa làm)
+      phan_16_danh_gia_bao_cao.md          Kiểm thử Phần 16 (đã làm)
       phan_17_vi_rut_tien.md               Kiểm thử Phần 17 (chưa làm)
       phan_18_thong_bao.md                 Kiểm thử Phần 18 (chưa làm)
       phan_19_quan_tri_khoa_hoc.md         Kiểm thử Phần 19 (chưa làm)
@@ -1738,7 +1743,7 @@ Thư mục chứa toàn bộ tài liệu chữ. Chia ba nhóm: dac_ta (đặc t�
 | phan_13_dat_hang_thanh_toan.md | Đặt hàng, VNPay, lịch sử và chi tiết đơn | dat_hang_thanh_toan/ (11), ho_so_hoc_vien.html | Đã làm |
 | phan_14_trang_hoc.md | Trang học, tiến độ, khóa học của tôi | trang_hoc/ (5), ho_so_hoc_vien.html | Đã làm |
 | phan_15_trac_nghiem.md | Học viên làm bài trắc nghiệm | trac_nghiem/ (6) | Đã làm |
-| phan_16_danh_gia_bao_cao.md | Đánh giá, báo cáo đánh giá, báo cáo khóa | danh_gia_bao_cao/ (4), chi_tiet_khoa_hoc/da_mua*.html | Chưa làm |
+| phan_16_danh_gia_bao_cao.md | Đánh giá, báo cáo đánh giá, báo cáo khóa | danh_gia_bao_cao/ (4), chi_tiet_khoa_hoc/da_mua*.html | Đã làm |
 | phan_17_vi_rut_tien.md | Ví và rút tiền | vi_rut_tien/ (4), ho_so_nguoi_cung_cap.html | Chưa làm |
 | phan_18_thong_bao.md | Chuông thông báo của người cung cấp | thong_bao/ (4) | Chưa làm |
 | phan_19_quan_tri_khoa_hoc.md | Quản trị khóa học: danh sách, chi tiết, ẩn, gỡ, lịch sử | quan_tri_khoa_hoc/ (10) | Chưa làm |
@@ -1884,8 +1889,8 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | chua_dang_nhap.html | Chi tiết khóa khi chưa đăng nhập | pages/chung/chi_tiet_khoa_hoc/TrangChiTietKhoaHoc.jsx (cac_phan: KhoiThongTinKhoa, DanhSachBaiHoc, KhungMuaHang, KhoiChiaSe, KhoiDanhGia, KhoiCungDanhMuc); dòng nhắc nằm ngay dưới dòng bài theo đặc tả |
 | da_dang_nhap_chua_mua.html | Đã đăng nhập, chưa mua | TrangChiTietKhoaHoc.jsx (link chia sẻ có ?ref) |
 | da_co_trong_gio.html | Đã có trong giỏ | cac_phan/KhungMuaHang.jsx (nút "Đã có trong giỏ - Xem giỏ hàng"; thêm vào giỏ, "Mua ngay" nối ở Phần 12) |
-| da_mua.html | Đã mua | cac_phan/KhungMuaHang.jsx ("Đã sở hữu", tiến độ), DanhSachBaiHoc.jsx ("Đã học"); khối báo cáo vi phạm và viết đánh giá chờ Phần 16 |
-| da_mua_chua_hoc_xong_bai_nao.html | Đã mua, chưa học xong bài nào | cac_phan/KhungMuaHang.jsx ("Đã học 0/y bài"); dòng nhắc viết đánh giá chờ Phần 16 |
+| da_mua.html | Đã mua | cac_phan/KhungMuaHang.jsx ("Đã sở hữu", tiến độ), DanhSachBaiHoc.jsx ("Đã học", ô tích báo cáo), KhoiBaoCaoViPham.jsx, MucDanhGiaCuaBan.jsx (viết đánh giá) |
+| da_mua_chua_hoc_xong_bai_nao.html | Đã mua, chưa học xong bài nào | cac_phan/KhungMuaHang.jsx ("Đã học 0/y bài"), MucDanhGiaCuaBan.jsx (dòng nhắc, biểu mẫu mờ) |
 | nguoi_cung_cap_khac_xem.html | Người cung cấp khác xem | cac_phan/KhungMuaHang.jsx (dòng "không thể mua"), DanhSachBaiHoc.jsx (dòng nhắc người cung cấp khác) |
 | chu_khoa_hoac_admin_xem.html | Chủ khóa hoặc admin xem | TrangChiTietKhoaHoc.jsx (không có khối chia sẻ, không có nhãn học thử) |
 | chu_khoa_xem_bai_trac_nghiem.html | Chủ khóa xem bài trắc nghiệm | cac_phan/HopXemTracNghiem.jsx (dùng components/hop_thoai/HopThoai.jsx kiểu rong) |
@@ -1936,10 +1941,10 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 ### thiet_ke/danh_gia_bao_cao (Phần 16)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| da_mua_da_danh_gia.html | Chi tiết khóa, đã mua, đã đánh giá | Chưa làm |
-| bao_cao_thanh_cong.html | Báo cáo thành công (có ô thông báo xanh) | Chưa làm; kiểu ô thông báo nhỏ của ThongBaoProvider (Phần 1) lấy từ màn này |
-| bao_cao_loi.html | Báo cáo lỗi | Chưa làm |
-| bao_cao_danh_gia.html | Báo cáo một đánh giá | Chưa làm |
+| da_mua_da_danh_gia.html | Chi tiết khóa, đã mua, đã đánh giá | chi_tiet_khoa_hoc/cac_phan/MucDanhGiaCuaBan.jsx |
+| bao_cao_thanh_cong.html | Báo cáo thành công (có ô thông báo xanh) | chi_tiet_khoa_hoc/cac_phan/KhoiBaoCaoViPham.jsx (dòng xanh trong khối); kiểu ô thông báo nhỏ của ThongBaoProvider (Phần 1) lấy từ màn này |
+| bao_cao_loi.html | Báo cáo lỗi | chi_tiet_khoa_hoc/cac_phan/KhoiBaoCaoViPham.jsx, ChonLyDoBaoCao.jsx |
+| bao_cao_danh_gia.html | Báo cáo một đánh giá | components/hop_thoai/HopBaoCao.jsx (dùng chung với hộp "Báo cáo bài học này?" ở trang học) |
 
 ### thiet_ke/vi_rut_tien (Phần 17)
 | File | Màn | Trang thật |
@@ -2078,6 +2083,10 @@ Mọi đường bắt đầu bằng /api. Cột "Ai dùng": Công khai là ai c�
 | POST /api/bai-hoc/:id/lam-bai | Như trên | trac_nghiem | tracNghiem.nhanYeuCau.batDauLamBai | tracNghiem.xuLy.batDauLamBai | 15 |
 | PUT /api/bai-hoc/:id/lam-bai/cau-tra-loi | Như trên (409 HET_GIO, LUOT_DA_HUY) | trac_nghiem | tracNghiem.nhanYeuCau.luuCauTraLoi | tracNghiem.xuLy.luuCauTraLoi | 15 |
 | POST /api/bai-hoc/:id/lam-bai/nop | Như trên (409 LUOT_DA_HUY) | trac_nghiem | tracNghiem.nhanYeuCau.nopBai | tracNghiem.xuLy.nopBai | 15 |
+| GET /api/khoa-hoc/:id/danh-gia?tu=&so= | Ai xem được trang khóa; trả { danh_sach, so_danh_gia } | danh_gia_bao_cao | danhGiaBaoCao.nhanYeuCau.taiThem | danhGiaBaoCao.xuLy.taiThem | 16 |
+| PUT /api/khoa-hoc/:id/danh-gia-cua-toi | Học viên có quyền học (409 CHUA_HOC_XONG_BAI, DANH_GIA_BI_AN) | danh_gia_bao_cao | danhGiaBaoCao.nhanYeuCau.luuDanhGia | danhGiaBaoCao.xuLy.luuDanhGia | 16 |
+| POST /api/danh-gia/:id/bao-cao | Học viên có quyền học khóa đó (409 DA_BAO_CAO, 400 LA_DANH_GIA_CUA_MINH) | danh_gia_bao_cao | danhGiaBaoCao.nhanYeuCau.baoCaoDanhGia | danhGiaBaoCao.xuLy.baoCaoDanhGia | 16 |
+| POST /api/khoa-hoc/:id/bao-cao | Học viên có quyền học (409 DANG_CHO_XU_LY, KHOA_BI_AN) | danh_gia_bao_cao | danhGiaBaoCao.nhanYeuCau.baoCaoKhoaHoc | danhGiaBaoCao.xuLy.baoCaoKhoaHoc | 16 |
 
 ## Bảng tất cả địa chỉ trang đang có
 
@@ -2552,3 +2561,17 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - api/tracNghiem.js; utils/tracNghiem.js và tracNghiem.test.js (chữ "N câu, M phút", đồng hồ, giây còn lại, màu đáp án, cập nhật tiến độ sau khi chấm).
   - components/hop_thoai/HopThoai.jsx, .css thêm lựa chọn nutX (nút ✕ góc phải) và chiDongBangNut; styles/variables.css thêm màu lựa chọn sai.
 - Sửa nhỏ ngoài Phần 15 (cùng ngày): ô thông báo "Đăng nhập thành công." (hooks/useHoanTatDangNhap.js) và "Bạn đã đăng xuất." (contexts/AuthProvider.jsx); App.jsx đổi thứ tự cho ThongBaoProvider bọc ngoài AuthProvider. Lưới "Khóa học của tôi" cố định 3 cột, 2 cột dưới 1024px, 1 cột ở điện thoại (pages/chung/ho_so/cac_phan/MucKhoaHocCuaToi.css).
+
+## Phần 16 đã thêm những file nào (03/12/2026)
+- Backend:
+  - chuc_nang/danh_gia_bao_cao: danhGiaBaoCao.duongDan.js (4 đường của mục 16.8), danhGiaBaoCao.kiemTra.js, danhGiaBaoCao.nhanYeuCau.js, danhGiaBaoCao.xuLy.js (taiThem, luuDanhGia, baoCaoDanhGia, baoCaoKhoaHoc).
+  - repositories: baoCaoDanhGiaRepository.js (mới, themPhieu chụp số sao và nhận xét); danhGiaRepository.js điểm trung bình tính bằng phép chia số nguyên, danh sách kèm cờ da_bao_cao, la_cua_toi, thêm timHopLe, layCuaHocVien, luu; baoCaoKhoaHocRepository.js thêm layMucDangCho, themNhieuPhieu; khoaHocRepository.js thêm khoaDocTrangThai và cờ la_khoa_cua_toi trên thẻ khóa; baiHocRepository.js thêm khoaDocBaiChuaXoa.
+  - chi_tiet_khoa_hoc/chiTietKhoaHoc.xuLy.js trả thêm danh_gia.cua_toi, bao_cao_cho. constants/nghiepVu.js thêm NHAN_XET_DANH_GIA_TOI_DA, GHI_CHU_BAO_CAO_TOI_DA. tatCaDuongDan.js gắn danh_gia_bao_cao.
+  - tests/phan_16_danh_gia_bao_cao.test.js (P16-01 đến P16-13, P16-17); tests/phan_10_danh_sach_khoa_hoc.test.js thêm P10-12.
+- Frontend:
+  - api/danhGiaBaoCao.js; utils/danhGiaBaoCao.js và danhGiaBaoCao.test.js.
+  - components/hop_thoai/HopBaoCao.jsx, .css (hộp báo cáo đánh giá và báo cáo bài học).
+  - pages/chung/chi_tiet_khoa_hoc/cac_phan: HangSao.jsx (tách từ KhoiDanhGia), ChonSao.jsx, MucDanhGiaCuaBan.jsx, KhoiBaoCaoViPham.jsx, ChonLyDoBaoCao.jsx; sửa KhoiDanhGia.jsx, DanhSachBaiHoc.jsx (ô tích báo cáo), TrangChiTietKhoaHoc.jsx, .css.
+  - pages/chung/trang_hoc/cac_phan/PhanDuoiBaiHoc.jsx mở hộp "Báo cáo bài học này?"; TrangHoc.jsx truyền id khóa và hàm tải lại.
+- Sửa nhỏ ngoài Phần 16 (cùng ngày): nhãn "Khóa học của tôi" trên thẻ khóa của chính người cung cấp (components/khoa_hoc/TheKhoaHoc.jsx, backend trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc); trang chủ và trang danh sách tải lại khi đăng nhập, đăng xuất ngay tại trang; bấm tên khóa hoặc ảnh bìa ở mục "Quản lý khóa học" của hồ sơ mở /khoa-hoc/:id (pages/chung/ho_so/cac_phan/TheKhoaHocCuaToi.jsx, TrangHoSo.css).
+

@@ -12,7 +12,8 @@
   position: relative;
 }
 
-/* Nhãn "Đã sở hữu" ở góc trên bên trái ảnh bìa (thiet_ke/danh_sach_khoa_hoc/da_dang_nhap.html) */
+/* Nhãn "Đã sở hữu" (và "Khóa học của tôi" của người cung cấp) ở góc trên bên trái ảnh bìa
+   (thiet_ke/danh_sach_khoa_hoc/da_dang_nhap.html) */
 .the-khoa-so-huu {
   position: absolute;
   left: 14px;

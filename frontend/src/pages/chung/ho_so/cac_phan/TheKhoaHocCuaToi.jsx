@@ -4,6 +4,7 @@
 // phẩy, Phần 8 mục 8.3), "Lý do: ..." khi khóa bị admin ẩn, hệ thống ẩn hoặc
 // bị gỡ, nút "Quản lý khóa học" và "Sao chép link giới thiệu" (chỉ khóa đang bán; chép xong đổi thành
 // "Đã sao chép" trong 2 giây, câu T6) (Phần 8 mục 8.3).
+// Bấm tên khóa hoặc ảnh bìa (cả khối màu khi chưa có ảnh) mở trang chi tiết /khoa-hoc/:id (Phần 8 mục 8.3).
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import NhanTrangThaiKhoa from '../../../../components/khoa_hoc/NhanTrangThaiKhoa.jsx'
@@ -16,6 +17,7 @@ const GIU_DA_SAO_CHEP_MS = 2000
 function TheKhoaHocCuaToi({ khoa }) {
   const [daSaoChep, setDaSaoChep] = useState(false)
   const hen = useRef(null)
+  const duongChiTiet = `/khoa-hoc/${khoa.id}`
   useEffect(() => () => clearTimeout(hen.current), [])
 
   async function saoChep() {
@@ -27,14 +29,18 @@ function TheKhoaHocCuaToi({ khoa }) {
 
   return (
     <div className="hs-the-khoa">
-      {khoa.anh_bia ? (
-        <img className="hs-the-khoa-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
-      ) : (
-        <div className="hs-the-khoa-bia trong" aria-hidden="true" />
-      )}
+      <Link to={duongChiTiet} className="hs-the-khoa-lien-ket-bia" tabIndex={-1} aria-hidden="true">
+        {khoa.anh_bia ? (
+          <img className="hs-the-khoa-bia" src={duongAnhBia(khoa.anh_bia)} alt="" />
+        ) : (
+          <div className="hs-the-khoa-bia trong" />
+        )}
+      </Link>
       <div className="hs-the-khoa-giua">
         <div className="hs-the-khoa-ten">
-          <b>{khoa.ten_khoa_hoc}</b>
+          <Link to={duongChiTiet} className="hs-the-khoa-lien-ket-ten">
+            <b>{khoa.ten_khoa_hoc}</b>
+          </Link>
           <NhanTrangThaiKhoa trangThai={khoa.trang_thai} biAnBoi={khoa.bi_an_boi} />
         </div>
         <div className="hs-the-khoa-phu">

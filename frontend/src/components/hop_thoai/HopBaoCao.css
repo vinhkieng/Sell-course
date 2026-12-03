@@ -1,0 +1,120 @@
+/* Hộp báo cáo dùng chung (thiet_ke/danh_gia_bao_cao/bao_cao_danh_gia.html): hộp rộng 480px, tiêu đề 22px, các phần
+   cách nhau 16px, lý do là ô có viền, nút tròn màu đỏ */
+.hop-thoai:has(.hbc) {
+  max-width: 480px;
+}
+
+.hop-thoai:has(.hbc) h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.hop-thoai:has(.hbc) .hop-thoai-nut {
+  margin-top: 16px;
+}
+
+.hbc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hop-thoai .hbc-mo-ta {
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+}
+
+.hbc-ly-do {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hbc-ly-do label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hbc-ly-do label.dang-chon {
+  border-color: var(--mau-loi);
+}
+
+.hbc-ly-do input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--mau-loi);
+  flex: none;
+}
+
+.hbc-ghi-chu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hbc-ghi-chu b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hbc-ghi-chu b span {
+  font-weight: 400;
+  color: var(--mau-chu-mo);
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.hbc-o {
+  position: relative;
+}
+
+.hbc-o textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  padding: 12px 14px 30px;
+  font: inherit;
+  color: var(--mau-chu);
+  resize: none;
+}
+
+.hbc-o textarea::placeholder {
+  color: var(--mau-chu-goi-y-o);
+}
+
+.hbc-o textarea:focus {
+  outline: 2px solid var(--mau-chinh);
+  border-color: var(--mau-chinh);
+}
+
+.hbc-o textarea[aria-invalid='true'] {
+  border-color: var(--mau-loi);
+  background: var(--mau-loi-nen-o);
+}
+
+.hbc-dem {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 12px;
+  color: var(--mau-chu-mo);
+}
+
+.hbc-loi {
+  color: var(--mau-loi);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hbc > .hbc-loi {
+  margin-top: -8px;
+}

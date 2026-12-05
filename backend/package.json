@@ -12,6 +12,8 @@
     "dev": "node --watch server.js",
     "start": "node server.js",
     "seed": "node scripts/seed.js",
+    "thong-bao-mau": "node scripts/thongBaoMau.js",
+    "xoa-thong-bao-mau": "node scripts/thongBaoMau.js xoa",
     "test": "node scripts/kiemThu.js",
     "lint": "oxlint"
   },

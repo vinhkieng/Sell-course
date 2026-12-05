@@ -1,6 +1,7 @@
 // Đầu trang công khai, 4 kiểu theo người xem: khách, học viên, người cung cấp, admin (Phần chung C9).
 // Màn nhỏ (dưới 1024px): luôn một hàng (logo sát trái; giỏ hoặc chuông, "Đăng nhập" và "Đăng ký" hoặc ảnh đại diện,
 // nút ba gạch bên phải); menu và ô tìm kiếm gom vào nút ba gạch (Phần chung C9).
+// Người cung cấp có chuông thông báo và bảng "Thông báo" (components/khung_trang/ChuongThongBao.jsx, Phần 18).
 // Đang ở /khoa-hoc?tu_khoa=... thì ô tìm kiếm hiện sẵn từ khóa đó, sang trang khác thì trống (kế hoạch Phần 10 câu U10).
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -11,6 +12,7 @@ import { tenHienThi } from '../../utils/dinhDang.js'
 import { chuanHoaTuKhoa } from '../../utils/danhSachKhoaHoc.js'
 import Logo from './Logo.jsx'
 import AnhDaiDien from '../hien_thi/AnhDaiDien.jsx'
+import ChuongThongBao from './ChuongThongBao.jsx'
 import './DauTrang.css'
 
 const MENU_TAI_KHOAN = {
@@ -144,11 +146,12 @@ function DauTrang({ danhMuc }) {
       )}
 
       {vaiTro === VAI_TRO.NGUOI_CUNG_CAP && (
-        // Bảng thông báo mở khi bấm chuông do Phần 18 làm
-        <button type="button" aria-label="Thông báo" className="dt-tron">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
-          {nguoiDung.so_thong_bao_chua_doc > 0 && <span className="so-tron">{nguoiDung.so_thong_bao_chua_doc}</span>}
-        </button>
+        <ChuongThongBao
+          onMo={() => {
+            setMoMenuTaiKhoan(false)
+            setMoMenuDiDong(false)
+          }}
+        />
       )}
 
       {nguoiDung && (

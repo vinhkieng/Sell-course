@@ -38,6 +38,7 @@ const TrangChiTietDonHang = taiKhiCan(() => import('../pages/hoc_vien/dat_hang_t
 const TrangQuanTriDanhMuc = taiKhiCan(() => import('../pages/quan_tri/quan_tri_danh_muc/TrangQuanTriDanhMuc.jsx'))
 const TrangTaoKhoaHoc = taiKhiCan(() => import('../pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx'))
 const TrangQuanLyKhoaHoc = taiKhiCan(() => import('../pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx'))
+const TrangThongBao = taiKhiCan(() => import('../pages/nguoi_cung_cap/thong_bao/TrangThongBao.jsx'))
 
 // Chỗ trống giữ chiều cao lúc mở thẳng một trang mà code của nó chưa tải xong
 const CHO_CODE = <div className="cho-trang" aria-busy="true" />
@@ -115,6 +116,15 @@ function AppRouter() {
             element={
               <ChanTheoVaiTro vaiTro={[VAI_TRO.NGUOI_CUNG_CAP]}>
                 <TrangQuanLyKhoaHoc />
+              </ChanTheoVaiTro>
+            }
+          />
+          {/* Chỉ người cung cấp; khách sang đăng nhập rồi quay lại, học viên, admin thấy 403 (Phần 18 mục 18.3) */}
+          <Route
+            path="thong-bao"
+            element={
+              <ChanTheoVaiTro vaiTro={[VAI_TRO.NGUOI_CUNG_CAP]}>
+                <TrangThongBao />
               </ChanTheoVaiTro>
             }
           />

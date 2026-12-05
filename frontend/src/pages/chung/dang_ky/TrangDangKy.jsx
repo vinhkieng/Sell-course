@@ -1,10 +1,12 @@
 // Trang Tạo tài khoản, địa chỉ /dang-ky
 // Trang đăng ký /dang-ky (Phần 2), theo thiet_ke/dang_ky/.
-// Khác thiết kế theo đặc tả 2.3: ô đồng ý mặc định không tích, vai trò mặc định chưa chọn.
-import { useState } from 'react'
+// Khác thiết kế theo đặc tả 2.3: ô đồng ý mặc định không tích, vai trò mặc định chưa chọn, ô vai trò bấm thì mở
+// (thiết kế mở khi rê chuột; kế hoạch Phần 18, dùng hook useDongKhiBamNgoai như ô chọn ngân hàng).
+import { useCallback, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../../hooks/useAuth.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
+import { useDongKhiBamNgoai } from '../../../hooks/useDongKhiBamNgoai.js'
 import { dangKy } from '../../../api/dangKy.js'
 import { kiemTraDangKy } from '../../../utils/kiemTraDangKy.js'
 import { VAI_TRO } from '../../../constants/vaiTro.js'
@@ -34,6 +36,10 @@ function TrangDangKy() {
   })
   const [loi, setLoi] = useState({})
   const [dangGui, setDangGui] = useState(false)
+  const [moVaiTro, setMoVaiTro] = useState(false)
+  const oVaiTro = useRef(null)
+  const dongVaiTro = useCallback(() => setMoVaiTro(false), [])
+  useDongKhiBamNgoai(moVaiTro, dongVaiTro, oVaiTro)
 
   if (dangTai) return null
   // Người đã đăng nhập mở trang đăng ký thì về trang chủ (Phần 2 mục 2.1)
@@ -116,29 +122,39 @@ function TrangDangKy() {
         />
 
         <div className={`tk-o${loi.vai_tro ? ' co-loi' : ''}`}>
-          Vai trò
-          {/* Menu xổ mở khi rê chuột hoặc khi được chọn bằng bàn phím, bấm (như thiết kế) */}
-          <div className="tdk-vai-tro" tabIndex={0}>
-            <div className="tk-o-nhap tdk-vai-tro-hien">
+          <span id="tdk-nhan-vai-tro">Vai trò</span>
+          {/* Bấm thì xổ danh sách, chọn xong, bấm ra ngoài hoặc phím Esc thì đóng (đặc tả 2.3, khác thiết kế xổ khi rê chuột) */}
+          <div className="tdk-vai-tro" ref={oVaiTro}>
+            <button
+              type="button"
+              className="tk-o-nhap tdk-vai-tro-hien"
+              aria-haspopup="listbox"
+              aria-expanded={moVaiTro}
+              aria-labelledby="tdk-nhan-vai-tro"
+              onClick={() => setMoVaiTro(!moVaiTro)}
+            >
               {vaiTroDaChon ? vaiTroDaChon[1] : <span className="tdk-vai-tro-goi-y">Chọn vai trò của bạn</span>}
-            </div>
-            <div className="tdk-vai-tro-xo" role="radiogroup" aria-label="Vai trò">
-              {CHON_VAI_TRO.map(([so, ten, moTa]) => (
-                <label key={so} className={form.vai_tro === so ? 'da-chon' : undefined}>
-                  <input
-                    type="radio"
-                    name="vai_tro"
-                    checked={form.vai_tro === so}
-                    onChange={() => {
-                      doi('vai_tro', so)
-                      document.activeElement?.blur()
-                    }}
-                  />
-                  <b>{ten}</b>
-                  <span>{moTa}</span>
-                </label>
-              ))}
-            </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            {moVaiTro && (
+              <ul className="tdk-vai-tro-xo" role="listbox" aria-labelledby="tdk-nhan-vai-tro">
+                {CHON_VAI_TRO.map(([so, ten, moTa]) => (
+                  <li key={so} role="option" aria-selected={form.vai_tro === so}>
+                    <button
+                      type="button"
+                      className={form.vai_tro === so ? 'da-chon' : undefined}
+                      onClick={() => {
+                        doi('vai_tro', so)
+                        dongVaiTro()
+                      }}
+                    >
+                      <b>{ten}</b>
+                      <span>{moTa}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           {loi.vai_tro && <span className="tk-goi-y loi">{loi.vai_tro}</span>}
         </div>

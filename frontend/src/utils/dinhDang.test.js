@@ -1,4 +1,4 @@
-// Kiểm thử hàm định dạng (Phần chung C10, C11): khung dự án, Phần 1 (P01-24 đến P01-27) và Phần 9.
+// Kiểm thử hàm định dạng (Phần chung C10, C11): khung dự án, Phần 1 (P01-24 đến P01-27), Phần 9 và Phần 18 (P18-08).
 import { describe, expect, test } from 'vitest'
 import {
   dinhDangTien,
@@ -13,6 +13,7 @@ import {
   dinhDangDiemTrungBinh,
   tenCongKhai,
   dinhDangDiemTracNghiem,
+  hienThoiDiemTuongDoi,
 } from './dinhDang.js'
 
 describe('dinhDangTien', () => {
@@ -68,4 +69,39 @@ test('Phần 11: điểm trắc nghiệm', () => {
   expect(dinhDangDiemTracNghiem(7.5)).toBe('7,50/10')
   expect(dinhDangDiemTracNghiem(10)).toBe('10,00/10')
   expect(dinhDangDiemTracNghiem(0)).toBe('0,00/10')
+})
+
+// Giờ máy chủ trả về dạng ISO giờ quốc tế (UTC); 2026-12-05T03:00:00Z là 10:00 ngày 05/12/2026 giờ Việt Nam
+describe('P18-08 hienThoiDiemTuongDoi', () => {
+  const BAY_GIO = '2026-12-05T03:00:00.000Z'
+  const truoc = (phut) => new Date(Date.parse(BAY_GIO) - phut * 60000).toISOString()
+
+  test('các mốc trong đặc tả', () => {
+    expect(hienThoiDiemTuongDoi(truoc(5), BAY_GIO)).toBe('5 phút trước')
+    expect(hienThoiDiemTuongDoi(truoc(120), BAY_GIO)).toBe('2 giờ trước')
+    expect(hienThoiDiemTuongDoi(truoc(26 * 60), BAY_GIO)).toBe('Hôm qua')
+    expect(hienThoiDiemTuongDoi(truoc(3 * 24 * 60), BAY_GIO)).toBe('3 ngày trước')
+    expect(hienThoiDiemTuongDoi('2026-11-26T03:00:00.000Z', BAY_GIO)).toBe('26/11/2026')
+  })
+
+  test('mốc giáp ranh', () => {
+    expect(hienThoiDiemTuongDoi(truoc(0.5), BAY_GIO)).toBe('1 phút trước')
+    expect(hienThoiDiemTuongDoi(truoc(59), BAY_GIO)).toBe('59 phút trước')
+    expect(hienThoiDiemTuongDoi(truoc(60), BAY_GIO)).toBe('1 giờ trước')
+    expect(hienThoiDiemTuongDoi(truoc(23 * 60 + 59), BAY_GIO)).toBe('23 giờ trước')
+    // 23:50 ngày 04/12 khi bây giờ là 00:10 ngày 05/12 (giờ Việt Nam)
+    expect(hienThoiDiemTuongDoi('2026-12-04T16:50:00.000Z', '2026-12-04T17:10:00.000Z')).toBe('20 phút trước')
+    // Đúng 7 ngày lịch trước vẫn là "7 ngày trước", 8 ngày thì hiện ngày
+    expect(hienThoiDiemTuongDoi('2026-11-28T01:00:00.000Z', BAY_GIO)).toBe('7 ngày trước')
+    // 00:30 ngày 28/11 giờ Việt Nam vẫn cách 05/12 đúng 7 ngày lịch; 27/11 là 8 ngày
+    expect(hienThoiDiemTuongDoi('2026-11-27T17:30:00.000Z', BAY_GIO)).toBe('7 ngày trước')
+    expect(hienThoiDiemTuongDoi('2026-11-27T03:00:00.000Z', BAY_GIO)).toBe('27/11/2026')
+  })
+
+  test('ngày lịch tính theo giờ Việt Nam, không theo giờ quốc tế', () => {
+    // 18:00 UTC ngày 03/12 là 01:00 ngày 04/12 giờ Việt Nam: lệch 1 ngày lịch so với 05/12 nên là "Hôm qua"
+    expect(hienThoiDiemTuongDoi('2026-12-03T18:00:00.000Z', BAY_GIO)).toBe('Hôm qua')
+    // 16:00 UTC ngày 03/12 là 23:00 ngày 03/12 giờ Việt Nam: lệch 2 ngày lịch
+    expect(hienThoiDiemTuongDoi('2026-12-03T16:00:00.000Z', BAY_GIO)).toBe('2 ngày trước')
+  })
 })

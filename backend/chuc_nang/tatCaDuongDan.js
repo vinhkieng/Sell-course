@@ -27,6 +27,7 @@ import trangHoc from './trang_hoc/trangHoc.duongDan.js';
 import tracNghiem from './trac_nghiem/tracNghiem.duongDan.js';
 import danhGiaBaoCao from './danh_gia_bao_cao/danhGiaBaoCao.duongDan.js';
 import viRutTien from './vi_rut_tien/viRutTien.duongDan.js';
+import thongBao from './thong_bao/thongBao.duongDan.js';
 
 const router = Router();
 
@@ -40,6 +41,8 @@ router.use('/dat-hang', canVaiTro(VAI_TRO.HOC_VIEN));
 router.use('/don-hang', canVaiTro(VAI_TRO.HOC_VIEN));
 // Khóa học của tôi, tiến độ học của học viên (Phần 14 mục 14.8)
 router.use('/hoc-vien', canVaiTro(VAI_TRO.HOC_VIEN));
+// Chuông và trang Thông báo chỉ của người cung cấp (Phần 18 mục 18.5)
+router.use('/thong-bao', canVaiTro(VAI_TRO.NGUOI_CUNG_CAP));
 
 router.use(khungTrang);
 router.use(chinhSach);
@@ -64,5 +67,6 @@ router.use(trangHoc);
 router.use(tracNghiem);
 router.use(danhGiaBaoCao);
 router.use(viRutTien);
+router.use(thongBao);
 
 export default router;

@@ -102,6 +102,9 @@
   --mau-duong-nen: #dcebfa;
   --mau-duong-dam: #1f4e7a;
 
+  /* Thông báo của người cung cấp (thiet_ke/thong_bao/): nền dòng chưa đọc */
+  --mau-chua-doc-nen: #eaf4f0;
+
   /* Chân trang */
   --mau-chan-nen: #1f3a3d;
   --mau-chan-chu: #b9cfc9;
@@ -110,6 +113,7 @@
   --mau-chan-vien-tron: #4a6e70;
 
   --bong-menu: 0 12px 32px rgba(31, 58, 61, 0.14);
+  --bong-bang-noi: 0 16px 40px rgba(31, 58, 61, 0.16); /* bảng chuông thông báo */
   --bong-hop-thoai: 0 24px 60px rgba(31, 58, 61, 0.35);
 
   --font-chinh: 'Be Vietnam Pro', system-ui, sans-serif;

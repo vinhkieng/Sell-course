@@ -17,6 +17,9 @@ Làm sau Phần 17. Các thông báo được tạo ở Phần 19, 21, 23; phầ
 - Bấm một thông báo: thông báo đó thành đã đọc, rồi mở trang liên quan: thông báo về khóa học mở /nguoi-cung-cap/khoa-hoc/:id (khóa bị gỡ vĩnh viễn thì trang quản lý ở chế độ chỉ xem, Phần 8); thông báo về rút tiền mở /ho-so#rut-tien.
 - "Đánh dấu tất cả đã đọc": mọi thông báo của người đó thành đã đọc, số trên chuông biến mất.
 - Trang "Thông báo" (/thong-bao, chỉ người cung cấp; có đầu trang và chân trang): tiêu đề "Thông báo", dòng "Mới nhất ở trên", nút "Đánh dấu tất cả đã đọc" (mờ khi không có thông báo chưa đọc); mọi thông báo của chính người cung cấp, mỗi thông báo hiện như trong bảng chuông (nội dung đã lưu, thời điểm tương đối, thông báo chưa đọc có nền khác); 10 thông báo mỗi trang, dòng "Hiển thị 1-10 trên N thông báo", nút "Trước", số trang, "Sau". Bấm một thông báo hoặc "Đánh dấu tất cả đã đọc" xử lý giống ở bảng chuông. Chưa có thông báo: "Chưa có thông báo nào.". Khách mở /thong-bao thì chuyển sang trang đăng nhập; học viên và admin thấy trang 403.
+- Thời điểm tương đối tính theo giờ Việt Nam, "bây giờ" là giờ của máy chủ (NOW() của MySQL), không theo đồng hồ máy người xem: dưới 1 phút "1 phút trước"; dưới 60 phút "N phút trước"; dưới 24 giờ "N giờ trước"; từ 24 giờ trở lên so theo ngày lịch: lệch 1 ngày "Hôm qua", 2 đến 7 ngày "N ngày trước", hơn 7 ngày hiện ngày dd/mm/yyyy.
+- Trang /thong-bao: dòng "Hiển thị a-b trên N thông báo" luôn hiện khi có thông báo; thanh "Trước", số trang, "Sau" chỉ hiện khi có từ 2 trang; chưa có thông báo thì chỉ hiện "Chưa có thông báo nào.". Số trang ghi trên địa chỉ (/thong-bao?trang=2) để bấm quay lại của trình duyệt về đúng trang; số trang vượt quá thì tự chuyển về trang cuối.
+- Bảng chuông ở màn hẹp dưới 420px nằm ngay dưới đầu trang, rộng bằng màn hình trừ hai lề 16px.
 
 ## 18.4 Bốn loại thông báo và nội dung (lưu thành câu hoàn chỉnh ngay lúc tạo, không sửa, không xóa)
 | loai | Khi nào | Nội dung lưu |
@@ -27,7 +30,7 @@ Làm sau Phần 17. Các thông báo được tạo ở Phần 19, 21, 23; phầ
 | 'Đã chuyển tiền' | Admin bấm "Đã chuyển" | Yêu cầu rút tiền 500.000đ đã được chuyển. Mã giao dịch: <mã>. (không có mã thì dừng ở "đã được chuyển.") |
 | 'Từ chối rút tiền' | Admin bấm "Từ chối", hoặc yêu cầu tự bị từ chối khi khóa tài khoản | Yêu cầu rút tiền 500.000đ bị từ chối. Lý do: <lý do>. |
 
-- Lý do người dùng gõ đã có dấu chấm ở cuối thì không thêm dấu chấm nữa.
+- Lý do người dùng gõ đã kết thúc bằng dấu chấm, dấu chấm than hoặc dấu chấm hỏi (".", "!", "?") thì không thêm dấu chấm nữa.
 - Thông báo về khóa học ghi id_khoa_hoc; thông báo về rút tiền ghi id_yeu_cau_rut_tien (mỗi yêu cầu chỉ có một thông báo).
 - Lần ẩn thứ hai làm khóa bị gỡ thì chỉ tạo một thông báo 'Khóa học bị gỡ vĩnh viễn' (lý do là lý do admin vừa gõ; với khóa tài khoản là "Khóa học bị ẩn lần thứ 2 nên bị gỡ vĩnh viễn").
 - Không tạo thông báo khi: người cung cấp tự ẩn, mở khóa tài khoản, có người mua, đánh giá mới, báo cáo mới. Thông báo không ghi tên người báo cáo.

@@ -11,6 +11,7 @@
   - npm run seed: tạo admin từ ADMIN_TEN_DANG_NHAP, ADMIN_GMAIL, ADMIN_MAT_KHAU trong .env.
   - npm test: tạo lại database ava_test rồi chạy kiểm thử (mục 6).
   - npm run lint: kiểm tra cách viết code bằng oxlint.
+  - npm run thong-bao-mau, npm run xoa-thong-bao-mau: tạo hoặc xóa thông báo mẫu trên database ava để bấm tay chuông (Phần 18, kế hoạch câu K7).
 
 ## 2. Cấu trúc thư mục
 ```
@@ -19,12 +20,12 @@ app.js             helmet, cors, đọc JSON (1MB), cookie, kiểm Origin, đọ
 config.js          đọc .env một lần, kiểm tra bằng Zod; mọi nơi lấy cấu hình từ đây
 database/db.js     nhóm kết nối mysql2 (giờ +07:00, cột DATE trả chuỗi yyyy-mm-dd) và withTransaction(congViec)
 chuc_nang/         mỗi chức năng một thư mục, tên theo thư mục thiết kế (xem bên dưới)
-  tatCaDuongDan.js gom file .duongDan.js của mọi chức năng; chặn theo nhóm địa chỉ /quan-tri, /nguoi-cung-cap, /ho-so, /dat-hang, /don-hang, /hoc-vien đặt ở đây
+  tatCaDuongDan.js gom file .duongDan.js của mọi chức năng; chặn theo nhóm địa chỉ /quan-tri, /nguoi-cung-cap, /ho-so, /dat-hang, /don-hang, /hoc-vien, /thong-bao đặt ở đây
 repositories/      toàn bộ câu SQL, mỗi bảng một file <tên bảng>Repository.js (nguoiDungRepository.js, khoaHocRepository.js...); heThongRepository.js và quanTriRepository.js không thuộc riêng bảng nào
 middleware/        auth.js (docPhien, canDangNhap, canChuaDangNhap, canVaiTro), validate.js, checkOrigin.js, errorHandler.js (notFound, errorHandler)
 lib/               httpError.js, token.js (cookie ava_phien), ghiNhoGioiThieu.js (cookie ava_gioi_thieu), diaChiIp.js, logger.js, maGioiThieu.js, taoMa6So.js, chuViet.js, email.js, boDem.js, loaiFile.js, khoiDong.js, vnpay.js (ký, kiểm chữ ký, querydr, VNPay giả khi kiểm thử), maDon.js (mã đơn và mã gửi VNPay)
 constants/         vaiTro.js, trangThai.js (ENUM chép đúng file SQL), nghiepVu.js (số chép đúng đặc tả)
-scripts/           seed.js, kiemThu.js
+scripts/           seed.js, kiemThu.js, thongBaoMau.js (npm run thong-bao-mau, xoa-thong-bao-mau: thông báo mẫu để bấm tay Phần 18)
 du_lieu_mac_dinh/  chinh_sach.json, banner.json và thư mục anh_banner (3 ảnh banner) mặc định (đưa lên GitHub)
 luu_tru/           file người dùng tải lên, chinh_sach.json và banner.json đang dùng (không đưa lên GitHub, chỉ giữ 8 thư mục con)
 tests/             kiểm thử backend
@@ -34,7 +35,7 @@ tests/             kiểm thử backend
   - .kiemTra.js: các schema Zod kiểm dữ liệu gửi lên.
   - .nhanYeuCau.js: nhận req, gọi xuLy, trả res; không chứa câu SQL. Phần nhận file bằng multer cũng đặt ở đây. Việc chỉ đọc database, không có luật (ví dụ menu danh mục) thì gọi thẳng repositories.
   - .xuLy.js: luật nghiệp vụ theo đặc tả; không dùng req, res.
-- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 15: xem bài, bắt đầu, lưu câu, nộp; hàm chấm lượt Phần 8 dùng chung), trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc, gioi_thieu (ghi nhớ link giới thiệu), gio_hang, dat_hang (xem trước đơn, tạo đơn), thanh_toan (kết quả VNPay trả về, IPN), don_hang (lịch sử, chi tiết, kiểm tra lại, chuyển đơn hết hạn), trang_hoc (vào học, mở bài, ghi vị trí video, phát video và PDF, Khóa học của tôi), danh_gia_bao_cao (Phần 16: tải thêm đánh giá, viết hoặc sửa đánh giá, báo cáo đánh giá, báo cáo khóa học), vi_rut_tien (Phần 17: ví, thông tin nhận tiền, gửi yêu cầu rút, lịch sử yêu cầu), tao_admin (phần lệnh npm run seed dùng).
+- Chức năng hiện có: khung_trang, chinh_sach, dang_ky, dang_nhap, dang_xuat, quen_mat_khau, ho_so, lay_anh, quan_tri_danh_muc, tao_khoa_hoc, quan_ly_khoa_hoc, trac_nghiem (Phần 15: xem bài, bắt đầu, lưu câu, nộp; hàm chấm lượt Phần 8 dùng chung), trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc, gioi_thieu (ghi nhớ link giới thiệu), gio_hang, dat_hang (xem trước đơn, tạo đơn), thanh_toan (kết quả VNPay trả về, IPN), don_hang (lịch sử, chi tiết, kiểm tra lại, chuyển đơn hết hạn), trang_hoc (vào học, mở bài, ghi vị trí video, phát video và PDF, Khóa học của tôi), danh_gia_bao_cao (Phần 16: tải thêm đánh giá, viết hoặc sửa đánh giá, báo cáo đánh giá, báo cáo khóa học), vi_rut_tien (Phần 17: ví, thông tin nhận tiền, gửi yêu cầu rút, lịch sử yêu cầu), thong_bao (Phần 18: chuông, tất cả thông báo, đánh dấu đã đọc; hàm taoThongBao và các hàm dựng câu trong thongBao.xuLy.js cho Phần 19, 21, 23 gọi trong cùng giao dịch), tao_admin (phần lệnh npm run seed dùng).
 - Phần 13 chia ba thư mục dat_hang, thanh_toan, don_hang theo việc (kế hoạch Phần 13 câu K2) dù thiết kế chỉ có một thư mục dat_hang_thanh_toan; các trang ở frontend nằm chung trong pages/hoc_vien/dat_hang_thanh_toan, file api cùng tên ba thư mục backend.
 - Chức năng mới: tạo backend/chuc_nang/<tên>, import file .duongDan.js vào tatCaDuongDan.js và thêm một dòng router.use. Một chức năng dùng lại phần của chức năng khác thì import thẳng từ thư mục kia (ví dụ ho_so lấy oGmail từ dang_ky/dangKy.kiemTra.js).
 - Trong file .xuLy.js và .nhanYeuCau.js, trước mỗi chức năng và mỗi bước lớn có khung tiêu đề (CHỨC NĂNG:, BƯỚC <số>:, DÙNG CHUNG:) như Phần chung C2. Biến trỏ tới file trong repositories đặt tên <tên bảng>Repo, ví dụ import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js'.

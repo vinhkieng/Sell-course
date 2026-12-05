@@ -15,9 +15,9 @@
 
 ## P18-02 Nội dung bốn loại thông báo
 - Mục tiêu: câu lưu đúng mẫu; lý do có sẵn dấu chấm thì không thêm.
-- Dữ liệu: ẩn K1 với lý do "Sai bản quyền"; ẩn K2 với lý do "Sai bản quyền." (có dấu chấm); hệ thống ẩn do khóa tài khoản; gỡ vĩnh viễn với lý do "Lừa đảo"; đã chuyển 500.000 có mã "FT123"; đã chuyển không có mã; từ chối 500.000 lý do "Sai tên chủ tài khoản".
+- Dữ liệu: ẩn K1 với lý do "Sai bản quyền"; ẩn K2 với lý do "Sai bản quyền." (có dấu chấm); hệ thống ẩn do khóa tài khoản; gỡ vĩnh viễn với lý do "Lừa đảo"; đã chuyển 500.000 có mã "FT123"; đã chuyển không có mã; từ chối 500.000 lý do "Sai tên chủ tài khoản"; từ chối 500.000 lý do "Sai số tài khoản?" (kết thúc bằng dấu chấm hỏi).
 - Các bước: tạo từng thông báo qua các thao tác của Phần 19, 21, 23 (hoặc gọi thẳng hàm dựng câu).
-- Kết quả mong đợi: "Khóa học "<tên>" đã bị quản trị viên ẩn. Lý do: Sai bản quyền. Nếu bị ẩn thêm 1 lần nữa, khóa học sẽ bị gỡ vĩnh viễn." (cả hai lý do cho cùng một câu, không có hai dấu chấm); "Khóa học "<tên>" đã bị ẩn do tài khoản bị khóa. Lý do: Tài khoản bị khóa. Nếu bị ẩn thêm 1 lần nữa, khóa học sẽ bị gỡ vĩnh viễn."; "Khóa học "<tên>" đã bị gỡ vĩnh viễn. Lý do: Lừa đảo."; "Yêu cầu rút tiền 500.000đ đã được chuyển. Mã giao dịch: FT123."; "Yêu cầu rút tiền 500.000đ đã được chuyển."; "Yêu cầu rút tiền 500.000đ bị từ chối. Lý do: Sai tên chủ tài khoản."
+- Kết quả mong đợi: "Khóa học "<tên>" đã bị quản trị viên ẩn. Lý do: Sai bản quyền. Nếu bị ẩn thêm 1 lần nữa, khóa học sẽ bị gỡ vĩnh viễn." (cả hai lý do cho cùng một câu, không có hai dấu chấm); "Khóa học "<tên>" đã bị ẩn do tài khoản bị khóa. Lý do: Tài khoản bị khóa. Nếu bị ẩn thêm 1 lần nữa, khóa học sẽ bị gỡ vĩnh viễn."; "Khóa học "<tên>" đã bị gỡ vĩnh viễn. Lý do: Lừa đảo."; "Yêu cầu rút tiền 500.000đ đã được chuyển. Mã giao dịch: FT123."; "Yêu cầu rút tiền 500.000đ đã được chuyển."; "Yêu cầu rút tiền 500.000đ bị từ chối. Lý do: Sai tên chủ tài khoản."; "Yêu cầu rút tiền 500.000đ bị từ chối. Lý do: Sai số tài khoản?" (không thêm dấu chấm sau dấu chấm hỏi)
 - Cách kiểm: Tự động
 - Nguồn: Phần 18 mục 18.4
 
@@ -63,9 +63,9 @@
 
 ## P18-08 Hàm thời điểm tương đối
 - Mục tiêu: hiện đúng kiểu.
-- Dữ liệu: 5 phút trước; 2 giờ trước; hôm qua; 3 ngày trước; 8 ngày trước.
+- Dữ liệu: 5 phút trước; 2 giờ trước; hôm qua; 3 ngày trước; 8 ngày trước; các mốc giáp ranh: 30 giây trước; 23:50 hôm qua khi bây giờ là 00:10; đúng 7 ngày lịch trước; giờ máy chủ trả về dạng giờ quốc tế (UTC) mà ngày theo giờ Việt Nam đã sang ngày khác.
 - Các bước: gọi hàm.
-- Kết quả mong đợi: "5 phút trước", "2 giờ trước", "Hôm qua", "3 ngày trước", và ngày dạng dd/mm/yyyy cho 8 ngày trước.
+- Kết quả mong đợi: "5 phút trước", "2 giờ trước", "Hôm qua", "3 ngày trước", và ngày dạng dd/mm/yyyy cho 8 ngày trước; mốc giáp ranh: "1 phút trước", "20 phút trước", "7 ngày trước", ngày lịch tính theo giờ Việt Nam.
 - Cách kiểm: Tự động (vitest)
 - Nguồn: Phần 18 mục 18.3; Phần chung C10
 

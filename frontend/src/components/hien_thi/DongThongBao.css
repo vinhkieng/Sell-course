@@ -1,0 +1,59 @@
+/* Một dòng thông báo (bảng chuông và trang Thông báo), theo thiet_ke/thong_bao/mo_bang_thong_bao.html */
+.dong-thong-bao {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  background: var(--mau-trang);
+  font: inherit;
+  text-align: left;
+  color: var(--mau-chu-phu);
+}
+
+.dong-thong-bao.chua-doc {
+  background: var(--mau-chua-doc-nen);
+  color: var(--mau-chu);
+}
+
+.dong-thong-bao:hover {
+  filter: brightness(0.98);
+}
+
+.dtb-cham {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.chua-doc .dtb-cham {
+  background: var(--mau-chinh);
+}
+
+.dtb-than {
+  flex: 1;
+  min-width: 0;
+}
+
+.dtb-noi-dung {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dtb-noi-dung b {
+  font-weight: 800;
+}
+
+.dtb-luc {
+  display: block;
+  font-size: 12px;
+  color: var(--mau-chu-mo);
+  margin-top: 4px;
+}

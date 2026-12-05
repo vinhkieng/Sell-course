@@ -1,28 +1,17 @@
 // Phần của trang Hồ sơ cá nhân: ô chọn "Ngân hàng" trong khung "Thông tin nhận tiền" (mục Rút tiền)
 // Phần 17 mục 17.4, theo .bk của thiet_ke/ho_so/ho_so_nguoi_cung_cap.html. Thiết kế mở khi rê chuột, trang thật mở khi
-// bấm như ô "Sắp xếp" ở Phần 10; bấm ra ngoài hoặc phím Esc thì đóng. Dòng đầu "Chọn ngân hàng" để bỏ chọn (câu U1).
-import { useEffect, useRef, useState } from 'react'
+// bấm như ô "Sắp xếp" ở Phần 10; bấm ra ngoài hoặc phím Esc thì đóng (hook useDongKhiBamNgoai, Phần 18).
+// Dòng đầu "Chọn ngân hàng" để bỏ chọn (câu U1).
+import { useCallback, useRef, useState } from 'react'
+import { useDongKhiBamNgoai } from '../../../../hooks/useDongKhiBamNgoai.js'
 import { CAC_NGAN_HANG } from '../../../../constants/nganHang.js'
 
 function ChonNganHang({ giaTri, onChon, coLoi }) {
   const [mo, setMo] = useState(false)
   const khung = useRef(null)
 
-  useEffect(() => {
-    if (!mo) return undefined
-    const dongKhiBamNgoai = (e) => {
-      if (!khung.current?.contains(e.target)) setMo(false)
-    }
-    const dongKhiEsc = (e) => {
-      if (e.key === 'Escape') setMo(false)
-    }
-    document.addEventListener('mousedown', dongKhiBamNgoai)
-    document.addEventListener('keydown', dongKhiEsc)
-    return () => {
-      document.removeEventListener('mousedown', dongKhiBamNgoai)
-      document.removeEventListener('keydown', dongKhiEsc)
-    }
-  }, [mo])
+  const dong = useCallback(() => setMo(false), [])
+  useDongKhiBamNgoai(mo, dong, khung)
 
   const chon = (nganHang) => {
     setMo(false)

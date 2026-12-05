@@ -13,7 +13,7 @@ Làm sau Phần 1.
 
 ## 2.3 Giao diện và hành vi
 - Các ô: Tên đăng nhập, Gmail, Mật khẩu, Xác nhận mật khẩu, chọn vai trò (Học viên hoặc Người cung cấp khóa học), ô tích "Tôi đã đọc và đồng ý với Chính sách và điều khoản của AVA" (chữ "Chính sách và điều khoản" là liên kết mở /chinh-sach ở thẻ mới), nút "Đăng ký", liên kết sang đăng nhập.
-- Khác thiết kế: ô tích đồng ý mặc định KHÔNG được tích (màn thiết kế đang vẽ tích sẵn, không làm theo chỗ đó). Vai trò mặc định chưa chọn.
+- Khác thiết kế: ô tích đồng ý mặc định KHÔNG được tích (màn thiết kế đang vẽ tích sẵn, không làm theo chỗ đó). Vai trò mặc định chưa chọn. Ô chọn vai trò bấm vào thì xổ danh sách, chọn xong, bấm ra ngoài hoặc bấm phím Esc thì đóng (màn thiết kế xổ khi rê chuột, không làm theo chỗ đó).
 - Ô mật khẩu chỉ cho gõ chữ số, hiện dấu chấm thay chữ số.
 - Bấm "Đăng ký": trang kiểm tra trước từng ô theo quy tắc 2.4, ô nào sai thì hiện chữ đỏ ngay dưới ô đó và chưa gửi lên máy chủ. Hợp lệ thì gửi lên máy chủ; máy chủ kiểm tra lại toàn bộ.
 - Thành công: chuyển sang /dang-nhap, hiện ô thông báo nhỏ "Đăng ký thành công, vui lòng đăng nhập." Không tự đăng nhập, không gửi email.

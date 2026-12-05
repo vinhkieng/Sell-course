@@ -28,6 +28,7 @@ export const SO_DONG_LICH_SU_RUT_TIEN = 10;
 export const SO_DANH_GIA_DAU_TIEN = 3;
 export const SO_DANH_GIA_MOI_LAN_XEM_THEM = 10;
 export const SO_THONG_BAO_TRONG_CHUONG = 5;
+export const SO_THONG_BAO_MOI_TRANG = 10; // trang Thông báo (Phần 18)
 
 // Bộ đếm trong bộ nhớ (Phần chung C13)
 export const SAI_THEO_TEN_TOI_DA = 5; // sai 5 lần liên tiếp theo tên đăng nhập

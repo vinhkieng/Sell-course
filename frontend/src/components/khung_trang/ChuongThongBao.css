@@ -1,0 +1,104 @@
+/* Chuông và bảng "Thông báo" của người cung cấp, theo thiet_ke/thong_bao/mo_bang_thong_bao.html và chua_co_thong_bao.html */
+
+/* Thẻ bọc không tạo hộp riêng: nút chuông vẫn là một phần tử của thanh đầu trang (thứ tự, khoảng cách ở DauTrang.css),
+   bảng nổi đặt theo thanh đầu trang (.dau-trang có position: relative) */
+.dt-chuong {
+  display: contents;
+}
+
+.ctb-bang {
+  position: absolute;
+  right: 106px;
+  top: calc(100% - 8px);
+  width: 380px;
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 20px;
+  box-shadow: var(--bong-bang-noi);
+  z-index: 40;
+  overflow: hidden;
+}
+
+.ctb-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 14px;
+}
+
+.ctb-dau b {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ctb-danh-dau {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mau-chinh);
+}
+
+.ctb-danh-dau:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ctb-trong {
+  margin: 0;
+  padding: 40px 20px 44px;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  text-align: center;
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}
+
+.ctb-cho .cot-cho {
+  padding: 14px 20px 14px 42px;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  gap: 6px;
+}
+
+.ctb-chan {
+  padding: 12px 20px;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+}
+
+.ctb-chan span,
+.ctb-chan a {
+  white-space: nowrap;
+}
+
+.ctb-chan a {
+  color: var(--mau-chinh);
+  font-weight: 800;
+}
+
+/* Màn hẹp: thanh đầu trang có nút ba gạch ở mép phải */
+@media (max-width: 1023px) {
+  .ctb-bang {
+    right: 16px;
+  }
+}
+
+/* Dưới 420px: bảng nằm ngay dưới đầu trang, rộng bằng màn hình trừ hai lề 16px (kế hoạch Phần 18 câu U10) */
+@media (max-width: 419px) {
+  .ctb-bang {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  .ctb-chan {
+    flex-wrap: wrap;
+  }
+}

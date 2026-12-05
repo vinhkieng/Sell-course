@@ -55,7 +55,8 @@
   color: var(--mau-chu);
 }
 
-.dau-trang > .dt-tron {
+.dau-trang > .dt-tron,
+.dt-chuong > .dt-tron {
   order: 3;
 }
 
@@ -264,6 +265,7 @@
 
   /* Khoảng cách bằng margin thay cho gap để admin (ít phần hơn) không thừa khoảng trống ở cột rỗng */
   .dau-trang > .dt-tron,
+  .dt-chuong > .dt-tron,
   .dt-khach,
   .dt-tai-khoan {
     margin-left: 12px;
@@ -335,6 +337,7 @@
   }
 
   .dau-trang > .dt-tron,
+  .dt-chuong > .dt-tron,
   .dt-khach,
   .dt-tai-khoan {
     margin-left: 6px;
@@ -350,7 +353,8 @@
     height: 28px;
   }
 
-  .dau-trang > .dt-tron {
+  .dau-trang > .dt-tron,
+  .dt-chuong > .dt-tron {
     width: 40px;
     height: 40px;
   }

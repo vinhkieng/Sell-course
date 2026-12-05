@@ -1,0 +1,83 @@
+/* Trang Thông báo của người cung cấp, theo thiet_ke/thong_bao/tat_ca_thong_bao.html */
+.trang-thong-bao {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 24px 72px;
+}
+
+.ttb-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+}
+
+.ttb-dau h1 {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 6px;
+}
+
+.ttb-dau p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}
+
+.ttb-danh-dau {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-bottom: 4px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mau-chinh);
+}
+
+.ttb-danh-dau:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Khối trắng chứa các dòng: không đệm trong, dòng đầu không có đường kẻ trên */
+.hop.ttb-danh-sach {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ttb-danh-sach > :first-child {
+  border-top: 0;
+}
+
+.ttb-dong-cho {
+  padding: 14px 20px 14px 42px;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  gap: 6px;
+}
+
+.ttb-trong {
+  margin: 0;
+  padding: 40px 20px 44px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}
+
+.ttb-phan-trang {
+  margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+  .trang-thong-bao {
+    padding: 8px 16px 48px;
+  }
+
+  .ttb-dau h1 {
+    font-size: 32px;
+  }
+}

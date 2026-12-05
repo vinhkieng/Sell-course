@@ -42,6 +42,25 @@ export function dinhDangNgayGio(giaTri) {
   return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`
 }
 
+// Số ngày lịch theo giờ Việt Nam (dùng để so hai mốc khác ngày)
+function soNgayLich(giaTri) {
+  const p = phanNgayGio(giaTri)
+  return Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day)) / 86400000
+}
+
+// Thời điểm tương đối của thông báo (Phần 18 mục 18.3, Phần chung C10). bayGio là giờ máy chủ (NOW() của MySQL) trả kèm,
+// không dùng đồng hồ máy người xem. Dưới 24 giờ tính theo phút, giờ; từ 24 giờ so ngày lịch giờ Việt Nam:
+// lệch 1 ngày "Hôm qua", 2 đến 7 ngày "N ngày trước", hơn 7 ngày hiện dd/mm/yyyy (kế hoạch Phần 18 câu U1, U2).
+export function hienThoiDiemTuongDoi(ngayTao, bayGio) {
+  const giay = (new Date(bayGio) - new Date(ngayTao)) / 1000
+  if (giay < 3600) return `${Math.max(1, Math.floor(giay / 60))} phút trước`
+  if (giay < 86400) return `${Math.floor(giay / 3600)} giờ trước`
+  const soNgay = soNgayLich(bayGio) - soNgayLich(ngayTao)
+  if (soNgay <= 1) return 'Hôm qua'
+  if (soNgay <= 7) return `${soNgay} ngày trước`
+  return dinhDangNgay(ngayTao)
+}
+
 // Mã đơn AVA-yymmdd-nnnn từ don_hang.id và don_hang.ngay_tao (Phần chung C10)
 export function dinhDangMaDon(id, ngayTao) {
   const p = phanNgayGio(ngayTao)

@@ -121,7 +121,7 @@
 - Mục tiêu: trang đăng ký lúc mới mở đúng đặc tả.
 - Dữ liệu: khách.
 - Các bước: mở /dang-ky; gõ chữ cái vào ô mật khẩu.
-- Kết quả mong đợi: ô đồng ý KHÔNG được tích sẵn, vai trò chưa chọn; ô mật khẩu chỉ nhận chữ số và hiện dấu chấm; chữ "Chính sách và điều khoản" mở /chinh-sach ở thẻ mới; không có chân trang; giao diện giống thiet_ke/dang_ky/dang_ky.html.
+- Kết quả mong đợi: ô đồng ý KHÔNG được tích sẵn, vai trò chưa chọn; ô vai trò chỉ xổ khi bấm, không xổ khi rê chuột; bấm ra ngoài hoặc phím Esc thì đóng; ô mật khẩu chỉ nhận chữ số và hiện dấu chấm; chữ "Chính sách và điều khoản" mở /chinh-sach ở thẻ mới; không có chân trang; giao diện giống thiet_ke/dang_ky/dang_ky.html.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 2 mục 2.3
 

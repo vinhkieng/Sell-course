@@ -62,7 +62,7 @@ const tuyetDoi = (duongDan) => path.join(config.thuMucLuuTru, duongDan);
 const duongDanKho = (duongDanCu) => `kho_luu_tru/${randomUUID()}${path.extname(duongDanCu)}`;
 
 // Tiền trong lịch sử dạng "349.000đ" (kế hoạch Phần 8 câu T15)
-const dinhDangTien = (so) => `${String(so).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}đ`;
+export const dinhDangTien = (so) => `${String(so).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}đ`;
 // "Bài 05 CSS: màu sắc và bố cục" trong noi_dung_thay_doi (mục 8.4)
 const tenBai = (so, ten) => `Bài ${String(so).padStart(2, '0')} ${ten}`;
 

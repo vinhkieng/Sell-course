@@ -55,9 +55,9 @@
 
 ## P17-07 Thông tin nhận tiền sai
 - Mục tiêu: báo đúng lỗi.
-- Dữ liệu: thiếu tên chủ tài khoản; số tài khoản "12345", "123456789012345678901", "12a456"; ngân hàng "Ngân hàng X" không thuộc 15 ngân hàng; tên quá 100 ký tự.
+- Dữ liệu: thiếu tên chủ tài khoản; số tài khoản "12345", "123456789012345678901", "12a456"; ngân hàng "Ngân hàng X" không thuộc 15 ngân hàng; tên quá 100 ký tự; tên có chữ số "TRAN 2".
 - Các bước: gọi PUT.
-- Kết quả mong đợi: "Vui lòng nhập đủ ngân hàng, số tài khoản và tên chủ tài khoản"; "Số tài khoản gồm 6 đến 20 chữ số"; ngân hàng lạ và tên quá dài bị từ chối.
+- Kết quả mong đợi: "Vui lòng nhập đủ ngân hàng, số tài khoản và tên chủ tài khoản"; "Số tài khoản gồm 6 đến 20 chữ số"; ngân hàng lạ, tên quá dài và tên có chữ số bị từ chối với 400 câu chung "Thông tin chưa hợp lệ, vui lòng kiểm tra lại."; thông tin cũ không đổi.
 - Cách kiểm: Tự động
 - Nguồn: Phần 17 mục 17.4, 17.7, 17.9
 
@@ -71,9 +71,9 @@
 
 ## P17-09 Thứ tự kiểm khi gửi yêu cầu
 - Mục tiêu: gặp lỗi đầu tiên thì dừng.
-- Dữ liệu: (a) chưa có thông tin nhận tiền; (b) đang có yêu cầu chờ; (c) có thể rút 90.000; (d) không nhập số; (e) 99.999; (f) lớn hơn số có thể rút 1.250.000.
+- Dữ liệu: (a) chưa có thông tin nhận tiền; (b) đang có yêu cầu chờ; (c) có thể rút 90.000; (d) không nhập số; (e) 99.999; (f) lớn hơn số có thể rút 1.250.000; (g) số 0 và số âm.
 - Các bước: gọi POST /api/nguoi-cung-cap/rut-tien cho từng trường hợp.
-- Kết quả mong đợi: (a) "Vui lòng nhập thông tin nhận tiền trước khi rút"; (b) "Bạn đang có một yêu cầu chờ duyệt. Hãy đợi quản trị viên xử lý trước khi gửi yêu cầu mới."; (c) "Cần có ít nhất 100.000đ có thể rút để gửi yêu cầu."; (d) "Vui lòng nhập số tiền muốn rút"; (e) "Số tiền rút tối thiểu là 100.000đ"; (f) "Số tiền rút không được lớn hơn số tiền có thể rút (1.250.000đ)"; không thêm yêu cầu nào.
+- Kết quả mong đợi: (a) "Vui lòng nhập thông tin nhận tiền trước khi rút"; (b) "Bạn đang có một yêu cầu chờ duyệt. Hãy đợi quản trị viên xử lý trước khi gửi yêu cầu mới."; (c) "Cần có ít nhất 100.000đ có thể rút để gửi yêu cầu."; (d) "Vui lòng nhập số tiền muốn rút"; (e) "Số tiền rút tối thiểu là 100.000đ"; (f) "Số tiền rút không được lớn hơn số tiền có thể rút (1.250.000đ)"; (g) "Số tiền rút tối thiểu là 100.000đ"; không thêm yêu cầu nào.
 - Cách kiểm: Tự động
 - Nguồn: Phần 17 mục 17.5, 17.9, 17.10
 
@@ -113,7 +113,7 @@
 - Mục tiêu: giao diện đúng thiết kế.
 - Dữ liệu: ncc01 có 7 lượt bán, một lượt đã hoàn tiền; một người cung cấp chưa bán được gì.
 - Các bước: mở /ho-so#vi; chuyển trang bảng.
-- Kết quả mong đợi: bốn thẻ "Có thể rút", "Đang tạm giữ", "Đang chờ duyệt rút", "Đã rút"; bảng Ngày, Khóa học, Giá bán, Nguồn, Mức chia ("90%", "60%"), Bạn nhận ("0đ (Đã hoàn tiền)" ở lượt hoàn tiền); "Hiển thị 1-5 trên 7 lượt bán", "Trước", số trang, "Sau"; người chưa bán thấy "Chưa có lượt bán nào."
+- Kết quả mong đợi: bốn thẻ "Có thể rút", "Đang tạm giữ", "Đang chờ duyệt rút", "Đã rút"; bảng Ngày, Khóa học, Giá bán, Nguồn, Mức chia ("90%", "60%"), Bạn nhận ("0đ (Đã hoàn tiền)" ở lượt hoàn tiền); "Hiển thị 1-5 trên 7 lượt bán", "Trước", số trang, "Sau"; người chưa bán thấy "Chưa có lượt bán nào."; nhãn "Giới thiệu" xanh lá, "Tự nhiên" xám, "Học viên giới thiệu" xanh dương nhạt; dưới 768px mỗi lượt bán thành một thẻ
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 17 mục 17.3, 17.9
 
@@ -121,6 +121,15 @@
 - Mục tiêu: thông tin nhận tiền, gửi yêu cầu, lịch sử.
 - Dữ liệu: ncc01.
 - Các bước: mở /ho-so#rut-tien; gõ tên "Trần Thị Bích"; lưu thiếu ô; lưu đủ; gõ số tiền 1250000; bấm "Rút tối đa"; gửi; xem lịch sử.
-- Kết quả mong đợi: danh sách 15 ngân hàng; tên đổi thành "TRAN THI BICH" khi gõ; lỗi như thiet_ke/vi_rut_tien/thieu_thong_tin_nhan_tien.html; "Đã lưu thông tin nhận tiền"; ô số tiền tự thêm dấu chấm, gợi ý "Tối thiểu 100.000đ"; "Rút tối đa" điền đủ số có thể rút; vượt số có thể rút báo như thiet_ke/vi_rut_tien/rut_qua_so_du.html; gửi xong dòng xanh "Đã gửi yêu cầu rút tiền. Số tiền được giữ lại ở mục Đang chờ duyệt rút."; khi có yêu cầu chờ thì ô và nút mờ như thiet_ke/vi_rut_tien/dang_co_yeu_cau_cho.html; bảng lịch sử có "Mã giao dịch: [mã giao dịch]", ô trống là "-"; chưa có yêu cầu thì "Chưa có yêu cầu rút tiền nào."
+- Kết quả mong đợi: danh sách 15 ngân hàng; tên đổi thành "TRAN THI BICH" khi gõ; lỗi như thiet_ke/vi_rut_tien/thieu_thong_tin_nhan_tien.html; "Đã lưu thông tin nhận tiền"; ô số tiền tự thêm dấu chấm, gợi ý "Tối thiểu 100.000đ"; "Rút tối đa" điền đủ số có thể rút; vượt số có thể rút báo như thiet_ke/vi_rut_tien/rut_qua_so_du.html; gửi xong dòng xanh "Đã gửi yêu cầu rút tiền. Số tiền được giữ lại ở mục Đang chờ duyệt rút."; khi có yêu cầu chờ thì ô và nút mờ như thiet_ke/vi_rut_tien/dang_co_yeu_cau_cho.html; bảng lịch sử có "Mã giao dịch: [mã giao dịch]", ô trống là "-"; chưa có yêu cầu thì "Chưa có yêu cầu rút tiền nào."; ô "Ngân hàng" mở khi bấm, chọn "Chọn ngân hàng" để bỏ chọn, xóa trắng cả ba ô rồi lưu thì xóa thông tin; gõ chữ số hoặc dấu câu vào ô tên thì ký tự đó không hiện; lưu thiếu ô thì dòng đỏ trên nút "Lưu thông tin" và ô trống viền đỏ; dòng xanh ở lại, ô số tiền xóa trắng; số có thể rút dưới 100.000đ thì mở trang đã thấy ô và nút mờ kèm "Cần có ít nhất 100.000đ có thể rút để gửi yêu cầu."
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 17 mục 17.4, 17.5, 17.6, 17.9
+
+## P17-16 Tài khoản bị khóa thì ví đóng băng
+- Mục tiêu: máy chủ từ chối dù trang không gửi được.
+- Dữ liệu: người cung cấp có "Có thể rút" từ 100.000 trở lên, có thông tin nhận tiền; tài khoản bị khóa.
+- Các bước: gọi GET /api/nguoi-cung-cap/vi và POST /api/nguoi-cung-cap/rut-tien { so_tien 100000 }.
+- Kết quả mong đợi: 401 mã TAI_KHOAN_BI_KHOA; không thêm yêu cầu nào.
+- Cách kiểm: Tự động
+- Nguồn: Phần 17 mục 17.5; Phần chung C4
+

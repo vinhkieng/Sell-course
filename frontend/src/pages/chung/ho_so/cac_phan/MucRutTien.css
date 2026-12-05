@@ -1,0 +1,319 @@
+/* Mục Rút tiền ở hồ sơ người cung cấp (MucRutTien và các phần KhungThongTinNhanTien, ChonNganHang, KhungGuiYeuCauRut,
+   BangLichSuYeuCau), theo thiet_ke/ho_so/ho_so_nguoi_cung_cap.html (#wd, .bk, .tb) và thiet_ke/vi_rut_tien/.
+   Dưới 768px mỗi yêu cầu thành một thẻ (kế hoạch Phần 17 câu U6). */
+.rt-hai-khung {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.rt-cho-tieu-de {
+  margin-top: 16px;
+}
+
+/* Khung nền nhạt (Thông tin nhận tiền, Rút tiền) */
+.rt-khung {
+  border: 1px solid var(--mau-chinh-nhat);
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--mau-nen-nhat);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.rt-tieu-de {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.rt-cac-o {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.rt-loi-chung {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mau-loi);
+  line-height: 1.4;
+}
+
+.rt-chu-mo {
+  color: var(--mau-chu-mo);
+}
+
+/* Ô chọn ngân hàng (.bk, .bp trong thiết kế) */
+.rt-ngan-hang {
+  position: relative;
+}
+
+.rt-ngan-hang-nut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rt-ngan-hang-nut:hover,
+.rt-ngan-hang-nut[aria-expanded='true'] {
+  outline: 2px solid var(--mau-chinh);
+  border-color: var(--mau-chinh);
+}
+
+.tk-o.co-loi .rt-ngan-hang-nut:hover,
+.tk-o.co-loi .rt-ngan-hang-nut[aria-expanded='true'] {
+  outline-color: var(--mau-loi);
+}
+
+.rt-ngan-hang-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 10;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 16px;
+  box-shadow: var(--bong-menu);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.rt-ngan-hang-menu button {
+  width: 100%;
+  display: block;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-weight: 500;
+  font-size: 16px;
+  text-align: left;
+}
+
+.rt-ngan-hang-menu button:hover,
+.rt-ngan-hang-menu button.dang-chon {
+  background: var(--mau-nen);
+}
+
+/* Khung gửi yêu cầu rút */
+.rt-da-gui {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.rt-da-gui svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--mau-chinh);
+}
+
+.rt-co-the-rut {
+  color: var(--mau-chu-phu);
+}
+
+.rt-co-the-rut b {
+  color: var(--mau-chinh);
+  font-size: 18px;
+}
+
+.rt-hang-so-tien {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.rt-hang-so-tien .tk-o-nhap {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Ô nhập và nút mờ khi có yêu cầu chờ hoặc chưa đủ 100.000đ (thiet_ke/vi_rut_tien/dang_co_yeu_cau_cho.html) */
+.ho-so-muc .rt-hang-so-tien .tk-o-nhap:disabled {
+  background: var(--mau-trang);
+  opacity: 0.45;
+}
+
+.rt-rut-toi-da {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mau-chinh);
+  white-space: nowrap;
+}
+
+.rt-rut-toi-da:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.rt-rut-toi-da:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rt-o-nut {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rt-o-nut .hs-nut-chinh:disabled {
+  opacity: 0.45;
+}
+
+.rt-dong-xam {
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+  line-height: 1.5;
+}
+
+/* Bảng "Lịch sử yêu cầu" (.tb trong thiết kế) */
+.rt-lich-su {
+  margin-top: 28px;
+}
+
+.rt-bang {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.rt-bang th {
+  text-align: left;
+  color: var(--mau-chu-phu);
+  font-weight: 600;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+}
+
+.rt-bang td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+  vertical-align: middle;
+}
+
+.rt-ngay,
+.rt-tien {
+  white-space: nowrap;
+}
+
+.rt-ma-gd {
+  font-size: 12px;
+  color: var(--mau-chu-mo);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.rt-ly-do {
+  color: var(--mau-chu-phu);
+  overflow-wrap: anywhere;
+}
+
+.rt-ly-do.trong {
+  color: var(--mau-chu-mo);
+}
+
+.rt-bang td.rt-trong {
+  text-align: center;
+  color: var(--mau-chu-mo);
+  padding: 28px 8px;
+}
+
+.rt-phan-trang {
+  margin-top: 20px;
+}
+
+/* ===== Dưới 768px: mỗi yêu cầu một thẻ: ngày gửi và trạng thái ở trên, số tiền và lý do ở dưới ===== */
+@media (max-width: 767px) {
+  .rt-bang thead {
+    display: none;
+  }
+
+  .rt-bang,
+  .rt-bang tbody {
+    display: block;
+  }
+
+  .rt-bang tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'ngay trang-thai'
+      'tien tien'
+      'ly-do ly-do';
+    gap: 8px 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--mau-chinh-nhat);
+  }
+
+  .rt-bang td {
+    padding: 0;
+    border: 0;
+  }
+
+  .rt-bang tbody tr:has(.rt-trong) {
+    display: block;
+  }
+
+  .rt-bang td.rt-trong {
+    display: block;
+    padding: 20px 0;
+  }
+
+  .rt-ngay {
+    grid-area: ngay;
+    font-weight: 700;
+    align-self: center;
+  }
+
+  .rt-trang-thai {
+    grid-area: trang-thai;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .rt-tien {
+    grid-area: tien;
+  }
+
+  .rt-ly-do {
+    grid-area: ly-do;
+  }
+
+  /* Nhãn nhỏ trước giá trị: "Số tiền", "Lý do từ chối" */
+  .rt-tien::before,
+  .rt-ly-do::before {
+    content: attr(data-nhan);
+    display: block;
+    font-size: 13px;
+    color: var(--mau-chu-mo);
+  }
+}
+
+@media (max-width: 600px) {
+  .rt-khung {
+    padding: 18px;
+  }
+}

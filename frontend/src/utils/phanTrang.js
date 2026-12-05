@@ -16,11 +16,12 @@ export function cacSoTrang(trang, soTrang) {
 }
 
 // Dòng mô tả dưới bảng, ví dụ "Hiển thị 1-13 trên 13 danh mục (20 dòng mỗi trang)";
-// không có dòng nào thì "Hiển thị 0 danh mục (20 dòng mỗi trang)" (theo thiet_ke/quan_tri_don_hang/)
-export function moTaPhanTrang(trang, tong, soDongMoiTrang, donVi) {
-  const duoi = `(${soDongMoiTrang} dòng mỗi trang)`
-  if (tong === 0) return `Hiển thị 0 ${donVi} ${duoi}`
+// không có dòng nào thì "Hiển thị 0 danh mục (20 dòng mỗi trang)" (theo thiet_ke/quan_tri_don_hang/).
+// ghiSoDong = false thì bỏ đuôi "(N dòng mỗi trang)", ví dụ "Hiển thị 1-5 trên 9 lượt bán" (Phần 17 mục 17.3).
+export function moTaPhanTrang(trang, tong, soDongMoiTrang, donVi, ghiSoDong = true) {
+  const duoi = ghiSoDong ? ` (${soDongMoiTrang} dòng mỗi trang)` : ''
+  if (tong === 0) return `Hiển thị 0 ${donVi}${duoi}`
   const tu = (trang - 1) * soDongMoiTrang + 1
   const den = Math.min(trang * soDongMoiTrang, tong)
-  return `Hiển thị ${tu}-${den} trên ${tong} ${donVi} ${duoi}`
+  return `Hiển thị ${tu}-${den} trên ${tong} ${donVi}${duoi}`
 }

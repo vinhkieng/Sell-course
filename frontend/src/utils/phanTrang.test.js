@@ -14,4 +14,7 @@ test('Dòng mô tả dưới bảng', () => {
   expect(moTaPhanTrang(1, 13, 20, 'danh mục')).toBe('Hiển thị 1-13 trên 13 danh mục (20 dòng mỗi trang)')
   expect(moTaPhanTrang(2, 45, 20, 'danh mục')).toBe('Hiển thị 21-40 trên 45 danh mục (20 dòng mỗi trang)')
   expect(moTaPhanTrang(1, 0, 20, 'danh mục')).toBe('Hiển thị 0 danh mục (20 dòng mỗi trang)')
+  // Bỏ đuôi số dòng (Phần 17 mục 17.3)
+  expect(moTaPhanTrang(1, 9, 5, 'lượt bán', false)).toBe('Hiển thị 1-5 trên 9 lượt bán')
+  expect(moTaPhanTrang(2, 9, 5, 'lượt bán', false)).toBe('Hiển thị 6-9 trên 9 lượt bán')
 })

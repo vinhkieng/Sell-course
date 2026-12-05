@@ -1,0 +1,196 @@
+/* Mục Ví ở hồ sơ người cung cấp, theo thiet_ke/ho_so/ho_so_nguoi_cung_cap.html (#wallet, .tb). Bốn thẻ: 4 cột,
+   dưới 900px 2 cột, dưới 480px 1 cột. Dưới 768px mỗi lượt bán thành một thẻ (kế hoạch Phần 17 câu U6). */
+.vi-bon-the {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vi-the {
+  border-radius: 20px;
+  padding: 22px 16px;
+}
+
+.vi-the.co-the-rut {
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+}
+
+.vi-the.tam-giu {
+  background: var(--mau-duong-nen);
+  color: var(--mau-duong-dam);
+}
+
+.vi-the.cho-duyet {
+  background: var(--mau-vang-nen);
+  color: var(--mau-vang-dam);
+}
+
+.vi-the.da-rut {
+  background: var(--mau-xam-nen);
+  color: var(--mau-xam-dam);
+}
+
+.vi-the-nhan {
+  font-weight: 600;
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+.vi-the-so {
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 8px;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.vi-doanh-thu {
+  margin-top: 28px;
+}
+
+.vi-cho-tieu-de {
+  margin-top: 16px;
+}
+
+/* Bảng (.tb trong thiết kế) */
+.vi-bang {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.vi-bang th {
+  text-align: left;
+  color: var(--mau-chu-phu);
+  font-weight: 600;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+}
+
+.vi-bang td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+  vertical-align: middle;
+}
+
+.vi-ngay,
+.vi-gia,
+.vi-nhan {
+  white-space: nowrap;
+}
+
+.vi-khoa {
+  overflow-wrap: anywhere;
+}
+
+.vi-nhan {
+  font-weight: 800;
+  color: var(--mau-chinh);
+}
+
+.vi-nhan.da-hoan {
+  color: var(--mau-loi-dam);
+}
+
+.vi-bang td.vi-trong {
+  text-align: center;
+  color: var(--mau-chu-mo);
+  padding: 28px 8px;
+}
+
+.vi-phan-trang {
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .vi-bon-the {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===== Dưới 768px: mỗi lượt bán một thẻ: tên khóa và nhãn nguồn ở trên, bốn ô có nhãn nhỏ ở dưới ===== */
+@media (max-width: 767px) {
+  .vi-bang thead {
+    display: none;
+  }
+
+  .vi-bang,
+  .vi-bang tbody {
+    display: block;
+  }
+
+  .vi-bang tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'khoa nguon'
+      'ngay gia'
+      'muc nhan';
+    gap: 10px 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--mau-chinh-nhat);
+  }
+
+  .vi-bang td {
+    padding: 0;
+    border: 0;
+  }
+
+  .vi-bang tbody tr:has(.vi-trong) {
+    display: block;
+  }
+
+  .vi-bang td.vi-trong {
+    display: block;
+    padding: 20px 0;
+  }
+
+  .vi-khoa {
+    grid-area: khoa;
+    font-weight: 700;
+    align-self: center;
+  }
+
+  .vi-nguon {
+    grid-area: nguon;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .vi-ngay {
+    grid-area: ngay;
+  }
+
+  .vi-gia {
+    grid-area: gia;
+  }
+
+  .vi-muc-chia {
+    grid-area: muc;
+  }
+
+  .vi-nhan {
+    grid-area: nhan;
+    white-space: normal;
+  }
+
+  /* Nhãn nhỏ trước giá trị: "Ngày", "Giá bán", "Mức chia", "Bạn nhận" */
+  .vi-ngay::before,
+  .vi-gia::before,
+  .vi-muc-chia::before,
+  .vi-nhan::before {
+    content: attr(data-nhan);
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--mau-chu-mo);
+  }
+}
+
+@media (max-width: 480px) {
+  .vi-bon-the {
+    grid-template-columns: 1fr;
+  }
+}

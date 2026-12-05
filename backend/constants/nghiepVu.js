@@ -100,3 +100,26 @@ export const NGUONG_HOC_XONG_VIDEO_PHAN_TRAM = 90; // mốc đạt 90% thời l�
 // Đánh giá, báo cáo (Phần 16 mục 16.5, 16.6, 16.7; cột danh_gia.nhan_xet, ghi_chu của hai bảng báo cáo)
 export const NHAN_XET_DANH_GIA_TOI_DA = 1000;
 export const GHI_CHU_BAO_CAO_TOI_DA = 500;
+
+// Ví và rút tiền (Phần 17 mục 17.4, 17.5; cột so_tien DECIMAL(12,0), chu_tai_khoan VARCHAR(100) trong file SQL)
+export const SO_TIEN_RUT_TOI_THIEU = 100000;
+export const SO_TIEN_RUT_TOI_DA_CHU_SO = 12;
+export const CHU_TAI_KHOAN_TOI_DA = 100;
+// Frontend có bản giống hệt ở frontend/src/constants/nganHang.js
+export const CAC_NGAN_HANG = Object.freeze([
+  'Vietcombank',
+  'VietinBank',
+  'BIDV',
+  'Agribank',
+  'Techcombank',
+  'MB Bank',
+  'ACB',
+  'VPBank',
+  'Sacombank',
+  'TPBank',
+  'HDBank',
+  'VIB',
+  'SHB',
+  'OCB',
+  'MSB',
+]);

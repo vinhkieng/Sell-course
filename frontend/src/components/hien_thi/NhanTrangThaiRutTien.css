@@ -1,0 +1,15 @@
+/* Nhãn trạng thái yêu cầu rút tiền (.bd .wt, .ok, .rj trong thiet_ke/vi_rut_tien/) */
+.nhan-rut-tien.cho-duyet {
+  background: var(--mau-vang-nen);
+  color: var(--mau-vang-dam);
+}
+
+.nhan-rut-tien.da-chuyen {
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+}
+
+.nhan-rut-tien.tu-choi {
+  background: var(--mau-loi-nen);
+  color: var(--mau-loi-dam);
+}

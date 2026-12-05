@@ -6,3 +6,12 @@ const CHU_THUONG =
   'aàáảãạăằắẳẵặâầấẩẫậbcdđeèéẻẽẹêềếểễệfghiìíỉĩịjklmnoòóỏõọôồốổỗộơờớởỡợpqrstuùúủũụưừứửữựvwxyỳýỷỹỵz';
 
 export const CHU_VIET = CHU_THUONG + CHU_THUONG.toUpperCase();
+
+// Đổi sang chữ in hoa không dấu (Phần 17 mục 17.4): "Đỗ Văn Đức" thành "DO VAN DUC".
+// Tách dấu (NFD) rồi bỏ các dấu; chữ đ, Đ không tách được nên đổi riêng.
+export const doiInHoaKhongDau = (chu) =>
+  chu
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'D')
+    .toUpperCase();

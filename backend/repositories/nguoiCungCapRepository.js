@@ -41,3 +41,37 @@ export async function layChuyenGia(soNguoi) {
   );
   return rows;
 }
+
+// ===== Thông tin nhận tiền (Phần 17 mục 17.4, 17.5) =====
+
+// Ba cột thông tin nhận tiền (cùng có hoặc cùng NULL theo ràng buộc ck_nguoi_cung_cap_nhan_tien)
+export async function layThongTinNhanTien(idNguoiCungCap) {
+  const [[dong]] = await pool.query(
+    'SELECT ten_ngan_hang, so_tai_khoan, chu_tai_khoan FROM nguoi_cung_cap WHERE id = ?',
+    [idNguoiCungCap],
+  );
+  return dong;
+}
+
+export async function luuThongTinNhanTien(idNguoiCungCap, { ten_ngan_hang, so_tai_khoan, chu_tai_khoan }) {
+  await pool.query('UPDATE nguoi_cung_cap SET ten_ngan_hang = ?, so_tai_khoan = ?, chu_tai_khoan = ? WHERE id = ?', [
+    ten_ngan_hang,
+    so_tai_khoan,
+    chu_tai_khoan,
+    idNguoiCungCap,
+  ]);
+}
+
+// Khóa dòng người cung cấp và dòng nguoi_dung của người đó trong giao dịch gửi yêu cầu rút: hai lần gửi cùng lúc chạy
+// lần lượt; admin khóa tài khoản (Phần 21) cũng phải chờ. Trả thông tin nhận tiền kèm khoa, ly_do_khoa.
+export async function khoaDongNhanTien(idNguoiCungCap, conn) {
+  const [[dong]] = await conn.query(
+    `SELECT ncc.ten_ngan_hang, ncc.so_tai_khoan, ncc.chu_tai_khoan, nd.khoa, nd.ly_do_khoa
+       FROM nguoi_cung_cap ncc
+       JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung
+      WHERE ncc.id = ?
+        FOR UPDATE`,
+    [idNguoiCungCap],
+  );
+  return dong;
+}

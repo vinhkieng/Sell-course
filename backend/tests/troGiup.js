@@ -8,7 +8,8 @@ import pool from '../database/db.js';
 import { TEN_COOKIE_PHIEN, taoMaPhien } from '../lib/token.js';
 import { sinhMaGioiThieu } from '../lib/maGioiThieu.js';
 import { VAI_TRO } from '../constants/vaiTro.js';
-import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG, LOAI_BAI_HOC } from '../constants/trangThai.js';
+import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG, LOAI_BAI_HOC, NGUON_BAN } from '../constants/trangThai.js';
+import { MUC_CHIA_GIOI_THIEU, MUC_CHIA_MAC_DINH } from '../constants/nghiepVu.js';
 
 let dem = 0;
 
@@ -115,13 +116,20 @@ export async function khoaTaiKhoan(idNguoiDung, idQuanTriVien) {
   ]);
 }
 
-// Đơn hàng chèn thẳng vào database (Phần 13 chưa làm), đủ ràng buộc của file SQL. cacKhoa: [{ id, gia }].
+// Đơn hàng chèn thẳng vào database (Phần 13 chưa làm), đủ ràng buộc của file SQL.
+// cacKhoa: [{ id, gia, nguonBan?, ten? }]; nguồn mặc định 'Tự nhiên' (60%), 'Giới thiệu' thì 90%.
 // Đơn 'Đã thanh toán' cần thêm một dòng giao_dich_thanh_toan. Đã hoàn tiền thì cần id quản trị viên.
-// gioTruoc: lùi ngay_tao về trước bấy nhiêu giờ. Trả id đơn.
+// gioTruoc: lùi ngay_tao về trước bấy nhiêu giờ; ngayThanhToanTruoc: lùi thời điểm thanh toán (Phần 17). Trả id đơn.
 export async function taoDonHang(
   idHocVien,
   cacKhoa,
-  { trangThai = TRANG_THAI_DON_HANG.DA_THANH_TOAN, gioTruoc = 0, daHoanTien = 0, idQuanTriVien = null } = {},
+  {
+    trangThai = TRANG_THAI_DON_HANG.DA_THANH_TOAN,
+    gioTruoc = 0,
+    daHoanTien = 0,
+    idQuanTriVien = null,
+    ngayThanhToanTruoc = 0,
+  } = {},
 ) {
   const daThanhToan = trangThai === TRANG_THAI_DON_HANG.DA_THANH_TOAN;
   const [don] = await pool.query(
@@ -136,16 +144,25 @@ export async function taoDonHang(
   );
   for (const k of cacKhoa) {
     await pool.query(
-      `INSERT INTO chi_tiet_don_hang (id_don_hang, id_khoa_hoc, ten_khoa_hoc, gia, ti_le_chia, da_hoan_tien, id_quan_tri_vien)
-       VALUES (?, ?, 'Khóa kiểm thử', ?, 60, ?, ?)`,
-      [don.insertId, k.id, k.gia, daHoanTien, daHoanTien ? idQuanTriVien : null],
+      `INSERT INTO chi_tiet_don_hang (id_don_hang, id_khoa_hoc, ten_khoa_hoc, gia, nguon_ban, ti_le_chia, da_hoan_tien, id_quan_tri_vien)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        don.insertId,
+        k.id,
+        k.ten ?? 'Khóa kiểm thử',
+        k.gia,
+        k.nguonBan ?? NGUON_BAN.TU_NHIEN,
+        k.nguonBan === NGUON_BAN.GIOI_THIEU ? MUC_CHIA_GIOI_THIEU : MUC_CHIA_MAC_DINH,
+        daHoanTien,
+        daHoanTien ? idQuanTriVien : null,
+      ],
     );
   }
   if (daThanhToan) {
     const [gd] = await pool.query(
-      `INSERT INTO giao_dich_thanh_toan (id_cong_thanh_toan, id_don_hang, ma_don_cong_gui_ve, nguon_den, chu_ky_hop_le, du_lieu_goc)
-       VALUES (1, ?, 'kiemthu', 'Trình duyệt', 1, '{}')`,
-      [don.insertId],
+      `INSERT INTO giao_dich_thanh_toan (id_cong_thanh_toan, id_don_hang, ma_don_cong_gui_ve, nguon_den, chu_ky_hop_le, du_lieu_goc, thoi_diem_nhan_ket_qua)
+       VALUES (1, ?, 'kiemthu', 'Trình duyệt', 1, '{}', NOW() - INTERVAL ? DAY)`,
+      [don.insertId, ngayThanhToanTruoc],
     );
     await pool.query(
       'UPDATE don_hang SET trang_thai = ?, id_giao_dich_thanh_toan = ?, ngay_gui_cong_thanh_toan = NOW() WHERE id = ?',

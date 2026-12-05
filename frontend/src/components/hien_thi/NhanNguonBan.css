@@ -1,0 +1,16 @@
+/* Nhãn nguồn bán (.bd .ok, .hd trong thiet_ke/ho_so/ho_so_nguoi_cung_cap.html; màu "Học viên giới thiệu" theo
+   thiet_ke/quan_tri_don_hang/don_hang.html) */
+.nhan-nguon.gioi-thieu {
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+}
+
+.nhan-nguon.hoc-vien-gioi-thieu {
+  background: var(--mau-duong-nen);
+  color: var(--mau-duong-dam);
+}
+
+.nhan-nguon.tu-nhien {
+  background: var(--mau-xam-nen);
+  color: var(--mau-xam-dam);
+}

@@ -10,6 +10,13 @@ import * as nguoiDungRepo from '../repositories/nguoiDungRepository.js';
 // xóa cookie nhưng coi là khách để đơn vẫn được xử lý trước (không để học viên đã trả tiền mà đơn còn chờ chỉ vì cookie)
 const DUONG_PHIEN_HONG_LA_KHACH = new Set(['/api/thanh-toan/vnpay-tra-ve']);
 
+// Lỗi 401 tài khoản bị khóa (C4). Phần 17 dùng lại khi tài khoản bị khóa ngay lúc đang gửi yêu cầu rút.
+export const loiTaiKhoanBiKhoa = (lyDo) =>
+  loi401(`Tài khoản đã bị khóa. Lý do: ${lyDo}. Liên hệ hỗ trợ nếu bạn cho rằng có nhầm lẫn.`, {
+    ma: 'TAI_KHOAN_BI_KHOA',
+    them: { ly_do_khoa: lyDo },
+  });
+
 // Gắn toàn cục trong app.js, chạy ở MỌI đường có gửi kèm cookie ava_phien, kể cả đường công khai.
 // Kết quả: req.nguoiDung = người đang đăng nhập (kèm id_hoc_vien, id_nguoi_cung_cap, id_quan_tri_vien)
 // hoặc null nếu là khách.
@@ -34,10 +41,7 @@ export async function docPhien(req, res, next) {
   if (nguoiDung.khoa === 1) {
     xoaPhien(res);
     if (DUONG_PHIEN_HONG_LA_KHACH.has(req.path)) return next();
-    throw loi401(
-      `Tài khoản đã bị khóa. Lý do: ${nguoiDung.ly_do_khoa}. Liên hệ hỗ trợ nếu bạn cho rằng có nhầm lẫn.`,
-      { ma: 'TAI_KHOAN_BI_KHOA', them: { ly_do_khoa: nguoiDung.ly_do_khoa } },
-    );
+    throw loiTaiKhoanBiKhoa(nguoiDung.ly_do_khoa);
   }
 
   // Học viên đã xác nhận đăng nhập ở nơi khác (địa chỉ trong phiên khác địa chỉ đang lưu)

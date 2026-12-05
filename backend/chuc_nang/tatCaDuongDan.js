@@ -28,6 +28,7 @@ import tracNghiem from './trac_nghiem/tracNghiem.duongDan.js';
 import danhGiaBaoCao from './danh_gia_bao_cao/danhGiaBaoCao.duongDan.js';
 import viRutTien from './vi_rut_tien/viRutTien.duongDan.js';
 import thongBao from './thong_bao/thongBao.duongDan.js';
+import quanTriKhoaHoc from './quan_tri_khoa_hoc/quanTriKhoaHoc.duongDan.js';
 
 const router = Router();
 
@@ -68,5 +69,6 @@ router.use(tracNghiem);
 router.use(danhGiaBaoCao);
 router.use(viRutTien);
 router.use(thongBao);
+router.use(quanTriKhoaHoc);
 
 export default router;

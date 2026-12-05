@@ -124,3 +124,6 @@ export const CAC_NGAN_HANG = Object.freeze([
   'OCB',
   'MSB',
 ]);
+
+// Quản trị khóa học (Phần 19 mục 19.5)
+export const LY_DO_AN_TOI_DA = 255; // lý do ẩn, lý do gỡ vĩnh viễn (cột khoa_hoc.ly_do_an)

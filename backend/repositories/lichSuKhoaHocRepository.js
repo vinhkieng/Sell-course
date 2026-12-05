@@ -37,3 +37,43 @@ export async function kiemDoiGia(idKhoaHoc, soGio, conn = pool) {
     ? { co_the_doi_gia: false, doi_gia_lai_tu: dong.doi_lai_tu }
     : { co_the_doi_gia: true, doi_gia_lai_tu: null };
 }
+
+// ===== Quản trị khóa học (Phần 19) =====
+
+// Số lần khóa đã bị ẩn, dùng cho luật hai lần (Phần chung C15): người cung cấp tự ẩn không tính
+export async function demLanAn(idKhoaHoc, conn = pool) {
+  const [[dong]] = await conn.query(
+    'SELECT COUNT(*) AS so FROM lich_su_khoa_hoc WHERE id_khoa_hoc = ? AND hanh_dong IN (?, ?)',
+    [idKhoaHoc, HANH_DONG_LICH_SU.QUAN_TRI_VIEN_AN_KHOA, HANH_DONG_LICH_SU.HE_THONG_AN_DO_KHOA_TAI_KHOAN],
+  );
+  return dong.so;
+}
+
+export async function demTheoKhoa(idKhoaHoc) {
+  const [[dong]] = await pool.query('SELECT COUNT(*) AS so FROM lich_su_khoa_hoc WHERE id_khoa_hoc = ?', [idKhoaHoc]);
+  return dong.so;
+}
+
+// Một trang lịch sử của khóa, mới nhất ở trên; các dòng ghi cùng một giây thì dòng ghi sau đứng trên (mục 19.7)
+export async function layTrang(idKhoaHoc, soDong, boQua) {
+  const [rows] = await pool.query(
+    `SELECT ls.id, ls.ngay_tao, nd.ten_dang_nhap, ls.hanh_dong, ls.noi_dung_thay_doi, ls.gia_tri_cu, ls.gia_tri_moi,
+            ls.ghi_chu, ls.duong_dan_file_cu
+       FROM lich_su_khoa_hoc ls JOIN nguoi_dung nd ON nd.id = ls.id_nguoi_dung
+      WHERE ls.id_khoa_hoc = ?
+      ORDER BY ls.ngay_tao DESC, ls.id DESC
+      LIMIT ? OFFSET ?`,
+    [idKhoaHoc, soDong, boQua],
+  );
+  return rows;
+}
+
+// Đường dẫn file cũ của một dòng lịch sử thuộc khóa chưa xóa (mục 19.8); không có dòng hoặc không có file thì null
+export async function timFileCu(idDong) {
+  const [[dong]] = await pool.query(
+    `SELECT ls.duong_dan_file_cu FROM lich_su_khoa_hoc ls JOIN khoa_hoc kh ON kh.id = ls.id_khoa_hoc
+      WHERE ls.id = ? AND kh.da_xoa = 0`,
+    [idDong],
+  );
+  return dong?.duong_dan_file_cu ?? null;
+}

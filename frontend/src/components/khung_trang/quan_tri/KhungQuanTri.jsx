@@ -1,6 +1,6 @@
 // Khung khu quản trị: đầu trang "Quản trị" và menu dọc 8 mục, không có chân trang (Phần chung C9).
 // Theo thiet_ke/quan_tri_khoa_hoc/danh_sach_khoa_hoc.html.
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useCallback, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { laySoChoXuLy } from '../../../api/khungTrang.js'
 import DauTrangQuanTri from './DauTrangQuanTri.jsx'
@@ -21,11 +21,14 @@ const MUC = [
 function KhungQuanTri() {
   const { pathname } = useLocation()
   const [so, setSo] = useState({})
+  // Trang con gọi demLaiSo sau khi xử lý xong ngay tại chỗ, không chuyển mục (ẩn, gỡ khóa: Phần 19 kế hoạch câu U9)
+  const [lanDem, setLanDem] = useState(0)
+  const demLaiSo = useCallback(() => setLanDem((n) => n + 1), [])
 
   // Đọc lại ba con số mỗi lần chuyển mục, để số cập nhật sau khi admin xử lý xong
   useEffect(() => {
     laySoChoXuLy().then(setSo, () => {})
-  }, [pathname])
+  }, [pathname, lanDem])
 
   return (
     <div className="khung-quan-tri">
@@ -46,7 +49,7 @@ function KhungQuanTri() {
         <main className="kqt-giua">
           {/* Mở thẳng một mục mà code trang đó chưa tải xong thì menu vẫn hiện, phần giữa để trống (router/AppRouter.jsx) */}
           <Suspense fallback={null}>
-            <Outlet />
+            <Outlet context={{ demLaiSo }} />
           </Suspense>
         </main>
       </div>

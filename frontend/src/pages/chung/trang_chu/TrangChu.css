@@ -154,10 +154,11 @@
   text-decoration: underline;
 }
 
-/* auto-fill: ít khóa thì thẻ vẫn giữ bề rộng như khi đủ 4 thẻ */
+/* auto-fill: ít khóa thì thẻ vẫn giữ bề rộng như khi đủ 4 thẻ; tối đa 4 cột (đúng 4 khóa mỗi khối) nên màn rộng thì thẻ
+   to ra, không thêm cột trống (sửa sau Phần 19) */
 .tc-luoi-doc {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(250px, calc((100% - 3 * 24px) / 4 - 1px)), 1fr));
   gap: 24px;
 }
 
@@ -179,9 +180,10 @@
   line-height: 1.6;
 }
 
+/* Tối đa 6 cột (6 chuyên gia một hàng) */
 .tc-luoi-chuyen-gia {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(150px, calc((100% - 5 * 28px) / 6 - 1px)), 1fr));
   gap: 28px;
 }
 

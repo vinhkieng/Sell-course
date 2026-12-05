@@ -14,7 +14,7 @@ Làm sau Phần 8 (cần có vài khóa đang bán để thử).
 - Bấm vào bất kỳ chỗ nào trên banner thì mở địa chỉ gắn với banner đó (mặc định /khoa-hoc), vì nút trong ảnh chỉ là hình vẽ. Mỗi ảnh có chữ thay thế (alt) mô tả nội dung banner.
 - Cứ 5 giây tự chuyển sang banner kế, hiệu ứng mờ dần; hết banner cuối thì quay lại banner đầu. Rê chuột vào khối thì tạm dừng, rời chuột thì chạy tiếp. Bấm một chấm thì đếm lại 5 giây từ đầu.
 - Dưới khối có các chấm tròn, mỗi banner một chấm; chấm của banner đang hiện đậm màu; bấm chấm thì nhảy tới banner đó. Không có nút mũi tên qua lại (Phần chung C18). Chỉ có một banner thì không hiện chấm và không tự chuyển.
-- Khối banner nằm trong khung rộng tối đa 1200px, bo góc như khối mở đầu của thiết kế. Màn hẹp: ảnh thu nhỏ giữ đúng tỉ lệ 3:1, không cắt, không phải kéo ngang.
+- Khối banner nằm trong khung rộng tối đa bằng bề rộng trang công khai (1600px, biến --rong-toi-da trong frontend/src/styles/variables.css), bo góc như khối mở đầu của thiết kế; khung rộng ra thì cao ra theo tỉ lệ 3:1, không giới hạn chiều cao. Màn hẹp: ảnh thu nhỏ giữ đúng tỉ lệ 3:1, không cắt, không phải kéo ngang.
 - Danh sách banner lấy từ máy chủ (mục 9.5). Danh sách rỗng hoặc không tải được thì ẩn cả khối banner, các khối khác vẫn dùng bình thường.
 - Khối ba con số:
   - [Số] Học viên = số học viên khác nhau, tài khoản không bị khóa, còn ít nhất một dòng chi_tiet_don_hang có da_hoan_tien = 0 trong một đơn 'Đã thanh toán' (cùng cách tính với số học viên của từng khóa ở mục 9.4; học viên đã được hoàn tiền mọi khóa đã mua thì không tính).

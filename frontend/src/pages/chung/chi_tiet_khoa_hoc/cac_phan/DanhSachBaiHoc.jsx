@@ -7,6 +7,8 @@
 // tích trước mỗi bài, cuối hộp là khối "Thấy nội dung vi phạm?" (KhoiBaoCaoViPham). Ô của mục đang có phiếu chờ: có
 // dấu tích, mờ, kèm dòng "Bạn đã báo cáo, đang chờ xử lý"; ô phần giới thiệu khi khóa "Bị ẩn": chỉ mờ (kế hoạch Phần 16
 // câu U2). Trang tải lại (baoCaoCho đổi) thì bỏ hết ô đang tích (câu U7).
+// Cả dòng bài bấm được như bấm tên bài (sửa giao diện sau Phần 19): tên bài (liên kết hoặc nút) phủ một lớp trong suốt lên
+// cả dòng nên phím Tab, Enter vẫn dùng tên bài; ô tích báo cáo và nút "Xem thử" nằm nổi trên lớp đó nên bấm riêng được.
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { dinhDangSo } from '../../../../utils/dinhDang.js'
@@ -87,7 +89,7 @@ function DanhSachBaiHoc({ khoa, baiHoc, vaiTro, tienDo, baoCaoCho, onXemTracNghi
           const cach = cachBamBai(vaiTro, bai, khoa.trang_thai)
           return (
             <div key={bai.id} className="ctk-bai-khung">
-              <div className="ctk-bai">
+              <div className={`ctk-bai${cach === 'khong' ? '' : ' bam-duoc'}`}>
                 {coBaoCao && (
                   <input
                     type="checkbox"

@@ -122,9 +122,9 @@ function TrangQuanTriDanhMuc() {
         </div>
       </div>
 
-      <div className="hop qtdm-hop">
-        <div className="qtdm-khung-bang">
-          <table className="qtdm-bang">
+      <div className="hop hop-bang-qt">
+        <div className="khung-bang-qt">
+          <table className="bang-qt qtdm-bang">
             <thead>
               <tr>
                 <th>Tên danh mục</th>

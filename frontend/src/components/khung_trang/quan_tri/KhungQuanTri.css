@@ -3,8 +3,13 @@
   min-height: 100vh;
 }
 
+/* Trong khu quản trị, đầu trang "Quản trị" rộng bằng phần thân (--rong-quan-tri); ở trang hồ sơ admin rộng như khung hồ sơ */
+.khung-quan-tri .kqt-dau-ruot {
+  max-width: var(--rong-quan-tri);
+}
+
 .kqt-than {
-  max-width: 1280px;
+  max-width: var(--rong-quan-tri);
   margin: 0 auto;
   padding: 24px 24px 64px;
   display: flex;
@@ -91,6 +96,15 @@
   font-weight: 800;
   letter-spacing: -1px;
   margin: 0;
+}
+
+/* Màn rộng: khu quản trị rộng hết màn, lề hai bên 32px; đầu trang "Quản trị" thẳng hàng với phần thân */
+@media (min-width: 1600px) {
+  .kqt-than,
+  .khung-quan-tri .kqt-dau-ruot {
+    padding-left: var(--le-man-rong);
+    padding-right: var(--le-man-rong);
+  }
 }
 
 @media (max-width: 900px) {

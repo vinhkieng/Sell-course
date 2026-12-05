@@ -4,9 +4,9 @@
   flex: 1;
 }
 
-/* Mỗi dải nội dung rộng tối đa 1400px như thiết kế */
+/* Mỗi dải nội dung rộng gần hết màn hình (sửa sau Phần 19; thiết kế vẽ 1400px), màn từ 1600px chừa lề 32px mỗi bên */
 .th-vung {
-  max-width: 1400px;
+  max-width: var(--rong-trang-hoc);
   margin: 0 auto;
   padding: 0 24px 20px;
 }
@@ -48,7 +48,8 @@
   border-radius: 32px;
   padding: 22px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  /* Cột "Nội dung khóa học" 320px, màn rộng thì to dần theo màn tới 420px để cân với khung video */
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 22vw, 420px);
   grid-template-areas:
     'noi-dung cot'
     'duoi .';
@@ -281,6 +282,7 @@
 
 /* Một bài (.dl trong thiết kế) */
 .th-bai {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -288,6 +290,18 @@
   border-left: 3px solid transparent;
   border-top: 1px solid var(--mau-rap-vien);
   color: var(--mau-chu-tren-xanh);
+  cursor: pointer;
+}
+
+/* Cả dòng bài bấm được: tên bài phủ lớp trong suốt lên cả dòng; rê chuột thì nền dòng sáng nhẹ (sửa giao diện sau Phần 19) */
+.th-bai:not(.dang-mo):hover {
+  background: var(--mau-rap-nhan);
+}
+
+.th-bai-ten::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .th-bai.dang-mo {
@@ -325,7 +339,7 @@
   font-weight: 800;
 }
 
-.th-bai-ten:hover {
+.th-bai:hover .th-bai-ten {
   text-decoration: underline;
 }
 
@@ -545,128 +559,14 @@
   margin-left: auto;
 }
 
-/* ===== Xem PDF ===== */
-.th-pdf {
-  border-radius: 20px;
-  background: var(--mau-pdf-nen);
-  padding: 16px 16px 22px;
-}
-
-.th-pdf-thanh {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: 12px 18px;
-  background: var(--mau-trang);
-  border: 1px solid var(--mau-vien);
-  border-radius: 999px;
-}
-
-.th-pdf-ten {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.th-pdf-nhom {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.th-pdf-nhom-dau {
-  margin-left: auto;
-}
-
-.th-pdf-nut {
-  min-width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--mau-nen);
-  color: var(--mau-chu);
-  border: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 18px;
-}
-
-.th-pdf-nut.chu {
-  padding: 0 12px;
-  font-size: 14px;
-}
-
-.th-pdf-nut:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.th-pdf-phan-tram {
-  min-width: 46px;
-  text-align: center;
-}
-
-.th-pdf-tai-ve {
-  background: var(--mau-nhan);
-  color: var(--mau-chu);
-  font-weight: 800;
-  padding: 9px 20px;
-  border-radius: 999px;
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.th-pdf-tai-ve:hover {
-  filter: brightness(1.08);
-}
-
-/* Khung trang: cao tối đa 560px, cuộn bên trong; chừa sẵn chỗ thanh cuộn để bề rộng không đổi khi thanh cuộn hiện */
-.th-pdf-trang {
-  width: min(620px, 100%);
-  margin: 18px auto 0;
-  max-height: 560px;
-  overflow: auto;
-  scrollbar-gutter: stable;
-  background: var(--mau-trang);
-  border-radius: 6px;
-  box-shadow: var(--bong-trang-pdf), 0 2px 0 var(--mau-pdf-bong);
-}
-
-.th-pdf-trang canvas {
-  display: block;
-}
-
-.th-pdf-cham {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-}
-
-.th-pdf-cham span {
-  width: 8px;
-  height: 8px;
-  border-radius: 99px;
-  background: var(--mau-pdf-cham);
-}
-
-.th-pdf-cham span.dang-xem {
-  width: 22px;
-  background: var(--mau-chinh);
-}
-
-.th-pdf-so-trang {
-  text-align: center;
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mau-pdf-chu);
-}
-
 /* ===== Màn hẹp: cột bài xuống dưới tên bài, danh sách cao tối đa 420px ===== */
+@media (min-width: 1600px) {
+  .th-vung {
+    padding-left: var(--le-man-rong);
+    padding-right: var(--le-man-rong);
+  }
+}
+
 @media (max-width: 1023px) {
   .th-rap {
     grid-template-columns: minmax(0, 1fr);
@@ -736,19 +636,6 @@
     flex: 1;
     padding-left: 12px;
     padding-right: 12px;
-  }
-
-  .th-pdf {
-    padding: 10px 10px 16px;
-  }
-
-  .th-pdf-thanh {
-    border-radius: 20px;
-    padding: 12px 14px;
-  }
-
-  .th-pdf-nhom-dau {
-    margin-left: 0;
   }
 }
 

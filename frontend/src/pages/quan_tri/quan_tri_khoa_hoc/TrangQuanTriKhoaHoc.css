@@ -1,0 +1,61 @@
+/* Trang Khóa học của khu quản trị (thiet_ke/quan_tri_khoa_hoc/danh_sach_khoa_hoc.html) */
+.qtkh-bang-va-trang {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Bảng dùng kiểu chung .bang-qt.gon trong styles/base.css (.tb .ct trong thiết kế); bề rộng tối thiểu như thiết kế */
+.qtkh-bang {
+  min-width: 880px;
+}
+
+.qtkh-o-khoa {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 240px;
+  padding: 7px 0;
+}
+
+.qtkh-o-khoa b {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Ảnh bìa nhỏ cỡ 64x44 của bảng (.th trong thiết kế) */
+.qtkh-o-khoa .anh-bia-nho {
+  width: 64px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.qtkh-o-khoa .anh-bia-nho.mac-dinh::before {
+  bottom: -14px;
+  width: 36px;
+  height: 36px;
+}
+
+.qtkh-o-khoa .anh-bia-nho.mac-dinh::after {
+  right: 7px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+}
+
+.qtkh-ngay {
+  white-space: nowrap;
+}
+
+/* Khung chờ: các dòng bảng */
+.qtkh-cho-bang {
+  padding: 8px 12px;
+}
+
+.qtkh-dong-cho {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 58px;
+}

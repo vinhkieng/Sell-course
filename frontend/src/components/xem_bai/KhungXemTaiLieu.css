@@ -1,0 +1,146 @@
+/* Kiểu của khung xem tài liệu PDF (components/xem_bai/KhungXemTaiLieu.jsx) */
+.xem-pdf {
+  border-radius: 20px;
+  background: var(--mau-pdf-nen);
+  padding: 16px 16px 22px;
+}
+
+.xem-pdf-thanh {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 999px;
+}
+
+.xem-pdf-ten {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.xem-pdf-nhom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xem-pdf-nhom-dau {
+  margin-left: auto;
+}
+
+.xem-pdf-nut {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--mau-nen);
+  color: var(--mau-chu);
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.xem-pdf-nut.chu {
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.xem-pdf-nut:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.xem-pdf-phan-tram {
+  min-width: 46px;
+  text-align: center;
+}
+
+.xem-pdf-tai-ve {
+  background: var(--mau-nhan);
+  color: var(--mau-chu);
+  font-weight: 800;
+  padding: 9px 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.xem-pdf-tai-ve:hover {
+  filter: brightness(1.08);
+}
+
+/* Khung trang: cao tối đa 560px, cuộn bên trong; chừa sẵn chỗ thanh cuộn để bề rộng không đổi khi thanh cuộn hiện */
+.xem-pdf-trang {
+  width: min(620px, 100%);
+  margin: 18px auto 0;
+  max-height: 560px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  background: var(--mau-trang);
+  border-radius: 6px;
+  box-shadow: var(--bong-trang-pdf), 0 2px 0 var(--mau-pdf-bong);
+}
+
+.xem-pdf-trang canvas {
+  display: block;
+}
+
+.xem-pdf-cham {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.xem-pdf-cham span {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--mau-pdf-cham);
+}
+
+.xem-pdf-cham span.dang-xem {
+  width: 22px;
+  background: var(--mau-chinh);
+}
+
+.xem-pdf-so-trang {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mau-pdf-chu);
+}
+
+/* Nhãn "PDF, 1,2 MB" (.dt sáng trong thiết kế) */
+.xem-pdf-nhan {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mau-chu-phu);
+  background: var(--mau-nen);
+  border-radius: 999px;
+  padding: 4px 10px;
+  flex: none;
+}
+
+@media (max-width: 599px) {
+  .xem-pdf {
+    padding: 10px 10px 16px;
+  }
+
+  .xem-pdf-thanh {
+    border-radius: 20px;
+    padding: 12px 14px;
+  }
+
+  .xem-pdf-nhom-dau {
+    margin-left: 0;
+  }
+}

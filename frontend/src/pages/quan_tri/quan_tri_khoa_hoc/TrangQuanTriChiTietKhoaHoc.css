@@ -1,0 +1,554 @@
+/* Trang Chi tiết khóa học của khu quản trị (thiet_ke/quan_tri_khoa_hoc/khoa_*.html, xem_bai_*.html, lich_su_thay_doi.html) */
+.qtct {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Đường dẫn trên cùng "Khóa học / Chi tiết khóa học (quản trị)" (.crumb) */
+.qtct-duong-dan {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+}
+
+.qtct-duong-dan a:hover {
+  color: var(--mau-chinh);
+}
+
+.qtct-duong-dan b {
+  color: var(--mau-chu);
+  font-weight: 600;
+}
+
+.qtct-dau {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qtct-dau h1 {
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.qtct-dau-dong {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--mau-chu-phu);
+}
+
+.qtct-dau-dong b {
+  color: var(--mau-chu);
+}
+
+/* Tab "Nội dung": cột trái co giãn rộng hết chỗ còn lại, cột phải 320px vừa đủ khối lý do và hai nút, dính ở trên khi cuộn */
+.qtct-hai-cot {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.qtct-cot-trai {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qtct-cot-phai {
+  flex: 0 0 320px;
+  width: 320px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 16px;
+}
+
+.hop.qtct-khoi-anh {
+  padding: 20px;
+}
+
+/* Ảnh bìa 16:7, cao tối đa 360px khi cột rộng: ảnh thật cắt vừa khung giữ đúng tỉ lệ (object-fit: cover), khối màu cũng
+   cao tối đa như vậy. Chưa có ảnh thì khối trang trí như ảnh bìa nhỏ (một hình tròn, một khối bo góc) */
+.qtct-anh-bia {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  max-height: 360px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.qtct-anh-bia.mac-dinh {
+  position: relative;
+  overflow: hidden;
+  background: var(--nen-bia);
+}
+
+.qtct-anh-bia.mac-dinh::before,
+.qtct-anh-bia.mac-dinh::after {
+  content: '';
+  position: absolute;
+}
+
+/* Hình tròn và khối bo góc tính theo chiều cao khung để không phình ra khi khung bị giới hạn 360px */
+.qtct-anh-bia.mac-dinh::before {
+  left: 6%;
+  bottom: -24%;
+  height: 69%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tron-bia);
+}
+
+.qtct-anh-bia.mac-dinh::after {
+  right: 7%;
+  top: 14%;
+  height: 23%;
+  aspect-ratio: 1;
+  border-radius: 14%;
+  background: var(--vuong-bia);
+}
+
+.qtct-anh-bia.kieu-0 {
+  --nen-bia: var(--mau-xanh-nhat);
+  --tron-bia: var(--mau-chinh);
+  --vuong-bia: var(--mau-nhan);
+}
+
+.qtct-anh-bia.kieu-1 {
+  --nen-bia: var(--mau-vang-bia);
+  --tron-bia: var(--mau-nhan);
+  --vuong-bia: var(--mau-chu);
+}
+
+.qtct-anh-bia.kieu-2 {
+  --nen-bia: var(--mau-lam-nen);
+  --tron-bia: var(--mau-lam);
+  --vuong-bia: var(--mau-nhan);
+}
+
+.qtct-anh-bia.kieu-3 {
+  --nen-bia: var(--mau-tim-hong-nen);
+  --tron-bia: var(--mau-tim-hong);
+  --vuong-bia: var(--mau-nhan);
+}
+
+/* Khối "Thông tin khóa học" */
+.hop.qtct-thong-tin {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.qtct-thong-tin h2,
+.qtct-bai-hoc h2,
+.qtct-lich-su h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.qtct-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.qtct-nhan-o {
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+  margin-bottom: 4px;
+}
+
+.qtct-gia {
+  font-size: 22px;
+  color: var(--mau-chinh);
+}
+
+.qtct-mo-ta {
+  border-top: 1px solid var(--mau-chinh-nhat);
+  padding-top: 16px;
+}
+
+.qtct-mo-ta h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.qtct-mo-ta p {
+  max-width: var(--do-dai-dong-chu);
+  margin: 0 0 8px;
+  line-height: 1.7;
+  color: var(--mau-chu-phu);
+  overflow-wrap: anywhere;
+}
+
+/* Ba khối: mỗi khối một hàng rộng hết cột trái; các ý chia 2 cột, đầu dòng là chấm tròn xanh nhỏ */
+.hop.qtct-khoi-y {
+  padding: 24px;
+}
+
+.qtct-khoi-y h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+
+.qtct-cac-y {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 32px;
+}
+
+.qtct-y {
+  display: flex;
+  gap: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.qtct-y::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--mau-chinh);
+}
+
+/* Khối "Danh sách bài học" */
+.hop.qtct-bai-hoc {
+  padding: 28px;
+}
+
+.qtct-bai-hoc h2 {
+  margin-bottom: 4px;
+}
+
+.qtct-bai-hoc > p {
+  margin: 0 0 12px;
+  color: var(--mau-chu-phu);
+}
+
+.qtct-cuon-ngang {
+  overflow-x: auto;
+}
+
+.qtct-bang-bai {
+  min-width: 540px;
+  table-layout: fixed;
+}
+
+.qtct-cot-stt {
+  width: 56px;
+}
+
+.qtct-cot-loai {
+  width: 104px;
+}
+
+.qtct-cot-xem {
+  width: 148px;
+}
+
+.qtct-stt {
+  color: var(--mau-chinh);
+  font-weight: 800;
+}
+
+.qtct-ten-bai {
+  line-height: 1.4;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* Cả dòng bài bấm được, mở hộp xem bài như nút "Xem"; nền dòng đổi nhẹ khi rê chuột (kiểu chung .bang-qt) */
+.qtct-dong-bai {
+  cursor: pointer;
+}
+
+.qtct-nhan-loai {
+  background: var(--mau-nen);
+  min-width: 78px;
+  text-align: center;
+}
+
+/* Cột phải: khối xám lý do, học viên đã mua và hai nút đỏ */
+.hop.qtct-xu-ly {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qtct-khung-xam {
+  background: var(--mau-ly-do-an);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mau-chu-phu);
+  overflow-wrap: anywhere;
+}
+
+/* Lý do admin gõ nhiều dòng thì giữ xuống dòng */
+.qtct-khung-xam {
+  white-space: pre-line;
+}
+
+.qtct-nut-an,
+.qtct-nut-go {
+  width: 100%;
+  height: 52px;
+  border-radius: 999px;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qtct-nut-an {
+  border: 2px solid var(--mau-loi);
+  background: var(--mau-trang);
+  color: var(--mau-loi);
+  font-weight: 600;
+}
+
+.qtct-nut-an:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qtct-nut-go {
+  border: 0;
+  background: var(--mau-loi);
+  color: var(--mau-trang);
+  font-weight: 800;
+}
+
+.qtct-nut-go:hover {
+  filter: brightness(1.08);
+}
+
+/* Hộp ẩn, gỡ: ô lý do nhiều dòng (.fd, textarea.fi) */
+.qtct-o-ly-do {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qtct-o-ly-do label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.qtct-o-ly-do label i {
+  color: var(--mau-loi);
+  font-style: normal;
+  margin-left: 2px;
+}
+
+.qtct-o-ly-do textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 14px;
+  background: var(--mau-trang);
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--mau-chu);
+  resize: vertical;
+}
+
+.qtct-o-ly-do textarea::placeholder {
+  color: var(--mau-chu-goi-y-o);
+}
+
+.qtct-o-ly-do textarea:focus {
+  outline: 2px solid var(--mau-chinh);
+}
+
+.qtct-o-ly-do textarea[aria-invalid='true'] {
+  border-color: var(--mau-loi);
+  background: var(--mau-loi-nen-o);
+}
+
+.qtct-o-ly-do textarea[aria-invalid='true']:focus {
+  outline-color: var(--mau-loi);
+}
+
+.qtct-loi-o {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mau-loi);
+}
+
+.qtct-nhac {
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+}
+
+/* Hộp xem bài và hộp file cũ: phần giữa tự cuộn trong hộp rộng; tiêu đề cách nội dung như thiết kế */
+.hop-thoai.rong h2 + .qtct-hop-than {
+  margin-top: 14px;
+}
+
+.qtct-hop-than {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.qtct-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: var(--mau-chan-nen);
+}
+
+.qtct-do-dai {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+}
+
+.qtct-anh-cu {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+/* Tab "Lịch sử thay đổi" */
+.hop.qtct-lich-su {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qtct-lich-su h2 {
+  margin-bottom: 4px;
+}
+
+.qtct-lich-su p {
+  margin: 0;
+  color: var(--mau-chu-mo);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.qtct-lich-su-than {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qtct-bang-lich-su {
+  min-width: 880px;
+  table-layout: fixed;
+}
+
+.qtct-cot-thoi-diem {
+  width: 104px;
+}
+
+.qtct-cot-nguoi {
+  width: 122px;
+}
+
+.qtct-cot-hanh-dong {
+  width: 160px;
+}
+
+.qtct-cot-cu {
+  width: 118px;
+}
+
+.qtct-cot-moi {
+  width: 148px;
+}
+
+.qtct-cot-ghi-chu {
+  width: 130px;
+}
+
+.qtct-cot-file {
+  width: 88px;
+}
+
+.qtct-bang-lich-su td {
+  line-height: 1.4;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.qtct-o-xuong-dong {
+  overflow-wrap: anywhere;
+}
+
+/* Giá trị cũ, mới dài: một dòng, CSS tự thêm dấu ba chấm (Phần chung C18) */
+.qtct-o-cat {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qtct-file-cu {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--mau-chinh);
+  text-decoration: underline;
+}
+
+/* Màn hẹp: cột phải xuống dưới, không dính */
+@media (max-width: 1023px) {
+  .qtct-cot-phai {
+    flex: 1 1 100%;
+    width: auto;
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .qtct-cac-y {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hop.qtct-thong-tin,
+  .hop.qtct-bai-hoc,
+  .hop.qtct-lich-su {
+    padding: 20px;
+  }
+
+  .hop.qtct-khoi-anh,
+  .hop.qtct-khoi-y,
+  .hop.qtct-xu-ly {
+    padding: 16px;
+  }
+}

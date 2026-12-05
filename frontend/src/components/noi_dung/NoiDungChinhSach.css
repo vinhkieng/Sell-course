@@ -1,5 +1,11 @@
 /* Nội dung một điều chính sách, theo thiet_ke/chinh_sach_loi/chinh_sach_dieu_khoan.html.
    Dùng ở trang Chính sách và khung "Xem trước" Phần 24. */
+.noi-dung-dieu p,
+.noi-dung-dieu ul,
+.noi-dung-dieu h3 {
+  max-width: var(--do-dai-dong-chu);
+}
+
 .noi-dung-dieu p {
   font-size: 17px;
   line-height: 1.75;

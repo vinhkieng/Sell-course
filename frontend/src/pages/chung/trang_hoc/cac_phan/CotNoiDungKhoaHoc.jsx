@@ -6,6 +6,8 @@
 // đậm để tách khỏi nền tối của cột (câu U3).
 // Vào trang thì danh sách tự cuộn để bài đang mở nằm giữa khung (đặc tả 14.4, kế hoạch câu S2); chỉ cuộn bên trong cột,
 // không cuộn cả trang. Cột được tạo lại mỗi lần đổi bài nên lần nào mở bài cũng cuộn.
+// Cả dòng bài bấm được như bấm tên bài (sửa giao diện sau Phần 19): tên bài (liên kết, hoặc nút hiện dòng nhắc ở bài bị
+// khóa) phủ một lớp trong suốt lên cả dòng nên phím Tab, Enter vẫn dùng tên bài.
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { NGUOI_XEM, cauDongNhac, duongBaiHoc, duongDangNhap, soHaiChuSo } from '../../../../utils/chiTietKhoaHoc.js'

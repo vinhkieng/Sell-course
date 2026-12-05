@@ -1,18 +1,20 @@
-// Phần của trang Trang học: khung xem tài liệu PDF và thanh công cụ
-// Phần 14 mục 14.4, theo thiet_ke/trang_hoc/bai_tai_lieu.html. Vẽ từng trang bằng pdfjs-dist; pdfjs tự tải file từ
-// GET /api/bai-hoc/:id/tai-lieu (Phần chung C2). Thanh công cụ: tên file, "PDF, 1,2 MB", "−", phần trăm, "+", "Trước",
-// "x / y", "Sau", "Tải về" (kế hoạch câu U4: không có mũi tên, không có hai nút tròn hai bên trang). 100% là trang vừa bề
-// rộng khung; khung cao tối đa 560px, cuộn bên trong. Hàng chấm chỉ khi tài liệu có tối đa 20 trang.
+// Thành phần dùng chung: khung xem tài liệu PDF và thanh công cụ (trang học, Phần 14 mục 14.4; hộp xem bài tài liệu và
+// hộp file cũ của admin, Phần 19 mục 19.4, 19.7).
+// Theo thiet_ke/trang_hoc/bai_tai_lieu.html. Vẽ từng trang bằng pdfjs-dist; pdfjs tự tải file theo duongDan (Phần chung
+// C2). Thanh công cụ: tên file, "PDF, 1,2 MB" (không có tên file, dung lượng thì không hiện), "−", phần trăm, "+",
+// "Trước", "x / y", "Sau", "Tải về" (chỉ khi có duongTaiVe; kế hoạch Phần 14 câu U4: không có mũi tên, không có hai nút
+// tròn hai bên trang). 100% là trang vừa bề rộng khung; khung cao tối đa 560px, cuộn bên trong. Hàng chấm chỉ khi tài
+// liệu có tối đa 20 trang.
 import { useEffect, useRef, useState } from 'react'
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist'
 import duongWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import { duongTaiLieu } from '../../../../api/trangHoc.js'
-import { PHONG_TO, chuDungLuongPdf, coHangCham, doiPhongTo } from '../../../../utils/trangHoc.js'
+import { PHONG_TO, chuDungLuongPdf, coHangCham, doiPhongTo } from '../../utils/trangHoc.js'
+import './KhungXemTaiLieu.css'
 
 // pdfjs đọc PDF trong một luồng chạy riêng (worker) để trang không bị đứng
 GlobalWorkerOptions.workerSrc = duongWorker
 
-function KhungXemTaiLieu({ bai }) {
+function KhungXemTaiLieu({ duongDan, tenFile = null, dungLuong = null, duongTaiVe = null }) {
   const khungRef = useRef(null)
   const canvasRef = useRef(null)
   const [pdf, setPdf] = useState(null)
@@ -20,14 +22,14 @@ function KhungXemTaiLieu({ bai }) {
   const [phongTo, setPhongTo] = useState(100)
   const [rongKhung, setRongKhung] = useState(0)
 
-  // Tải file một lần cho mỗi bài; rời bài thì hủy
+  // Tải file một lần cho mỗi đường dẫn (mỗi bài); rời bài thì hủy
   useEffect(() => {
-    const viecTai = getDocument({ url: duongTaiLieu(bai.id) })
+    const viecTai = getDocument({ url: duongDan })
     viecTai.promise.then(setPdf, () => {})
     return () => {
       viecTai.destroy()
     }
-  }, [bai.id])
+  }, [duongDan])
 
   // Bề rộng khung đổi (xoay điện thoại, đổi cỡ cửa sổ, ẩn hoặc hiện cột bài) thì vẽ lại cho vừa
   useEffect(() => {
@@ -73,24 +75,24 @@ function KhungXemTaiLieu({ bai }) {
   }
 
   return (
-    <div className="th-pdf">
-      <div className="th-pdf-thanh">
-        <b className="th-pdf-ten">{bai.ten_file}</b>
-        <span className="th-nhan-loai sang">{chuDungLuongPdf(bai.dung_luong)}</span>
-        <span className="th-pdf-nhom th-pdf-nhom-dau">
+    <div className="xem-pdf">
+      <div className="xem-pdf-thanh">
+        {tenFile && <b className="xem-pdf-ten">{tenFile}</b>}
+        {dungLuong !== null && <span className="xem-pdf-nhan">{chuDungLuongPdf(dungLuong)}</span>}
+        <span className="xem-pdf-nhom xem-pdf-nhom-dau">
           <button
             type="button"
-            className="th-pdf-nut"
+            className="xem-pdf-nut"
             aria-label="Thu nhỏ"
             disabled={phongTo <= PHONG_TO.NHO_NHAT}
             onClick={() => setPhongTo((cu) => doiPhongTo(cu, -1))}
           >
             −
           </button>
-          <b className="th-pdf-phan-tram">{phongTo}%</b>
+          <b className="xem-pdf-phan-tram">{phongTo}%</b>
           <button
             type="button"
-            className="th-pdf-nut"
+            className="xem-pdf-nut"
             aria-label="Phóng to"
             disabled={phongTo >= PHONG_TO.LON_NHAT}
             onClick={() => setPhongTo((cu) => doiPhongTo(cu, 1))}
@@ -98,39 +100,41 @@ function KhungXemTaiLieu({ bai }) {
             +
           </button>
         </span>
-        <span className="th-pdf-nhom">
-          <button type="button" className="th-pdf-nut chu" disabled={trang <= 1} onClick={() => sangTrang(trang - 1)}>
+        <span className="xem-pdf-nhom">
+          <button type="button" className="xem-pdf-nut chu" disabled={trang <= 1} onClick={() => sangTrang(trang - 1)}>
             Trước
           </button>
           <b>{soTrang > 0 ? `${trang} / ${soTrang}` : ''}</b>
           <button
             type="button"
-            className="th-pdf-nut chu"
+            className="xem-pdf-nut chu"
             disabled={trang >= soTrang}
             onClick={() => sangTrang(trang + 1)}
           >
             Sau
           </button>
         </span>
-        <a className="th-pdf-tai-ve" href={duongTaiLieu(bai.id, true)}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
-          Tải về
-        </a>
+        {duongTaiVe && (
+          <a className="xem-pdf-tai-ve" href={duongTaiVe}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+            Tải về
+          </a>
+        )}
       </div>
 
-      <div ref={khungRef} className="th-pdf-trang">
+      <div ref={khungRef} className="xem-pdf-trang">
         <canvas ref={canvasRef} />
       </div>
 
       {soTrang > 0 && coHangCham(soTrang) && (
-        <div className="th-pdf-cham" aria-hidden="true">
+        <div className="xem-pdf-cham" aria-hidden="true">
           {Array.from({ length: soTrang }, (_, i) => (
             <span key={i} className={i + 1 === trang ? 'dang-xem' : undefined} />
           ))}
         </div>
       )}
       {soTrang > 0 && (
-        <div className="th-pdf-so-trang">
+        <div className="xem-pdf-so-trang">
           Trang {trang} / {soTrang}
         </div>
       )}

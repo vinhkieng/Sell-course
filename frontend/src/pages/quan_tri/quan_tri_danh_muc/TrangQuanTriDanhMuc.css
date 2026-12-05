@@ -13,47 +13,7 @@
   flex-wrap: wrap;
 }
 
-.hop.qtdm-hop {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* Bảng (.tw và .tb trong thiết kế) */
-.qtdm-khung-bang {
-  overflow-x: auto;
-  border: 1px solid var(--mau-chinh-nhat);
-  border-radius: 16px;
-}
-
-.qtdm-bang {
-  width: 100%;
-  min-width: 560px;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-
-.qtdm-bang th {
-  text-align: left;
-  color: var(--mau-chu-phu);
-  font-weight: 600;
-  padding: 14px 12px;
-  border-bottom: 1px solid var(--mau-chinh-nhat);
-  white-space: nowrap;
-  background: var(--mau-nen-nhat);
-}
-
-.qtdm-bang td {
-  height: 58px;
-  padding: 0 12px;
-  border-bottom: 1px solid var(--mau-chinh-nhat);
-}
-
-.qtdm-bang tbody tr:hover {
-  background: var(--mau-nen-nhat);
-}
-
+/* Bảng dùng kiểu chung .bang-qt trong styles/base.css; ở đây chỉ còn phần riêng của trang */
 .qtdm-chon {
   width: 18px;
   height: 18px;
@@ -142,10 +102,6 @@
 }
 
 @media (max-width: 600px) {
-  .hop.qtdm-hop {
-    padding: 16px;
-  }
-
   /* Điện thoại: bảng vừa khung, nút trong cột Hành động tự xuống dòng, không phải kéo ngang */
   .qtdm-bang {
     min-width: 0;

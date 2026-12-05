@@ -251,3 +251,139 @@ img {
     animation-iteration-count: infinite !important;
   }
 }
+
+/* ===== Bảng khu quản trị dùng chung (Phần 6, 19 đến 24; theo .box, .tw, .tb, .ct của thiet_ke/quan_tri_*) =====
+   Khối trắng chứa bảng: .hop.hop-bang-qt. Khung bảng: .khung-bang-qt (kéo ngang bên trong khi màn hẹp, trang không phải
+   kéo ngang). Bảng: .bang-qt; thêm .gon cho bảng nhiều cột (chữ 14px, ô hẹp hơn, nhãn nhỏ hơn). Nút "Xem" trong bảng: .nut-bang-qt. Nút lọc và tab kèm số: .nhom-nut-tab, .nut-tab (ngay dưới). Bề rộng tối thiểu riêng
+   của từng bảng và kiểu riêng ở màn hẹp đặt trong file .css của trang. */
+.hop.hop-bang-qt {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.khung-bang-qt {
+  overflow-x: auto;
+  border: 1px solid var(--mau-chinh-nhat);
+  border-radius: 16px;
+}
+
+.bang-qt {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.bang-qt th {
+  text-align: left;
+  color: var(--mau-chu-phu);
+  font-weight: 600;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+  white-space: nowrap;
+  background: var(--mau-nen-nhat);
+}
+
+.bang-qt td {
+  height: 58px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+}
+
+.bang-qt tbody tr:hover {
+  background: var(--mau-nen-nhat);
+}
+
+.bang-qt.gon {
+  font-size: 14px;
+}
+
+.bang-qt.gon th,
+.bang-qt.gon td {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.bang-qt.gon .nhan {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+/* Nút lọc và tab kèm số tròn của khu quản trị (.tab, .tab.on, .tab em trong thiết kế): nhóm .nhom-nut-tab, từng nút
+   .nut-tab, nút đang chọn thêm .dang-chon, số tròn đặt trong thẻ em. Dùng cho bộ lọc trạng thái và các tab của trang. */
+.nhom-nut-tab {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nut-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--mau-vien-o);
+  background: var(--mau-trang);
+  color: var(--mau-chu);
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.nut-tab:hover {
+  border-color: var(--mau-chinh);
+}
+
+.nut-tab em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mau-nen);
+}
+
+.nut-tab.dang-chon {
+  background: var(--mau-chinh);
+  border-color: var(--mau-chinh);
+  color: var(--mau-trang);
+  font-weight: 600;
+}
+
+.nut-tab.dang-chon em {
+  background: var(--mau-trang);
+  color: var(--mau-chu);
+}
+
+/* Nút viền xanh nhỏ trong cột Hành động, ví dụ "Xem" (.vb trong thiết kế) */
+.nut-bang-qt {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--mau-chinh);
+  background: var(--mau-trang);
+  color: var(--mau-chinh);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.nut-bang-qt:hover {
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+}
+
+@media (max-width: 600px) {
+  .hop.hop-bang-qt {
+    padding: 16px;
+  }
+}

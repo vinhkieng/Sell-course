@@ -8,20 +8,20 @@
 // được, tới khi có dữ liệu khóa mới rồi hiện mờ dần (Phần chung C9).
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
-import { layChiTietKhoaHoc } from '../../../api/chiTietKhoaHoc.js'
+import { layChiTietKhoaHoc, layTracNghiemXem } from '../../../api/chiTietKhoaHoc.js'
 import { ghiNhoGioiThieu } from '../../../api/gioiThieu.js'
 import { useAuth } from '../../../hooks/useAuth.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
 import { maCanGhiNho, tachDong } from '../../../utils/chiTietKhoaHoc.js'
 import TrangLoi from '../chinh_sach_loi/TrangLoi.jsx'
 import KhoaHocKhongKhaDung from '../../../components/khoi_bao/hoc_vien/KhoaHocKhongKhaDung.jsx'
+import HopXemTracNghiem from '../../../components/hop_thoai/HopXemTracNghiem.jsx'
 import KhoiThongTinKhoa from './cac_phan/KhoiThongTinKhoa.jsx'
 import DanhSachBaiHoc from './cac_phan/DanhSachBaiHoc.jsx'
 import KhungMuaHang from './cac_phan/KhungMuaHang.jsx'
 import KhoiChiaSe from './cac_phan/KhoiChiaSe.jsx'
 import KhoiCungDanhMuc from './cac_phan/KhoiCungDanhMuc.jsx'
 import KhoiDanhGia from './cac_phan/KhoiDanhGia.jsx'
-import HopXemTracNghiem from './cac_phan/HopXemTracNghiem.jsx'
 import ManChoChiTiet from './cac_phan/ManChoChiTiet.jsx'
 import './TrangChiTietKhoaHoc.css'
 
@@ -105,6 +105,9 @@ function TrangChiTietKhoaHoc() {
   // Dữ liệu đang hiện: có thể là của khóa trước khi đang tải khóa mới (dangTaiMoi)
   const duLieu = ketQua.duLieu
   const dangTaiMoi = ketQua.id !== id
+  // Hộp xem trắc nghiệm gọi đường của trang chi tiết (chủ khóa, admin), theo khóa đang hiện
+  const idKhoaDangHien = duLieu?.khoa_hoc?.id
+  const layCauHoi = useCallback((idBai) => layTracNghiemXem(idKhoaDangHien, idBai), [idKhoaDangHien])
 
   // Tên thẻ trình duyệt là tên khóa; rời trang thì trả lại tên cũ (kế hoạch câu U14)
   const tenKhoa = duLieu?.khoa_hoc?.ten_khoa_hoc
@@ -184,7 +187,7 @@ function TrangChiTietKhoaHoc() {
       <KhoiCungDanhMuc cacKhoa={duLieu.khoa_cung_danh_muc} />
 
       {baiTracNghiem && (
-        <HopXemTracNghiem key={baiTracNghiem.id} idKhoa={khoa.id} bai={baiTracNghiem} onDong={dongHopTracNghiem} />
+        <HopXemTracNghiem key={baiTracNghiem.id} bai={baiTracNghiem} layCauHoi={layCauHoi} onDong={dongHopTracNghiem} />
       )}
     </main>
   )

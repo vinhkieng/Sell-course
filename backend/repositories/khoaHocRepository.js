@@ -284,3 +284,53 @@ export async function khoaDocTrangThai(idKhoaHoc, conn) {
   const [[dong]] = await conn.query('SELECT trang_thai, da_xoa FROM khoa_hoc WHERE id = ? FOR SHARE', [idKhoaHoc]);
   return dong ?? null;
 }
+
+// ===== Quản trị khóa học (Phần 19) =====
+
+// Bảng nối và cột dùng chung cho admin: khóa, danh mục, người cung cấp. Tên người cung cấp là họ tên, trống thì tên
+// đăng nhập (mục 19.3, kế hoạch câu U11).
+const TU_BANG_QUAN_TRI = `
+  FROM khoa_hoc kh
+  JOIN danh_muc dm ON dm.id = kh.id_danh_muc
+  JOIN nguoi_cung_cap ncc ON ncc.id = kh.id_nguoi_cung_cap
+  JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung`;
+const COT_TEN_NGUOI_CUNG_CAP = "COALESCE(NULLIF(TRIM(nd.ho_ten), ''), nd.ten_dang_nhap) AS ten_nguoi_cung_cap";
+
+// Số khóa chưa xóa của bốn lựa chọn lọc (mục 19.3)
+export async function demQuanTri() {
+  const [[dong]] = await pool.query(
+    `SELECT COUNT(*) AS tat_ca, COALESCE(SUM(trang_thai = ?), 0) AS dang_ban,
+            COALESCE(SUM(trang_thai = ?), 0) AS bi_an, COALESCE(SUM(trang_thai = ?), 0) AS bi_go
+       FROM khoa_hoc WHERE da_xoa = 0`,
+    [TRANG_THAI_KHOA_HOC.DANG_BAN, TRANG_THAI_KHOA_HOC.BI_AN, TRANG_THAI_KHOA_HOC.BI_GO_VINH_VIEN],
+  );
+  return { tat_ca: dong.tat_ca, dang_ban: Number(dong.dang_ban), bi_an: Number(dong.bi_an), bi_go: Number(dong.bi_go) };
+}
+
+// Một trang danh sách khóa chưa xóa, mới nhất ở trên; trangThai null là tất cả (mục 19.3)
+export async function layTrangQuanTri(trangThai, soDong, boQua) {
+  const [rows] = await pool.query(
+    `SELECT kh.id, kh.ten_khoa_hoc, kh.anh_bia, dm.ten AS ten_danh_muc, ${COT_TEN_NGUOI_CUNG_CAP},
+            kh.ngay_tao, kh.trang_thai, kh.bi_an_boi
+       ${TU_BANG_QUAN_TRI}
+      WHERE kh.da_xoa = 0 AND (? IS NULL OR kh.trang_thai = ?)
+      ORDER BY kh.ngay_tao DESC, kh.id DESC
+      LIMIT ? OFFSET ?`,
+    [trangThai, trangThai, soDong, boQua],
+  );
+  return rows;
+}
+
+// Một khóa chưa xóa cho admin, kèm tên danh mục và tên người cung cấp (mục 19.4).
+// khoaDong = true thì khóa dòng khóa học trong giao dịch ẩn hoặc gỡ (mục 19.5). Không có thì null.
+export async function timChoQuanTri(idKhoaHoc, conn = pool, khoaDong = false) {
+  const [[dong]] = await conn.query(
+    `SELECT kh.id, kh.id_nguoi_cung_cap, kh.ten_khoa_hoc, kh.mo_ta, kh.anh_bia, kh.gia_ban, kh.hoc_duoc_gi, kh.yeu_cau,
+            kh.danh_cho_ai, kh.trang_thai, kh.bi_an_boi, kh.ly_do_an, dm.ten AS ten_danh_muc,
+            ${COT_TEN_NGUOI_CUNG_CAP}
+       ${TU_BANG_QUAN_TRI}
+      WHERE kh.id = ? AND kh.da_xoa = 0${khoaDong ? ' FOR UPDATE OF kh' : ''}`,
+    [idKhoaHoc],
+  );
+  return dong ?? null;
+}

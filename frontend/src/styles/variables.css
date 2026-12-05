@@ -119,5 +119,12 @@
   --font-chinh: 'Be Vietnam Pro', system-ui, sans-serif;
   --co-chu: 15px;
   --bo-goc: 10px;
-  --rong-toi-da: 1200px;
+  /* Bề rộng tối đa (sửa sau Phần 19): trang công khai cùng đầu trang, chân trang, hồ sơ, giỏ hàng, đặt hàng (--rong-toi-da);
+     khu quản trị và trang học rộng gần hết màn hình, không giới hạn, chỉ chừa lề --le-man-rong mỗi bên khi màn từ 1600px */
+  --rong-toi-da: 1600px;
+  --rong-quan-tri: none;
+  --rong-trang-hoc: none;
+  --le-man-rong: 32px;
+  /* Độ dài dòng vừa đọc của đoạn chữ dài (mô tả khóa, nội dung Chính sách) */
+  --do-dai-dong-chu: 80ch;
 }

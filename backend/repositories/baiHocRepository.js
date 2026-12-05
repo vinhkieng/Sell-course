@@ -168,3 +168,30 @@ export async function khoaDocBaiChuaXoa(idsBai, idKhoaHoc, conn) {
   );
   return rows.map((b) => b.id);
 }
+
+// ===== Quản trị khóa học (Phần 19) =====
+
+// Bài chưa xóa của khóa chưa xóa, ở mọi trạng thái khóa, để admin xem (mục 19.4). Không có thì null.
+export async function timChoQuanTri(idBai) {
+  const [[dong]] = await pool.query(
+    `SELECT bh.id, bh.so_thu_tu, bh.ten_bai_hoc, bh.loai, bh.duong_dan_file, bh.thoi_gian_lam_bai
+       FROM bai_hoc bh JOIN khoa_hoc kh ON kh.id = bh.id_khoa_hoc
+      WHERE bh.id = ? AND bh.da_xoa = 0 AND kh.da_xoa = 0`,
+    [idBai],
+  );
+  return dong ?? null;
+}
+
+// Bài (kể cả đã xóa) có thuộc khóa này không: kiểm mục ?muc=bai-<id> mở từ trang báo cáo (mục 19.6)
+export async function thuocKhoa(idBai, idKhoaHoc, conn = pool) {
+  const [[dong]] = await conn.query(
+    'SELECT EXISTS(SELECT 1 FROM bai_hoc WHERE id = ? AND id_khoa_hoc = ?) AS co',
+    [idBai, idKhoaHoc],
+  );
+  return dong.co === 1;
+}
+
+// Khóa bị gỡ vĩnh viễn: mọi bài (kể cả bài đã xóa) không còn chặn người khác đăng cùng file (Phần chung C3)
+export async function datKhongChanMaBam(idKhoaHoc, conn) {
+  await conn.query('UPDATE bai_hoc SET khong_chan_ma_bam = 1 WHERE id_khoa_hoc = ?', [idKhoaHoc]);
+}

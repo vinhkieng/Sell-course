@@ -47,3 +47,26 @@ export async function themNhieuPhieu({ idHocVien, cacMuc, lyDo, ghiChu }, conn) 
     cacMuc.map((m) => [idHocVien, m.idKhoaHoc ?? null, m.idBaiHoc ?? null, lyDo, ghiChu]),
   ]);
 }
+
+// ===== Quản trị khóa học (Phần 19) =====
+
+// Đổi kết quả phiếu khi admin ẩn hoặc gỡ khóa (mục 19.6): mọi phiếu đang chờ của khóa (phần giới thiệu và mọi bài, kể cả
+// bài đã xóa) và, khi trang mở từ trang báo cáo, mọi phiếu của đúng mục đó dù đã xử lý.
+// muc: null, { idKhoaHoc } (phần giới thiệu) hoặc { idBaiHoc }.
+export async function doiKetQuaKhiXuLyKhoa(conn, { idKhoaHoc, bienPhap, idQuanTriVien, muc }) {
+  let dieuKienMuc = '';
+  const thamSoMuc = [];
+  if (muc?.idBaiHoc) {
+    dieuKienMuc = ' OR id_bai_hoc = ?';
+    thamSoMuc.push(muc.idBaiHoc);
+  } else if (muc?.idKhoaHoc) {
+    dieuKienMuc = ' OR id_khoa_hoc = ?';
+    thamSoMuc.push(muc.idKhoaHoc);
+  }
+  await conn.query(
+    `UPDATE bao_cao_khoa_hoc SET bien_phap_xu_ly = ?, id_quan_tri_vien = ?
+      WHERE (bien_phap_xu_ly IS NULL
+             AND (id_khoa_hoc = ? OR id_bai_hoc IN (SELECT id FROM bai_hoc WHERE id_khoa_hoc = ?)))${dieuKienMuc}`,
+    [bienPhap, idQuanTriVien, idKhoaHoc, idKhoaHoc, ...thamSoMuc],
+  );
+}

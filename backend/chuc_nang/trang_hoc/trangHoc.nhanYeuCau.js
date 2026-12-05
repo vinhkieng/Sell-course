@@ -31,11 +31,11 @@ export async function ghiViTri(req, res) {
 }
 
 // ==========================================
-// DÙNG CHUNG: GỬI FILE TRONG LUU_TRU (Phần chung C12)
+// DÙNG CHUNG: GỬI FILE TRONG LUU_TRU (Phần chung C12; Phần 19 dùng lại cho admin xem bài và file cũ)
 // res.sendFile tự đọc tiêu đề Range và trả 206 kèm Content-Range để tua được. Cache-Control: private để máy trung gian
 // không giữ bản sao. Thiếu file thì 404; trình duyệt bỏ dở giữa chừng (khi tua) thì bỏ qua.
 // ==========================================
-function guiFile(res, next, duongDan, tenTaiVe) {
+export function guiFile(res, next, duongDan, tenTaiVe) {
   const tuyChon = { cacheControl: false, headers: { 'Cache-Control': 'private' } };
   const xongGui = (loi) => {
     if (loi && !res.headersSent) next(loi404());

@@ -1,4 +1,4 @@
-/* Khối banner đầu trang chủ (Phần 9 mục 9.3): khung rộng tối đa 1200px, bo góc như khối mở đầu của
+/* Khối banner đầu trang chủ (Phần 9 mục 9.3): khung rộng tối đa bằng trang công khai (--rong-toi-da), bo góc như khối mở đầu của
    thiet_ke/trang_chu/trang_chu.html, ảnh giữ tỉ lệ 3:1, chuyển banner bằng hiệu ứng mờ dần */
 .khoi-banner {
   max-width: var(--rong-toi-da);

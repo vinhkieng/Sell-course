@@ -14,10 +14,10 @@
 - Nguồn: Phần 19 mục 19.3, 19.8
 
 ## P19-02 Chi tiết khóa cho admin
-- Mục tiêu: đủ thông tin, học viên đã mua còn học được không.
+- Mục tiêu: đủ thông tin, trạng thái và lý do.
 - Dữ liệu: K1, K3, K4; K5.
 - Các bước: gọi GET /api/quan-tri/khoa-hoc/:id.
-- Kết quả mong đợi: thông tin, bài chưa xóa, trạng thái, lý do, số dòng lịch sử; K1 và K3 "vẫn học được", K4 "không học được"; K5 trả 404.
+- Kết quả mong đợi: thông tin, bài chưa xóa, trạng thái, lý do (K3 lý do ẩn, K4 lý do gỡ), số dòng lịch sử; không trả cờ học viên đã mua còn học được không; K5 trả 404.
 - Cách kiểm: Tự động
 - Nguồn: Phần 19 mục 19.4, 19.8
 
@@ -41,7 +41,7 @@
 - Mục tiêu: đếm lần ẩn từ lịch sử.
 - Dữ liệu: K1 sau P19-04, người cung cấp đăng lại về 'Đang bán'.
 - Các bước: admin ẩn K1 lần nữa với lý do "Tái phạm".
-- Kết quả mong đợi: K1 'Bị gỡ vĩnh viễn', bi_an_boi NULL, ly_do_an "Tái phạm"; lịch sử thêm 'Quản trị viên ẩn khóa' và 'Hệ thống gỡ vĩnh viễn'; mọi bài (kể cả đã xóa) khong_chan_ma_bam 1; chỉ một thông báo 'Khóa học bị gỡ vĩnh viễn' với lý do "Tái phạm"; phiếu chờ thành 'Gỡ vĩnh viễn'; người khác tải lên đúng file của K1 được (Phần 7); hvmua thấy "không khả dụng".
+- Kết quả mong đợi: K1 'Bị gỡ vĩnh viễn', bi_an_boi NULL, ly_do_an "Tái phạm"; lịch sử thêm 'Quản trị viên ẩn khóa' (cũ "Đang bán", mới "Bị ẩn (admin ẩn)") và 'Hệ thống gỡ vĩnh viễn' (cũ "Bị ẩn (admin ẩn)", mới "Bị gỡ vĩnh viễn"), cả hai ghi_chu "Tái phạm", dòng gỡ nằm trên; mọi bài (kể cả đã xóa) khong_chan_ma_bam 1; chỉ một thông báo 'Khóa học bị gỡ vĩnh viễn' với lý do "Tái phạm"; phiếu chờ thành 'Gỡ vĩnh viễn'; người khác tải lên đúng file của K1 được (Phần 7); hvmua thấy "không khả dụng".
 - Cách kiểm: Tự động
 - Nguồn: Phần 19 mục 19.5, 19.11; Phần 18 mục 18.4
 
@@ -54,9 +54,9 @@
 - Nguồn: Phần 19 mục 19.4, 19.11
 
 ## P19-07 Trạng thái không cho phép
-- Mục tiêu: chặn đúng bảng 19.4.
-- Dữ liệu: K3 'Admin ẩn'; K4 'Bị gỡ vĩnh viễn'.
-- Các bước: ẩn K3; ẩn K4; gỡ K4.
+- Mục tiêu: chặn đúng bảng 19.4 và chặn khi trạng thái khác lúc mở trang.
+- Dữ liệu: K3 'Admin ẩn'; K4 'Bị gỡ vĩnh viễn'; K2 'Tự ẩn'.
+- Các bước: ẩn K3; ẩn K4; gỡ K4; ẩn và gỡ K2 với trang_thai_luc_mo là 'Đang bán' (khác trạng thái thật).
 - Kết quả mong đợi: đều 409 "Trạng thái khóa học vừa thay đổi, vui lòng tải lại trang."; không ghi gì.
 - Cách kiểm: Tự động
 - Nguồn: Phần 19 mục 19.4, 19.8, 19.11
@@ -65,7 +65,7 @@
 - Mục tiêu: gỡ khóa đang bán hoặc bị ẩn.
 - Dữ liệu: K3 'Admin ẩn'.
 - Các bước: gọi POST /api/quan-tri/khoa-hoc/<K3>/go-vinh-vien với lý do.
-- Kết quả mong đợi: 'Bị gỡ vĩnh viễn'; lịch sử 'Quản trị viên gỡ vĩnh viễn', không có file cũ; mọi bài khong_chan_ma_bam 1; thông báo gỡ; phiếu chờ thành 'Gỡ vĩnh viễn'; file vẫn ở chỗ cũ.
+- Kết quả mong đợi: 'Bị gỡ vĩnh viễn'; lịch sử 'Quản trị viên gỡ vĩnh viễn' (cũ "Bị ẩn (admin ẩn)", mới "Bị gỡ vĩnh viễn", ghi_chu là lý do), không có file cũ; mọi bài khong_chan_ma_bam 1; thông báo gỡ; phiếu chờ thành 'Gỡ vĩnh viễn'; file vẫn ở chỗ cũ.
 - Cách kiểm: Tự động
 - Nguồn: Phần 19 mục 19.5
 
@@ -105,7 +105,7 @@
 - Mục tiêu: giao diện đúng thiết kế.
 - Dữ liệu: dữ liệu chung.
 - Các bước: mở /quan-tri/khoa-hoc; đổi bộ lọc; bấm "Xem"; xem tab "Nội dung", bấm "Xem" từng loại bài; xem tab "Lịch sử thay đổi", rê chuột vào giá trị dài, bấm "File cũ".
-- Kết quả mong đợi: dòng "Hiển thị 1-20 trên N khóa học (20 dòng mỗi trang)"; trang chi tiết có đường dẫn "Khóa học / Chi tiết khóa học (quản trị)", hai tab (tab lịch sử có số dòng); hộp video "Bài 05 - <tên>" với "Độ dài mm:ss, N MB"; hộp trắc nghiệm có "Trắc nghiệm, N câu, M phút" và nhãn "Đáp án đúng"; khối "Lý do ẩn:" hoặc "Lý do gỡ:", "Học viên đã mua: vẫn học được" hoặc "không học được"; tab lịch sử có dòng "Mọi thay đổi của khóa học đều được ghi lại. Mới nhất ở trên.", ô trống "-", giá trị dài cắt ngắn, CSS tự thêm dấu ba chấm, "Hiển thị N trên M thay đổi"; giống các màn thiet_ke/quan_tri_khoa_hoc/.
+- Kết quả mong đợi: dòng "Hiển thị 1-20 trên N khóa học (20 dòng mỗi trang)"; trang chi tiết có đường dẫn "Khóa học / Chi tiết khóa học (quản trị)", hai tab (tab lịch sử có số dòng); hộp video "Bài 05 - <tên>" với "Độ dài mm:ss, N MB"; hộp trắc nghiệm có "Trắc nghiệm, N câu, M phút" và nhãn "Đáp án đúng"; khối xám "Lý do ẩn:" hoặc "Lý do gỡ:" chỉ khi có lý do (khóa đang bán, tự ẩn không có khối xám), không có dòng "Học viên đã mua:"; ba khối "Bạn sẽ học được gì", "Yêu cầu trước khi học", "Dành cho ai" mỗi khối một hàng, các ý chia 2 cột (1 cột trên điện thoại); bấm vào bất kỳ chỗ nào trên dòng bài cũng mở hộp xem bài; tab lịch sử có dòng "Mọi thay đổi của khóa học đều được ghi lại. Mới nhất ở trên.", ô trống "-", giá trị dài cắt ngắn, CSS tự thêm dấu ba chấm, "Hiển thị 1-20 trên M thay đổi" (trang 2 của 25 dòng là "Hiển thị 21-25 trên 25 thay đổi"); giống các màn thiet_ke/quan_tri_khoa_hoc/.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 19 mục 19.3, 19.4, 19.7, 19.10
 
@@ -116,3 +116,11 @@
 - Kết quả mong đợi: nút đúng bảng 19.4 (admin ẩn thì nút ẩn mờ; bị gỡ thì không có nút); hộp "Ẩn khóa học này?" với ô "Lý do ẩn *" và dòng "Người cung cấp sẽ nhìn thấy lý do này."; hộp "Gỡ vĩnh viễn khóa học này?" với ô "Lý do gỡ *"; trống báo "Vui lòng nhập lý do"; xong có "Đã ẩn khóa học" hoặc "Đã gỡ vĩnh viễn khóa học" và trang tải lại.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 19 mục 19.4, 19.5, 19.10
+
+## P19-15 Hai admin ẩn cùng lúc
+- Mục tiêu: khóa dòng khóa học, hai lệnh ẩn gửi cùng lúc không cùng được tính.
+- Dữ liệu: một khóa 'Đang bán' chưa từng bị ẩn.
+- Các bước: gửi đồng thời hai lệnh POST /api/quan-tri/khoa-hoc/:id/an cùng khóa, cùng trang_thai_luc_mo 'Đang bán'.
+- Kết quả mong đợi: đúng một lệnh thành công, lệnh kia 409 "Trạng thái khóa học vừa thay đổi, vui lòng tải lại trang."; lịch sử chỉ có một dòng 'Quản trị viên ẩn khóa'; khóa 'Bị ẩn' 'Admin ẩn', không bị gỡ vĩnh viễn; chỉ một thông báo.
+- Cách kiểm: Tự động
+- Nguồn: Phần 19 mục 19.5, 19.8

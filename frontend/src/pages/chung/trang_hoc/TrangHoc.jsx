@@ -12,7 +12,7 @@
 // dừng đồng hồ. Có dữ liệu bài mới thì khung bài cũ bị gỡ hẳn, bài mới hiện mờ dần (Phần chung C9).
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { layBaiHoc } from '../../../api/trangHoc.js'
+import { layBaiHoc, duongTaiLieu } from '../../../api/trangHoc.js'
 import { useAuth } from '../../../hooks/useAuth.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
 import { LOAI_BAI } from '../../../utils/soanKhoaHoc.js'
@@ -41,7 +41,7 @@ import './TrangHoc.css'
 const MAU_ID = /^[1-9]\d{0,9}$/
 
 // Khung xem PDF kéo theo thư viện pdfjs-dist khá nặng nên chỉ tải khi mở bài tài liệu, các trang khác không phải tải
-const KhungXemTaiLieu = lazy(() => import('./cac_phan/KhungXemTaiLieu.jsx'))
+const KhungXemTaiLieu = lazy(() => import('../../../components/xem_bai/KhungXemTaiLieu.jsx'))
 
 function TrangHoc() {
   const { id, idBai } = useParams()
@@ -183,7 +183,12 @@ function TrangHoc() {
             {bai.loai === LOAI_BAI.TAI_LIEU && (
               // Lần đầu mở bài tài liệu còn phải tải code xem PDF: giữ chỗ bằng khối chờ cùng cỡ
               <Suspense fallback={<KhoiCho toi bo={20} className="th-cho-bai" />}>
-                <KhungXemTaiLieu bai={bai} />
+                <KhungXemTaiLieu
+                  duongDan={duongTaiLieu(bai.id)}
+                  duongTaiVe={duongTaiLieu(bai.id, true)}
+                  tenFile={bai.ten_file}
+                  dungLuong={bai.dung_luong}
+                />
               </Suspense>
             )}
             {bai.loai === LOAI_BAI.TRAC_NGHIEM && (

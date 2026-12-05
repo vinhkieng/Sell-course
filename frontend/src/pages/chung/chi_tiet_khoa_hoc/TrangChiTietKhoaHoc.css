@@ -127,7 +127,8 @@
   margin: 0 auto;
   padding: 16px 24px 72px;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  /* Cột phải bằng một phần ba như thiết kế nhưng không rộng quá 420px ở màn rộng (sửa sau Phần 19) */
+  grid-template-columns: minmax(0, 1fr) min(calc((100% - 32px) / 3), 420px);
   gap: 32px;
   align-items: start;
 }
@@ -204,6 +205,7 @@
 }
 
 .ctk-mo-ta p {
+  max-width: var(--do-dai-dong-chu);
   margin: 0 0 12px;
   line-height: 1.7;
   color: var(--mau-chu-phu);
@@ -285,6 +287,37 @@
 
 .ctk-bai-ten.khong-bam:hover {
   color: inherit;
+}
+
+/* Cả dòng bài bấm được: tên bài phủ lớp trong suốt lên cả dòng; ô tích và nút "Xem thử" nổi trên lớp đó.
+   Dòng lùi ra hai bên 10px để nền đổi màu khi rê chuột không sát chữ (sửa giao diện sau Phần 19). */
+.ctk-bai.bam-duoc {
+  position: relative;
+  margin: 0 -10px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.ctk-bai.bam-duoc:hover {
+  background: var(--mau-nen-nhat);
+}
+
+.ctk-bai.bam-duoc:hover .ctk-bai-ten {
+  color: var(--mau-chinh);
+}
+
+.ctk-bai.bam-duoc .ctk-bai-ten::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.ctk-bai.bam-duoc .ctk-o-tich,
+.ctk-bai.bam-duoc .ctk-nut-xem-thu {
+  position: relative;
+  z-index: 1;
 }
 
 .ctk-o-khoa {
@@ -911,76 +944,6 @@ label.ctk-bai:has(.ctk-o-tich:disabled) {
 .ctk-goi-y-sao.loi {
   color: var(--mau-loi);
   font-weight: 500;
-}
-
-/* ===== Hộp xem bài trắc nghiệm (chủ khóa, admin) ===== */
-.ctk-tn-nhan {
-  font-size: 14px;
-  color: var(--mau-chu-mo);
-  margin: 0 0 20px;
-}
-
-.ctk-tn-cuon {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding-right: 6px;
-}
-
-.ctk-tn-cau {
-  font-size: 17px;
-  font-weight: 800;
-  margin: 0 0 12px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.ctk-tn-lua-chon {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ctk-tn-mot {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border: 1.5px solid var(--mau-chinh-nhat);
-  border-radius: 14px;
-  background: var(--mau-trang);
-  font-size: 16px;
-}
-
-.ctk-tn-mot span:first-of-type {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.ctk-tn-mot b {
-  width: 22px;
-  flex: none;
-  color: var(--mau-chu-phu);
-}
-
-.ctk-tn-mot.dung {
-  border-color: var(--mau-dung);
-  background: var(--mau-dung-nen);
-}
-
-.ctk-tn-dung {
-  margin-left: auto;
-  flex: none;
-  background: var(--mau-dung);
-  color: var(--mau-trang);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
 }
 
 /* ===== Khung mua hàng ===== */

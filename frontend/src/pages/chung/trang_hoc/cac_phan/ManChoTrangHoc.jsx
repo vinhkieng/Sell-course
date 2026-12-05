@@ -1,7 +1,7 @@
 // Phần của trang Trang học: khung chờ lúc mở trang lần đầu (tên khóa, khung bài, cột bài, tên bài)
 // Phần chung C9, dòng "Chuyển trang": khối đúng hình dáng khung tối kiểu rạp, không có chữ. Sang bài khác của cùng khóa thì
 // trang học không dùng khung này mà giữ bài cũ hơi mờ tới khi có bài mới.
-import KhoiCho from '../../../../components/hien_thi/KhoiCho.jsx'
+import KhoiCho from '../../../../components/cho_tai/KhoiCho.jsx'
 
 function ManChoTrangHoc() {
   return (

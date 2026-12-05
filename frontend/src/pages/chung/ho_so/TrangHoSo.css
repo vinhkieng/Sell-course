@@ -211,7 +211,7 @@
   margin: 0;
 }
 
-/* Thẻ khóa trong mục "Quản lý khóa học" (cac_phan/TheKhoaHocCuaToi.jsx, thiet_ke/ho_so/ho_so_nguoi_cung_cap.html) */
+/* Thẻ khóa trong mục "Quản lý khóa học" (cac_phan/nguoi_cung_cap/quan_ly_khoa_hoc/TheKhoaQuanLy.jsx, thiet_ke/ho_so/ho_so_nguoi_cung_cap.html) */
 .hs-the-khoa {
   display: flex;
   gap: 20px;

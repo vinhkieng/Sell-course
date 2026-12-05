@@ -7,8 +7,8 @@
 // dải ngay dưới nút (mục 13.7, kế hoạch câu U7). kiemTraLai: { dangKiem, ketQua, kiemTra } của hooks/useKiemTraLai.js.
 import { Link } from 'react-router-dom'
 import { dinhDangNgayGio } from '../../../../utils/dinhDang.js'
-import NhanTrangThaiDon from '../../../../components/hien_thi/NhanTrangThaiDon.jsx'
-import DaiKiemTraLai from '../../../../components/hien_thi/DaiKiemTraLai.jsx'
+import NhanTrangThaiDon from '../../../../components/nhan/NhanTrangThaiDon.jsx'
+import DaiKiemTraLai from '../../../../components/khoi_bao/hoc_vien/DaiKiemTraLai.jsx'
 import KhungThongTinDon from './KhungThongTinDon.jsx'
 import DongThongTin from './DongThongTin.jsx'
 

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useThongBao } from '../../../hooks/useThongBao.js'
 import { layTrangDanhMuc, themDanhMuc, doiTenDanhMuc, xoaDanhMuc, gopDanhMuc } from '../../../api/quanTriDanhMuc.js'
 import HopThoai from '../../../components/hop_thoai/HopThoai.jsx'
-import PhanTrang from '../../../components/hien_thi/PhanTrang.jsx'
+import PhanTrang from '../../../components/dieu_huong/PhanTrang.jsx'
 import HopTenDanhMuc from './cac_phan/HopTenDanhMuc.jsx'
 import './TrangQuanTriDanhMuc.css'
 

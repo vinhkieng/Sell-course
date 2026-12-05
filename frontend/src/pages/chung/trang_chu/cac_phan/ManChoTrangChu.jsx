@@ -1,7 +1,7 @@
 // Phần của trang Trang chủ: khung chờ lúc đang tải (ba con số, danh mục, khóa học nổi bật)
 // Phần chung C9, dòng "Chuyển trang": khối xám đúng hình dáng các khối của trang, không có chữ.
-import KhoiCho from '../../../../components/hien_thi/KhoiCho.jsx'
-import TheKhoaHocCho from '../../../../components/khoa_hoc/TheKhoaHocCho.jsx'
+import KhoiCho from '../../../../components/cho_tai/KhoiCho.jsx'
+import TheKhoaHocCho from '../../../../components/the_khoa_hoc/TheKhoaHocCho.jsx'
 
 function ManChoTrangChu() {
   return (

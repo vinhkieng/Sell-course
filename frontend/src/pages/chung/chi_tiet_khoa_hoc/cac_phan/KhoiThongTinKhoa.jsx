@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { dinhDangDiemTrungBinh, dinhDangSo, tenCongKhai } from '../../../../utils/dinhDang.js'
 import { duongAnhBia } from '../../../../utils/quanLyKhoaHoc.js'
 import { doanDau } from '../../../../utils/chiTietKhoaHoc.js'
-import AnhGiuCho from '../../../../components/hien_thi/AnhGiuCho.jsx'
+import AnhGiuCho from '../../../../components/anh/AnhGiuCho.jsx'
 
 function KhoiThongTinKhoa({ khoa, danhGia }) {
   return (

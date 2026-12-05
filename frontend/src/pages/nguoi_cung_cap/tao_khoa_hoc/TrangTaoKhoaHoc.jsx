@@ -21,11 +21,11 @@ import {
   taoDuLieuDang,
   xoaBai,
 } from '../../../utils/soanKhoaHoc.js'
-import ThanhBuoc from '../../../components/khoa_hoc/ThanhBuoc.jsx'
-import Buoc1ThongTinKhoaHoc from '../../../components/khoa_hoc/Buoc1ThongTinKhoaHoc.jsx'
-import Buoc2BaiHoc from '../../../components/khoa_hoc/Buoc2BaiHoc.jsx'
-import ManSoanBai from '../../../components/khoa_hoc/ManSoanBai.jsx'
-import '../../../components/khoa_hoc/SoanKhoaHoc.css'
+import ThanhBuoc from '../../../components/soan_khoa_hoc/nguoi_cung_cap/ThanhBuoc.jsx'
+import Buoc1ThongTinKhoaHoc from '../../../components/soan_khoa_hoc/nguoi_cung_cap/Buoc1ThongTinKhoaHoc.jsx'
+import Buoc2BaiHoc from '../../../components/soan_khoa_hoc/nguoi_cung_cap/Buoc2BaiHoc.jsx'
+import ManSoanBai from '../../../components/soan_khoa_hoc/nguoi_cung_cap/ManSoanBai.jsx'
+import '../../../components/soan_khoa_hoc/nguoi_cung_cap/SoanKhoaHoc.css'
 
 const THIEU_HO_SO = 'Hãy cập nhật họ tên và số điện thoại trong hồ sơ trước khi tạo khóa học.'
 const VE_QUAN_LY = '/ho-so#quan-ly-khoa-hoc'

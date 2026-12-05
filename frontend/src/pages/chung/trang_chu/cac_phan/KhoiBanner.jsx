@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { layBanner } from '../../../../api/trangChu.js'
-import AnhGiuCho from '../../../../components/hien_thi/AnhGiuCho.jsx'
+import AnhGiuCho from '../../../../components/anh/AnhGiuCho.jsx'
 import './KhoiBanner.css'
 
 const CHUYEN_SAU_MS = 5000

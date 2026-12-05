@@ -12,10 +12,10 @@ import { useThongBao } from '../../../../hooks/useThongBao.js'
 import { dinhDangDiemTracNghiem } from '../../../../utils/dinhDang.js'
 import { CHE_DO, tieuDeBai } from '../../../../utils/trangHoc.js'
 import { chuSoCauThoiGian, docTraLoiMoBai, doiCauHoiXem } from '../../../../utils/tracNghiem.js'
-import ManGioiThieuTracNghiem from './ManGioiThieuTracNghiem.jsx'
-import ManLamBai from './ManLamBai.jsx'
+import ManGioiThieuTracNghiem from './hoc_vien/ManGioiThieuTracNghiem.jsx'
+import ManLamBai from './hoc_vien/ManLamBai.jsx'
 import DanhSachDapAn from './DanhSachDapAn.jsx'
-import HopKetQuaTracNghiem from './HopKetQuaTracNghiem.jsx'
+import HopKetQuaTracNghiem from './hoc_vien/HopKetQuaTracNghiem.jsx'
 import './KhungTracNghiem.css'
 
 // Khung trắng trống trong lúc chờ dữ liệu, để cột bài bên phải không co lại

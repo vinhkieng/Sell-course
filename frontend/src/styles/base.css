@@ -165,7 +165,7 @@ img {
   fill: var(--mau-nhan);
 }
 
-/* Ảnh đại diện (components/hien_thi/AnhDaiDien.jsx) */
+/* Ảnh đại diện (components/anh/AnhDaiDien.jsx) */
 .anh-dai-dien {
   flex: none;
   border-radius: 50%;
@@ -202,7 +202,7 @@ img {
   animation: hien-dan 180ms ease-out;
 }
 
-/* Ảnh (components/hien_thi/AnhGiuCho.jsx): đang tải thì nền màu nhạt, vừa tải xong thì mờ dần */
+/* Ảnh (components/anh/AnhGiuCho.jsx): đang tải thì nền màu nhạt, vừa tải xong thì mờ dần */
 .anh-giu-cho.cho {
   background-color: var(--mau-cho);
 }
@@ -222,7 +222,7 @@ img {
   transition: opacity 150ms;
 }
 
-/* Vòng xoay báo đang xử lý, ví dụ "Đang kiểm tra với VNPay" (components/hien_thi/DaiKiemTraLai.jsx).
+/* Vòng xoay báo đang xử lý, ví dụ "Đang kiểm tra với VNPay" (components/khoi_bao/hoc_vien/DaiKiemTraLai.jsx).
    Mọi vòng xoay mới dùng lớp này để có ngoại lệ giảm chuyển động bên dưới. */
 @keyframes vong-xoay {
   to {

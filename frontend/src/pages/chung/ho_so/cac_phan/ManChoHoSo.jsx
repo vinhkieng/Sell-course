@@ -1,7 +1,7 @@
 // Phần của trang Hồ sơ cá nhân: khung chờ của cột bên phải lúc đang tải hồ sơ (mục Thông tin cá nhân, mục Đổi mật khẩu)
 // Phần chung C9, dòng "Chuyển trang": khối xám đúng hình dáng các mục, không có chữ. Menu bên trái hiện ngay vì đã có
 // thông tin người đang đăng nhập.
-import KhoiCho from '../../../../components/hien_thi/KhoiCho.jsx'
+import KhoiCho from '../../../../components/cho_tai/KhoiCho.jsx'
 
 // Một ô nhập dạng chờ: nhãn và ô cao 48px như ô nhập ở hồ sơ
 function ONhapCho() {

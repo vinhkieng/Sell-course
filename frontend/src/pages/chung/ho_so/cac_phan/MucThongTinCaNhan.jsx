@@ -12,7 +12,7 @@ import {
   ngayHienThiSangLuu,
   ngayLuuSangHienThi,
 } from '../../../../utils/kiemTraHoSo.js'
-import AnhDaiDien from '../../../../components/hien_thi/AnhDaiDien.jsx'
+import AnhDaiDien from '../../../../components/anh/AnhDaiDien.jsx'
 import ONhapChung from '../../../../components/bieu_mau/ONhapChung.jsx'
 
 const ANH_SAI = 'Ảnh phải là jpg hoặc png, tối đa 2MB'

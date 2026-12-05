@@ -6,7 +6,7 @@
 // onAn, onDangLai, onXoa: hàm async của trang cha (gọi máy chủ, báo kết quả).
 import { useState } from 'react'
 import HopThoai from '../../../../components/hop_thoai/HopThoai.jsx'
-import HopCamKet from '../../../../components/khoa_hoc/HopCamKet.jsx'
+import HopCamKet from '../../../../components/soan_khoa_hoc/nguoi_cung_cap/HopCamKet.jsx'
 import { laBiGo, laDangBan, laTuAn, lyDoKhongXoa } from '../../../../utils/quanLyKhoaHoc.js'
 
 function KhoiAnXoaKhoaHoc({ khoa, onAn, onDangLai, onXoa }) {

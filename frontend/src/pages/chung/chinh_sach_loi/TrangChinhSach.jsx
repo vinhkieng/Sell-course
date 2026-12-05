@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { layChinhSach } from '../../../api/chinhSach.js'
 import { dinhDangNgay } from '../../../utils/dinhDang.js'
 import { useThongBao } from '../../../hooks/useThongBao.js'
-import NoiDungChinhSach from '../../../components/hien_thi/NoiDungChinhSach.jsx'
+import NoiDungChinhSach from '../../../components/noi_dung/NoiDungChinhSach.jsx'
 import './TrangChinhSach.css'
 
 function TrangChinhSach() {

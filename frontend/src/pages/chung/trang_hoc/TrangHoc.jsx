@@ -27,7 +27,7 @@ import {
 } from '../../../utils/trangHoc.js'
 import { ghiDiemVaoTienDo } from '../../../utils/tracNghiem.js'
 import TrangLoi from '../chinh_sach_loi/TrangLoi.jsx'
-import KhoaHocKhongKhaDung from '../../../components/khoa_hoc/KhoaHocKhongKhaDung.jsx'
+import KhoaHocKhongKhaDung from '../../../components/khoi_bao/hoc_vien/KhoaHocKhongKhaDung.jsx'
 import DaiHocThu from './cac_phan/DaiHocThu.jsx'
 import KhungPhatVideo from './cac_phan/KhungPhatVideo.jsx'
 import CotNoiDungKhoaHoc from './cac_phan/CotNoiDungKhoaHoc.jsx'
@@ -35,7 +35,7 @@ import PhanDuoiBaiHoc from './cac_phan/PhanDuoiBaiHoc.jsx'
 import KhoiBaiTiepTheo from './cac_phan/KhoiBaiTiepTheo.jsx'
 import KhungTracNghiem from './cac_phan/KhungTracNghiem.jsx'
 import ManChoTrangHoc from './cac_phan/ManChoTrangHoc.jsx'
-import KhoiCho from '../../../components/hien_thi/KhoiCho.jsx'
+import KhoiCho from '../../../components/cho_tai/KhoiCho.jsx'
 import './TrangHoc.css'
 
 const MAU_ID = /^[1-9]\d{0,9}$/

@@ -3,7 +3,7 @@
 // Phần 13 mục 13.7, 13.10, theo thiet_ke/dat_hang_thanh_toan/thanh_toan_thanh_cong.html, chi_tiet_don_hang.html.
 // Ở 375px mỗi khóa gồm ảnh nhỏ và tên, giá xuống dưới tên (kế hoạch câu U2).
 import { dinhDangSo, dinhDangTien } from '../../../../utils/dinhDang.js'
-import AnhBiaNho from '../../../../components/hien_thi/AnhBiaNho.jsx'
+import AnhBiaNho from '../../../../components/anh/AnhBiaNho.jsx'
 import './KhungThongTinDon.css'
 
 function KhungThongTinDon({ children, khoaHoc, tongTien }) {

@@ -11,7 +11,7 @@ import { useThongBao } from '../../../../hooks/useThongBao.js'
 import { CHE_DO, nhanLoaiBaiHoc, tieuDeBai } from '../../../../utils/trangHoc.js'
 import { LOAI_BAI } from '../../../../utils/soanKhoaHoc.js'
 import { DA_GUI_BAO_CAO, LY_DO_BAO_CAO_KHOA_HOC } from '../../../../utils/danhGiaBaoCao.js'
-import HopBaoCao from '../../../../components/hop_thoai/HopBaoCao.jsx'
+import HopBaoCao from '../../../../components/hop_thoai/hoc_vien/HopBaoCao.jsx'
 
 function PhanDuoiBaiHoc({ idKhoa, bai, cheDo, diem, coPhieuCho, onTaiLai }) {
   const hienThongBao = useThongBao()

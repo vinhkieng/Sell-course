@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 import { dinhDangSo, dinhDangTien, tenCongKhai } from '../../../../utils/dinhDang.js'
 import { duongAnhBia } from '../../../../utils/quanLyKhoaHoc.js'
 import { TINH_TRANG } from '../../../../utils/gioHang.js'
-import AnhGiuCho from '../../../../components/hien_thi/AnhGiuCho.jsx'
+import AnhGiuCho from '../../../../components/anh/AnhGiuCho.jsx'
 
 const NHAN = {
   [TINH_TRANG.KHONG_CON_BAN]: ['Không còn bán', 'khong-ban'],

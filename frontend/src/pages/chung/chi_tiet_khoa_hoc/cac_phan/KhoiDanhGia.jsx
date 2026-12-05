@@ -17,9 +17,9 @@ import {
   conXemThem,
   ghepDanhSach,
 } from '../../../../utils/danhGiaBaoCao.js'
-import HopBaoCao from '../../../../components/hop_thoai/HopBaoCao.jsx'
+import HopBaoCao from '../../../../components/hop_thoai/hoc_vien/HopBaoCao.jsx'
 import HangSao from './HangSao.jsx'
-import MucDanhGiaCuaBan from './MucDanhGiaCuaBan.jsx'
+import MucDanhGiaCuaBan from './hoc_vien/MucDanhGiaCuaBan.jsx'
 
 // onTaiLai: tải lại dữ liệu trang (sau khi gửi đánh giá, hoặc khi máy chủ báo trạng thái vừa đổi)
 function KhoiDanhGia({ idKhoa, danhGia, vaiTro, soBaiXong, onTaiLai }) {

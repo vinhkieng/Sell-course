@@ -1,5 +1,5 @@
 /* Trang quản lý khóa học và khối "Quản lý khóa học" (cac_phan/KhoiAnXoaKhoaHoc.jsx), theo thiet_ke/quan_ly_khoa_hoc/.
-   Phần dùng chung với trang tạo khóa nằm ở components/khoa_hoc/SoanKhoaHoc.css. */
+   Phần dùng chung với trang tạo khóa nằm ở components/soan_khoa_hoc/nguoi_cung_cap/SoanKhoaHoc.css. */
 
 /* Tiêu đề "Quản lý khóa học" kèm nhãn trạng thái */
 .qlk-dau {

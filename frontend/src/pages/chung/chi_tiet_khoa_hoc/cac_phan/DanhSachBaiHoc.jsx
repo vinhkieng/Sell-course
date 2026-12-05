@@ -21,7 +21,7 @@ import {
   nhanLoaiBai,
   soHaiChuSo,
 } from '../../../../utils/chiTietKhoaHoc.js'
-import KhoiBaoCaoViPham from './KhoiBaoCaoViPham.jsx'
+import KhoiBaoCaoViPham from './hoc_vien/KhoiBaoCaoViPham.jsx'
 
 const KHOA_BI_AN = 'Bị ẩn'
 const DANG_CHO = 'Bạn đã báo cáo, đang chờ xử lý'

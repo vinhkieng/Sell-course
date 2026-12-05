@@ -17,7 +17,7 @@ import {
   thamSoMayChu,
   tieuDeDanhSach,
 } from '../../../utils/danhSachKhoaHoc.js'
-import TheKhoaHoc from '../../../components/khoa_hoc/TheKhoaHoc.jsx'
+import TheKhoaHoc from '../../../components/the_khoa_hoc/TheKhoaHoc.jsx'
 import BangBoLoc from './cac_phan/BangBoLoc.jsx'
 import ChonSapXep from './cac_phan/ChonSapXep.jsx'
 import NhanBoLoc from './cac_phan/NhanBoLoc.jsx'

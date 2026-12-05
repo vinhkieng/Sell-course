@@ -1,6 +1,6 @@
 // Trang Quản lý khóa học, địa chỉ /nguoi-cung-cap/khoa-hoc/:id
 // Trang quản lý một khóa của người cung cấp (Phần 8 mục 8.3, thiet_ke/quan_ly_khoa_hoc/). Dùng lại bước 1, bước 2,
-// màn thêm và sửa bài của trang tạo khóa (components/khoa_hoc); bước 1, bước 2 và màn soạn bài cùng một đường dẫn.
+// màn thêm và sửa bài của trang tạo khóa (components/soan_khoa_hoc/nguoi_cung_cap); bước 1, bước 2 và màn soạn bài cùng một đường dẫn.
 // Khóa của người khác hoặc đã xóa: trang 404. Mở trang thì xóa mọi file tạm cũ của người này (như trang tạo khóa).
 // Mọi thay đổi chỉ nằm trong trang cho tới khi bấm "Đăng" ở bước 2; "Hủy" hoặc rời trang thì khóa giữ nguyên, file tạm
 // bị xóa; có thay đổi chưa đăng thì hỏi lại (kế hoạch Phần 8 câu T9).
@@ -36,13 +36,13 @@ import {
 } from '../../../utils/quanLyKhoaHoc.js'
 import HopThoai from '../../../components/hop_thoai/HopThoai.jsx'
 import TrangLoi from '../../chung/chinh_sach_loi/TrangLoi.jsx'
-import ThanhBuoc from '../../../components/khoa_hoc/ThanhBuoc.jsx'
-import Buoc1ThongTinKhoaHoc from '../../../components/khoa_hoc/Buoc1ThongTinKhoaHoc.jsx'
-import Buoc2BaiHoc from '../../../components/khoa_hoc/Buoc2BaiHoc.jsx'
-import ManSoanBai from '../../../components/khoa_hoc/ManSoanBai.jsx'
-import NhanTrangThaiKhoa from '../../../components/khoa_hoc/NhanTrangThaiKhoa.jsx'
+import ThanhBuoc from '../../../components/soan_khoa_hoc/nguoi_cung_cap/ThanhBuoc.jsx'
+import Buoc1ThongTinKhoaHoc from '../../../components/soan_khoa_hoc/nguoi_cung_cap/Buoc1ThongTinKhoaHoc.jsx'
+import Buoc2BaiHoc from '../../../components/soan_khoa_hoc/nguoi_cung_cap/Buoc2BaiHoc.jsx'
+import ManSoanBai from '../../../components/soan_khoa_hoc/nguoi_cung_cap/ManSoanBai.jsx'
+import NhanTrangThaiKhoa from '../../../components/nhan/NhanTrangThaiKhoa.jsx'
 import KhoiAnXoaKhoaHoc from './cac_phan/KhoiAnXoaKhoaHoc.jsx'
-import '../../../components/khoa_hoc/SoanKhoaHoc.css'
+import '../../../components/soan_khoa_hoc/nguoi_cung_cap/SoanKhoaHoc.css'
 import './TrangQuanLyKhoaHoc.css'
 
 const VE_QUAN_LY = '/ho-so#quan-ly-khoa-hoc'

@@ -13,7 +13,7 @@ import { xemTruocDon, taoDon } from '../../../api/datHang.js'
 import { dinhDangTien } from '../../../utils/dinhDang.js'
 import { tongTien } from '../../../utils/gioHang.js'
 import { docThamSoDatHang, duongQuayVe, cauBoKhoa, cauDoiGia, gopKhoaBiBo } from '../../../utils/donHang.js'
-import AnhBiaNho from '../../../components/hien_thi/AnhBiaNho.jsx'
+import AnhBiaNho from '../../../components/anh/AnhBiaNho.jsx'
 import './TrangThongTinDonHang.css'
 
 const GHI_CHU_TOI_DA = 500

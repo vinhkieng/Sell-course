@@ -1,6 +1,6 @@
 // Phần của trang Thông báo: khung chờ của danh sách lúc mở trang lần đầu (Phần chung C9, dòng "Chuyển trang")
 // Các khối xám theo hình dáng một dòng thông báo: hai dòng chữ và dòng thời điểm.
-import KhoiCho from '../../../../components/hien_thi/KhoiCho.jsx'
+import KhoiCho from '../../../../components/cho_tai/KhoiCho.jsx'
 
 function ManChoThongBao() {
   return (

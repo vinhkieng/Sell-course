@@ -1,7 +1,7 @@
 // Đầu trang công khai, 4 kiểu theo người xem: khách, học viên, người cung cấp, admin (Phần chung C9).
 // Màn nhỏ (dưới 1024px): luôn một hàng (logo sát trái; giỏ hoặc chuông, "Đăng nhập" và "Đăng ký" hoặc ảnh đại diện,
 // nút ba gạch bên phải); menu và ô tìm kiếm gom vào nút ba gạch (Phần chung C9).
-// Người cung cấp có chuông thông báo và bảng "Thông báo" (components/khung_trang/ChuongThongBao.jsx, Phần 18).
+// Người cung cấp có chuông thông báo và bảng "Thông báo" (components/khung_trang/nguoi_cung_cap/ChuongThongBao.jsx, Phần 18).
 // Đang ở /khoa-hoc?tu_khoa=... thì ô tìm kiếm hiện sẵn từ khóa đó, sang trang khác thì trống (kế hoạch Phần 10 câu U10).
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -11,8 +11,8 @@ import { VAI_TRO, TEN_VAI_TRO } from '../../constants/vaiTro.js'
 import { tenHienThi } from '../../utils/dinhDang.js'
 import { chuanHoaTuKhoa } from '../../utils/danhSachKhoaHoc.js'
 import Logo from './Logo.jsx'
-import AnhDaiDien from '../hien_thi/AnhDaiDien.jsx'
-import ChuongThongBao from './ChuongThongBao.jsx'
+import AnhDaiDien from '../anh/AnhDaiDien.jsx'
+import ChuongThongBao from './nguoi_cung_cap/ChuongThongBao.jsx'
 import './DauTrang.css'
 
 const MENU_TAI_KHOAN = {

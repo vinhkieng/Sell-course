@@ -296,56 +296,64 @@ Do_An/                                     Thư mục gốc của đồ án
         quanTriDanhMuc.js                  Gọi API quản trị danh mục
         quenMatKhau.js                     Gọi API quên và đặt lại mật khẩu
         taoKhoaHoc.js                      Gọi API danh mục cho bước 1, file tạm và đăng khóa
-      components/
+      components/                          Mảnh dùng chung từ hai nơi trở lên. Chia theo công dụng; mảnh chỉ một vai trò dùng nằm trong thư mục con hoc_vien, nguoi_cung_cap, quan_tri
+        anh/
+          AnhGiuCho.jsx                    Ảnh có nền giữ chỗ lúc đang tải, tải xong hiện mờ dần
+          AnhDaiDien.jsx                   Ảnh đại diện tròn hoặc chữ cái đầu
+          AnhBiaNho.jsx, .css              Ảnh bìa nhỏ hoặc khối trang trí (đơn hàng; Phần 19 admin dùng lại)
         bieu_mau/
-          ONhapChung.jsx                   Một ô nhập có nhãn, chữ gợi ý, chữ lỗi đỏ (dùng ở trang tài khoản, hồ sơ, hộp danh mục)
-          ONhapChung.css                   Kiểu của ô nhập
+          ONhapChung.jsx, .css             Một ô nhập có nhãn, chữ gợi ý, chữ lỗi đỏ (trang tài khoản, hồ sơ, hộp danh mục)
+        cho_tai/
+          KhoiCho.jsx, .css                Một khối xám của khung chờ (vệt sáng chạy qua), lớp .cot-cho xếp các khối dọc
+        dieu_huong/
+          PhanTrang.jsx, .css              Thanh phân trang "Trước", số trang, "Sau" dưới bảng
         he_thong/
           BatLoiTrang.jsx                  Bắt lỗi nặng để web không bị trắng trang
           ChanTheoVaiTro.jsx               Chặn trang theo vai trò (chuyển đăng nhập hoặc hiện 403)
           TuCuonTrang.jsx                  Cuộn tới neo #ten-muc hoặc lên đầu trang khi chuyển trang
-        hien_thi/
-          AnhDaiDien.jsx                   Ảnh đại diện tròn hoặc chữ cái đầu
-          AnhGiuCho.jsx                    Ảnh có nền giữ chỗ lúc đang tải, tải xong hiện mờ dần
-          KhoiCho.jsx                      Một khối xám của khung chờ (vệt sáng chạy qua)
-          KhoiCho.css                      Kiểu khối chờ, lớp .cot-cho xếp các khối dọc
-          NoiDungChinhSach.jsx             Dựng nội dung một điều chính sách thành đoạn, danh sách
-          NoiDungChinhSach.css             Kiểu nội dung chính sách
-          PhanTrang.jsx                    Thanh phân trang "Trước", số trang, "Sau"
-          PhanTrang.css                    Kiểu thanh phân trang
         hop_thoai/
-          HopThoai.jsx                     Hộp thoại dùng chung (lớp tối, tiêu đề, nút)
-          HopThoai.css                     Kiểu hộp thoại
-        khoa_hoc/                          Thành phần dùng chung của trang tạo khóa và trang quản lý khóa (Phần 7, 8)
-          ThanhBuoc.jsx                    Thanh "1. Thông tin khóa học", "2. Bài học" (trang quản lý có số bài)
-          Buoc1ThongTinKhoaHoc.jsx         Bước 1: thông tin khóa học (có chế độ chỉ xem)
-          ChonAnhBia.jsx                   Ô chọn ảnh bìa ở bước 1 (hiện được ảnh bìa đang có của khóa)
-          Buoc2BaiHoc.jsx                  Bước 2: danh sách bài, hộp xóa bài (có ô Lý do xóa khi cần), nút Đăng
-          HopCamKet.jsx                    Hộp tích cam kết khi bấm "Đăng" (bước 2, đăng lại khóa tự ẩn)
-          ManSoanBai.jsx                   Màn thêm hoặc sửa một bài (trang quản lý: thay file, câu đổi bài học thử)
-          ChonFileBai.jsx                  Ô chọn file video hoặc tài liệu, tải lên ngay
-          SoanTracNghiem.jsx               Khu soạn câu hỏi trắc nghiệm
-          ONhapKhoaHoc.jsx                 Một ô của form khóa học (nhãn, lỗi, gợi ý); trước tên là ONhapTaoKhoaHoc.jsx
-          NhanTrangThaiKhoa.jsx            Nhãn trạng thái khóa ("Đang bán", "Bị ẩn (tự ẩn)"...)
-          NhanTrangThaiKhoa.css            Kiểu nhãn trạng thái khóa
-          SoanKhoaHoc.css                  Kiểu dùng chung của trang tạo khóa, trang quản lý khóa (trước tên là TrangTaoKhoaHoc.css)
-          TheKhoaHocCho.jsx                Thẻ khóa học dạng chờ, cùng cỡ TheKhoaHoc (trang chủ, danh sách)
+          HopThoai.jsx, .css               Hộp thoại dùng chung (lớp tối, tiêu đề, nút)
+          hoc_vien/
+            HopBaoCao.jsx, .css            Hộp báo cáo đánh giá và báo cáo bài học (Phần 16)
+        khoi_bao/
+          hoc_vien/
+            DaiKiemTraLai.jsx, .css        Dải báo "Kiểm tra lại thanh toán" (Phần 13)
+            KhoaHocKhongKhaDung.jsx, .css  Màn "Khóa học không khả dụng" (Phần 11, 14)
         khung_trang/
-          ChanTrang.jsx                    Chân trang chuẩn
-          ChanTrang.css                    Kiểu chân trang
-          DauTrang.jsx                     Đầu trang công khai 4 kiểu theo người xem
-          DauTrang.css                     Kiểu đầu trang công khai
-          DauTrangQuanTri.jsx              Đầu trang gọn chữ "Quản trị"
-          DauTrangQuanTri.css              Kiểu đầu trang quản trị
-          KhungCongKhai.jsx                Khung đầu trang + nội dung + chân trang
-          KhungCongKhai.css                Kiểu khung công khai
-          KhungHoSo.jsx                    Khung trang hồ sơ có menu trái
-          KhungHoSo.css                    Kiểu khung hồ sơ
-          KhungQuanTri.jsx                 Khung khu quản trị có menu dọc 8 mục
-          KhungQuanTri.css                 Kiểu khung quản trị
-          KhungTaiKhoan.jsx                Khung hai cột của trang đăng ký, đăng nhập, quên mật khẩu
-          KhungTaiKhoan.css                Kiểu khung tài khoản
+          ChanTrang.jsx, .css              Chân trang chuẩn
+          DauTrang.jsx, .css               Đầu trang công khai 4 kiểu theo người xem
+          KhungCongKhai.jsx, .css          Khung đầu trang + nội dung + chân trang
+          KhungHoSo.jsx, .css              Khung trang hồ sơ có menu trái
+          KhungTaiKhoan.jsx, .css          Khung hai cột của trang đăng ký, đăng nhập, quên mật khẩu (chỉ khách, để chung)
           Logo.jsx                         Logo AVA, bấm về trang chủ
+          nguoi_cung_cap/
+            ChuongThongBao.jsx, .css       Chuông và bảng "Thông báo" ở đầu trang (Phần 18)
+            DongThongBao.jsx, .css         Một dòng thông báo (bảng chuông và trang Thông báo)
+          quan_tri/
+            DauTrangQuanTri.jsx, .css      Đầu trang gọn chữ "Quản trị" (khu quản trị, hồ sơ admin)
+            KhungQuanTri.jsx, .css         Khung khu quản trị có menu dọc 8 mục
+        nhan/                              Nhãn màu (đều dùng chung vì admin dùng lại ở Phần 19, 22, 23)
+          NhanTrangThaiKhoa.jsx, .css      Nhãn trạng thái khóa ("Đang bán", "Bị ẩn (tự ẩn)"...)
+          NhanTrangThaiDon.jsx, .css       Nhãn trạng thái đơn hàng
+          NhanTrangThaiRutTien.jsx, .css   Nhãn trạng thái yêu cầu rút tiền
+          NhanNguonBan.jsx, .css           Nhãn nguồn bán "Giới thiệu", "Tự nhiên", "Học viên giới thiệu"
+        noi_dung/
+          NoiDungChinhSach.jsx, .css       Dựng nội dung một điều chính sách thành đoạn, danh sách (Phần 24 dùng lại)
+        soan_khoa_hoc/                     Bộ màn soạn khóa dùng chung của trang tạo khóa và trang quản lý khóa (Phần 7, 8)
+          nguoi_cung_cap/
+            ThanhBuoc.jsx                  Thanh "1. Thông tin khóa học", "2. Bài học" (trang quản lý có số bài)
+            Buoc1ThongTinKhoaHoc.jsx       Bước 1: thông tin khóa học (có chế độ chỉ xem)
+            ChonAnhBia.jsx                 Ô chọn ảnh bìa ở bước 1 (hiện được ảnh bìa đang có của khóa)
+            Buoc2BaiHoc.jsx                Bước 2: danh sách bài, hộp xóa bài (có ô Lý do xóa khi cần), nút Đăng
+            HopCamKet.jsx                  Hộp tích cam kết khi bấm "Đăng" (bước 2, đăng lại khóa tự ẩn)
+            ManSoanBai.jsx                 Màn thêm hoặc sửa một bài (trang quản lý: thay file, câu đổi bài học thử)
+            ChonFileBai.jsx                Ô chọn file video hoặc tài liệu, tải lên ngay
+            SoanTracNghiem.jsx             Khu soạn câu hỏi trắc nghiệm
+            ONhapKhoaHoc.jsx               Một ô của form khóa học (nhãn, lỗi, gợi ý); trước tên là ONhapTaoKhoaHoc.jsx
+            SoanKhoaHoc.css                Kiểu dùng chung của trang tạo khóa, trang quản lý khóa (trước tên là TrangTaoKhoaHoc.css)
+        the_khoa_hoc/
+          TheKhoaHoc.jsx, .css             Thẻ khóa học (trang chủ, danh sách, khóa cùng danh mục)
+          TheKhoaHocCho.jsx                Thẻ khóa học dạng chờ, cùng cỡ TheKhoaHoc
       constants/
         vaiTro.js                          Số vai trò và chữ hiển thị của vai trò
       contexts/
@@ -378,15 +386,31 @@ Do_An/                                     Thư mục gốc của đồ án
           ho_so/
             TrangHoSo.jsx                  Trang /ho-so, ghép các mục theo vai trò
             TrangHoSo.css                  Kiểu chung của các mục hồ sơ
-            cac_phan/
+            cac_phan/                      Mục chung của cả ba vai trò để ngoài; mục của một vai trò nằm trong thư mục vai trò rồi tới thư mục theo tên mục
+              ManChoHoSo.jsx               Khung chờ cột phải lúc đang tải hồ sơ
               MucThongTinCaNhan.jsx        Mục "Thông tin cá nhân" và đổi ảnh đại diện
               MucDoiMatKhau.jsx            Mục "Đổi mật khẩu"
-              MucHopDong.jsx               Mục "Thông tin hợp đồng" của admin (chỉ xem)
-              MucQuanLyKhoaHoc.jsx         Mục "Quản lý khóa học" của người cung cấp (nút tạo khóa, danh sách khóa)
-              MucLichSuDonHang.jsx         Mục "Lịch sử đơn hàng" của học viên, kiểm tra lại thanh toán (Phần 13, kèm .css)
-              MucKhoaHocCuaToi.jsx         Mục "Khóa học của tôi" của học viên (Phần 14, kèm .css dùng chung với mục Tiến độ học)
-              MucTienDoHoc.jsx             Mục "Tiến độ học" của học viên (Phần 14)
-              TheKhoaHocCuaToi.jsx         Một thẻ khóa: tên, trạng thái, "N bài, giá", lý do, nút quản lý, sao chép link
+              hoc_vien/
+                khoa_hoc_cua_toi/
+                  MucKhoaHocCuaToi.jsx, .cssMục "Khóa học của tôi" (Phần 14)
+                tien_do_hoc/
+                  MucTienDoHoc.jsx, .css   Mục "Tiến độ học" (Phần 14)
+                lich_su_don_hang/
+                  MucLichSuDonHang.jsx, .cssMục "Lịch sử đơn hàng", kiểm tra lại thanh toán (Phần 13)
+              nguoi_cung_cap/
+                quan_ly_khoa_hoc/
+                  MucQuanLyKhoaHoc.jsx     Mục "Quản lý khóa học" (nút tạo khóa, danh sách khóa)
+                  TheKhoaQuanLy.jsx        Một thẻ khóa: tên, trạng thái, "N bài, giá", lý do, nút quản lý, sao chép link (trước tên là TheKhoaHocCuaToi.jsx)
+                vi_rut_tien/               Mục "Ví" và "Rút tiền" (Phần 17)
+                  MucVi.jsx, .css          Mục "Ví": bốn thẻ số tiền, bảng "Doanh thu gần đây"
+                  MucRutTien.jsx, .css     Mục "Rút tiền": ghép hai khung và bảng lịch sử
+                  KhungThongTinNhanTien.jsxKhung "Thông tin nhận tiền"
+                  ChonNganHang.jsx         Ô chọn "Ngân hàng"
+                  KhungGuiYeuCauRut.jsx    Khung "Rút tiền" (gửi yêu cầu rút)
+                  BangLichSuYeuCau.jsx     Bảng "Lịch sử yêu cầu"
+              quan_tri/
+                thong_tin_hop_dong/
+                  MucHopDong.jsx           Mục "Thông tin hợp đồng" của admin (chỉ xem)
           quen_mat_khau/
             TrangQuenMatKhau.jsx           Trang /quen-mat-khau
             TrangQuenMatKhau.css           Kiểu trang quên mật khẩu
@@ -411,7 +435,7 @@ Do_An/                                     Thư mục gốc của đồ án
             cac_phan/
               KhoiAnXoaKhoaHoc.jsx         Khối "Quản lý khóa học": ẩn, đăng lại, xóa khóa
           tao_khoa_hoc/
-            TrangTaoKhoaHoc.jsx            Trang /nguoi-cung-cap/tao-khoa-hoc, giữ mọi dữ liệu đang tạo (các phần nằm ở components/khoa_hoc)
+            TrangTaoKhoaHoc.jsx            Trang /nguoi-cung-cap/tao-khoa-hoc, giữ mọi dữ liệu đang tạo (các phần nằm ở components/soan_khoa_hoc/nguoi_cung_cap)
         quan_tri/
           .gitkeep                         File rỗng giữ thư mục (nay không cần nữa)
           quan_tri_danh_muc/
@@ -1153,9 +1177,9 @@ Mỗi phần một file, tên trùng tên file danh sách trong docs/kiem_thu. M
 
 Thư mục frontend là giao diện của AVA, viết bằng React 19, tạo bằng Vite, chạy ở cổng 5173. Code nằm trong src và chia theo công dụng:
 - api: mọi lời gọi máy chủ, mỗi chức năng một file cùng tên thư mục chức năng ở backend (ví dụ api/dangNhap.js ứng với backend/chuc_nang/dang_nhap).
-- components: thành phần giao diện dùng chung từ hai nơi trở lên.
+- components: thành phần giao diện dùng chung từ hai nơi trở lên, chia thư mục theo công dụng (khung_trang, bieu_mau, hop_thoai, nhan, anh, cho_tai, the_khoa_hoc, soan_khoa_hoc, khoi_bao, dieu_huong, noi_dung, he_thong). Mảnh nhiều vai trò cùng dùng (kể cả khách, kể cả phần sau sẽ dùng lại) để thẳng trong thư mục công dụng; mảnh chỉ một vai trò dùng nằm trong thư mục con hoc_vien, nguoi_cung_cap hoặc quan_tri.
 - contexts và hooks: dữ liệu và cách xử lý dùng chung (người đang đăng nhập, ô thông báo nhỏ).
-- pages: các trang, chia theo vai trò (chung, quan_tri là admin, nguoi_cung_cap là người cung cấp, hoc_vien là học viên), bên trong chia tiếp theo đúng tên thư mục thiết kế. Trong mỗi thư mục trang, ngay bên ngoài chỉ có file trang chính (tên bắt đầu bằng "Trang") và file .css của nó; các file là một phần của trang nằm trong thư mục con cac_phan (luật ở Phần chung C2).
+- pages: các trang, chia theo vai trò (chung, quan_tri là admin, nguoi_cung_cap là người cung cấp, hoc_vien là học viên), bên trong chia tiếp theo đúng tên thư mục thiết kế. Trong mỗi thư mục trang, ngay bên ngoài chỉ có file trang chính (tên bắt đầu bằng "Trang") và file .css của nó; các file là một phần của trang nằm trong thư mục con cac_phan (luật ở Phần chung C2). Trang dùng chung nhiều vai trò thì trong cac_phan chia tiếp: mảnh dùng chung để ngoài, mảnh của một vai trò vào thư mục hoc_vien, nguoi_cung_cap hoặc quan_tri; riêng trang hồ sơ có thêm một tầng theo tên mục (ví dụ cac_phan/nguoi_cung_cap/vi_rut_tien/).
 - router: bảng địa chỉ trang.
 - styles: CSS chung.
 - utils: hàm thuần (chỉ tính toán, không có giao diện), kèm file kiểm thử vitest.
@@ -1258,9 +1282,10 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 
 #### api/taoKhoaHoc.js
 - Hàm và đường API: layTatCaDanhMuc (GET /api/danh-muc), guiFileTam (POST /api/nguoi-cung-cap/file-tam, có báo tiến độ phần trăm và nút hủy), xoaFileTam (DELETE /:ma), xoaTatCaFileTam (DELETE), dangKhoaHoc (POST /api/nguoi-cung-cap/khoa-hoc).
-- Dùng ở: TrangTaoKhoaHoc.jsx, TrangQuanLyKhoaHoc.jsx và các thành phần trong components/khoa_hoc (Phần 7, 8). Cùng tên thư mục backend/chuc_nang/tao_khoa_hoc.
+- Dùng ở: TrangTaoKhoaHoc.jsx, TrangQuanLyKhoaHoc.jsx và các thành phần trong components/soan_khoa_hoc/nguoi_cung_cap (Phần 7, 8). Cùng tên thư mục backend/chuc_nang/tao_khoa_hoc.
 
 ### frontend/src/components (thành phần dùng chung)
+Ngày 05/12/2026 các mảnh được xếp lại theo công dụng và vai trò (xem mục "Việc riêng sắp xếp lại thư mục" cuối file). Các mục dưới đây ghi đường dẫn mới; thứ tự các mục giữ như cũ.
 
 #### components/bieu_mau/ONhapChung.jsx và ONhapChung.css
 - Làm gì: một ô nhập gồm nhãn, ô, chữ gợi ý hoặc chữ lỗi đỏ bên dưới (lỗi thay chỗ gợi ý).
@@ -1282,21 +1307,21 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Dùng ở: App.jsx.
 - Thuộc: khung dự án.
 
-#### components/hien_thi/AnhDaiDien.jsx
+#### components/anh/AnhDaiDien.jsx
 - Làm gì: ảnh đại diện tròn, có ảnh thì hiện ảnh (lấy qua /api/anh), chưa có thì hiện chữ cái đầu in hoa của họ tên (họ tên trống thì của tên đăng nhập) (C9).
 - Dùng ở: DauTrang.jsx, DauTrangQuanTri.jsx, KhungHoSo.jsx, MucThongTinCaNhan.jsx.
 - Thuộc: Phần 1; Phần 5 dùng thêm.
 
-#### components/hien_thi/AnhGiuCho.jsx
+#### components/anh/AnhGiuCho.jsx
 - Làm gì: thay cho thẻ img với ảnh lấy từ máy chủ. Lúc đang tải có nền màu nhạt (biến --mau-cho) đúng kích thước ảnh; tải xong thì hiện mờ dần; ảnh đã có sẵn trong bộ nhớ trình duyệt thì hiện ngay. Kiểu nằm trong styles/base.css (Phần chung C9, dòng "Chuyển trang").
-- Dùng ở: AnhDaiDien.jsx, AnhBiaNho.jsx, TheKhoaHoc.jsx, KhoiBanner.jsx, KhoiThongTinKhoa.jsx, DongKhoaTrongGio.jsx, MucKhoaHocCuaToi.jsx, TheKhoaHocCuaToi.jsx.
+- Dùng ở: AnhDaiDien.jsx, AnhBiaNho.jsx, TheKhoaHoc.jsx, KhoiBanner.jsx, KhoiThongTinKhoa.jsx, DongKhoaTrongGio.jsx, MucKhoaHocCuaToi.jsx, TheKhoaQuanLy.jsx.
 - Thuộc: việc riêng "Chuyển trang mượt" (docs/ke_hoach/chuyen_trang_muot_ke_hoach.md).
 
-#### components/hien_thi/NoiDungChinhSach.jsx và NoiDungChinhSach.css
+#### components/noi_dung/NoiDungChinhSach.jsx và NoiDungChinhSach.css
 - Làm gì: dựng nội dung một điều chính sách (chữ thường do admin gõ) thành tiêu đề nhỏ, đoạn văn, danh sách khoản đánh số, gạch đầu dòng. Không dùng dangerouslySetInnerHTML nên admin gõ thẻ HTML chỉ hiện thành chữ (chống XSS).
 - Dùng ở: TrangChinhSach.jsx (Phần 1). Chừa sẵn: Phần 24 dùng lại cho khung "Xem trước".
 
-#### components/hien_thi/PhanTrang.jsx và PhanTrang.css
+#### components/dieu_huong/PhanTrang.jsx và PhanTrang.css
 - Làm gì: dòng "Hiển thị a-b trên N <đơn vị> (20 dòng mỗi trang)" và các nút "Trước", số trang, "Sau" dưới bảng.
 - Dùng ở: TrangQuanTriDanhMuc.jsx (Phần 6). Chừa sẵn: các bảng quản trị Phần 19 đến 23.
 
@@ -1320,7 +1345,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Dùng ở: KhungCongKhai.jsx.
 - Thuộc: Phần 1. Chừa sẵn: bấm chuông mở bảng thông báo do Phần 18 làm.
 
-#### components/khung_trang/DauTrangQuanTri.jsx và DauTrangQuanTri.css
+#### components/khung_trang/quan_tri/DauTrangQuanTri.jsx và DauTrangQuanTri.css
 - Làm gì: đầu trang gọn có logo, nhãn "Quản trị", ảnh đại diện với menu "Trang quản trị", "Hồ sơ", "Đăng xuất".
 - Dùng ở: KhungQuanTri.jsx và TrangHoSo.jsx (khi admin xem hồ sơ).
 - Thuộc: Phần 1; Phần 5 dùng thêm.
@@ -1338,7 +1363,7 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Dùng ở: TrangHoSo.jsx.
 - Thuộc: Phần 5.
 
-#### components/khung_trang/KhungQuanTri.jsx và KhungQuanTri.css
+#### components/khung_trang/quan_tri/KhungQuanTri.jsx và KhungQuanTri.css
 - Làm gì: khung khu quản trị: đầu trang "Quản trị" và menu dọc 8 mục (Khóa học, Báo cáo khóa học, Báo cáo đánh giá, Người dùng, Danh mục, Đơn hàng, Yêu cầu rút tiền, Chính sách), không có chân trang. Ba mục có số tròn, đọc lại mỗi lần chuyển mục; số bằng 0 thì không hiện.
 - Dùng ở: AppRouter.jsx cho mọi đường /quan-tri/...
 - Thuộc: Phần 1.
@@ -1353,57 +1378,57 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Dùng ở: DauTrang, DauTrangQuanTri, ChanTrang, KhungTaiKhoan.
 - Thuộc: Phần 1.
 
-#### components/khoa_hoc (thành phần dùng chung của trang tạo khóa và trang quản lý khóa)
+#### components/soan_khoa_hoc/nguoi_cung_cap (thành phần dùng chung của trang tạo khóa và trang quản lý khóa)
 Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cung_cap/tao_khoa_hoc/cac_phan sang đây vì trang quản lý khóa dùng lại; ONhapTaoKhoaHoc.jsx đổi tên thành ONhapKhoaHoc.jsx, TrangTaoKhoaHoc.css thành SoanKhoaHoc.css (kế hoạch Phần 8 câu K1).
 
-##### components/khoa_hoc/ThanhBuoc.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/ThanhBuoc.jsx
 - Làm gì: thanh hai bước "1. Thông tin khóa học", "2. Bài học". Ở bước 1 thì bước 2 mờ kèm ổ khóa; ở bước 2 bấm bước 1 để quay lại. Trang quản lý truyền soBai thì hiện "2. Bài học (N)"; có onSangBuoc2 thì ở bước 1 bấm được bước 2.
 - Thiết kế: thiet_ke/tao_khoa_hoc/buoc_1.html, buoc_2_chua_du_3_bai.html; thiet_ke/quan_ly_khoa_hoc/buoc_1_*.html. Thuộc: Phần 7, 8.
 
-##### components/khoa_hoc/Buoc1ThongTinKhoaHoc.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/Buoc1ThongTinKhoaHoc.jsx
 - Làm gì: bước 1: tên khóa, mô tả, danh mục (có "Khác" để gõ tên mới), giá bán (tự thêm dấu chấm ngăn nghìn), ảnh bìa, ba ô "Bạn sẽ học được gì", "Yêu cầu trước khi học", "Dành cho ai". Nút "Tiếp tục" kiểm bước 1 rồi sang bước 2; có lỗi thì cuộn tới ô lỗi đầu tiên. Phần 8 thêm chiXem (mọi ô mờ, không sửa được), tiepTucMo, huyMo.
 - Thành phần: ONhapKhoaHoc, ChonAnhBia.
 - Thiết kế: thiet_ke/tao_khoa_hoc/buoc_1.html, buoc_1_bao_loi.html; thiet_ke/quan_ly_khoa_hoc/buoc_1_bi_go_chi_xem.html. Thuộc: Phần 7, 8.
 
-##### components/khoa_hoc/ChonAnhBia.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/ChonAnhBia.jsx
 - Làm gì: ô ảnh bìa: xem trước, tên file, dung lượng, "Chọn ảnh" hoặc "Đổi ảnh", "Xóa ảnh". Chọn ảnh là gửi lên máy chủ làm file tạm ngay (loại "Ảnh bìa"). Ảnh bìa đang có của khóa (Phần 8) chỉ hiện ảnh và dung lượng.
 - Gọi: api/taoKhoaHoc.js (guiFileTam, xoaFileTam). Thành phần: ONhapKhoaHoc. Thuộc: Phần 7, 8.
 
-##### components/khoa_hoc/Buoc2BaiHoc.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/Buoc2BaiHoc.jsx
 - Làm gì: bước 2: danh sách bài theo số thứ tự (nhãn loại bài), nút thêm bài, sửa, xóa (hộp "Xóa bài học này?"), nút "Đăng" mở hộp cam kết (HopCamKet). Bài bị máy chủ báo lỗi thì viền đỏ. Bấm "Xóa" ở bài 1 khi bài 2 là trắc nghiệm thì hiện dải đỏ (bài số 1 phải là video hoặc tài liệu). Trang quản lý khóa (Phần 8) truyền thêm: chuNho "Quản lý khóa học", nhãn trạng thái cạnh tên khóa, giuToiThieu (còn đúng 3 bài thì nút "Xóa" mờ, rê chuột thấy "Khóa học cần ít nhất 3 bài. Hãy thêm bài mới trước khi xóa."), canLyDo (hộp xóa có ô "Lý do xóa" bắt buộc, tối đa 255 ký tự), chiXem (khóa bị gỡ, mọi nút mờ).
 - Thành phần: HopThoai, HopCamKet, ONhapKhoaHoc.
 - Thiết kế: thiet_ke/tao_khoa_hoc/buoc_2_chua_du_3_bai.html, buoc_2_hop_dang.html, thiet_ke/quan_ly_khoa_hoc/buoc_2_*.html. Thuộc: Phần 7, 8.
 
-##### components/khoa_hoc/HopCamKet.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/HopCamKet.jsx
 - Làm gì: hộp không tiêu đề có ô tích cam kết bản quyền; tích rồi mới bấm được "Đăng". Đang gửi thì không đóng được.
 - Dùng ở: Buoc2BaiHoc.jsx (đăng khóa, đăng thay đổi), KhoiAnXoaKhoaHoc.jsx (đăng lại khóa tự ẩn). Thuộc: Phần 7, 8.
 
-##### components/khoa_hoc/ManSoanBai.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/ManSoanBai.jsx
 - Làm gì: màn "Thêm bài học" và "Sửa bài học": tên bài, số thứ tự, loại bài (Video, Tài liệu, Trắc nghiệm; khi sửa thì ô loại bài mờ), file hoặc khu soạn trắc nghiệm. "Lưu bài học" chỉ giữ bài trong trang rồi về bước 2; "Hủy" và "Quay lại" về bước 2 không lưu (file vừa tải bị xóa). Trang quản lý khóa (Phần 8) truyền thêm: chữ "Khóa học" trên đường dẫn vị trí, nhãn trạng thái cạnh "Khóa: <tên khóa>", câu đổi bài học thử dưới ô "Số thứ tự" (chỉ khi sửa bài), id bài đang thay file và các bài chờ xóa (gửi kèm file tạm).
 - Thành phần: ONhapKhoaHoc, ChonFileBai, SoanTracNghiem.
 - Thiết kế: thiet_ke/tao_khoa_hoc/them_bai_*.html, thiet_ke/quan_ly_khoa_hoc/sua_bai_doi_bai_hoc_thu.html. Thuộc: Phần 7, 8.
 
-##### components/khoa_hoc/ChonFileBai.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/ChonFileBai.jsx
 - Làm gì: ô "File video" hoặc "File tài liệu": kiểm trước ở trình duyệt (đuôi, dung lượng), video còn được phát thử trong thẻ video ẩn để đọc thời lượng và biết có phát được không; rồi gửi lên ngay, có thanh tiến độ và nút hủy. Hiện lỗi đúng câu: sai loại file, quá 300MB, không phát được, file đã có trên AVA.
 - Phần 8: nút ghi "Thay file" khi sửa bài; gửi kèm id bài đang thay file (máy chủ báo "File giống hệt file hiện tại") và id các bài chờ xóa.
 - Gọi: api/taoKhoaHoc.js (guiFileTam, xoaFileTam). Thành phần: ONhapKhoaHoc.
 - Thiết kế: them_bai_video.html, them_bai_video_qua_300mb.html, them_bai_video_khong_phat_duoc.html, them_bai_tai_lieu_sai_loai_file.html, them_bai_file_da_co.html. Thuộc: Phần 7.
 
-##### components/khoa_hoc/SoanTracNghiem.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/SoanTracNghiem.jsx
 - Làm gì: ô "Thời gian làm bài (phút)", các câu hỏi tự đánh số, mỗi câu bốn lựa chọn A, B, C, D và nút tròn chọn đáp án đúng, "+ Thêm câu hỏi" (tối đa 50), nút xóa một câu. Hiện lỗi dưới từng câu.
 - Thành phần: ONhapKhoaHoc.
 - Thiết kế: them_bai_trac_nghiem.html, them_bai_trac_nghiem_bao_loi.html. Thuộc: Phần 7 (đợt 3).
 
-##### components/khoa_hoc/ONhapKhoaHoc.jsx
+##### components/soan_khoa_hoc/nguoi_cung_cap/ONhapKhoaHoc.jsx
 - Làm gì: một ô của form khóa học: nhãn (kèm dấu * nếu bắt buộc và chữ nhỏ bên cạnh), ô nhập, chữ lỗi đỏ rồi chữ gợi ý, cuối cùng là dòng cảnh báo (câu đổi bài học thử, Phần 8).
-- Dùng ở: mọi file trong components/khoa_hoc. Thuộc: Phần 7.
+- Dùng ở: mọi file trong components/soan_khoa_hoc/nguoi_cung_cap. Thuộc: Phần 7.
 
-##### components/khoa_hoc/NhanTrangThaiKhoa.jsx và NhanTrangThaiKhoa.css
+##### components/nhan/NhanTrangThaiKhoa.jsx và NhanTrangThaiKhoa.css
 - Làm gì: nhãn trạng thái khóa theo chữ của Phần chung C11 (hàm chuTrangThaiKhoaHoc): xanh khi đang bán, xám khi bị ẩn, đỏ nhạt khi bị gỡ; lon là cỡ to ở đầu trang quản lý.
-- Dùng ở: TheKhoaHocCuaToi.jsx, TrangQuanLyKhoaHoc.jsx. Thuộc: Phần 8.
+- Dùng ở: TheKhoaQuanLy.jsx, TrangQuanLyKhoaHoc.jsx. Thuộc: Phần 8.
 
-##### components/khoa_hoc/SoanKhoaHoc.css
-- Làm gì: kiểu của mọi thành phần trong components/khoa_hoc và phần đầu trang (đường dẫn vị trí, tiêu đề) của trang tạo khóa, trang quản lý khóa. Hai trang đều nạp file này.
+##### components/soan_khoa_hoc/nguoi_cung_cap/SoanKhoaHoc.css
+- Làm gì: kiểu của mọi thành phần trong components/soan_khoa_hoc/nguoi_cung_cap và phần đầu trang (đường dẫn vị trí, tiêu đề) của trang tạo khóa, trang quản lý khóa. Hai trang đều nạp file này.
 - Thuộc: Phần 7, 8.
 
 ### frontend/src/constants
@@ -1515,7 +1540,7 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 ##### pages/chung/ho_so/TrangHoSo.jsx và TrangHoSo.css
 - Trang: /ho-so (cần đăng nhập, cả ba vai trò).
 - Làm gì: gọi GET /api/ho-so rồi ghép các mục theo vai trò trong KhungHoSo. Học viên và người cung cấp dùng khung công khai (có chân trang); admin dùng đầu trang "Quản trị" (không chân trang). TrangHoSo.css chứa kiểu chung của mọi mục hồ sơ.
-- Tạm: các mục của phần sau (Khóa học của tôi, Tiến độ học; Ví, Rút tiền) mới có khung và tiêu đề, Phần 14, 17 sẽ thay bằng mục thật. Mục "Lịch sử đơn hàng" của học viên là cac_phan/MucLichSuDonHang.jsx (Phần 13).
+- Tạm: các mục của phần sau (Khóa học của tôi, Tiến độ học; Ví, Rút tiền) mới có khung và tiêu đề, Phần 14, 17 sẽ thay bằng mục thật. Mục "Lịch sử đơn hàng" của học viên là cac_phan/hoc_vien/lich_su_don_hang/MucLichSuDonHang.jsx (Phần 13).
 - Thành phần: KhungCongKhai, DauTrangQuanTri, KhungHoSo, MucThongTinCaNhan, MucDoiMatKhau, MucHopDong, MucQuanLyKhoaHoc.
 - Thiết kế: thiet_ke/ho_so/ (6 màn).
 - Thuộc: Phần 5.
@@ -1534,19 +1559,19 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 - Thành phần: ONhapChung; utils/kiemTraHoSo.js.
 - Thuộc: Phần 5.
 
-##### pages/chung/ho_so/cac_phan/MucHopDong.jsx
+##### pages/chung/ho_so/cac_phan/quan_tri/thong_tin_hop_dong/MucHopDong.jsx
 - Mục: /ho-so#thong-tin-hop-dong (chỉ admin).
 - Làm gì: hiện số CCCD, ngày cấp, nơi cấp, số hợp đồng, ngày bắt đầu làm; chỉ xem, không sửa.
 - Dữ liệu từ GET /api/ho-so (bảng quan_tri_vien).
 - Thuộc: Phần 5.
 
-##### pages/chung/ho_so/cac_phan/MucQuanLyKhoaHoc.jsx
+##### pages/chung/ho_so/cac_phan/nguoi_cung_cap/quan_ly_khoa_hoc/MucQuanLyKhoaHoc.jsx
 - Mục: /ho-so#quan-ly-khoa-hoc (chỉ người cung cấp).
 - Làm gì: nút "+ Tạo khóa học mới" mở /nguoi-cung-cap/tao-khoa-hoc; thiếu họ tên hoặc số điện thoại thì nút mờ kèm dòng nhắc. Bên dưới là thẻ các khóa chưa xóa của mình, mới tạo ở trên (Phần 8).
-- Gọi: api/quanLyKhoaHoc.js (layKhoaCuaToi). Thành phần: TheKhoaHocCuaToi.
+- Gọi: api/quanLyKhoaHoc.js (layKhoaCuaToi). Thành phần: TheKhoaQuanLy.
 - Thuộc: Phần 7, 8.
 
-##### pages/chung/ho_so/cac_phan/TheKhoaHocCuaToi.jsx
+##### pages/chung/ho_so/cac_phan/nguoi_cung_cap/quan_ly_khoa_hoc/TheKhoaQuanLy.jsx
 - Làm gì: một thẻ khóa: ảnh bìa nhỏ (chưa có thì khối màu trang trí), tên, nhãn trạng thái, "N bài, giá", "Lý do: ..." khi khóa bị admin ẩn, hệ thống ẩn hoặc bị gỡ, nút "Quản lý khóa học" mở /nguoi-cung-cap/khoa-hoc/:id, nút "Sao chép link giới thiệu" (chỉ khóa đang bán, chép xong đổi thành "Đã sao chép" trong 2 giây; khóa khác thì nút mờ kèm "Chỉ khóa đang bán mới có link giới thiệu").
 - Thành phần: NhanTrangThaiKhoa; utils/quanLyKhoaHoc.js, utils/saoChepChu.js. Kiểu ở TrangHoSo.css.
 - Thiết kế: thiet_ke/ho_so/ho_so_nguoi_cung_cap.html. Thuộc: Phần 8.
@@ -1580,7 +1605,7 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
   - Ẩn, đăng lại chỉ đổi trạng thái, các ô giữ nguyên; xóa xong về /ho-so#quan-ly-khoa-hoc kèm "Đã xóa khóa học".
   - Khóa bị gỡ, hoặc hồ sơ thiếu họ tên, số điện thoại (kèm dòng nhắc "Cập nhật hồ sơ"): chỉ xem.
 - Gọi: api/quanLyKhoaHoc.js, api/taoKhoaHoc.js (layTatCaDanhMuc, xoaFileTam, xoaTatCaFileTam), api/hoSo.js (layHoSo).
-- Thành phần: HopThoai, TrangLoi, và từ components/khoa_hoc: ThanhBuoc, Buoc1ThongTinKhoaHoc, Buoc2BaiHoc, ManSoanBai, NhanTrangThaiKhoa; KhoiAnXoaKhoaHoc; hooks/useHoiKhiRoiTrang.js; utils/quanLyKhoaHoc.js, utils/soanKhoaHoc.js.
+- Thành phần: HopThoai, TrangLoi, và từ components/soan_khoa_hoc/nguoi_cung_cap: ThanhBuoc, Buoc1ThongTinKhoaHoc, Buoc2BaiHoc, ManSoanBai, NhanTrangThaiKhoa; KhoiAnXoaKhoaHoc; hooks/useHoiKhiRoiTrang.js; utils/quanLyKhoaHoc.js, utils/soanKhoaHoc.js.
 - Thiết kế: thiet_ke/quan_ly_khoa_hoc/ (10 màn). Thuộc: Phần 8.
 
 ##### pages/nguoi_cung_cap/quan_ly_khoa_hoc/cac_phan/KhoiAnXoaKhoaHoc.jsx
@@ -1595,13 +1620,13 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
   - Mở trang thì xóa mọi file tạm cũ của người này, đọc hồ sơ (thiếu họ tên hoặc số điện thoại thì không cho tạo), đọc danh sách danh mục.
   - Đang có dữ liệu mà rời trang thì hỏi lại.
   - Bấm "Đăng": gửi POST /api/nguoi-cung-cap/khoa-hoc; máy chủ báo trùng file hoặc file tạm không còn thì tô đỏ đúng bài; xong báo "Đã đăng khóa học" và về /ho-so#quan-ly-khoa-hoc.
-  - Kiểu nằm ở components/khoa_hoc/SoanKhoaHoc.css (dùng chung với trang quản lý khóa).
+  - Kiểu nằm ở components/soan_khoa_hoc/nguoi_cung_cap/SoanKhoaHoc.css (dùng chung với trang quản lý khóa).
 - Gọi: api/hoSo.js, api/taoKhoaHoc.js.
-- Thành phần: HopThoai, và từ components/khoa_hoc: ThanhBuoc, Buoc1ThongTinKhoaHoc, Buoc2BaiHoc, ManSoanBai; hooks/useHoiKhiRoiTrang.js, useThongBao; utils/soanKhoaHoc.js.
+- Thành phần: HopThoai, và từ components/soan_khoa_hoc/nguoi_cung_cap: ThanhBuoc, Buoc1ThongTinKhoaHoc, Buoc2BaiHoc, ManSoanBai; hooks/useHoiKhiRoiTrang.js, useThongBao; utils/soanKhoaHoc.js.
 - Thiết kế: thiet_ke/tao_khoa_hoc/ (11 màn).
 - Thuộc: Phần 7.
 
-- Các phần của trang (ThanhBuoc, Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai, ChonFileBai, SoanTracNghiem, ONhapKhoaHoc) nay nằm ở components/khoa_hoc, xem mục components.
+- Các phần của trang (ThanhBuoc, Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai, ChonFileBai, SoanTracNghiem, ONhapKhoaHoc) nay nằm ở components/soan_khoa_hoc/nguoi_cung_cap, xem mục components.
 
 #### pages/hoc_vien
 - Có dat_hang_thanh_toan/ (Phần 13: TrangThongTinDonHang, TrangKetQuaThanhToan, TrangChiTietDonHang và cac_phan). Giỏ hàng (Phần 12) đặt ở pages/chung/gio_hang vì khách cũng dùng. Còn chừa cho trang học (Phần 14), trắc nghiệm (Phần 15), đánh giá (Phần 16).
@@ -1672,11 +1697,11 @@ Hàm thuần là hàm chỉ nhận vào và trả ra, không có giao diện, n�
 #### utils/quanLyKhoaHoc.js và quanLyKhoaHoc.test.js
 - Hàm: laDangBan, laTuAn, laBiGo, baiTuMayChu (bài đã có trên AVA sang dạng bài trên trang), kiemTraBuoc1Sua (thêm luật giá 24 giờ), canhBaoBaiHocThu (câu đổi bài học thử), taoDuLieuSua (dữ liệu gửi khi đăng thay đổi), lyDoKhongXoa (câu dưới nút xóa khóa), duongAnhBia (đường /api/anh của ảnh bìa), thongTinTuMayChu, anhBiaTuMayChu (đổi chi tiết khóa sang dữ liệu bước 1).
 - Kiểm thử: bài đã có trên AVA, câu đổi bài học thử, giá 24 giờ, dữ liệu gửi khi đăng thay đổi, trạng thái, câu không xóa được, dữ liệu bước 1, ảnh bìa đang có.
-- Dùng ở: TheKhoaHocCuaToi.jsx, TrangQuanLyKhoaHoc.jsx, KhoiAnXoaKhoaHoc.jsx. Thuộc: Phần 8.
+- Dùng ở: TheKhoaQuanLy.jsx, TrangQuanLyKhoaHoc.jsx, KhoiAnXoaKhoaHoc.jsx. Thuộc: Phần 8.
 
 #### utils/saoChepChu.js
 - Hàm: saoChepChu chép chữ vào bộ nhớ tạm; không có navigator.clipboard (mở web qua wifi bằng http) thì dùng cách cũ. Không có kiểm thử vì cần trình duyệt.
-- Dùng ở: TheKhoaHocCuaToi.jsx. Thuộc: Phần 8.
+- Dùng ở: TheKhoaQuanLy.jsx. Thuộc: Phần 8.
 
 #### utils/soanKhoaHoc.js và soanKhoaHoc.test.js
 - Hàm thuần của trang tạo khóa: các hằng số và câu báo (giống backend), kiểm bước 1, kiểm bài, kiểm từng câu trắc nghiệm, chèn bài vào số đã có thì các bài sau dời xuống, xóa bài thì dồn lên, đổi số thứ tự, định dạng giá khi gõ, thời lượng, dung lượng, so tên danh mục "Khác" với danh mục có sẵn, dựng dữ liệu gửi khi đăng.
@@ -1842,11 +1867,11 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 ### thiet_ke/ho_so (Phần 5; Phần 7, 8, 13, 14, 17 dùng thêm)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| ho_so_hoc_vien.html | Hồ sơ học viên (có các mục Khóa học của tôi, Tiến độ, Lịch sử đơn) | TrangHoSo.jsx; mục Lịch sử đơn hàng là cac_phan/MucLichSuDonHang.jsx (Phần 13); Khóa học của tôi, Tiến độ chưa làm (Phần 14) |
+| ho_so_hoc_vien.html | Hồ sơ học viên (có các mục Khóa học của tôi, Tiến độ, Lịch sử đơn) | TrangHoSo.jsx; mục Lịch sử đơn hàng là cac_phan/hoc_vien/lich_su_don_hang/MucLichSuDonHang.jsx (Phần 13); Khóa học của tôi, Tiến độ chưa làm (Phần 14) |
 | ho_so_hoc_vien_bao_loi.html | Hồ sơ học viên báo lỗi ảnh, số điện thoại, để trống mật khẩu | MucThongTinCaNhan.jsx, MucDoiMatKhau.jsx |
 | ho_so_hoc_vien_loi_mat_khau.html | Lỗi mật khẩu sai định dạng, không khớp | MucDoiMatKhau.jsx |
 | ho_so_hoc_vien_da_luu.html | Đã lưu thông tin, mật khẩu mới trùng cũ | MucThongTinCaNhan.jsx, MucDoiMatKhau.jsx |
-| ho_so_nguoi_cung_cap.html | Hồ sơ người cung cấp (Quản lý khóa học, Ví, Rút tiền) | TrangHoSo.jsx, MucQuanLyKhoaHoc.jsx (Phần 7), TheKhoaHocCuaToi.jsx (Phần 8); ví (Phần 17) chưa làm |
+| ho_so_nguoi_cung_cap.html | Hồ sơ người cung cấp (Quản lý khóa học, Ví, Rút tiền) | TrangHoSo.jsx, MucQuanLyKhoaHoc.jsx (Phần 7), TheKhoaQuanLy.jsx (Phần 8); ví (Phần 17) chưa làm |
 | ho_so_admin.html | Hồ sơ admin (có Thông tin hợp đồng) | TrangHoSo.jsx, MucHopDong.jsx |
 
 ### thiet_ke/quan_tri_danh_muc (Phần 6)
@@ -1888,7 +1913,7 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | File | Màn | Trang thật |
 | --- | --- | --- |
 | chua_dang_nhap.html | Danh sách khóa học khi chưa đăng nhập | pages/chung/danh_sach_khoa_hoc/TrangDanhSachKhoaHoc.jsx (cac_phan: BangBoLoc, ChonSapXep, PhanTrangDanhSach) |
-| da_dang_nhap.html | Danh sách khi đã đăng nhập | TrangDanhSachKhoaHoc.jsx; nhãn "Đã sở hữu" ở components/khoa_hoc/TheKhoaHoc.jsx |
+| da_dang_nhap.html | Danh sách khi đã đăng nhập | TrangDanhSachKhoaHoc.jsx; nhãn "Đã sở hữu" ở components/the_khoa_hoc/TheKhoaHoc.jsx |
 | dang_loc.html | Danh sách đang lọc | TrangDanhSachKhoaHoc.jsx, cac_phan/NhanBoLoc.jsx |
 | khong_co_ket_qua.html | Không có kết quả | TrangDanhSachKhoaHoc.jsx (khung "Không tìm thấy khóa học phù hợp") |
 
@@ -1924,9 +1949,9 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | don_hang_het_han.html | Đơn hàng đã hết hạn | cac_phan/ManKetQuaThanhToan.jsx (nút "Kiểm tra lại thanh toán" khi đơn tạo chưa quá 24 giờ) |
 | chi_tiet_don_hang.html | Chi tiết đơn của học viên | pages/hoc_vien/dat_hang_thanh_toan/TrangChiTietDonHang.jsx |
 | chi_tiet_don_hang_chua_thanh_toan.html | Chi tiết đơn chưa thanh toán | TrangChiTietDonHang.jsx ("Chưa thanh toán", "Chưa có") |
-| kiem_tra_lai_dang_kiem_tra.html | Kiểm tra lại thanh toán, đang kiểm tra | components/hien_thi/DaiKiemTraLai.jsx (dùng ở MucLichSuDonHang.jsx và trang hết hạn) |
-| kiem_tra_lai_chua_ghi_nhan.html | VNPay chưa ghi nhận thanh toán | components/hien_thi/DaiKiemTraLai.jsx (dải vàng) |
-| kiem_tra_lai_loi_ket_noi.html | Lỗi kết nối VNPay | components/hien_thi/DaiKiemTraLai.jsx (dải đỏ) |
+| kiem_tra_lai_dang_kiem_tra.html | Kiểm tra lại thanh toán, đang kiểm tra | components/khoi_bao/hoc_vien/DaiKiemTraLai.jsx (dùng ở MucLichSuDonHang.jsx và trang hết hạn) |
+| kiem_tra_lai_chua_ghi_nhan.html | VNPay chưa ghi nhận thanh toán | components/khoi_bao/hoc_vien/DaiKiemTraLai.jsx (dải vàng) |
+| kiem_tra_lai_loi_ket_noi.html | Lỗi kết nối VNPay | components/khoi_bao/hoc_vien/DaiKiemTraLai.jsx (dải đỏ) |
 
 ### thiet_ke/trang_hoc (Phần 14; Phần 11 dùng màn không khả dụng)
 | File | Màn | Trang thật |
@@ -1935,25 +1960,25 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | bai_video_an_danh_sach.html | Bài video, đã ẩn danh sách bài | Chưa làm |
 | bai_tai_lieu.html | Bài tài liệu PDF | Chưa làm |
 | bai_hoc_thu_chua_mua.html | Bài học thử khi chưa mua | Chưa làm |
-| khoa_hoc_khong_kha_dung.html | Khóa học không khả dụng | components/khoa_hoc/KhoaHocKhongKhaDung.jsx (Phần 11 dùng ở /khoa-hoc/:id; Phần 14 dùng lại ở trang học) |
+| khoa_hoc_khong_kha_dung.html | Khóa học không khả dụng | components/khoi_bao/hoc_vien/KhoaHocKhongKhaDung.jsx (Phần 11 dùng ở /khoa-hoc/:id; Phần 14 dùng lại ở trang học) |
 
 ### thiet_ke/trac_nghiem (Phần 15)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| gioi_thieu_chua_lam.html | Giới thiệu bài, chưa làm | cac_phan/ManGioiThieuTracNghiem.jsx (trang học) |
-| gioi_thieu_da_lam.html | Giới thiệu bài, đã làm | cac_phan/ManGioiThieuTracNghiem.jsx |
-| dang_lam.html | Đang làm bài | cac_phan/ManLamBai.jsx |
-| hoi_lai_khi_nop.html | Hỏi lại khi nộp | cac_phan/ManLamBai.jsx (HopThoai) |
-| hoan_thanh.html | Hoàn thành, hiện điểm | cac_phan/HopKetQuaTracNghiem.jsx |
+| gioi_thieu_chua_lam.html | Giới thiệu bài, chưa làm | cac_phan/hoc_vien/ManGioiThieuTracNghiem.jsx (trang học) |
+| gioi_thieu_da_lam.html | Giới thiệu bài, đã làm | cac_phan/hoc_vien/ManGioiThieuTracNghiem.jsx |
+| dang_lam.html | Đang làm bài | cac_phan/hoc_vien/ManLamBai.jsx |
+| hoi_lai_khi_nop.html | Hỏi lại khi nộp | cac_phan/hoc_vien/ManLamBai.jsx (HopThoai) |
+| hoan_thanh.html | Hoàn thành, hiện điểm | cac_phan/hoc_vien/HopKetQuaTracNghiem.jsx |
 | xem_dap_an.html | Xem đáp án | cac_phan/DanhSachDapAn.jsx (chủ khóa và admin dùng lại) |
 
 ### thiet_ke/danh_gia_bao_cao (Phần 16)
 | File | Màn | Trang thật |
 | --- | --- | --- |
-| da_mua_da_danh_gia.html | Chi tiết khóa, đã mua, đã đánh giá | chi_tiet_khoa_hoc/cac_phan/MucDanhGiaCuaBan.jsx |
-| bao_cao_thanh_cong.html | Báo cáo thành công (có ô thông báo xanh) | chi_tiet_khoa_hoc/cac_phan/KhoiBaoCaoViPham.jsx (dòng xanh trong khối); kiểu ô thông báo nhỏ của ThongBaoProvider (Phần 1) lấy từ màn này |
-| bao_cao_loi.html | Báo cáo lỗi | chi_tiet_khoa_hoc/cac_phan/KhoiBaoCaoViPham.jsx, ChonLyDoBaoCao.jsx |
-| bao_cao_danh_gia.html | Báo cáo một đánh giá | components/hop_thoai/HopBaoCao.jsx (dùng chung với hộp "Báo cáo bài học này?" ở trang học) |
+| da_mua_da_danh_gia.html | Chi tiết khóa, đã mua, đã đánh giá | chi_tiet_khoa_hoc/cac_phan/hoc_vien/MucDanhGiaCuaBan.jsx |
+| bao_cao_thanh_cong.html | Báo cáo thành công (có ô thông báo xanh) | chi_tiet_khoa_hoc/cac_phan/hoc_vien/KhoiBaoCaoViPham.jsx (dòng xanh trong khối); kiểu ô thông báo nhỏ của ThongBaoProvider (Phần 1) lấy từ màn này |
+| bao_cao_loi.html | Báo cáo lỗi | chi_tiet_khoa_hoc/cac_phan/hoc_vien/KhoiBaoCaoViPham.jsx, ChonLyDoBaoCao.jsx |
+| bao_cao_danh_gia.html | Báo cáo một đánh giá | components/hop_thoai/hoc_vien/HopBaoCao.jsx (dùng chung với hộp "Báo cáo bài học này?" ở trang học) |
 
 ### thiet_ke/vi_rut_tien (Phần 17)
 | File | Màn | Trang thật |
@@ -2129,7 +2154,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 1. Khung trang dùng chung: đầu trang, chân trang, menu danh mục, ô thông báo nhỏ (Phần 1)
 - Trang người dùng thấy: mọi trang có đầu trang công khai (/, /chinh-sach, /ho-so của học viên và người cung cấp, /nguoi-cung-cap/tao-khoa-hoc, trang lỗi).
-- Thành phần giao diện: components/khung_trang/KhungCongKhai.jsx, DauTrang.jsx, ChanTrang.jsx, Logo.jsx; components/hien_thi/AnhDaiDien.jsx; contexts/ThongBaoProvider.jsx (ô thông báo nhỏ); components/he_thong/TuCuonTrang.jsx.
+- Thành phần giao diện: components/khung_trang/KhungCongKhai.jsx, DauTrang.jsx, ChanTrang.jsx, Logo.jsx; components/anh/AnhDaiDien.jsx; contexts/ThongBaoProvider.jsx (ô thông báo nhỏ); components/he_thong/TuCuonTrang.jsx.
 - File frontend gọi máy chủ: api/khungTrang.js (layMenuDanhMuc, layCongThanhToan, và layNguoiXem để biết đầu trang kiểu nào).
 - Đường API và file backend: thư mục backend/chuc_nang/khung_trang. GET /api/danh-muc/menu (khungTrang.duongDan.js, khungTrang.nhanYeuCau.js menuDanhMuc, repositories/danhMucRepository.js layMenu); GET /api/cong-thanh-toan/mac-dinh (khungTrang.nhanYeuCau.js congThanhToanMacDinh, repositories/congThanhToanRepository.js); GET /api/tai-khoan/toi (xem mục 4 bên dưới).
 - Bảng database: danh_muc, khoa_hoc, cong_thanh_toan, gio_hang (số trên giỏ), thong_bao (số trên chuông).
@@ -2139,7 +2164,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 2. Khung khu quản trị và ba số tròn (Phần 1)
 - Trang người dùng thấy: mọi trang /quan-tri/... (admin).
-- Thành phần giao diện: components/khung_trang/KhungQuanTri.jsx, DauTrangQuanTri.jsx; components/he_thong/ChanTheoVaiTro.jsx (chặn người không phải admin).
+- Thành phần giao diện: components/khung_trang/quan_tri/KhungQuanTri.jsx, DauTrangQuanTri.jsx; components/he_thong/ChanTheoVaiTro.jsx (chặn người không phải admin).
 - File frontend gọi máy chủ: api/khungTrang.js (laySoChoXuLy).
 - Đường API và file backend: GET /api/quan-tri/so-cho-xu-ly (thư mục backend/chuc_nang/khung_trang: khungTrang.duongDan.js, khungTrang.nhanYeuCau.js soChoXuLy; repositories/quanTriRepository.js; chặn admin ở chuc_nang/tatCaDuongDan.js).
 - Bảng database: bao_cao_khoa_hoc, bao_cao_danh_gia, yeu_cau_rut_tien.
@@ -2149,7 +2174,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 3. Trang Chính sách và điều khoản (Phần 1)
 - Trang người dùng thấy: /chinh-sach, file frontend/src/pages/chung/chinh_sach_loi/TrangChinhSach.jsx.
-- Thành phần giao diện: KhungCongKhai, components/hien_thi/NoiDungChinhSach.jsx, TuCuonTrang (cuộn tới #dieu-N), utils/dungNoiDungChinhSach.js, utils/dinhDang.js.
+- Thành phần giao diện: KhungCongKhai, components/noi_dung/NoiDungChinhSach.jsx, TuCuonTrang (cuộn tới #dieu-N), utils/dungNoiDungChinhSach.js, utils/dinhDang.js.
 - File frontend gọi máy chủ: api/chinhSach.js (layChinhSach).
 - Đường API và file backend: GET /api/chinh-sach (thư mục backend/chuc_nang/chinh_sach: chinhSach.duongDan.js, chinhSach.nhanYeuCau.js, chinhSach.xuLy.js). File nội dung: luu_tru/noi_dung/chinh_sach.json, chép từ du_lieu_mac_dinh/chinh_sach.json bởi lib/khoiDong.js lúc khởi động.
 - Bảng database: không dùng bảng nào.
@@ -2244,7 +2269,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Thiết kế: thiet_ke/ho_so/ho_so_hoc_vien_loi_mat_khau.html, ho_so_hoc_vien_da_luu.html, ho_so_hoc_vien_bao_loi.html.
 
 ### 13. Thông tin hợp đồng của admin (Phần 5)
-- Trang người dùng thấy: /ho-so#thong-tin-hop-dong (chỉ admin), file frontend/src/pages/chung/ho_so/cac_phan/MucHopDong.jsx.
+- Trang người dùng thấy: /ho-so#thong-tin-hop-dong (chỉ admin), file frontend/src/pages/chung/ho_so/cac_phan/quan_tri/thong_tin_hop_dong/MucHopDong.jsx.
 - File frontend gọi máy chủ: api/hoSo.js (layHoSo).
 - Đường API và file backend: GET /api/ho-so (backend/chuc_nang/ho_so/hoSo.xuLy.js xemHoSo, repositories/quanTriVienRepository.js docHopDong).
 - Bảng database: quan_tri_vien.
@@ -2271,7 +2296,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Kiểm thử: P06-11.
 
 ### 16. Tạo khóa học, bước 1: thông tin khóa và ảnh bìa (Phần 7)
-- Trang người dùng thấy: /nguoi-cung-cap/tao-khoa-hoc, bước 1. File frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx, cùng các file trong components/khoa_hoc: Buoc1ThongTinKhoaHoc.jsx, ChonAnhBia.jsx, ThanhBuoc.jsx, ONhapKhoaHoc.jsx.
+- Trang người dùng thấy: /nguoi-cung-cap/tao-khoa-hoc, bước 1. File frontend/src/pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx, cùng các file trong components/soan_khoa_hoc/nguoi_cung_cap: Buoc1ThongTinKhoaHoc.jsx, ChonAnhBia.jsx, ThanhBuoc.jsx, ONhapKhoaHoc.jsx.
 - Thành phần giao diện: KhungCongKhai, ChanTheoVaiTro, HopThoai (hộp rời trang); hooks/useHoiKhiRoiTrang.js; utils/soanKhoaHoc.js, utils/kiemTraDanhMuc.js.
 - Lối vào: nút "+ Tạo khóa học mới" ở /ho-so#quan-ly-khoa-hoc (MucQuanLyKhoaHoc.jsx) hoặc mục "Tạo khóa học" trên đầu trang (DauTrang.jsx).
 - File frontend gọi máy chủ: api/hoSo.js (layHoSo, kiểm thiếu họ tên), api/taoKhoaHoc.js (layTatCaDanhMuc, guiFileTam loại "Ảnh bìa", xoaFileTam, xoaTatCaFileTam khi mở trang).
@@ -2293,7 +2318,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Thiết kế: thiet_ke/tao_khoa_hoc/buoc_2_chua_du_3_bai.html, them_bai_video.html, them_bai_tai_lieu_sai_loai_file.html, them_bai_video_qua_300mb.html, them_bai_video_khong_phat_duoc.html, them_bai_file_da_co.html; thiet_ke/quan_ly_khoa_hoc/buoc_2_loi_bai_so_1.html.
 
 ### 18. Soạn bài trắc nghiệm khi tạo khóa (Phần 7, đợt 3)
-- Trang người dùng thấy: màn thêm hoặc sửa bài, chọn loại "Trắc nghiệm". File frontend/src/components/khoa_hoc/SoanTracNghiem.jsx (trong ManSoanBai.jsx).
+- Trang người dùng thấy: màn thêm hoặc sửa bài, chọn loại "Trắc nghiệm". File frontend/src/components/soan_khoa_hoc/nguoi_cung_cap/SoanTracNghiem.jsx (trong ManSoanBai.jsx).
 - Thành phần giao diện: ONhapKhoaHoc; utils/soanKhoaHoc.js (kiemTraBai, taoCauMoi, CAC_LUA_CHON).
 - File frontend gọi máy chủ: không gọi riêng; câu hỏi được gửi cùng lúc bấm "Đăng" (mục 19).
 - Đường API và file backend: POST /api/nguoi-cung-cap/khoa-hoc; luật trắc nghiệm ở chuc_nang/tao_khoa_hoc/taoKhoaHoc.kiemTra.js (5 đến 50 câu, 4 lựa chọn, đáp án A B C D, 1 đến 180 phút, bài số 1 không được là trắc nghiệm); ghi câu bằng repositories/baiHocRepository.js themCauHoi.
@@ -2304,7 +2329,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Lưu ý: học viên làm bài trắc nghiệm là Phần 15 (backend > chuc_nang > trac_nghiem, trang học KhungTracNghiem.jsx).
 
 ### 19. Đăng khóa học (Phần 7)
-- Trang người dùng thấy: nút "Đăng" ở bước 2 mở hộp cam kết (Buoc2BaiHoc.jsx, HopCamKet.jsx trong components/khoa_hoc); xong báo "Đã đăng khóa học" và về /ho-so#quan-ly-khoa-hoc. Logic gửi ở TrangTaoKhoaHoc.jsx.
+- Trang người dùng thấy: nút "Đăng" ở bước 2 mở hộp cam kết (Buoc2BaiHoc.jsx, HopCamKet.jsx trong components/soan_khoa_hoc/nguoi_cung_cap); xong báo "Đã đăng khóa học" và về /ho-so#quan-ly-khoa-hoc. Logic gửi ở TrangTaoKhoaHoc.jsx.
 - Thành phần giao diện: HopThoai, hooks/useThongBao.js; utils/soanKhoaHoc.js (dựng dữ liệu gửi, đọc lỗi từ máy chủ).
 - File frontend gọi máy chủ: api/taoKhoaHoc.js (dangKhoaHoc).
 - Đường API và file backend: POST /api/nguoi-cung-cap/khoa-hoc (app.js đặt giới hạn 20MB cho đường này; thư mục backend/chuc_nang/tao_khoa_hoc: taoKhoaHoc.duongDan.js, taoKhoaHoc.kiemTra.js schemaDangKhoaHoc, taoKhoaHoc.nhanYeuCau.js dangKhoaHoc, taoKhoaHoc.xuLy.js dangKhoaHoc và docFileTam; repositories/nguoiDungRepository.js, danhMucRepository.js, khoaHocRepository.js, baiHocRepository.js, lichSuKhoaHocRepository.js; database/db.js withTransaction).
@@ -2322,8 +2347,8 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Kiểm thử: P07-30.
 
 ### 21a. Danh sách khóa của tôi và sao chép link giới thiệu (Phần 8)
-- Trang người dùng thấy: /ho-so#quan-ly-khoa-hoc. File pages/chung/ho_so/cac_phan/MucQuanLyKhoaHoc.jsx, TheKhoaHocCuaToi.jsx.
-- Thành phần giao diện: components/khoa_hoc/NhanTrangThaiKhoa.jsx; utils/quanLyKhoaHoc.js, utils/saoChepChu.js.
+- Trang người dùng thấy: /ho-so#quan-ly-khoa-hoc. File pages/chung/ho_so/cac_phan/nguoi_cung_cap/quan_ly_khoa_hoc/MucQuanLyKhoaHoc.jsx, TheKhoaQuanLy.jsx.
+- Thành phần giao diện: components/nhan/NhanTrangThaiKhoa.jsx; utils/quanLyKhoaHoc.js, utils/saoChepChu.js.
 - File frontend gọi máy chủ: api/quanLyKhoaHoc.js (layKhoaCuaToi).
 - Đường API và file backend: GET /api/nguoi-cung-cap/khoa-hoc (backend/chuc_nang/quan_ly_khoa_hoc: quanLyKhoaHoc.nhanYeuCau.js, quanLyKhoaHoc.xuLy.js danhSachKhoaCuaToi; repositories/khoaHocRepository.js layCuaNguoiCungCap).
 - Bảng database: khoa_hoc, bai_hoc (đọc).
@@ -2332,7 +2357,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 
 ### 21b. Trang quản lý khóa: ẩn, đăng lại, xóa khóa (Phần 8)
 - Trang người dùng thấy: /nguoi-cung-cap/khoa-hoc/:id. File pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx, cac_phan/KhoiAnXoaKhoaHoc.jsx.
-- Thành phần giao diện: components/khoa_hoc (ThanhBuoc, Buoc1ThongTinKhoaHoc chế độ chỉ xem, NhanTrangThaiKhoa, HopCamKet), HopThoai; utils/quanLyKhoaHoc.js.
+- Thành phần giao diện: components/soan_khoa_hoc/nguoi_cung_cap (ThanhBuoc, Buoc1ThongTinKhoaHoc chế độ chỉ xem, NhanTrangThaiKhoa, HopCamKet), HopThoai; utils/quanLyKhoaHoc.js.
 - File frontend gọi máy chủ: api/quanLyKhoaHoc.js (layChiTietKhoa, tuAnKhoa, dangLaiKhoa, xoaKhoa), api/taoKhoaHoc.js (layTatCaDanhMuc, xoaTatCaFileTam).
 - Đường API và file backend: GET /api/nguoi-cung-cap/khoa-hoc/:id, POST .../an, POST .../dang-lai, DELETE /api/nguoi-cung-cap/khoa-hoc/:id (backend/chuc_nang/quan_ly_khoa_hoc; repositories khoaHoc, baiHoc, donHang, baoCaoKhoaHoc, gioHang, lichSuKhoaHoc).
 - Bảng database: khoa_hoc, bai_hoc, lich_su_khoa_hoc, gio_hang; đọc chi_tiet_don_hang, don_hang, bao_cao_khoa_hoc.
@@ -2340,7 +2365,7 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Thiết kế: thiet_ke/quan_ly_khoa_hoc/buoc_1_*.html.
 
 ### 21c. Sửa khóa, sửa bài và đăng thay đổi (Phần 8)
-- Trang người dùng thấy: /nguoi-cung-cap/khoa-hoc/:id, bước 1 (sửa thông tin), bước 2 (danh sách bài), màn "Thêm bài học", "Sửa bài học". File TrangQuanLyKhoaHoc.jsx và components/khoa_hoc (Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai, ChonFileBai, SoanTracNghiem, HopCamKet).
+- Trang người dùng thấy: /nguoi-cung-cap/khoa-hoc/:id, bước 1 (sửa thông tin), bước 2 (danh sách bài), màn "Thêm bài học", "Sửa bài học". File TrangQuanLyKhoaHoc.jsx và components/soan_khoa_hoc/nguoi_cung_cap (Buoc1ThongTinKhoaHoc, ChonAnhBia, Buoc2BaiHoc, ManSoanBai, ChonFileBai, SoanTracNghiem, HopCamKet).
 - Thành phần giao diện: hooks/useHoiKhiRoiTrang.js (hỏi "Rời trang?"); utils/quanLyKhoaHoc.js (kiemTraBuoc1Sua, canhBaoBaiHocThu, taoDuLieuSua, baiTuMayChu), utils/soanKhoaHoc.js.
 - File frontend gọi máy chủ: api/quanLyKhoaHoc.js (dangThayDoi), api/taoKhoaHoc.js (guiFileTam kèm idBaiHocDangThay, idBaiHocChoXoa; xoaFileTam), api/hoSo.js.
 - Đường API và file backend: PUT /api/nguoi-cung-cap/khoa-hoc/:id (quanLyKhoaHoc.kiemTra.js schemaDangThayDoi, quanLyKhoaHoc.xuLy.js dangThayDoi); POST /api/nguoi-cung-cap/file-tam (taoKhoaHoc.xuLy.js nhanFileTam: thay file, bài chờ xóa); trac_nghiem/tracNghiem.xuLy.js chamLuot.
@@ -2482,7 +2507,7 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - tests/phan_09_trang_chu.test.js; tests/troGiup.js thêm taoBaiHoc, taoDanhGia, khoaTaiKhoan.
 - Frontend:
   - pages/chung/trang_chu: TrangChu.jsx, TrangChu.css; cac_phan/KhoiBanner.jsx, KhoiBanner.css.
-  - components/khoa_hoc/TheKhoaHoc.jsx, TheKhoaHoc.css: thẻ khóa học dùng chung (Phần 10, 11 dùng lại).
+  - components/the_khoa_hoc/TheKhoaHoc.jsx, TheKhoaHoc.css: thẻ khóa học dùng chung (Phần 10, 11 dùng lại).
   - api/trangChu.js; utils/dinhDang.js thêm dinhDangSo, dinhDangDiemTrungBinh, tenCongKhai.
 
 ## Phần 10 đã thêm những file nào (30/11/2026)
@@ -2494,7 +2519,7 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
 - Frontend:
   - pages/chung/danh_sach_khoa_hoc: TrangDanhSachKhoaHoc.jsx, TrangDanhSachKhoaHoc.css; cac_phan/BangBoLoc.jsx (bảng "Bộ lọc"), ChonSapXep.jsx (ô "Sắp xếp"), NhanBoLoc.jsx (nhãn bộ lọc dưới tiêu đề), PhanTrangDanhSach.jsx (phân trang theo thiết kế trang này).
   - api/danhSachKhoaHoc.js; utils/danhSachKhoaHoc.js và danhSachKhoaHoc.test.js (đọc, ghi đường dẫn, khoảng giá, tiêu đề, nhãn).
-  - components/khoa_hoc/TheKhoaHoc.jsx, TheKhoaHoc.css: nhãn "Đã sở hữu".
+  - components/the_khoa_hoc/TheKhoaHoc.jsx, TheKhoaHoc.css: nhãn "Đã sở hữu".
   - components/khung_trang/KhungCongKhai.jsx: đưa danh sách danh mục xuống trang con (useOutletContext). DauTrang.jsx: ô tìm kiếm hiện từ khóa đang tìm, gộp dấu cách, cắt 200 ký tự.
   - router/AppRouter.jsx: địa chỉ /khoa-hoc.
 
@@ -2508,7 +2533,7 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - tests/phan_11_chi_tiet_khoa_hoc.test.js; tests/phan_08_quan_ly_khoa_hoc.test.js (P08-21 thêm bước trang chi tiết trả 404).
 - Frontend:
   - pages/chung/chi_tiet_khoa_hoc: TrangChiTietKhoaHoc.jsx, TrangChiTietKhoaHoc.css; cac_phan/KhoiThongTinKhoa.jsx (khối đầu), DanhSachBaiHoc.jsx (danh sách bài, dòng nhắc), KhungMuaHang.jsx (khung mua 3 kiểu), KhoiChiaSe.jsx (chia sẻ, sao chép link), KhoiDanhGia.jsx (đánh giá chỉ xem), KhoiCungDanhMuc.jsx (thẻ khóa cùng danh mục), HopXemTracNghiem.jsx (hộp xem câu hỏi của chủ khóa, admin).
-  - components/khoa_hoc/KhoaHocKhongKhaDung.jsx, .css: màn "Khóa học không khả dụng" (Phần 14 dùng lại). components/hop_thoai/HopThoai.jsx, .css: thêm kiểu rong (hộp rộng 780px, phần giữa tự cuộn).
+  - components/khoi_bao/hoc_vien/KhoaHocKhongKhaDung.jsx, .css: màn "Khóa học không khả dụng" (Phần 14 dùng lại). components/hop_thoai/HopThoai.jsx, .css: thêm kiểu rong (hộp rộng 780px, phần giữa tự cuộn).
   - api/chiTietKhoaHoc.js, api/gioiThieu.js; utils/chiTietKhoaHoc.js và chiTietKhoaHoc.test.js (tách ý, nhãn loại bài, cách bấm bài, câu dòng nhắc, phần trăm sao, xét ghi nhớ link); utils/dinhDang.js thêm dinhDangDiemTracNghiem ("8,00/10").
   - styles/variables.css thêm --mau-dung, --mau-dung-nen (đáp án đúng); router/AppRouter.jsx: địa chỉ /khoa-hoc/:id.
 
@@ -2539,8 +2564,8 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - tests/phan_13_dat_hang_thanh_toan.test.js.
 - Frontend:
   - pages/hoc_vien/dat_hang_thanh_toan: TrangThongTinDonHang.jsx, .css; TrangKetQuaThanhToan.jsx, .css; TrangChiTietDonHang.jsx, .css; cac_phan/ManKetQuaThanhToan.jsx (thân trang kết quả theo 4 trường hợp), KhungThongTinDon.jsx, .css (khung xám nhạt, danh sách khóa, tổng tiền), DongThongTin.jsx (dòng nhãn - giá trị).
-  - pages/chung/ho_so/cac_phan/MucLichSuDonHang.jsx, .css (mục Lịch sử đơn hàng, thẻ dưới 768px); TrangHoSo.jsx gọi mục này cho học viên.
-  - components/hien_thi: NhanTrangThaiDon.jsx, .css (nhãn trạng thái đơn); AnhBiaNho.jsx, .css (ảnh bìa nhỏ hoặc khối trang trí); DaiKiemTraLai.jsx, .css (dải "Đang kiểm tra", "chưa ghi nhận", lỗi kết nối).
+  - pages/chung/ho_so/cac_phan/hoc_vien/lich_su_don_hang/MucLichSuDonHang.jsx, .css (mục Lịch sử đơn hàng, thẻ dưới 768px); TrangHoSo.jsx gọi mục này cho học viên.
+  - components/nhan/NhanTrangThaiDon.jsx, .css (nhãn trạng thái đơn); components/anh/AnhBiaNho.jsx, .css (ảnh bìa nhỏ hoặc khối trang trí); components/khoi_bao/hoc_vien/DaiKiemTraLai.jsx, .css (dải "Đang kiểm tra", "chưa ghi nhận", lỗi kết nối).
   - hooks/useKiemTraLai.js (nút "Kiểm tra lại thanh toán" ở lịch sử và trang hết hạn). contexts/AuthProvider.jsx: bị đẩy về đăng nhập khi đang ở /thanh-toan/ket-qua thì giữ đường dẫn quay lại.
   - api/datHang.js, api/thanhToan.js, api/donHang.js; utils/donHang.js và donHang.test.js (đọc tham số đường dẫn, câu bỏ khóa, câu đổi giá, nơi quay về).
   - styles/variables.css thêm màu dải vàng, vòng ngoài biểu tượng, viền dải lỗi kết nối; router/AppRouter.jsx: /thong-tin-don-hang, /thanh-toan/ket-qua, /don-hang/:id.
@@ -2554,7 +2579,7 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - tests/phan_14_trang_hoc.test.js; tests/troGiup.js thêm taoBaiTheoLoai (bài kèm file video, PDF giả rất nhỏ trong thư mục lưu trữ tạm của npm test); tests/phan_08_quan_ly_khoa_hoc.test.js thêm bước P08-11 ở trang học.
 - Frontend:
   - pages/chung/trang_hoc: TrangHoc.jsx, .css; cac_phan/KhungPhatVideo.jsx (khung phát có sẵn của trình duyệt, gửi vị trí, báo bài vừa học xong), KhungXemTaiLieu.jsx (pdfjs-dist, chỉ tải khi mở bài tài liệu), CotNoiDungKhoaHoc.jsx (cột bài, Ẩn và Hiện, dòng nhắc khi học thử, tự cuộn tới bài đang mở), DaiHocThu.jsx, PhanDuoiBaiHoc.jsx (tên bài, loại bài, liên kết báo cáo), KhoiBaiTiepTheo.jsx.
-  - pages/chung/ho_so/cac_phan/MucKhoaHocCuaToi.jsx, .css và MucTienDoHoc.jsx; TrangHoSo.jsx gọi hai mục này cho học viên (một lần gọi máy chủ).
+  - pages/chung/ho_so/cac_phan/hoc_vien/khoa_hoc_cua_toi/MucKhoaHocCuaToi.jsx, .css và MucTienDoHoc.jsx; TrangHoSo.jsx gọi hai mục này cho học viên (một lần gọi máy chủ).
   - hooks/useMuaKhoaHoc.js (tách từ KhungMuaHang, dải học thử dùng chung), hooks/useVaoHoc.js (nút "Vào học" ở trang chi tiết và hồ sơ). pages/chung/chi_tiet_khoa_hoc/cac_phan/KhungMuaHang.jsx dùng hai hook này.
   - api/trangHoc.js; utils/trangHoc.js và trangHoc.test.js (tiêu đề bài, nhãn loại bài, "Lần trước bạn dừng ở", dải học thử, "Đang xem", "Học đến đây", khi nào gửi vị trí, phóng to PDF, cập nhật tiến độ khi bài vừa xong, nhớ lựa chọn Ẩn).
   - components/khung_trang/KhungCongKhai.jsx thêm lựa chọn khongChanTrang; router/AppRouter.jsx thêm /khoa-hoc/:id/hoc/:idBai; styles/variables.css thêm màu khung tối kiểu rạp và khung xem PDF.
@@ -2569,7 +2594,7 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - pages/chung/trang_hoc/cac_phan: KhungTracNghiem.jsx và .css (điều phối; chủ khóa và admin xem câu hỏi kèm đáp án), ManGioiThieuTracNghiem.jsx, ManLamBai.jsx (đồng hồ theo hạn chót, hàng đợi lưu, hộp hỏi lại khi nộp, tự nộp khi hết giờ), DanhSachDapAn.jsx, HopKetQuaTracNghiem.jsx. TrangHoc.jsx gọi KhungTracNghiem, cột bài đổi ngay sau khi chấm; PhanDuoiBaiHoc.jsx không lặp tên bài với bài trắc nghiệm.
   - api/tracNghiem.js; utils/tracNghiem.js và tracNghiem.test.js (chữ "N câu, M phút", đồng hồ, giây còn lại, màu đáp án, cập nhật tiến độ sau khi chấm).
   - components/hop_thoai/HopThoai.jsx, .css thêm lựa chọn nutX (nút ✕ góc phải) và chiDongBangNut; styles/variables.css thêm màu lựa chọn sai.
-- Sửa nhỏ ngoài Phần 15 (cùng ngày): ô thông báo "Đăng nhập thành công." (hooks/useHoanTatDangNhap.js) và "Bạn đã đăng xuất." (contexts/AuthProvider.jsx); App.jsx đổi thứ tự cho ThongBaoProvider bọc ngoài AuthProvider. Lưới "Khóa học của tôi" cố định 3 cột, 2 cột dưới 1024px, 1 cột ở điện thoại (pages/chung/ho_so/cac_phan/MucKhoaHocCuaToi.css).
+- Sửa nhỏ ngoài Phần 15 (cùng ngày): ô thông báo "Đăng nhập thành công." (hooks/useHoanTatDangNhap.js) và "Bạn đã đăng xuất." (contexts/AuthProvider.jsx); App.jsx đổi thứ tự cho ThongBaoProvider bọc ngoài AuthProvider. Lưới "Khóa học của tôi" cố định 3 cột, 2 cột dưới 1024px, 1 cột ở điện thoại (pages/chung/ho_so/cac_phan/hoc_vien/khoa_hoc_cua_toi/MucKhoaHocCuaToi.css).
 
 ## Phần 16 đã thêm những file nào (03/12/2026)
 - Backend:
@@ -2579,19 +2604,19 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - tests/phan_16_danh_gia_bao_cao.test.js (P16-01 đến P16-13, P16-17); tests/phan_10_danh_sach_khoa_hoc.test.js thêm P10-12.
 - Frontend:
   - api/danhGiaBaoCao.js; utils/danhGiaBaoCao.js và danhGiaBaoCao.test.js.
-  - components/hop_thoai/HopBaoCao.jsx, .css (hộp báo cáo đánh giá và báo cáo bài học).
+  - components/hop_thoai/hoc_vien/HopBaoCao.jsx, .css (hộp báo cáo đánh giá và báo cáo bài học).
   - pages/chung/chi_tiet_khoa_hoc/cac_phan: HangSao.jsx (tách từ KhoiDanhGia), ChonSao.jsx, MucDanhGiaCuaBan.jsx, KhoiBaoCaoViPham.jsx, ChonLyDoBaoCao.jsx; sửa KhoiDanhGia.jsx, DanhSachBaiHoc.jsx (ô tích báo cáo), TrangChiTietKhoaHoc.jsx, .css.
   - pages/chung/trang_hoc/cac_phan/PhanDuoiBaiHoc.jsx mở hộp "Báo cáo bài học này?"; TrangHoc.jsx truyền id khóa và hàm tải lại.
-- Sửa nhỏ ngoài Phần 16 (cùng ngày): nhãn "Khóa học của tôi" trên thẻ khóa của chính người cung cấp (components/khoa_hoc/TheKhoaHoc.jsx, backend trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc); trang chủ và trang danh sách tải lại khi đăng nhập, đăng xuất ngay tại trang; bấm tên khóa hoặc ảnh bìa ở mục "Quản lý khóa học" của hồ sơ mở /khoa-hoc/:id (pages/chung/ho_so/cac_phan/TheKhoaHocCuaToi.jsx, TrangHoSo.css).
+- Sửa nhỏ ngoài Phần 16 (cùng ngày): nhãn "Khóa học của tôi" trên thẻ khóa của chính người cung cấp (components/the_khoa_hoc/TheKhoaHoc.jsx, backend trang_chu, danh_sach_khoa_hoc, chi_tiet_khoa_hoc); trang chủ và trang danh sách tải lại khi đăng nhập, đăng xuất ngay tại trang; bấm tên khóa hoặc ảnh bìa ở mục "Quản lý khóa học" của hồ sơ mở /khoa-hoc/:id (pages/chung/ho_so/cac_phan/nguoi_cung_cap/quan_ly_khoa_hoc/TheKhoaQuanLy.jsx, TrangHoSo.css).
 
 ## Việc riêng "Chuyển trang mượt" đã thêm những file nào (03/12/2026)
 - Kế hoạch: docs/ke_hoach/chuyen_trang_muot_ke_hoach.md. Luật: dòng "Chuyển trang" cuối mục C9 của Phần chung. Chỉ sửa frontend.
 - Đợt 1 (nền chung):
-  - components/hien_thi/AnhGiuCho.jsx (mới); thay thẻ img ở AnhDaiDien, AnhBiaNho, TheKhoaHoc, KhoiBanner, KhoiThongTinKhoa, DongKhoaTrongGio, MucKhoaHocCuaToi, TheKhoaHocCuaToi.
+  - components/anh/AnhGiuCho.jsx (mới); thay thẻ img ở AnhDaiDien, AnhBiaNho, TheKhoaHoc, KhoiBanner, KhoiThongTinKhoa, DongKhoaTrongGio, MucKhoaHocCuaToi, TheKhoaQuanLy.
   - components/he_thong/TuCuonTrang.jsx cuộn trước khi vẽ trang mới, đến từ trang khác thì nhảy thẳng tới #mục; components/khung_trang/KhungCongKhai.jsx nhớ danh mục; KhoiBanner.jsx vẽ sẵn khung 3:1 lúc tải.
   - styles/base.css: .hien-dan, nền ảnh giữ chỗ, .vong-xoay (vòng xoay báo đang xử lý, DaiKiemTraLai.jsx dùng), luật giảm chuyển động (tắt hiệu ứng, vòng xoay vẫn quay chậm hơn); styles/variables.css thêm --mau-cho, --mau-cho-sang.
 - Đợt 2 (khung chờ):
-  - components/hien_thi/KhoiCho.jsx, KhoiCho.css; components/khoa_hoc/TheKhoaHocCho.jsx (mới).
+  - components/cho_tai/KhoiCho.jsx, KhoiCho.css; components/the_khoa_hoc/TheKhoaHocCho.jsx (mới).
   - Khung chờ cả trang: pages/chung/trang_chu/cac_phan/ManChoTrangChu.jsx, danh_sach_khoa_hoc/cac_phan/ManChoDanhSach.jsx, chi_tiet_khoa_hoc/cac_phan/ManChoChiTiet.jsx, ho_so/cac_phan/ManChoHoSo.jsx, trang_hoc/cac_phan/ManChoTrangHoc.jsx (mới); kiểu thêm ở TrangChu.css, TrangHoc.css, TrangHoSo.css, TrangDanhSachKhoaHoc.css.
   - Giữ nội dung cũ hơi mờ (lớp .dang-tai-moi, thuộc tính inert) khi đổi bộ lọc (TrangDanhSachKhoaHoc.jsx), sang khóa khác (TrangChiTietKhoaHoc.jsx), sang bài khác cùng khóa (TrangHoc.jsx: giữ cột bài, bài cũ hơi mờ; KhungPhatVideo.jsx dừng video và thôi gửi vị trí, ManLamBai.jsx dừng đồng hồ khi rời bài; utils/trangHoc.js thêm chonBaiDangHien, baiThuocKhoaDangHien).
   - Khối chờ trong mục hồ sơ: MucKhoaHocCuaToi.jsx, MucTienDoHoc.jsx, MucLichSuDonHang.jsx, MucQuanLyKhoaHoc.jsx.
@@ -2601,3 +2626,16 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - router/AppRouter.jsx: 14 trang tải khi cần qua hàm taiKhiCan (React lazy), tải trước lúc trình duyệt rảnh; Suspense ở AppRouter (trang ngoài khung), KhungCongKhai.jsx (đầu trang vẫn hiện), KhungQuanTri.jsx (menu vẫn hiện).
   - Trang học: độ bo góc khối chờ truyền thẳng (ManChoTrangHoc.jsx, TrangHoc.jsx) để không phụ thuộc thứ tự nạp CSS.
 
+
+## Việc riêng sắp xếp lại thư mục frontend (05/12/2026)
+- Mục đích: nhìn vào là biết mảnh giao diện nào của vai trò nào. Không đổi giao diện hay cách chạy của trang nào; chỉ dời file (git mv), sửa đường import và chú thích có ghi đường dẫn.
+- Luật mới (ghi ở frontend/CLAUDE.md mục 2):
+  - components chia theo công dụng: anh, bieu_mau, cho_tai, dieu_huong, he_thong, hop_thoai, khoi_bao, khung_trang, nhan, noi_dung, soan_khoa_hoc, the_khoa_hoc.
+  - Trong mỗi thư mục công dụng: mảnh nhiều vai trò cùng dùng (kể cả khách, kể cả phần sau sẽ dùng lại) để thẳng bên trong; mảnh chỉ một vai trò dùng vào thư mục con hoc_vien, nguoi_cung_cap hoặc quan_tri, kể cả khi cả thư mục chỉ có một vai trò (soan_khoa_hoc/nguoi_cung_cap). Mảnh chỉ khách dùng (KhungTaiKhoan) để chung.
+  - cac_phan của trang dùng chung nhiều vai trò chia theo cùng luật; trang hồ sơ có thêm tầng theo tên mục (hoc_vien/khoa_hoc_cua_toi, tien_do_hoc, lich_su_don_hang; nguoi_cung_cap/quan_ly_khoa_hoc, vi_rut_tien; quan_tri/thong_tin_hop_dong). cac_phan của trang đã nằm trong thư mục vai trò giữ nguyên.
+- Dời trong components: hien_thi và khoa_hoc bỏ hẳn. AnhGiuCho, AnhDaiDien, AnhBiaNho sang anh/; KhoiCho sang cho_tai/; PhanTrang sang dieu_huong/; NoiDungChinhSach sang noi_dung/; bốn nhãn (NhanTrangThaiKhoa, NhanTrangThaiDon, NhanTrangThaiRutTien, NhanNguonBan) sang nhan/; DaiKiemTraLai, KhoaHocKhongKhaDung sang khoi_bao/hoc_vien/; TheKhoaHoc, TheKhoaHocCho sang the_khoa_hoc/; bộ soạn khóa (ThanhBuoc, Buoc1ThongTinKhoaHoc, Buoc2BaiHoc, ChonAnhBia, ChonFileBai, ManSoanBai, SoanTracNghiem, ONhapKhoaHoc, HopCamKet, SoanKhoaHoc.css) sang soan_khoa_hoc/nguoi_cung_cap/; ChuongThongBao, DongThongBao sang khung_trang/nguoi_cung_cap/; DauTrangQuanTri, KhungQuanTri sang khung_trang/quan_tri/; HopBaoCao sang hop_thoai/hoc_vien/.
+- Dời trong cac_phan: hồ sơ như cây ở trên; trang chi tiết khóa học: MucDanhGiaCuaBan, ChonSao, KhoiBaoCaoViPham, ChonLyDoBaoCao sang cac_phan/hoc_vien/; trang học: ManGioiThieuTracNghiem, ManLamBai, HopKetQuaTracNghiem sang cac_phan/hoc_vien/.
+- Đổi tên: TheKhoaHocCuaToi.jsx thành TheKhoaQuanLy.jsx (thẻ khóa ở mục Quản lý khóa học của người cung cấp, tránh nhầm với mục "Khóa học của tôi" của học viên). Tách đoạn "Tiến độ học" của MucKhoaHocCuaToi.css sang MucTienDoHoc.css (chỉ cắt dán).
+- Thêm .vscode/settings.json (bật File Nesting: file .css cùng tên nằm dưới file .jsx, file .test.js nằm dưới file .js) và dòng !.vscode/settings.json trong .gitignore.
+- Chưa dời (để Phần 19, 20 tự dời vào components khi thật sự dùng lại): HopXemTracNghiem, HangSao (chi tiết khóa học), KhungPhatVideo, KhungXemTaiLieu, DanhSachDapAn (trang học).
+- Kế hoạch cũ trong docs/ke_hoach và danh sách trong docs/kiem_thu giữ nguyên đường dẫn lúc làm (bản ghi lịch sử).

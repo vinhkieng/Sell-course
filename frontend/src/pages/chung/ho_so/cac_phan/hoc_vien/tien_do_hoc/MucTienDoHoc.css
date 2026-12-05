@@ -1,0 +1,58 @@
+/* Kiểu của mục "Tiến độ học" ở hồ sơ học viên (Phần 14), theo thiet_ke/ho_so/ho_so_hoc_vien.html */
+
+.tdh-dong {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  flex-wrap: wrap;
+}
+
+.tdh-ten {
+  flex: 1;
+  min-width: 200px;
+  overflow-wrap: anywhere;
+}
+
+.tdh-so-bai {
+  color: var(--mau-chu-phu);
+  font-size: 14px;
+  width: 80px;
+}
+
+.tdh-thanh {
+  width: 240px;
+  height: 10px;
+  background: var(--mau-chinh-nhat);
+  border-radius: 99px;
+}
+
+.tdh-thanh div {
+  height: 10px;
+  background: var(--mau-chinh);
+  border-radius: 99px;
+}
+
+.tdh-phan-tram {
+  width: 48px;
+  text-align: right;
+}
+
+.tdh-trong {
+  margin: 0;
+  color: var(--mau-chu-phu);
+}
+
+/* Điện thoại: tên khóa một dòng riêng, thanh tiến độ giãn hết chỗ còn lại */
+@media (max-width: 599px) {
+  .tdh-ten {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  .tdh-thanh {
+    flex: 1;
+    width: auto;
+  }
+}

@@ -1,6 +1,6 @@
 // Phần của trang Chi tiết khóa học: khung chờ lúc mở trang lần đầu (khối đầu, cột nội dung, khung mua)
 // Phần chung C9, dòng "Chuyển trang": khối xám đúng hình dáng các khối của trang, không có chữ.
-import KhoiCho from '../../../../components/hien_thi/KhoiCho.jsx'
+import KhoiCho from '../../../../components/cho_tai/KhoiCho.jsx'
 
 function ManChoChiTiet() {
   return (

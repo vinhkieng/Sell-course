@@ -132,3 +132,19 @@
 - Kết quả mong đợi: ba dòng hiện đúng tên đăng nhập của từng người; dòng của người có họ tên hiện "Trần Thị Bích (<tên đăng nhập>)" (kiểm ở P19-11); dữ liệu không còn trường ten_dang_nhap.
 - Cách kiểm: Tự động
 - Nguồn: Phần 19 mục 19.7; Phần chung C10
+
+## P19-17 Người xử lý ở danh sách và chi tiết
+- Mục tiêu: dòng "Người xử lý" lấy đúng người ghi dòng lịch sử mới nhất đã đưa khóa vào trạng thái hiện tại; danh sách và chi tiết giống nhau.
+- Dữ liệu: admin kiểm thử, admin B có họ tên, admin C chưa có họ tên; hai người cung cấp; khóa đang bán, khóa tự ẩn, K4 bị gỡ không có dòng lịch sử.
+- Các bước: admin kiểm thử ẩn một khóa, người cung cấp đăng lại, admin B ẩn lần hai (thành gỡ); admin kiểm thử gỡ thẳng một khóa; admin B ẩn đè khóa tự ẩn; admin C khóa tài khoản người cung cấp thứ hai (một khóa chưa từng bị ẩn, một khóa đã bị admin kiểm thử ẩn một lần rồi đăng lại), rồi admin B mở khóa. Sau mỗi bước gọi GET /api/quan-tri/khoa-hoc và GET /api/quan-tri/khoa-hoc/<id>.
+- Kết quả mong đợi: nguoi_xu_ly ở danh sách bằng ở chi tiết; khóa đang bán, tự ẩn, K4: null; admin ẩn: tên admin kiểm thử; sau khi đăng lại: null; ẩn lần hai thành gỡ: "Phạm Quản Trị (p19adminb)"; gỡ thẳng: tên admin kiểm thử; ẩn đè: admin B; hệ thống ẩn và hệ thống gỡ do khóa tài khoản: "p19adminc"; sau khi mở khóa: khóa bán lại null, khóa đã gỡ vẫn "p19adminc".
+- Cách kiểm: Tự động
+- Nguồn: Phần 19 mục 19.3, 19.4; Phần 21 mục 21.4, 21.5; Phần chung C10
+
+## P19-18 Dòng "Người xử lý" trên trang
+- Mục tiêu: dòng chữ đúng chỗ, đúng chữ, không vỡ bảng.
+- Dữ liệu: khóa "Thiết kế Nhà" (bị gỡ vĩnh viễn); một khóa admin ẩn; một khóa bị hệ thống ẩn do khóa tài khoản; khóa đang bán.
+- Các bước: mở /quan-tri/khoa-hoc ở 1280px và 375px; bấm "Xem" từng khóa.
+- Kết quả mong đợi: dưới nhãn trạng thái của ba loại khóa có dòng chữ xám nhỏ "Người xử lý: [Họ tên] ([tên đăng nhập])", khóa đang bán và tự ẩn không có; ở trang chi tiết dòng "Người xử lý: ..." nằm trong khối xám, dưới dòng "Lý do ẩn:" hoặc "Lý do gỡ:"; ở 375px bảng kéo ngang trong khung, trang không phải kéo ngang.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 19 mục 19.3, 19.4

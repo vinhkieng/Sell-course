@@ -216,7 +216,7 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
 - Tiền là số nguyên đồng, hiện có dấu chấm ngăn nghìn và chữ đ liền sau, ví dụ 349.000đ.
 - Điểm, phần trăm: điểm trung bình đánh giá làm tròn 1 chữ số thập phân, dùng dấu phẩy (4,7); tỷ lệ từng mức sao làm tròn thành số nguyên phần trăm; điểm trắc nghiệm làm tròn 2 chữ số thập phân, hiện dạng 8,00/10; tiến độ khóa làm tròn xuống thành số nguyên phần trăm; phần tiền người cung cấp nhận làm tròn xuống đồng, phần AVA nhận = giá trừ phần người cung cấp.
 - Mã đơn hiển thị dạng AVA-yymmdd-nnnn, ghép từ don_hang.ngay_tao (yymmdd) và don_hang.id đệm số 0 bên trái cho đủ ít nhất 4 chữ số (vượt 9999 thì để nguyên số chữ số). Mã đơn không lưu thành cột. Khi nhận mã đơn từ ngoài vào, tách phần số để tìm đơn theo id rồi so lại phần ngày với ngay_tao. Lưu ý khi chạy thử: không xóa và tạo lại database ava trong cùng một ngày (id quay về 1 sẽ trùng mã đơn đã gửi VNPay). Luật này chỉ áp cho database ava; database kiểm thử ava_test dùng VNPay giả nên được xóa và tạo lại mỗi lần chạy kiểm thử.
-- Tên hiện ở trang công khai (người cung cấp, người viết đánh giá) là họ tên; họ tên trống thì hiện "Học viên AVA". Khu quản trị hiện tên đăng nhập, trừ tên người ở tab "Lịch sử thay đổi" (Phần 19 mục 19.7) và ở hai trang "Báo cáo khóa học", "Báo cáo đánh giá" (Phần 20): ở đó hiện họ tên kèm tên đăng nhập trong ngoặc, ví dụ "Nguyễn Văn An (anv01)"; họ tên trống thì chỉ hiện tên đăng nhập.
+- Tên hiện ở trang công khai (người cung cấp, người viết đánh giá) là họ tên; họ tên trống thì hiện "Học viên AVA". Khu quản trị hiện tên đăng nhập, trừ tên người ở tab "Lịch sử thay đổi" và dòng "Người xử lý" (Phần 19 mục 19.3, 19.4, 19.7), ở hai trang "Báo cáo khóa học", "Báo cáo đánh giá" (Phần 20), và các dòng "Tài khoản:", "Người khóa" ở trang Người dùng (Phần 21): ở đó hiện họ tên kèm tên đăng nhập trong ngoặc, ví dụ "Nguyễn Văn An (anv01)"; họ tên trống thì chỉ hiện tên đăng nhập.
 - Trên giao diện chỉ dùng gạch ngắn "-", không dùng gạch dài.
 
 ## C11. Đổi giá trị lưu sang chữ hiển thị
@@ -267,6 +267,9 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
 - Đổi mật khẩu không đăng xuất các nơi khác.
 - Chuyển tiền khi rút tiền và khi hoàn tiền chỉ là mô phỏng.
 - Trang Chính sách không lưu các bản cũ khi admin sửa (Phần 24).
+- Học viên gửi báo cáo đúng lúc admin khóa tài khoản của học viên đó thì phiếu có thể vẫn được thêm ngay sau khi các phiếu chờ của học viên đã bị xóa; admin xử lý phiếu đó như mọi phiếu khác (Phần 21).
+- Người cung cấp bấm "Đăng" để đăng lại khóa đang ẩn (Phần 8) đúng lúc admin khóa tài khoản của người đó thì khóa có thể về "Đang bán" ngay sau khi tài khoản bị khóa; trang công khai vẫn không hiện khóa này vì tài khoản người cung cấp đang bị khóa (Phần 21).
+- Không lưu ngày giờ khóa tài khoản và không lưu admin nào đã mở khóa: mở khóa thì nguoi_dung.id_quan_tri_vien về NULL (Phần 21 mục 21.5), nên trang Người dùng chỉ hiện người khóa của lần khóa đang có hiệu lực.
 
 ## C18. Ký hiệu trên giao diện
 - Mọi chữ người dùng thấy (trang, nút, liên kết, câu báo, chữ mờ trong ô, thư gửi qua Gmail) chỉ dùng chữ và dấu câu gõ được từ bàn phím, không dùng ký hiệu trang trí.

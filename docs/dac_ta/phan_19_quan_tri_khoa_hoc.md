@@ -19,7 +19,7 @@ Làm sau Phần 18. Khung khu quản trị (menu dọc 8 mục, mục 8 là "Ch�
 
 ## 19.3 Danh sách khóa học (/quan-tri/khoa-hoc)
 - Bốn lựa chọn lọc kèm số: "Tất cả", "Đang bán", "Bị ẩn", "Bị gỡ vĩnh viễn". Khóa đã bị người cung cấp xóa không hiện.
-- Cột: Khóa học, Người cung cấp (họ tên như thiết kế, trống thì tên đăng nhập), Danh mục, Ngày đăng (dd/mm/yyyy), Trạng thái (chữ theo Phần chung C11), Hành động "Xem" (mở /quan-tri/khoa-hoc/:id).
+- Cột: Khóa học, Người cung cấp (họ tên như thiết kế, trống thì tên đăng nhập), Danh mục, Ngày đăng (dd/mm/yyyy), Trạng thái (chữ theo Phần chung C11; khóa "Bị ẩn (admin ẩn)", "Bị ẩn (hệ thống - khóa tài khoản)" hoặc "Bị gỡ vĩnh viễn" có thêm dòng chữ xám nhỏ "Người xử lý: [Họ tên] ([tên đăng nhập])" dưới nhãn, cách tìm ở mục 19.4), Hành động "Xem" (mở /quan-tri/khoa-hoc/:id).
 - Mới nhất ở trên, 20 dòng mỗi trang, dòng "Hiển thị 1-20 trên N khóa học (20 dòng mỗi trang)" (đổi chữ theo bộ lọc như thiết kế), nút "Trước", số trang, "Sau".
 
 ## 19.4 Chi tiết khóa học của admin (/quan-tri/khoa-hoc/:id)
@@ -32,6 +32,7 @@ Làm sau Phần 18. Khung khu quản trị (menu dọc 8 mục, mục 8 là "Ch�
   - Trắc nghiệm: hộp "Bài 06 - Tên bài", "Trắc nghiệm, N câu, M phút", mọi câu hỏi kèm nhãn "Đáp án đúng", nút "Đóng". Không làm bài, không thấy điểm học viên.
   - Admin xem được bài của khóa ở mọi trạng thái, kể cả khóa bị gỡ vĩnh viễn (file vẫn ở chỗ cũ).
 - Cột bên phải (hẹp, đủ chỗ cho khối lý do và hai nút): khối xám lý do ("Lý do ẩn:" hoặc "Lý do gỡ:" kèm ly_do_an) chỉ hiện khi có lý do; không có lý do thì ẩn cả khối xám, chỉ còn các nút. Không có dòng "Học viên đã mua:" (các màn thiết kế còn vẽ dòng này nhưng không làm).
+- Khóa "Bị ẩn (admin ẩn)", "Bị ẩn (hệ thống - khóa tài khoản)" hoặc "Bị gỡ vĩnh viễn": trong khối xám, dưới dòng lý do, thêm dòng "Người xử lý: [Họ tên] ([tên đăng nhập])" (họ tên trống thì chỉ tên đăng nhập). Người xử lý là người ghi ở dòng lich_su_khoa_hoc mới nhất đã đưa khóa vào trạng thái hiện tại: 'Quản trị viên ẩn khóa' (admin ẩn), 'Hệ thống ẩn do khóa tài khoản' (hệ thống ẩn, là admin đã khóa tài khoản), 'Quản trị viên gỡ vĩnh viễn' hoặc 'Hệ thống gỡ vĩnh viễn' (bị gỡ). Khóa "Đang bán" và "Bị ẩn (tự ẩn)" không có dòng này. Không tìm được dòng lịch sử nào thì không hiện dòng "Người xử lý".
 - Nút theo trạng thái khóa:
 | Khóa đang | Ẩn khóa học | Gỡ vĩnh viễn |
 | --- | --- | --- |
@@ -90,6 +91,7 @@ Làm sau Phần 18. Khung khu quản trị (menu dọc 8 mục, mục 8 là "Ch�
 ## 19.10 Câu thông báo
 - "Ẩn khóa học này?", "Gỡ vĩnh viễn khóa học này?", "Người cung cấp sẽ nhìn thấy lý do này.", "Vui lòng nhập lý do"
 - "Đã ẩn khóa học", "Đã gỡ vĩnh viễn khóa học"
+- "Người xử lý: [Họ tên] ([tên đăng nhập])"
 - "Trạng thái khóa học vừa thay đổi, vui lòng tải lại trang."
 
 ## 19.11 Kiểm tra khi làm xong

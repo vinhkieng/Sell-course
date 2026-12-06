@@ -3,6 +3,7 @@ import pool from '../database/db.js';
 import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG } from '../constants/trangThai.js';
 import { SQL_SO_HOC_VIEN_MOI_KHOA, SQL_HOC_VIEN_DA_MUA_KHOA } from './donHangRepository.js';
 import { SQL_DIEM_MOI_KHOA, THAM_SO_DIEM_MOI_KHOA } from './danhGiaRepository.js';
+import { SQL_NGUOI_XU_LY_KHOA, THAM_SO_NGUOI_XU_LY_KHOA } from './lichSuKhoaHocRepository.js';
 
 // Người cung cấp đã từng đăng khóa học, kể cả khóa đã xóa (Phần 5 mục 5.3)
 export async function nguoiCungCapDaDangKhoa(idNguoiCungCap) {
@@ -307,16 +308,36 @@ export async function demQuanTri() {
   return { tat_ca: dong.tat_ca, dang_ban: Number(dong.dang_ban), bi_an: Number(dong.bi_an), bi_go: Number(dong.bi_go) };
 }
 
-// Một trang danh sách khóa chưa xóa, mới nhất ở trên; trangThai null là tất cả (mục 19.3)
+// Một trang danh sách khóa chưa xóa, mới nhất ở trên; trangThai null là tất cả (mục 19.3). nguoi_xu_ly: người đã ẩn hoặc
+// gỡ khóa (mục 19.4), null với khóa đang bán, tự ẩn hoặc không tìm được dòng lịch sử.
 export async function layTrangQuanTri(trangThai, soDong, boQua) {
   const [rows] = await pool.query(
     `SELECT kh.id, kh.ten_khoa_hoc, kh.anh_bia, dm.ten AS ten_danh_muc, ${COT_TEN_NGUOI_CUNG_CAP},
-            kh.ngay_tao, kh.trang_thai, kh.bi_an_boi
+            kh.ngay_tao, kh.trang_thai, kh.bi_an_boi, ${SQL_NGUOI_XU_LY_KHOA} AS nguoi_xu_ly
        ${TU_BANG_QUAN_TRI}
       WHERE kh.da_xoa = 0 AND (? IS NULL OR kh.trang_thai = ?)
       ORDER BY kh.ngay_tao DESC, kh.id DESC
       LIMIT ? OFFSET ?`,
-    [trangThai, trangThai, soDong, boQua],
+    [...THAM_SO_NGUOI_XU_LY_KHOA, trangThai, trangThai, soDong, boQua],
+  );
+  return rows;
+}
+
+// ===== Quản trị người dùng (Phần 21) =====
+
+// Khóa chưa xóa của tài khoản người cung cấp có id người dùng này, ở một trạng thái (biAnBoi null là không có
+// bi_an_boi); tài khoản khác vai trò thì rỗng. Khóa dòng khoa_hoc theo id tăng dần, là việc ĐẦU TIÊN của giao dịch khóa,
+// mở khóa tài khoản (mục 21.4, 21.5): cùng thứ tự với Phần 19 (khóa dòng khóa học trước, dòng người cung cấp sau) để
+// hai giao dịch không chờ nhau mãi (kế hoạch câu K2).
+export async function khoaDongCuaTaiKhoan(idNguoiDung, trangThai, biAnBoi, conn) {
+  const [rows] = await conn.query(
+    `SELECT kh.id, kh.id_nguoi_cung_cap, kh.ten_khoa_hoc
+       FROM khoa_hoc kh
+       JOIN nguoi_cung_cap ncc ON ncc.id = kh.id_nguoi_cung_cap
+      WHERE ncc.id_nguoi_dung = ? AND kh.da_xoa = 0 AND kh.trang_thai = ? AND kh.bi_an_boi <=> ?
+      ORDER BY kh.id
+        FOR UPDATE OF kh`,
+    [idNguoiDung, trangThai, biAnBoi],
   );
   return rows;
 }

@@ -21,6 +21,7 @@ import {
 import { ORIGIN_HOP_LE } from './duLieuKiemThu.js';
 import {
   taoNguoiDung,
+  taoAdmin,
   cookieAdmin,
   taoDanhMuc,
   taoKhoaHoc,
@@ -613,4 +614,80 @@ test('P19-16 Người thực hiện ở tab lịch sử: họ tên kèm tên đ�
     [tenDangNhap(admin.id), tenDangNhap(nccCach.id), tenDangNhap(nccKhongTen.id)],
   );
   assert.ok(res.body.lich_su.every((d) => !('ten_dang_nhap' in d)));
+});
+
+test('P19-17 Người xử lý ở danh sách và chi tiết khóa', async () => {
+  const adminB = await taoAdmin({ tenDangNhap: 'p19adminb', hoTen: 'Phạm Quản Trị' });
+  const adminC = await taoAdmin({ tenDangNhap: 'p19adminc' });
+  const [[nd]] = await pool.query('SELECT ten_dang_nhap, ho_ten FROM nguoi_dung WHERE id = ?', [admin.id]);
+  const tenAdmin = nd.ho_ten?.trim() ? `${nd.ho_ten.trim()} (${nd.ten_dang_nhap})` : nd.ten_dang_nhap;
+  const tenB = 'Phạm Quản Trị (p19adminb)';
+  const tenC = 'p19adminc';
+  const nccX = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP, { hoTen: 'P19 Người Cung Cấp X' });
+  const nccY = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP, { hoTen: 'P19 Người Cung Cấp Y' });
+  const ncc = nccX.id_nguoi_cung_cap;
+
+  // Người xử lý đọc ở trang chi tiết và ở danh sách (tìm qua các trang) phải giống nhau
+  async function nguoiXuLy(id) {
+    const ct = await goi(admin, `/api/quan-tri/khoa-hoc/${id}`);
+    assert.equal(ct.status, 200);
+    for (let trang = 1; ; trang += 1) {
+      const ds = await goi(admin, `/api/quan-tri/khoa-hoc?trang_thai=tat-ca&trang=${trang}`);
+      assert.ok(ds.body.khoa_hoc.length > 0, 'không thấy khóa trong danh sách');
+      const dong = ds.body.khoa_hoc.find((k) => k.id === id);
+      if (dong) {
+        assert.equal(dong.nguoi_xu_ly, ct.body.nguoi_xu_ly);
+        return ct.body.nguoi_xu_ly;
+      }
+    }
+  }
+  // Người cung cấp đăng lại (đổi thẳng, như P19-05)
+  async function dangLai(id, nguoiCungCap) {
+    await pool.query('UPDATE khoa_hoc SET trang_thai = ?, bi_an_boi = NULL, ly_do_an = NULL WHERE id = ?', [DANG_BAN, id]);
+    await pool.query('INSERT INTO lich_su_khoa_hoc (id_khoa_hoc, id_nguoi_dung, hanh_dong) VALUES (?, ?, ?)', [
+      id,
+      nguoiCungCap.id,
+      HD.NGUOI_CUNG_CAP_DANG_LAI,
+    ]);
+  }
+
+  // Đang bán, tự ẩn: không có; bị gỡ mà không có dòng lịch sử nào (K4 tạo thẳng): không có
+  const kBan = await taoKhoaHoc(ncc, idDanhMuc, { ten: 'P19 XL đang bán' });
+  const kTu = await taoKhoaHoc(ncc, idDanhMuc, { ten: 'P19 XL tự ẩn', trangThai: BI_AN, biAnBoi: BI_AN_BOI.TU_AN });
+  assert.equal(await nguoiXuLy(kBan), null);
+  assert.equal(await nguoiXuLy(kTu), null);
+  assert.equal(await nguoiXuLy(K4), null);
+
+  // Admin ẩn: người ẩn; đăng lại: không có; admin B ẩn lần hai thành gỡ: admin B
+  const kA = await taoKhoaHoc(ncc, idDanhMuc, { ten: 'P19 XL ẩn rồi gỡ' });
+  assert.equal((await an(kA, 'Ẩn lần đầu', lucMo(DANG_BAN))).status, 200);
+  assert.equal(await nguoiXuLy(kA), tenAdmin);
+  await dangLai(kA, nccX);
+  assert.equal(await nguoiXuLy(kA), null);
+  assert.equal((await an(kA, 'Ẩn lần hai', lucMo(DANG_BAN), null, adminB)).status, 200);
+  assert.equal((await docKhoa(kA)).trang_thai, BI_GO_VINH_VIEN);
+  assert.equal(await nguoiXuLy(kA), tenB);
+
+  // Admin gỡ thẳng: người gỡ; admin B ẩn đè khóa tự ẩn: admin B
+  const kG = await taoKhoaHoc(ncc, idDanhMuc, { ten: 'P19 XL gỡ thẳng' });
+  assert.equal((await go(kG, 'Gỡ thẳng', lucMo(DANG_BAN))).status, 200);
+  assert.equal(await nguoiXuLy(kG), tenAdmin);
+  assert.equal((await an(kTu, 'Ẩn đè', lucMo(BI_AN, BI_AN_BOI.TU_AN), null, adminB)).status, 200);
+  assert.equal(await nguoiXuLy(kTu), tenB);
+
+  // Khóa tài khoản (Phần 21) bởi admin C: hệ thống ẩn và hệ thống gỡ đều là admin C, dù khóa thứ hai từng do admin ẩn
+  const kH1 = await taoKhoaHoc(nccY.id_nguoi_cung_cap, idDanhMuc, { ten: 'P19 XL hệ thống ẩn' });
+  const kH2 = await taoKhoaHoc(nccY.id_nguoi_cung_cap, idDanhMuc, { ten: 'P19 XL hệ thống gỡ' });
+  assert.equal((await an(kH2, 'Ẩn một lần', lucMo(DANG_BAN))).status, 200);
+  await dangLai(kH2, nccY);
+  assert.equal((await gui(adminC, `/api/quan-tri/nguoi-dung/${nccY.id}/khoa`, { ly_do: 'Kiểm thử người xử lý' })).status, 200);
+  assert.equal((await docKhoa(kH1)).bi_an_boi, BI_AN_BOI.HE_THONG_KHOA_TAI_KHOAN);
+  assert.equal((await docKhoa(kH2)).trang_thai, BI_GO_VINH_VIEN);
+  assert.equal(await nguoiXuLy(kH1), tenC);
+  assert.equal(await nguoiXuLy(kH2), tenC);
+
+  // Admin B mở khóa: khóa bán lại thì không còn người xử lý; khóa đã gỡ vẫn là admin C
+  assert.equal((await gui(adminB, `/api/quan-tri/nguoi-dung/${nccY.id}/mo-khoa`)).status, 200);
+  assert.equal(await nguoiXuLy(kH1), null);
+  assert.equal(await nguoiXuLy(kH2), tenC);
 });

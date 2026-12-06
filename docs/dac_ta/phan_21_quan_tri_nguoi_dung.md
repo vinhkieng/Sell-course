@@ -10,11 +10,11 @@ Làm sau Phần 20.
 - thiet_ke/quan_tri_nguoi_dung/nguoi_dung_mo_khoa.html (màn "Quản trị - Người dùng (mở khóa tài khoản)"): hộp "Mở khóa tài khoản này?".
 
 ## 21.3 Giao diện và hành vi
-- Ô tìm "Tìm theo tên đăng nhập hoặc Gmail" (tìm chứa chữ, không phân biệt hoa thường), bộ lọc "Vai trò:" Tất cả, Học viên, Người cung cấp, Admin.
-- Cột: Tên đăng nhập, Họ tên, Gmail, Vai trò, Trạng thái ("Hoạt động", hoặc "Bị khóa" kèm dòng "Lý do: [lý do]"), Hành động ("Khóa" hoặc "Mở khóa"; dòng tài khoản admin hiện "-", không có nút).
+- Ô tìm "Tìm theo tên đăng nhập, họ tên hoặc Gmail" (tìm chứa chữ trong tên đăng nhập, họ tên hoặc Gmail, không phân biệt hoa thường), bộ lọc "Vai trò:" Tất cả, Học viên, Người cung cấp, Admin.
+- Cột: Tên đăng nhập, Họ tên, Gmail, Vai trò, Trạng thái ("Hoạt động", hoặc "Bị khóa" kèm dòng chữ xám nhỏ "Lý do: [lý do]. Người khóa: [Họ tên] ([tên đăng nhập])"; người khóa là admin ghi ở nguoi_dung.id_quan_tri_vien, admin chưa có họ tên thì chỉ tên đăng nhập; lý do đã có dấu chấm, chấm than hoặc chấm hỏi ở cuối thì không thêm dấu chấm; màn hẹp thì dòng tự xuống hàng), Hành động ("Khóa" hoặc "Mở khóa"; dòng tài khoản admin hiện "-", không có nút).
 - Tài khoản mới tạo ở trên, 20 dòng mỗi trang, "Hiển thị 1-20 trên N người dùng (20 dòng mỗi trang)".
-- Hộp "Khóa tài khoản này?": ô "Lý do *", các nút chọn nhanh "Dùng chung tài khoản", "Vi phạm bản quyền", "Lừa đảo", "Khác". Bấm một nút chọn nhanh thì điền chữ đó vào ô (admin sửa thêm được); bấm "Khác" thì xóa trắng ô để tự gõ. Lý do 5 đến 255 ký tự, sai thì báo "Lý do từ 5 đến 255 ký tự.". Nút "Hủy" và "Khóa tài khoản".
-- Hộp "Mở khóa tài khoản này?": dòng "Lý do đã khóa: [lý do]", nút "Hủy" và "Mở khóa".
+- Hộp "Khóa tài khoản này?": dòng "Tài khoản: [Họ tên] ([tên đăng nhập])" (chưa có họ tên thì "Tài khoản: [tên đăng nhập]"), ô "Lý do *", các nút chọn nhanh "Dùng chung tài khoản", "Vi phạm bản quyền", "Lừa đảo", "Khác". Bấm một nút chọn nhanh thì điền chữ đó vào ô (admin sửa thêm được); bấm "Khác" thì xóa trắng ô để tự gõ. Lý do 5 đến 255 ký tự, sai thì báo "Lý do từ 5 đến 255 ký tự.". Nút "Hủy" và "Khóa tài khoản".
+- Hộp "Mở khóa tài khoản này?": dòng "Tài khoản: [Họ tên] ([tên đăng nhập])" (chưa có họ tên thì "Tài khoản: [tên đăng nhập]"), dòng "Lý do đã khóa: [lý do]", dòng "Người khóa: [Họ tên] ([tên đăng nhập])" (admin chưa có họ tên thì chỉ tên đăng nhập), dòng "Tài khoản sẽ đăng nhập lại được bình thường.", nút "Hủy" và "Mở khóa".
 - Xong thì ô thông báo nhỏ "Đã khóa tài khoản" hoặc "Đã mở khóa tài khoản", bảng tải lại.
 
 ## 21.4 Khóa tài khoản (mọi việc trong một giao dịch)
@@ -36,6 +36,7 @@ Làm sau Phần 20.
 
 ## 21.5 Mở khóa tài khoản (một giao dịch)
 - nguoi_dung.khoa = 0, ly_do_khoa NULL, id_quan_tri_vien NULL. Đăng nhập lại được ngay.
+- Admin nào cũng mở khóa được, không cần là admin đã khóa.
 - Học viên: học lại được, đánh giá hiện lại (tự có).
 - Người cung cấp: ví hết đóng băng; mọi khóa đang 'Bị ẩn' với bi_an_boi 'Hệ thống - khóa tài khoản' chuyển 'Đang bán' (bi_an_boi, ly_do_an về NULL), lịch sử 'Hệ thống bán lại do mở khóa tài khoản' (id_nguoi_dung là admin mở khóa). Lần ẩn đó vẫn được tính một lần. Khóa bị admin ẩn vẫn ẩn; khóa đã gỡ không quay lại. Học viên học tiếp, tiến độ còn nguyên. Yêu cầu rút cũ đã bị từ chối, muốn rút thì gửi yêu cầu mới.
 - Mở khóa không tạo thông báo.
@@ -44,14 +45,17 @@ Làm sau Phần 20.
 - GET /api/quan-tri/nguoi-dung?tu_khoa=&vai_tro=tat-ca|hoc-vien|nguoi-cung-cap|admin&trang=.
 - POST /api/quan-tri/nguoi-dung/:id/khoa: nhận { ly_do }.
 - POST /api/quan-tri/nguoi-dung/:id/mo-khoa.
-- Tài khoản đã bị khóa mà khóa lần nữa, hoặc chưa khóa mà mở khóa: 409.
+- Tài khoản đã bị khóa mà khóa lần nữa, hoặc chưa khóa mà mở khóa: 409 "Trạng thái tài khoản vừa thay đổi, vui lòng tải lại trang.".
 
 ## 21.7 Bảng dữ liệu dùng
 - nguoi_dung, hoc_vien, nguoi_cung_cap, khoa_hoc, bai_hoc, lich_su_khoa_hoc, thong_bao, yeu_cau_rut_tien, bao_cao_khoa_hoc, bao_cao_danh_gia, danh_gia.
 
 ## 21.8 Câu thông báo
 - "Khóa tài khoản này?", "Lý do từ 5 đến 255 ký tự.", "Đã khóa tài khoản"
-- "Mở khóa tài khoản này?", "Lý do đã khóa: [lý do]", "Đã mở khóa tài khoản"
+- "Tài khoản: [Họ tên] ([tên đăng nhập])", chưa có họ tên thì "Tài khoản: [tên đăng nhập]"
+- "Mở khóa tài khoản này?", "Lý do đã khóa: [lý do]", "Người khóa: [Họ tên] ([tên đăng nhập])", "Tài khoản sẽ đăng nhập lại được bình thường.", "Đã mở khóa tài khoản"
+- "Lý do: [lý do]. Người khóa: [Họ tên] ([tên đăng nhập])"
+- "Trạng thái tài khoản vừa thay đổi, vui lòng tải lại trang."
 - Lý do tự ghi: "Tài khoản bị khóa", "Khóa học bị ẩn lần thứ 2 nên bị gỡ vĩnh viễn"
 
 ## 21.9 Kiểm tra khi làm xong

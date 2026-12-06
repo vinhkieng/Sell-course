@@ -136,3 +136,66 @@ export async function themHocVien(idNguoiDung, conn = pool) {
 export async function themNguoiCungCap(idNguoiDung, conn = pool) {
   await conn.query('INSERT INTO nguoi_cung_cap (id_nguoi_dung) VALUES (?)', [idNguoiDung]);
 }
+
+// ===== Quản trị người dùng (Phần 21) =====
+
+// Một trang danh sách cho admin (mục 21.3): tìm chứa chữ trong tên đăng nhập, họ tên hoặc Gmail (collation
+// utf8mb4_unicode_ci nên không phân biệt hoa thường và dấu), lọc vai trò (null là tất cả). Bảng không có cột ngày
+// tạo nên "mới tạo ở trên" xếp theo id giảm dần (kế hoạch câu K1). Không đọc cột nhạy cảm.
+// ten_kem_dang_nhap là "Họ tên (tên đăng nhập)" cho dòng "Tài khoản:" trong hộp (kế hoạch câu U3). nguoi_khoa: tên cùng
+// dạng của admin ghi ở nguoi_dung.id_quan_tri_vien (admin đã khóa), null khi tài khoản không bị khóa.
+// Trả { tong, cacNguoiDung }.
+export async function layTrangQuanTri({ tuKhoa, vaiTro }, soDong, boQua) {
+  const cacDieuKien = [];
+  const thamSo = [];
+  if (vaiTro) {
+    cacDieuKien.push('nd.vai_tro = ?');
+    thamSo.push(vaiTro);
+  }
+  if (tuKhoa) {
+    // Thoát %, _ và \ để chữ gõ vào được tìm đúng như chữ (giống Phần 10)
+    const mau = `%${tuKhoa.replace(/[\\%_]/g, '\\$&')}%`;
+    cacDieuKien.push('(nd.ten_dang_nhap LIKE ? OR nd.ho_ten LIKE ? OR nd.gmail LIKE ?)');
+    thamSo.push(mau, mau, mau);
+  }
+  const where = cacDieuKien.length ? `WHERE ${cacDieuKien.join(' AND ')}` : '';
+  const [[dem]] = await pool.query(`SELECT COUNT(*) AS so FROM nguoi_dung nd ${where}`, thamSo);
+  const [cacNguoiDung] = await pool.query(
+    `SELECT nd.id, nd.ten_dang_nhap, nd.ho_ten, nd.gmail, nd.vai_tro, nd.khoa, nd.ly_do_khoa,
+            ${sqlTenKemDangNhap('nd')} AS ten_kem_dang_nhap, ${sqlTenKemDangNhap('ndk')} AS nguoi_khoa
+       FROM nguoi_dung nd
+       LEFT JOIN quan_tri_vien qtv ON qtv.id = nd.id_quan_tri_vien
+       LEFT JOIN nguoi_dung ndk ON ndk.id = qtv.id_nguoi_dung
+      ${where}
+      ORDER BY nd.id DESC
+      LIMIT ? OFFSET ?`,
+    [...thamSo, soDong, boQua],
+  );
+  return { tong: dem.so, cacNguoiDung };
+}
+
+// Khóa dòng tài khoản trong giao dịch khóa, mở khóa (mục 21.4, 21.5), gọi sau khi đã khóa các dòng khóa học
+// (khoaHocRepository.khoaDongCuaTaiKhoan). Dòng nguoi_cung_cap (nếu có) khóa trước rồi mới tới nguoi_dung, cùng thứ tự
+// với khoaDongNhanTien (Phần 17), để hai giao dịch không chờ nhau mãi (kế hoạch câu K2). Không có thì null.
+export async function khoaDongTaiKhoan(id, conn) {
+  const [[con]] = await conn.query('SELECT id FROM nguoi_cung_cap WHERE id_nguoi_dung = ? FOR UPDATE', [id]);
+  const [[dong]] = await conn.query(
+    `SELECT nd.id, nd.vai_tro, nd.khoa, hv.id AS id_hoc_vien
+       FROM nguoi_dung nd
+       LEFT JOIN hoc_vien hv ON hv.id_nguoi_dung = nd.id
+      WHERE nd.id = ?
+        FOR UPDATE OF nd`,
+    [id],
+  );
+  return dong ? { ...dong, id_nguoi_cung_cap: con?.id ?? null } : null;
+}
+
+// Khóa tài khoản (lyDo, idQuanTriVien) hoặc mở khóa (cả hai null), đúng CHECK ck_nguoi_dung_khoa của file SQL
+export async function datKhoa(id, lyDo, idQuanTriVien, conn) {
+  await conn.query('UPDATE nguoi_dung SET khoa = ?, ly_do_khoa = ?, id_quan_tri_vien = ? WHERE id = ?', [
+    lyDo ? 1 : 0,
+    lyDo,
+    idQuanTriVien,
+    id,
+  ]);
+}

@@ -116,3 +116,16 @@ export async function doiTatCaThanhAn(idDanhGia, idQuanTriVien, conn) {
     idDanhGia,
   ]);
 }
+
+// ===== Quản trị người dùng (Phần 21) =====
+
+// Khóa tài khoản học viên (mục 21.4): xóa hẳn phiếu chờ do học viên gửi và phiếu chờ người khác gửi về đánh giá của
+// học viên đó; phiếu đã xử lý giữ lại
+export async function xoaPhieuChoLienQuanHocVien(idHocVien, conn) {
+  await conn.query(
+    `DELETE FROM bao_cao_danh_gia
+      WHERE bien_phap_xu_ly IS NULL
+        AND (id_hoc_vien = ? OR id_danh_gia IN (SELECT id FROM danh_gia WHERE id_hoc_vien = ?))`,
+    [idHocVien, idHocVien],
+  );
+}

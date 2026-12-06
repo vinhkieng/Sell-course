@@ -45,6 +45,19 @@ export async function taoNguoiDung(
   return nguoiDung;
 }
 
+// Admin thêm (ngoài admin kiểm thử do npm test tạo): dòng nguoi_dung vai trò admin và dòng quan_tri_vien với số CCCD,
+// số hợp đồng không trùng (đầu 9999 và HD-KT, khác mẫu của lệnh seed). Trả như taoNguoiDung, thêm id_quan_tri_vien.
+export async function taoAdmin(tuyChon = {}) {
+  const nguoiDung = await taoNguoiDung(VAI_TRO.ADMIN, tuyChon);
+  const so = String(nguoiDung.id).padStart(8, '0');
+  const [qtv] = await pool.query(
+    `INSERT INTO quan_tri_vien (id_nguoi_dung, so_cccd, ngay_cap_cccd, noi_cap_cccd, so_hop_dong, ngay_bat_dau_lam)
+     VALUES (?, ?, '2021-05-01', 'Cục Cảnh sát quản lý hành chính về trật tự xã hội', ?, '2026-01-02')`,
+    [nguoiDung.id, `9999${so}`, `HD-KT-${so}`],
+  );
+  return { ...nguoiDung, id_quan_tri_vien: qtv.insertId };
+}
+
 // Cookie phiên của admin kiểm thử do npm test tạo sẵn
 export async function cookieAdmin() {
   const [[admin]] = await pool.query(
@@ -107,7 +120,8 @@ export async function taoDanhGia(idHocVien, idKhoaHoc, soSao, { biAn = false, id
   );
 }
 
-// Khóa tài khoản thẳng trong database (Phần 21 chưa làm), đủ ràng buộc của file SQL
+// Khóa tài khoản thẳng trong database (nhanh hơn gọi đường khóa của Phần 21, không kéo theo ẩn khóa học, từ chối rút
+// tiền), đủ ràng buộc của file SQL
 export async function khoaTaiKhoan(idNguoiDung, idQuanTriVien) {
   await pool.query('UPDATE nguoi_dung SET khoa = 1, ly_do_khoa = ?, id_quan_tri_vien = ? WHERE id = ?', [
     'Vi phạm kiểm thử',

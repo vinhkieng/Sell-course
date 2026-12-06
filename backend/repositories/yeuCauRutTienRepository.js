@@ -25,6 +25,24 @@ export async function them({ id_nguoi_cung_cap, so_tien, ten_ngan_hang, so_tai_k
   return kq.insertId;
 }
 
+// Yêu cầu 'Chờ duyệt' (nhiều nhất một) của người cung cấp, đọc có khóa dòng trong giao dịch khóa tài khoản (Phần 21) để
+// thấy cả yêu cầu vừa gửi xong. Không có thì null.
+export async function khoaDongChoDuyet(idNguoiCungCap, conn) {
+  const [[dong]] = await conn.query(
+    'SELECT id, so_tien FROM yeu_cau_rut_tien WHERE id_nguoi_cung_cap = ? AND trang_thai = ? FOR UPDATE',
+    [idNguoiCungCap, TRANG_THAI_RUT_TIEN.CHO_DUYET],
+  );
+  return dong ?? null;
+}
+
+// Từ chối một yêu cầu (Phần 21 mục 21.4): lý do, admin xử lý, thời điểm xử lý theo giờ MySQL
+export async function tuChoi(id, lyDo, idQuanTriVien, conn) {
+  await conn.query(
+    'UPDATE yeu_cau_rut_tien SET trang_thai = ?, ly_do_tu_choi = ?, id_quan_tri_vien = ?, ngay_xu_ly = NOW() WHERE id = ?',
+    [TRANG_THAI_RUT_TIEN.TU_CHOI, lyDo, idQuanTriVien, id],
+  );
+}
+
 // Lịch sử yêu cầu (Phần 17 mục 17.6): mới nhất ở trên, soDong mỗi trang. Trả { tong, cacYeuCau }.
 export async function layLichSu(idNguoiCungCap, trang, soDong) {
   const [[dem]] = await pool.query('SELECT COUNT(*) AS so FROM yeu_cau_rut_tien WHERE id_nguoi_cung_cap = ?', [

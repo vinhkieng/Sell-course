@@ -315,6 +315,11 @@
   white-space: pre-line;
 }
 
+/* Dòng "Người xử lý:" dưới lý do (mục 19.4) */
+.qtct-nguoi-xu-ly {
+  margin-top: 6px;
+}
+
 .qtct-nut-an,
 .qtct-nut-go {
   width: 100%;

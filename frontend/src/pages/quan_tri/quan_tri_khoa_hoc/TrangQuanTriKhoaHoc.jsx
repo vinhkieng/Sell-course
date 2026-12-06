@@ -3,6 +3,7 @@
 // Bốn nút lọc kèm số ("Tất cả", "Đang bán", "Bị ẩn", "Bị gỡ vĩnh viễn"), bảng khóa chưa xóa mới nhất ở trên, 20 dòng
 // mỗi trang. Bộ lọc và số trang nằm trên địa chỉ (?trang_thai=bi-an&trang=2, kế hoạch câu U2) để bấm "Xem" rồi quay lại
 // vẫn đúng chỗ cũ; trang vượt quá thì tự về trang cuối.
+// Khóa admin ẩn, hệ thống ẩn hoặc bị gỡ có thêm dòng "Người xử lý: ..." dưới nhãn trạng thái (máy chủ trả nguoi_xu_ly).
 // Mở lần đầu hiện khung chờ; đổi bộ lọc hoặc trang thì bảng cũ hơi mờ, không bấm được tới khi có bảng mới (Phần chung C9).
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -95,8 +96,9 @@ function TrangQuanTriKhoaHoc() {
                       <td>{k.ten_nguoi_cung_cap}</td>
                       <td>{k.ten_danh_muc}</td>
                       <td className="qtkh-ngay">{dinhDangNgay(k.ngay_tao)}</td>
-                      <td>
+                      <td className="qtkh-trang-thai">
                         <NhanTrangThaiKhoa trangThai={k.trang_thai} biAnBoi={k.bi_an_boi} />
+                        {k.nguoi_xu_ly && <div className="qtkh-nguoi-xu-ly">Người xử lý: {k.nguoi_xu_ly}</div>}
                       </td>
                       <td>
                         <Link className="nut-bang-qt" to={`/quan-tri/khoa-hoc/${k.id}`}>

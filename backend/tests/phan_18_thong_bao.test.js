@@ -1,6 +1,6 @@
 // Kiểm thử Phần 18 theo docs/kiem_thu/phan_18_thong_bao.md (các trường hợp tự động).
-// Phần 19, 21, 23 chưa làm: thông báo mẫu chèn thẳng vào ava_test đủ ràng buộc file SQL; nội dung bốn loại kiểm bằng
-// cách gọi thẳng các hàm dựng câu. Ca "mở khóa tài khoản" của P18-07 bổ sung khi làm Phần 21.
+// Thông báo mẫu chèn thẳng vào ava_test đủ ràng buộc file SQL; nội dung bốn loại kiểm bằng cách gọi thẳng các hàm dựng
+// câu (Phần 19, 21 kiểm thông báo thật ở file của phần đó). P18-07 có thêm bước mở khóa tài khoản qua đường Phần 21.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
@@ -310,6 +310,16 @@ test('P18-07 Những việc không tạo thông báo', async () => {
   );
 
   assert.equal(await demTatCa(), truoc);
+
+  // Admin mở khóa tài khoản người cung cấp (Phần 21 mục 21.5): khóa trước (việc khóa có tạo thông báo), rồi mở khóa
+  // thì không thêm thông báo nào dù khóa bị hệ thống ẩn được bán lại
+  const khoaTk = await gui('post', `/quan-tri/nguoi-dung/${ncc.id}/khoa`, admin, { ly_do: 'Vi phạm bản quyền' });
+  assert.equal(khoaTk.status, 200);
+  const truocMoKhoa = await demTatCa();
+  assert.equal((await gui('post', `/quan-tri/nguoi-dung/${ncc.id}/mo-khoa`, admin)).status, 200);
+  const [[k2SauMo]] = await pool.query('SELECT trang_thai FROM khoa_hoc WHERE id = ?', [k2]);
+  assert.equal(k2SauMo.trang_thai, TRANG_THAI_KHOA_HOC.DANG_BAN);
+  assert.equal(await demTatCa(), truocMoKhoa);
 });
 
 // ==========================================

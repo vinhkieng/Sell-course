@@ -168,3 +168,10 @@ export async function doiChoThanhKhongViPham(muc, denPhieu, idQuanTriVien) {
     [BIEN_PHAP_BAO_CAO_KHOA_HOC.KHONG_VI_PHAM, idQuanTriVien, muc.id, denPhieu],
   );
 }
+
+// ===== Quản trị người dùng (Phần 21) =====
+
+// Khóa tài khoản học viên (mục 21.4): xóa hẳn mọi phiếu chờ do học viên gửi; phiếu đã xử lý giữ lại
+export async function xoaPhieuChoCuaHocVien(idHocVien, conn) {
+  await conn.query('DELETE FROM bao_cao_khoa_hoc WHERE id_hoc_vien = ? AND bien_phap_xu_ly IS NULL', [idHocVien]);
+}

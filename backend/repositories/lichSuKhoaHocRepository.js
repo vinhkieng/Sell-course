@@ -1,7 +1,43 @@
 // Câu SQL của bảng lich_su_khoa_hoc (Phần chung C15). Chỉ thêm dòng, không bao giờ sửa hay xóa.
 import pool from '../database/db.js';
-import { HANH_DONG_LICH_SU } from '../constants/trangThai.js';
+import { HANH_DONG_LICH_SU, TRANG_THAI_KHOA_HOC, BI_AN_BOI } from '../constants/trangThai.js';
 import { sqlTenKemDangNhap } from './nguoiDungRepository.js';
+
+// Người xử lý của khóa đang "Bị ẩn (admin ẩn)", "Bị ẩn (hệ thống - khóa tài khoản)" hoặc "Bị gỡ vĩnh viễn" (Phần 19 mục
+// 19.3, 19.4): tên "Họ tên (tên đăng nhập)" của người ghi dòng lịch sử mới nhất đã đưa khóa vào trạng thái hiện tại.
+// Trạng thái khác hoặc không có dòng nào thì NULL. Câu con theo từng dòng, bảng khóa học có bí danh kh; xếp theo id lịch
+// sử giảm dần để hai dòng cùng giây vẫn đúng thứ tự. Cần tham số THAM_SO_NGUOI_XU_LY_KHOA đúng chỗ đoạn này đứng.
+export const SQL_NGUOI_XU_LY_KHOA = `(
+  SELECT ${sqlTenKemDangNhap('ndx')}
+    FROM lich_su_khoa_hoc lsx
+    JOIN nguoi_dung ndx ON ndx.id = lsx.id_nguoi_dung
+   WHERE lsx.id_khoa_hoc = kh.id
+     AND ((kh.trang_thai = ? AND kh.bi_an_boi = ? AND lsx.hanh_dong = ?)
+       OR (kh.trang_thai = ? AND kh.bi_an_boi = ? AND lsx.hanh_dong = ?)
+       OR (kh.trang_thai = ? AND lsx.hanh_dong IN (?, ?)))
+   ORDER BY lsx.id DESC
+   LIMIT 1)`;
+
+export const THAM_SO_NGUOI_XU_LY_KHOA = [
+  TRANG_THAI_KHOA_HOC.BI_AN,
+  BI_AN_BOI.ADMIN_AN,
+  HANH_DONG_LICH_SU.QUAN_TRI_VIEN_AN_KHOA,
+  TRANG_THAI_KHOA_HOC.BI_AN,
+  BI_AN_BOI.HE_THONG_KHOA_TAI_KHOAN,
+  HANH_DONG_LICH_SU.HE_THONG_AN_DO_KHOA_TAI_KHOAN,
+  TRANG_THAI_KHOA_HOC.BI_GO_VINH_VIEN,
+  HANH_DONG_LICH_SU.QUAN_TRI_VIEN_GO_VINH_VIEN,
+  HANH_DONG_LICH_SU.HE_THONG_GO_VINH_VIEN,
+];
+
+// Người xử lý của một khóa cho trang chi tiết của admin (Phần 19 mục 19.4); không có thì null
+export async function timNguoiXuLy(idKhoaHoc) {
+  const [[dong]] = await pool.query(`SELECT ${SQL_NGUOI_XU_LY_KHOA} AS nguoi_xu_ly FROM khoa_hoc kh WHERE kh.id = ?`, [
+    ...THAM_SO_NGUOI_XU_LY_KHOA,
+    idKhoaHoc,
+  ]);
+  return dong?.nguoi_xu_ly ?? null;
+}
 
 // cacDong: [{ idKhoaHoc, idNguoiDung, hanhDong, idBaiHoc, noiDung, giaTriCu, giaTriMoi, duongDanFileCu, ghiChu }]
 // (từ idBaiHoc trở đi không bắt buộc). Ghi tất cả trong một câu INSERT; conn là kết nối của giao dịch đang chạy.

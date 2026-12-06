@@ -8,7 +8,7 @@
 ## P21-01 Danh sách, tìm kiếm, lọc
 - Mục tiêu: tìm chứa chữ không phân biệt hoa thường; lọc vai trò; mới tạo ở trên; 20 dòng mỗi trang.
 - Dữ liệu: dữ liệu chung.
-- Các bước: gọi GET /api/quan-tri/nguoi-dung với tu_khoa "HV0"; tu_khoa "gmail.com"; vai_tro hoc-vien, nguoi-cung-cap, admin.
+- Các bước: gọi GET /api/quan-tri/nguoi-dung với tu_khoa "HV0"; tu_khoa là một phần họ tên (có dấu và không dấu); tu_khoa "gmail.com"; vai_tro hoc-vien, nguoi-cung-cap, admin.
 - Kết quả mong đợi: kết quả đúng; mỗi dòng có tên đăng nhập, họ tên, Gmail, vai trò, trạng thái, lý do khóa nếu có.
 - Cách kiểm: Tự động
 - Nguồn: Phần 21 mục 21.3, 21.6
@@ -73,7 +73,7 @@
 - Mục tiêu: giao diện đúng thiết kế.
 - Dữ liệu: dữ liệu chung.
 - Các bước: mở /quan-tri/nguoi-dung; tìm và lọc; bấm "Khóa", bấm các nút chọn nhanh và "Khác"; gửi lý do 3 ký tự; gửi đúng; bấm "Mở khóa".
-- Kết quả mong đợi: ô tìm "Tìm theo tên đăng nhập hoặc Gmail", bộ lọc "Vai trò:"; trạng thái "Hoạt động" hoặc "Bị khóa" kèm "Lý do: [lý do]"; dòng admin hiện "-"; "Hiển thị 1-20 trên N người dùng (20 dòng mỗi trang)"; hộp "Khóa tài khoản này?" với ô "Lý do *", nút chọn nhanh điền chữ vào ô, "Khác" xóa trắng ô; lỗi "Lý do từ 5 đến 255 ký tự."; "Đã khóa tài khoản"; hộp "Mở khóa tài khoản này?" có "Lý do đã khóa: [lý do]"; "Đã mở khóa tài khoản"; giống thiet_ke/quan_tri_nguoi_dung/.
+- Kết quả mong đợi: ô tìm "Tìm theo tên đăng nhập, họ tên hoặc Gmail", bộ lọc "Vai trò:"; trạng thái "Hoạt động" hoặc "Bị khóa" kèm "Lý do: [lý do]. Người khóa: [Họ tên] ([tên đăng nhập])"; dòng admin hiện "-"; "Hiển thị 1-20 trên N người dùng (20 dòng mỗi trang)"; hộp "Khóa tài khoản này?" với dòng "Tài khoản: [Họ tên] ([tên đăng nhập])" và ô "Lý do *", nút chọn nhanh điền chữ vào ô, "Khác" xóa trắng ô; lỗi "Lý do từ 5 đến 255 ký tự."; "Đã khóa tài khoản"; hộp "Mở khóa tài khoản này?" có dòng "Tài khoản: ...", "Lý do đã khóa: [lý do]", "Người khóa: ..." và "Tài khoản sẽ đăng nhập lại được bình thường."; "Đã mở khóa tài khoản"; giống thiet_ke/quan_tri_nguoi_dung/.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 21 mục 21.3, 21.8
 
@@ -84,3 +84,43 @@
 - Kết quả mong đợi: về trang đăng nhập với câu "Tài khoản đã bị khóa. Lý do: [lý do]. Liên hệ hỗ trợ nếu bạn cho rằng có nhầm lẫn."
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 21 mục 21.4, 21.9
+
+## P21-11 Hai admin khóa cùng một người cùng lúc
+- Mục tiêu: chỉ một lần khóa được ghi.
+- Dữ liệu: một học viên chưa bị khóa; admin kiểm thử và admin thứ hai.
+- Các bước: hai admin gọi POST .../khoa cùng lúc với hai lý do khác nhau.
+- Kết quả mong đợi: một lần 200, một lần 409 "Trạng thái tài khoản vừa thay đổi, vui lòng tải lại trang."; ly_do_khoa là lý do của lần được 200.
+- Cách kiểm: Tự động
+- Nguồn: Phần 21 mục 21.6; kế hoạch Phần 21 câu K7
+
+## P21-12 Khóa người cung cấp đúng lúc người đó gửi yêu cầu rút
+- Mục tiêu: không còn yêu cầu "Chờ duyệt" nào sau khi khóa, dù việc nào xong trước.
+- Dữ liệu: người cung cấp có thông tin nhận tiền và 300.000đ có thể rút.
+- Các bước: gửi yêu cầu rút 100.000đ và admin khóa tài khoản cùng lúc.
+- Kết quả mong đợi: khóa 200; rút xong trước thì yêu cầu thành 'Từ chối' với lý do "Tài khoản bị khóa" và có thông báo 'Từ chối rút tiền'; khóa xong trước thì yêu cầu rút bị 401 TAI_KHOAN_BI_KHOA và không có yêu cầu nào.
+- Cách kiểm: Tự động
+- Nguồn: Phần 21 mục 21.4; Phần 17 mục 17.5; kế hoạch Phần 21 câu K2, K7
+
+## P21-13 Khóa tài khoản đúng lúc admin khác ẩn một khóa của người đó
+- Mục tiêu: hai việc không kẹt nhau (không có lỗi 500).
+- Dữ liệu: người cung cấp có một khóa đang bán chưa từng bị ẩn; admin kiểm thử và admin thứ hai.
+- Các bước: admin kiểm thử khóa tài khoản, admin thứ hai ẩn khóa đó (Phần 19) cùng lúc.
+- Kết quả mong đợi: khóa tài khoản 200; ẩn xong trước thì khóa học giữ "Bị ẩn (admin ẩn)"; khóa tài khoản xong trước thì việc ẩn nhận 409 và khóa học là "Bị ẩn (hệ thống - khóa tài khoản)".
+- Cách kiểm: Tự động
+- Nguồn: Phần 21 mục 21.4; Phần 19 mục 19.5; kế hoạch Phần 21 câu K2
+
+## P21-14 Người khóa ở danh sách
+- Mục tiêu: danh sách trả đúng người khóa; admin khác vẫn mở khóa được.
+- Dữ liệu: admin thứ hai có họ tên "Quản Trị Hai"; admin chưa có họ tên; hai học viên chưa bị khóa.
+- Các bước: xem danh sách; admin thứ hai khóa học viên thứ nhất; admin chưa có họ tên khóa học viên thứ hai; admin chưa có họ tên mở khóa học viên thứ nhất.
+- Kết quả mong đợi: tài khoản hoạt động nguoi_khoa null; học viên thứ nhất "Quản Trị Hai (p21admin2)"; học viên thứ hai chỉ tên đăng nhập của admin; mở khóa 200, sau đó nguoi_khoa null và id_quan_tri_vien NULL.
+- Cách kiểm: Tự động
+- Nguồn: Phần 21 mục 21.3, 21.5; Phần chung C10
+
+## P21-15 Dòng "Người khóa" trên trang
+- Mục tiêu: dòng chữ đúng chỗ, đúng chữ, không vỡ bảng.
+- Dữ liệu: tài khoản đang bị khóa (ví dụ an02).
+- Các bước: mở /quan-tri/nguoi-dung ở 1280px và 375px; khóa một tài khoản với lý do có dấu chấm ở cuối; bấm "Mở khóa".
+- Kết quả mong đợi: dưới nhãn "Bị khóa" là dòng chữ xám nhỏ "Lý do: [lý do]. Người khóa: [Họ tên] ([tên đăng nhập])", lý do đã có dấu chấm thì không thêm dấu chấm; hộp "Mở khóa tài khoản này?" có dòng "Người khóa: ..." ngay dưới "Lý do đã khóa: ..."; ở 375px dòng tự xuống hàng, trang không phải kéo ngang.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 21 mục 21.3, 21.8

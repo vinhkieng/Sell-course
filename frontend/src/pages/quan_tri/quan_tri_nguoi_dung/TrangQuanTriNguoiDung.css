@@ -1,0 +1,272 @@
+/* Trang Người dùng của khu quản trị (thiet_ke/quan_tri_nguoi_dung/nguoi_dung.html, nguoi_dung_mo_khoa.html) */
+
+/* Hàng ô tìm và nút lọc "Vai trò:"; màn hẹp tự xuống dòng */
+.qtnd-cong-cu {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.qtnd-o-tim {
+  position: relative;
+  display: block;
+  flex: 1 1 280px;
+  max-width: 440px;
+  min-width: 0;
+}
+
+.qtnd-o-tim svg {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  color: var(--mau-chu-mo);
+  pointer-events: none;
+}
+
+.qtnd-o-tim input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  background: var(--mau-trang);
+  padding: 0 14px 0 44px;
+  font: inherit;
+  color: var(--mau-chu);
+}
+
+.qtnd-o-tim input::placeholder {
+  color: var(--mau-chu-goi-y-o);
+}
+
+.qtnd-o-tim input:focus {
+  outline: 2px solid var(--mau-chinh);
+}
+
+.qtnd-loc {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.qtnd-loc > span {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+  margin-right: 4px;
+}
+
+/* Nút lọc dùng .nut-tab chung, thấp hơn một chút như .ch của thiết kế */
+.qtnd-loc .nut-tab {
+  height: 40px;
+}
+
+.qtnd-bang-va-trang {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Bảng dùng kiểu chung .bang-qt (.tb trong thiết kế); bề rộng tối thiểu như thiết kế */
+.qtnd-bang {
+  min-width: 760px;
+}
+
+.qtnd-bang td {
+  overflow-wrap: anywhere;
+}
+
+.qtnd-gmail {
+  color: var(--mau-chu-phu);
+}
+
+/* Nhãn vai trò: ba màu theo thiết kế */
+.qtnd-vai-tro.hoc-vien {
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+}
+
+.qtnd-vai-tro.nguoi-cung-cap {
+  background: var(--mau-vang-nen);
+  color: var(--mau-vang-dam);
+}
+
+.qtnd-vai-tro.admin {
+  background: var(--mau-chu);
+  color: var(--mau-trang);
+}
+
+/* Trạng thái "Hoạt động", "Bị khóa" kèm dòng "Lý do: ..." */
+.qtnd-bang .qtnd-trang-thai {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.qtnd-hoat-dong {
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+}
+
+.qtnd-bi-khoa {
+  background: var(--mau-loi-nen);
+  color: var(--mau-loi-dam);
+}
+
+/* Dòng "Lý do: ... Người khóa: ..." tự xuống hàng, không kéo rộng cột quá mức */
+.qtnd-ly-do {
+  font-size: 12px;
+  color: var(--mau-chu-mo);
+  margin-top: 4px;
+  max-width: 320px;
+}
+
+/* Nút "Khóa" viền đỏ, "Mở khóa" viền xanh (.ab .lockb, .ab .openb trong thiết kế) */
+.qtnd-nut {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1.5px solid;
+  background: var(--mau-trang);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.qtnd-nut.khoa {
+  border-color: var(--mau-loi);
+  color: var(--mau-loi);
+}
+
+.qtnd-nut.khoa:hover {
+  background: var(--mau-loi);
+  color: var(--mau-trang);
+}
+
+.qtnd-nut.mo {
+  border-color: var(--mau-chinh);
+  color: var(--mau-chinh);
+}
+
+.qtnd-nut.mo:hover {
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+}
+
+.qtnd-khong-nut {
+  color: var(--mau-chu-mo);
+}
+
+/* Khung chờ: các dòng bảng */
+.qtnd-cho-bang {
+  padding: 8px 12px;
+}
+
+.qtnd-dong-cho {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 58px;
+}
+
+/* ===== Hai hộp khóa, mở khóa ===== */
+.hop-thoai .qtnd-tai-khoan {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Hộp mở khóa: tiêu đề cách 12px như thiết kế */
+.hop-thoai:has(.qtnd-mo-khoa) h2 {
+  margin-bottom: 12px;
+}
+
+.hop-thoai .qtnd-mo-khoa .qtnd-tai-khoan,
+.hop-thoai .qtnd-ly-do-da-khoa,
+.hop-thoai .qtnd-nguoi-khoa {
+  margin-bottom: 12px;
+}
+
+/* "Người khóa:" chữ thường màu phụ như dòng "Tài khoản:" (kế hoạch việc thêm, câu U4) */
+.hop-thoai .qtnd-nguoi-khoa {
+  overflow-wrap: anywhere;
+}
+
+.hop-thoai .qtnd-ly-do-da-khoa {
+  color: var(--mau-chu);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.qtnd-o-ly-do {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.qtnd-o-ly-do label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.qtnd-o-ly-do label i {
+  color: var(--mau-loi);
+  font-style: normal;
+  margin-left: 2px;
+}
+
+.qtnd-o-ly-do input {
+  width: 100%;
+  height: 52px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 14px;
+  background: var(--mau-trang);
+  padding: 0 16px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--mau-chu);
+}
+
+.qtnd-o-ly-do input:focus {
+  outline: 2px solid var(--mau-chinh);
+}
+
+.qtnd-o-ly-do input[aria-invalid='true'] {
+  border-color: var(--mau-loi);
+  background: var(--mau-loi-nen-o);
+}
+
+.qtnd-o-ly-do input[aria-invalid='true']:focus {
+  outline-color: var(--mau-loi);
+}
+
+.qtnd-loi-o {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mau-loi);
+}
+
+/* Nút chọn nhanh (.ch trong thiết kế): không đổi màu khi đã bấm (câu U2) */
+.qtnd-chon-nhanh {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qtnd-chon-nhanh button {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--mau-vien-o);
+  background: var(--mau-trang);
+  color: var(--mau-chu);
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.qtnd-chon-nhanh button:hover {
+  border-color: var(--mau-chinh);
+}

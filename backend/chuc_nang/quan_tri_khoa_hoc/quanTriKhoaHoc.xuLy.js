@@ -58,20 +58,23 @@ export async function danhSach(trangThai, trang) {
 
 // ==========================================
 // CHỨC NĂNG: CHI TIẾT KHÓA HỌC CHO ADMIN (mục 19.4)
-// Thông tin khóa, bài chưa xóa (không có đường dẫn file, mã băm), trạng thái, lý do, số dòng lịch sử. Khóa đã xóa: 404.
+// Thông tin khóa, bài chưa xóa (không có đường dẫn file, mã băm), trạng thái, lý do, người xử lý (người đã ẩn hoặc gỡ,
+// null nếu không có), số dòng lịch sử. Khóa đã xóa: 404.
 // ==========================================
 export async function chiTiet(idKhoaHoc) {
   const khoa = await khoaHocRepo.timChoQuanTri(idKhoaHoc);
   if (!khoa) throw loi404();
   const cacBai = await baiHocRepo.layTheoKhoa(idKhoaHoc);
-  const [demCau, soDongLichSu] = await Promise.all([
+  const [demCau, soDongLichSu, nguoiXuLy] = await Promise.all([
     baiHocRepo.demCauHoi(cacBai.filter((b) => b.loai === LOAI_BAI_HOC.TRAC_NGHIEM).map((b) => b.id)),
     lichSuKhoaHocRepo.demTheoKhoa(idKhoaHoc),
+    lichSuKhoaHocRepo.timNguoiXuLy(idKhoaHoc),
   ]);
   const soCau = new Map(demCau.map((d) => [d.id_bai_hoc, d.so_cau]));
   const { id_nguoi_cung_cap: _ncc, ...thongTin } = khoa;
   return {
     ...thongTin,
+    nguoi_xu_ly: nguoiXuLy,
     so_dong_lich_su: soDongLichSu,
     bai_hoc: cacBai.map((b) => ({
       id: b.id,

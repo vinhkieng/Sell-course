@@ -244,7 +244,7 @@ export async function lichSu(idKhoaHoc, trang) {
     lich_su: cacDong.map((d) => ({
       id: d.id,
       ngay_tao: d.ngay_tao,
-      ten_dang_nhap: d.ten_dang_nhap,
+      nguoi_thuc_hien: d.nguoi_thuc_hien,
       hanh_dong: d.noi_dung_thay_doi ?? d.hanh_dong,
       gia_tri_cu: d.gia_tri_cu,
       gia_tri_moi: d.gia_tri_moi,

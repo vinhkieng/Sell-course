@@ -70,7 +70,7 @@ Làm sau Phần 18. Khung khu quản trị (menu dọc 8 mục, mục 8 là "Ch�
 
 ## 19.7 Tab "Lịch sử thay đổi"
 - Dòng "Mọi thay đổi của khóa học đều được ghi lại. Mới nhất ở trên.".
-- Cột: Thời điểm (dd/mm/yyyy HH:mm), Người thực hiện (tên đăng nhập), Hành động (noi_dung_thay_doi nếu có, không thì hanh_dong; ví dụ "Xóa bài - Bài 07 Bảng màu cơ bản", "Đổi giá"), Giá trị cũ, Giá trị mới, Ghi chú, File cũ (liên kết "File cũ" khi duong_dan_file_cu có giá trị). Ô trống hiện "-".
+- Cột: Thời điểm (dd/mm/yyyy HH:mm), Người thực hiện (họ tên kèm tên đăng nhập trong ngoặc, ví dụ "Nguyễn Văn An (anv01)"; họ tên trống thì chỉ tên đăng nhập; ngoại lệ của Phần chung C10), Hành động (noi_dung_thay_doi nếu có, không thì hanh_dong; ví dụ "Xóa bài - Bài 07 Bảng màu cơ bản", "Đổi giá"), Giá trị cũ, Giá trị mới, Ghi chú, File cũ (liên kết "File cũ" khi duong_dan_file_cu có giá trị). Ô trống hiện "-".
 - Giá trị dài (mô tả) cắt ngắn, CSS tự thêm dấu ba chấm, rê chuột thấy đủ.
 - Bấm "File cũ" mở hộp xem file trong kho lưu trữ (video phát được, PDF xem được, ảnh bìa xem được). Mọi file cũ, kể cả ảnh bìa cũ, lấy qua đường file cũ ở 19.8, không lấy qua /api/anh (đường /api/anh chỉ lấy hai thư mục anh_bia và anh_dai_dien).
 - 20 dòng mỗi trang, dòng "Hiển thị a-b trên M thay đổi" như các bảng khác, ví dụ "Hiển thị 1-20 trên 25 thay đổi" ở trang 1 và "Hiển thị 21-25 trên 25 thay đổi" ở trang 2.

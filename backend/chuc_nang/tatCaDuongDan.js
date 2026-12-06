@@ -29,6 +29,7 @@ import danhGiaBaoCao from './danh_gia_bao_cao/danhGiaBaoCao.duongDan.js';
 import viRutTien from './vi_rut_tien/viRutTien.duongDan.js';
 import thongBao from './thong_bao/thongBao.duongDan.js';
 import quanTriKhoaHoc from './quan_tri_khoa_hoc/quanTriKhoaHoc.duongDan.js';
+import quanTriBaoCao from './quan_tri_bao_cao/quanTriBaoCao.duongDan.js';
 
 const router = Router();
 
@@ -70,5 +71,6 @@ router.use(danhGiaBaoCao);
 router.use(viRutTien);
 router.use(thongBao);
 router.use(quanTriKhoaHoc);
+router.use(quanTriBaoCao);
 
 export default router;

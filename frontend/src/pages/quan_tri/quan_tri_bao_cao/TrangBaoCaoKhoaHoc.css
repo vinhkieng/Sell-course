@@ -1,0 +1,29 @@
+/* Trang Báo cáo khóa học (thiet_ke/quan_tri_bao_cao/bao_cao_khoa_hoc.html); phần chung của bảng ở cac_phan/KhungBangBaoCao.css */
+/* Thiết kế 932px, cộng cột "Người xử lý" 110px */
+.qtbck-bang {
+  min-width: 1042px;
+}
+
+/* Chữ "N báo cáo" (.rc trong thiết kế), bấm mở hộp "Các báo cáo (N)" */
+.qtbck-so-bao-cao {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--mau-loi-nen);
+  color: var(--mau-loi-dam);
+  white-space: nowrap;
+}
+
+.qtbck-so-bao-cao:hover {
+  filter: brightness(0.96);
+  text-decoration: underline;
+}
+
+.qtbck-khoa-xoa {
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}

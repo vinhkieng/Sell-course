@@ -1,6 +1,7 @@
-// Câu SQL của bảng danh_gia: đánh giá hợp lệ, điểm trung bình (Phần 11, 16), viết và sửa đánh giá (Phần 16).
-// Phần 20 thêm phần ẩn đánh giá vào đây.
+// Câu SQL của bảng danh_gia: đánh giá hợp lệ, điểm trung bình (Phần 11, 16), viết và sửa đánh giá (Phần 16),
+// admin xem và ẩn đánh giá (Phần 20).
 import pool from '../database/db.js';
+import { sqlTenKemDangNhap } from './nguoiDungRepository.js';
 import { TRANG_THAI_DON_HANG, TRANG_THAI_KHOA_HOC } from '../constants/trangThai.js';
 
 // Đánh giá hợp lệ (Phần 16 mục 16.4): chưa bị admin ẩn, người viết còn lượt mua chưa hoàn tiền trong đơn
@@ -97,4 +98,35 @@ export async function luu(idHocVien, idKhoaHoc, soSao, nhanXet) {
   );
   // MySQL: 1 là thêm mới, 2 là đã sửa, 0 là dòng có sẵn mà không đổi gì
   return kq.affectedRows === 1;
+}
+
+// ===== Quản trị báo cáo đánh giá (Phần 20) =====
+
+// Một đánh giá cho hộp chi tiết của admin (mục 20.5), kể cả đã bị ẩn: tên khóa, tên người viết, số sao, nhận
+// xét, ngày viết; đã bị ẩn thì kèm tên admin đã ẩn (nguoi_an) và lý do ẩn, chỉ trả cho admin. Tên dạng "Họ tên (tên
+// đăng nhập)", họ tên trống thì chỉ tên đăng nhập.
+// khoaDong = true: khóa dòng danh_gia trong giao dịch ẩn (FOR UPDATE OF chỉ khóa dòng đánh giá). Không có thì null.
+export async function timChoQuanTri(idDanhGia, conn = pool, khoaDong = false) {
+  const [[dong]] = await conn.query(
+    `SELECT dg.id, dg.so_sao, dg.nhan_xet, dg.ngay_tao, dg.bi_an, dg.ly_do_an, k.ten_khoa_hoc,
+            ${sqlTenKemDangNhap('ndv')} AS nguoi_viet, ${sqlTenKemDangNhap('nda')} AS nguoi_an
+       FROM danh_gia dg
+       JOIN khoa_hoc k ON k.id = dg.id_khoa_hoc
+       JOIN hoc_vien hv ON hv.id = dg.id_hoc_vien
+       JOIN nguoi_dung ndv ON ndv.id = hv.id_nguoi_dung
+       LEFT JOIN quan_tri_vien qtva ON qtva.id = dg.id_quan_tri_vien
+       LEFT JOIN nguoi_dung nda ON nda.id = qtva.id_nguoi_dung
+      WHERE dg.id = ?${khoaDong ? ' FOR UPDATE OF dg' : ''}`,
+    [idDanhGia],
+  );
+  return dong ? { ...dong, bi_an: dong.bi_an === 1 } : null;
+}
+
+// Admin ẩn đánh giá (mục 20.5). Gọi trong giao dịch sau khi đã khóa dòng.
+export async function an(idDanhGia, lyDo, idQuanTriVien, conn) {
+  await conn.query('UPDATE danh_gia SET bi_an = 1, ly_do_an = ?, id_quan_tri_vien = ? WHERE id = ?', [
+    lyDo,
+    idQuanTriVien,
+    idDanhGia,
+  ]);
 }

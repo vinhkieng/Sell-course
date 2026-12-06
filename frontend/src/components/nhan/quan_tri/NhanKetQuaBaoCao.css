@@ -1,0 +1,15 @@
+/* Nhãn kết quả phiếu báo cáo (NhanKetQuaBaoCao.jsx), theo .wt, .ok, .rj của thiet_ke/quan_tri_bao_cao/ */
+.nhan-bao-cao.cho {
+  background: var(--mau-vang-nen);
+  color: var(--mau-vang-dam);
+}
+
+.nhan-bao-cao.khong-vi-pham {
+  background: var(--mau-xanh-nen);
+  color: var(--mau-chu);
+}
+
+.nhan-bao-cao.da-xu-ly {
+  background: var(--mau-loi-nen);
+  color: var(--mau-loi-dam);
+}

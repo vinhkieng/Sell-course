@@ -1,0 +1,48 @@
+/* Bảng phiếu trong hộp "Các báo cáo (N)" và hộp chi tiết đánh giá (thiet_ke/quan_tri_bao_cao/bao_cao_danh_gia_hop_chi_tiet.html);
+   màn hẹp thì bảng kéo ngang bên trong khung */
+.qtbc-khung-phieu {
+  overflow-x: auto;
+  border: 1px solid var(--mau-chinh-nhat);
+  border-radius: 12px;
+}
+
+.qtbc-bang-phieu {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.qtbc-bang-phieu th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--mau-chu-phu);
+  padding: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  background: var(--mau-nen-nhat);
+}
+
+.qtbc-bang-phieu td {
+  padding: 10px 8px;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.qtbc-bang-phieu .qtbc-nguoi-bao-cao {
+  font-weight: 600;
+}
+
+.qtbc-bang-phieu .qtbc-ngay {
+  white-space: nowrap;
+}
+
+/* Dòng "Nội dung lúc báo cáo: ..." nằm sát dưới phiếu, không có đường kẻ */
+.qtbc-bang-phieu .qtbc-dong-phu td {
+  border-top: 0;
+  padding: 0 8px 10px;
+  font-size: 12px;
+  color: var(--mau-chu-mo);
+  line-height: 1.5;
+}

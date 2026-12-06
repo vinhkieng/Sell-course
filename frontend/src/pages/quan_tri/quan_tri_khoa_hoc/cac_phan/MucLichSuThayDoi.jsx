@@ -81,7 +81,7 @@ function MucLichSuThayDoi({ idKhoa, onXemFileCu }) {
                 {ketQua.lich_su.map((dong) => (
                   <tr key={dong.id}>
                     <td>{dinhDangNgayGio(dong.ngay_tao)}</td>
-                    <td className="qtct-o-xuong-dong">{dong.ten_dang_nhap}</td>
+                    <td className="qtct-o-xuong-dong">{dong.nguoi_thuc_hien}</td>
                     <td className="qtct-o-xuong-dong">{dong.hanh_dong}</td>
                     <OCat chu={dong.gia_tri_cu} />
                     <OCat chu={dong.gia_tri_moi} />

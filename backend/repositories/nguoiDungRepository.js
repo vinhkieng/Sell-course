@@ -3,6 +3,13 @@
 // Tham số conn: truyền kết nối giao dịch khi cần, mặc định dùng nhóm kết nối chung.
 import pool from '../database/db.js';
 
+// Đoạn SQL dựng tên người ở hai trang báo cáo (Phần 20) và tab "Lịch sử thay đổi" (Phần 19 mục 19.7), ngoại lệ của
+// Phần chung C10: "Họ tên (tên đăng nhập)", họ tên trống thì chỉ tên đăng nhập. bang là bí danh của bảng nguoi_dung
+// trong câu SQL; nối bằng LEFT JOIN mà không có dòng thì kết quả là NULL.
+export const sqlTenKemDangNhap = (bang) =>
+  `IF(TRIM(COALESCE(${bang}.ho_ten, '')) = '', ${bang}.ten_dang_nhap,
+      CONCAT(TRIM(${bang}.ho_ten), ' (', ${bang}.ten_dang_nhap, ')'))`;
+
 // Đọc người dùng kèm id bảng con và địa chỉ IP đã xác nhận của học viên (dùng khi kiểm phiên, Phần chung C4)
 export async function timTheoId(id, conn = pool) {
   const [rows] = await conn.query(

@@ -525,7 +525,8 @@ test('P19-11 Lịch sử thay đổi và file cũ', async () => {
   assert.equal(trang1.body.lich_su.length, 20);
   assert.equal(trang1.body.lich_su[0].gia_tri_cu, '25.000đ'); // mới nhất ở trên
   assert.equal(trang1.body.lich_su[0].hanh_dong, HD.DOI_GIA);
-  assert.equal(trang1.body.lich_su[0].ten_dang_nhap, nd.ten_dang_nhap);
+  // Người thực hiện: họ tên kèm tên đăng nhập (ngoại lệ Phần chung C10)
+  assert.equal(trang1.body.lich_su[0].nguoi_thuc_hien, `Trần Thị Bích (${nd.ten_dang_nhap})`);
   assert.equal(trang1.body.lich_su[0].co_file_cu, false);
   assert.ok(trang1.body.lich_su.every((d) => !('duong_dan_file_cu' in d)));
   const trang2 = await goi(admin, `/api/quan-tri/khoa-hoc/${k}/lich-su?trang=2`);
@@ -585,4 +586,31 @@ test('P19-15 Hai admin ẩn cùng lúc', async () => {
   const thongBao = await docThongBao(k);
   assert.equal(thongBao.length, 1);
   assert.equal(thongBao[0].loai, LOAI_THONG_BAO.KHOA_HOC_BI_AN);
+});
+
+test('P19-16 Người thực hiện ở tab lịch sử: họ tên kèm tên đăng nhập, họ tên trống thì tên đăng nhập', async () => {
+  const k = await taoKhoaHoc(nccKhongTen.id_nguoi_cung_cap, idDanhMuc, { ten: 'P19 Khóa tên người thực hiện' });
+  // Ba dòng: người cung cấp chưa có họ tên, người cung cấp có họ tên toàn dấu cách, admin kiểm thử (không có họ tên)
+  const nccCach = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP, { hoTen: '   ' });
+  for (const [idNguoiDung, giay] of [
+    [nccKhongTen.id, 3],
+    [nccCach.id, 2],
+    [admin.id, 1],
+  ]) {
+    await pool.query(
+      'INSERT INTO lich_su_khoa_hoc (id_khoa_hoc, id_nguoi_dung, hanh_dong, ngay_tao) VALUES (?, ?, ?, NOW() - INTERVAL ? SECOND)',
+      [k, idNguoiDung, HD.DOI_GIA, giay],
+    );
+  }
+  const [cacTen] = await pool.query('SELECT id, ten_dang_nhap FROM nguoi_dung WHERE id IN (?)', [
+    [nccKhongTen.id, nccCach.id, admin.id],
+  ]);
+  const tenDangNhap = (id) => cacTen.find((d) => d.id === id).ten_dang_nhap;
+
+  const res = await goi(admin, `/api/quan-tri/khoa-hoc/${k}/lich-su?trang=1`);
+  assert.deepEqual(
+    res.body.lich_su.map((d) => d.nguoi_thuc_hien),
+    [tenDangNhap(admin.id), tenDangNhap(nccCach.id), tenDangNhap(nccKhongTen.id)],
+  );
+  assert.ok(res.body.lich_su.every((d) => !('ten_dang_nhap' in d)));
 });

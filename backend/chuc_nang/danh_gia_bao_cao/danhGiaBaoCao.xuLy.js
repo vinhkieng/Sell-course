@@ -94,12 +94,15 @@ export async function baoCaoDanhGia(idDanhGia, { ly_do: lyDo, ghi_chu: ghiChu },
   if (!danhGia) throw loi404(SAI_CHUNG, { ma: 'KHONG_TIM_THAY' });
   await canQuyenHoc(danhGia.id_khoa_hoc, nguoiDung, SAI_CHUNG);
   if (danhGia.id_hoc_vien === idHocVien) throw loi400(SAI_CHUNG, { ma: 'LA_DANH_GIA_CUA_MINH' });
+  let soPhieu;
   try {
-    await baoCaoDanhGiaRepo.themPhieu({ idDanhGia, idHocVien, lyDo, ghiChu });
+    soPhieu = await baoCaoDanhGiaRepo.themPhieu({ idDanhGia, idHocVien, lyDo, ghiChu });
   } catch (loi) {
     if (loi.code === 'ER_DUP_ENTRY') throw loi409(SAI_CHUNG, { ma: 'DA_BAO_CAO' });
     throw loi;
   }
+  // Admin vừa ẩn đánh giá sau bước kiểm ở trên: coi như đánh giá không còn hợp lệ (kế hoạch Phần 20 câu K2)
+  if (soPhieu === 0) throw loi404(SAI_CHUNG, { ma: 'KHONG_TIM_THAY' });
   return { da_bao_cao: true };
 }
 

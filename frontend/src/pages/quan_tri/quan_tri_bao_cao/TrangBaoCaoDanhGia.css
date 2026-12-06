@@ -1,0 +1,165 @@
+/* Trang Báo cáo đánh giá (thiet_ke/quan_tri_bao_cao/bao_cao_danh_gia.html, bao_cao_danh_gia_hop_chi_tiet.html): bảng,
+   hộp chi tiết, hộp "Ẩn đánh giá này?"; phần chung của bảng ở cac_phan/KhungBangBaoCao.css */
+/* Thiết kế 960px, cộng cột "Người xử lý" 110px */
+.qtbcdg-bang {
+  min-width: 1070px;
+}
+
+.qtbcdg-nguoi-viet {
+  font-weight: 600;
+}
+
+.qtbcdg-ly-do {
+  display: block;
+}
+
+/* Dòng "Ghi chú: ..." dưới lý do "Lý do khác" */
+.qtbc-cat-2-dong.qtbcdg-ghi-chu {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mau-chu-mo);
+}
+
+/* Nhãn "Đã sửa sau khi bị báo cáo" (trong bảng nền nhạt, trong hộp chi tiết nền trắng) */
+.qtbcdg-da-sua {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mau-chu-mo);
+  background: var(--mau-nen-nhat);
+  border: 1px solid var(--mau-vien);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.qtbcdg-bang .nut-bang-qt:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ===== Hộp "Chi tiết đánh giá bị báo cáo" ===== */
+.qtbcdg-hien-tai {
+  border: 1px solid var(--mau-chinh-nhat);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--mau-nen-nhat);
+  margin-bottom: 20px;
+}
+
+.qtbcdg-hien-tai .qtbc-nhan-muc {
+  margin-bottom: 10px;
+}
+
+.qtbcdg-dong-sao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.qtbcdg-sao {
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--mau-vien-o);
+}
+
+.qtbcdg-sao .sang {
+  color: var(--mau-nhan);
+}
+
+.qtbcdg-ngay-viet {
+  color: var(--mau-chu-mo);
+}
+
+.qtbcdg-dong-sao .qtbcdg-da-sua {
+  margin-top: 0;
+  background: var(--mau-trang);
+}
+
+.hop-thoai .qtbcdg-hien-tai p {
+  margin: 10px 0 0;
+  line-height: 1.6;
+  color: var(--mau-chu);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* "Đánh giá này đã bị ẩn. Người ẩn: ... Lý do: ..." thay cho nút ẩn, khối riêng ngay trên hàng nút */
+.hop-thoai p.qtbcdg-da-an {
+  margin-top: 20px;
+  color: var(--mau-chu-phu);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Hộp "Ẩn đánh giá này?" ===== */
+.hop-thoai h2:has(+ .qtbcdg-giai-thich) {
+  margin-bottom: 12px;
+}
+
+.hop-thoai p.qtbcdg-giai-thich {
+  margin-bottom: 16px;
+}
+
+.qtbcdg-o-ly-do {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qtbcdg-o-ly-do label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.qtbcdg-o-ly-do label i {
+  color: var(--mau-loi);
+  font-style: normal;
+  margin-left: 2px;
+}
+
+.qtbcdg-o-ly-do textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 14px;
+  background: var(--mau-trang);
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--mau-chu);
+  resize: vertical;
+}
+
+.qtbcdg-o-ly-do textarea::placeholder {
+  color: var(--mau-chu-goi-y-o);
+}
+
+.qtbcdg-o-ly-do textarea:focus {
+  outline: 2px solid var(--mau-chinh);
+}
+
+.qtbcdg-o-ly-do textarea[aria-invalid='true'] {
+  border-color: var(--mau-loi);
+  background: var(--mau-loi-nen-o);
+}
+
+.qtbcdg-o-ly-do textarea[aria-invalid='true']:focus {
+  outline-color: var(--mau-loi);
+}
+
+.qtbcdg-loi-o {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mau-loi);
+}
+
+.qtbcdg-nhac {
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+}

@@ -78,6 +78,9 @@
   --mau-vong-xam: #f0f2f1; /* vòng ngoài biểu tượng "hết hạn" */
   --mau-loi-dai-vien: #e9b7b0; /* viền dải "Không kết nối được với VNPay" */
 
+  /* Báo cáo khóa học, báo cáo đánh giá (thiet_ke/quan_tri_bao_cao/): nền dòng "Chưa xử lý" (.hot) */
+  --mau-dong-cho: #fff6e5;
+
   /* Trang học (thiet_ke/trang_hoc/): khung tối kiểu rạp, cột bài, xem PDF */
   --mau-rap-video: #17302f; /* nền khung video */
   --mau-rap-cot: rgba(255, 255, 255, 0.06); /* nền cột "Nội dung khóa học" */

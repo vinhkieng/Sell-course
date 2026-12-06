@@ -1,0 +1,55 @@
+/* Khung hộp "Các báo cáo (N)" và "Chi tiết đánh giá bị báo cáo" (thiet_ke/quan_tri_bao_cao/bao_cao_danh_gia_hop_chi_tiet.html):
+   hộp rộng 680px, cách đầu màn 48px; hai dòng thông tin dạng lưới 150px và phần còn lại */
+.hop-thoai-phu:has(.qtbc-hop) {
+  padding-top: 48px;
+}
+
+.hop-thoai:has(> .qtbc-hop) {
+  max-width: 680px;
+}
+
+.hop-thoai:has(> .qtbc-hop) h2 {
+  margin-bottom: 20px;
+}
+
+.qtbc-thong-tin {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+.qtbc-thong-tin dt {
+  color: var(--mau-chu-phu);
+}
+
+.qtbc-thong-tin dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Chữ nhỏ đứng đầu một khối trong hộp: "Đánh giá hiện tại", "Các báo cáo (N)" */
+.qtbc-nhan-muc {
+  font-weight: 600;
+  color: var(--mau-chu-phu);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .hop-thoai-phu:has(.qtbc-hop) {
+    padding-top: 24px;
+  }
+
+  .qtbc-thong-tin {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .qtbc-thong-tin dd {
+    margin-bottom: 8px;
+  }
+}

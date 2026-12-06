@@ -89,7 +89,7 @@
 - Mục tiêu: xem lịch sử, phát file cũ đúng dòng.
 - Dữ liệu: K1 có 25 dòng lịch sử, trong đó một dòng 'Thay file' video có duong_dan_file_cu.
 - Các bước: gọi GET /api/quan-tri/khoa-hoc/<K1>/lich-su?trang=1 và 2; gọi GET /api/quan-tri/lich-su/<id dòng>/file-cu (có Range); gọi file cũ của một dòng không có file.
-- Kết quả mong đợi: 20 dòng rồi 5 dòng, mới nhất trên, có tên đăng nhập người thực hiện; file cũ trả 206; dòng không có file trả 404.
+- Kết quả mong đợi: 20 dòng rồi 5 dòng, mới nhất trên, có tên người thực hiện dạng "Họ tên (tên đăng nhập)"; file cũ trả 206; dòng không có file trả 404.
 - Cách kiểm: Tự động
 - Nguồn: Phần 19 mục 19.7, 19.8, 19.11
 
@@ -124,3 +124,11 @@
 - Kết quả mong đợi: đúng một lệnh thành công, lệnh kia 409 "Trạng thái khóa học vừa thay đổi, vui lòng tải lại trang."; lịch sử chỉ có một dòng 'Quản trị viên ẩn khóa'; khóa 'Bị ẩn' 'Admin ẩn', không bị gỡ vĩnh viễn; chỉ một thông báo.
 - Cách kiểm: Tự động
 - Nguồn: Phần 19 mục 19.5, 19.8
+
+## P19-16 Người thực hiện ở tab lịch sử
+- Mục tiêu: cột "Người thực hiện" hiện "Họ tên (tên đăng nhập)"; họ tên trống thì chỉ tên đăng nhập (ngoại lệ của Phần chung C10).
+- Dữ liệu: khóa có ba dòng lịch sử do người cung cấp chưa có họ tên, người cung cấp có họ tên toàn dấu cách, admin kiểm thử (chưa có họ tên); dòng lịch sử ở P19-11 do người cung cấp có họ tên "Trần Thị Bích".
+- Các bước: gọi GET /api/quan-tri/khoa-hoc/<id>/lich-su.
+- Kết quả mong đợi: ba dòng hiện đúng tên đăng nhập của từng người; dòng của người có họ tên hiện "Trần Thị Bích (<tên đăng nhập>)" (kiểm ở P19-11); dữ liệu không còn trường ten_dang_nhap.
+- Cách kiểm: Tự động
+- Nguồn: Phần 19 mục 19.7; Phần chung C10

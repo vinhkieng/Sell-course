@@ -1,6 +1,7 @@
 // Câu SQL của bảng lich_su_khoa_hoc (Phần chung C15). Chỉ thêm dòng, không bao giờ sửa hay xóa.
 import pool from '../database/db.js';
 import { HANH_DONG_LICH_SU } from '../constants/trangThai.js';
+import { sqlTenKemDangNhap } from './nguoiDungRepository.js';
 
 // cacDong: [{ idKhoaHoc, idNguoiDung, hanhDong, idBaiHoc, noiDung, giaTriCu, giaTriMoi, duongDanFileCu, ghiChu }]
 // (từ idBaiHoc trở đi không bắt buộc). Ghi tất cả trong một câu INSERT; conn là kết nối của giao dịch đang chạy.
@@ -54,10 +55,11 @@ export async function demTheoKhoa(idKhoaHoc) {
   return dong.so;
 }
 
-// Một trang lịch sử của khóa, mới nhất ở trên; các dòng ghi cùng một giây thì dòng ghi sau đứng trên (mục 19.7)
+// Một trang lịch sử của khóa, mới nhất ở trên; các dòng ghi cùng một giây thì dòng ghi sau đứng trên (mục 19.7).
+// nguoi_thuc_hien là "Họ tên (tên đăng nhập)", họ tên trống thì chỉ tên đăng nhập.
 export async function layTrang(idKhoaHoc, soDong, boQua) {
   const [rows] = await pool.query(
-    `SELECT ls.id, ls.ngay_tao, nd.ten_dang_nhap, ls.hanh_dong, ls.noi_dung_thay_doi, ls.gia_tri_cu, ls.gia_tri_moi,
+    `SELECT ls.id, ls.ngay_tao, ${sqlTenKemDangNhap('nd')} AS nguoi_thuc_hien, ls.hanh_dong, ls.noi_dung_thay_doi, ls.gia_tri_cu, ls.gia_tri_moi,
             ls.ghi_chu, ls.duong_dan_file_cu
        FROM lich_su_khoa_hoc ls JOIN nguoi_dung nd ON nd.id = ls.id_nguoi_dung
       WHERE ls.id_khoa_hoc = ?

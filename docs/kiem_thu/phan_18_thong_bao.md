@@ -76,6 +76,7 @@
 - Kết quả mong đợi: số tròn là số chưa đọc, bằng 0 thì không hiện; bảng "Thông báo" có 5 thông báo, chưa đọc có nền khác, thời điểm tương đối, "Hiển thị 5 thông báo gần nhất"; bấm thông báo thì mở trang liên quan và số giảm; nút đánh dấu tất cả mờ khi không còn chưa đọc; người chưa có thông báo thấy "Chưa có thông báo nào."; giống các màn thiet_ke/thong_bao/; học viên và admin không có chuông.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 18 mục 18.3, 18.7, 18.8
+- Ghi chú: thông báo "Yêu cầu rút tiền [số tiền] bị từ chối. Lý do: Tài khoản bị khóa." khi admin khóa tài khoản người cung cấp đang có yêu cầu rút không bấm tay (người dùng chọn bỏ ngày 07/12/2026, để không làm khóa thật bị tính thêm 1 lần ẩn); phần này coi như đã kiểm bằng kiểm thử tự động P21-03 và P21-12 (P21-04 cho việc mở khóa không thêm thông báo). Thông báo rút tiền khi admin bấm "Đã chuyển", "Từ chối" vẫn bấm tay theo docs/kiem_thu/cho_bam_tay.md.
 
 ## P18-10 Xem tất cả thông báo
 - Mục tiêu: lấy đủ mọi thông báo của chính người cung cấp, 10 thông báo mỗi trang.

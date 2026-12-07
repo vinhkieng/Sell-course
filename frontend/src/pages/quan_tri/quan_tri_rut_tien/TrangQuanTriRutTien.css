@@ -1,0 +1,268 @@
+/* Trang Yêu cầu rút tiền của khu quản trị (thiet_ke/quan_tri_rut_tien/yeu_cau_rut_tien.html) */
+
+.qtrt-dau {
+  display: flex;
+  flex-direction: column;
+}
+
+.qtrt-thu-nghiem {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}
+
+/* Hàng bốn nút lọc kèm dòng "Mới nhất ở trên" */
+.qtrt-loc {
+  align-items: center;
+}
+
+.qtrt-goi-y {
+  color: var(--mau-chu-mo);
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.qtrt-bang-va-trang {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Bảng 900px, cột cố định như thiết kế */
+.qtrt-bang {
+  min-width: 900px;
+  table-layout: fixed;
+}
+
+.qtrt-cot-ten {
+  width: 150px;
+}
+
+.qtrt-cot-tien {
+  width: 120px;
+}
+
+.qtrt-cot-ngay {
+  width: 106px;
+}
+
+.qtrt-cot-trang-thai {
+  width: 116px;
+}
+
+.qtrt-cot-hanh-dong {
+  width: 230px;
+}
+
+.qtrt-bang th {
+  padding: 14px 12px;
+}
+
+.qtrt-bang td {
+  height: 58px;
+  padding: 14px 12px;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.qtrt-ten {
+  line-height: 1.35;
+}
+
+.qtrt-tien,
+.qtrt-ngay {
+  white-space: nowrap;
+}
+
+/* Cột ngân hàng: tên đậm, hai dòng STK và chủ tài khoản màu phụ */
+.qtrt-ngan-hang {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.qtrt-ngan-hang b {
+  font-weight: 600;
+}
+
+.qtrt-ngan-hang span {
+  color: var(--mau-chu-phu);
+}
+
+/* Dòng chờ duyệt: hai nút xếp dọc, căn trái */
+.qtrt-hai-nut {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.qtrt-hai-nut .nut-bang-qt {
+  min-width: 112px;
+  padding: 6px 14px;
+  text-align: center;
+}
+
+/* Nút "Từ chối" viền đỏ (.ab.lockb của thiết kế) */
+.nut-bang-qt.qtrt-nut-do {
+  border-color: var(--mau-loi);
+  color: var(--mau-loi);
+}
+
+.nut-bang-qt.qtrt-nut-do:hover {
+  background: var(--mau-loi);
+  color: var(--mau-trang);
+}
+
+/* Dòng đã xử lý: mã giao dịch hoặc khung lý do, rồi dòng người xử lý */
+.qtrt-xu-ly {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.qtrt-ma,
+.qtrt-nguoi-xu-ly {
+  color: var(--mau-chu-phu);
+}
+
+.qtrt-ly-do {
+  color: var(--mau-loi-dam);
+  background: var(--mau-ly-do-nen);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.qtrt-ly-do b {
+  font-weight: 600;
+}
+
+/* Bảng trống: câu ở giữa, cao 160px */
+.qtrt-trong td {
+  height: 160px;
+  text-align: center;
+  color: var(--mau-chu-mo);
+  font-weight: 500;
+}
+
+.qtrt-trong:hover {
+  background: none;
+}
+
+/* Hai hộp: dòng người cung cấp, ô mã giao dịch, ô lý do, khung nhắc */
+.hop-thoai h2:has(+ .qtrt-dong-hop) {
+  margin-bottom: 12px;
+}
+
+.hop-thoai p.qtrt-dong-hop {
+  font-weight: 600;
+  color: var(--mau-chu);
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.qtrt-o-hop {
+  margin-top: 16px;
+}
+
+.qtrt-o-hop .tk-o {
+  font-size: 15px;
+}
+
+.qtrt-o-ly-do {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.qtrt-o-ly-do label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.qtrt-o-ly-do label i {
+  color: var(--mau-loi);
+  font-style: normal;
+  margin-left: 2px;
+}
+
+.qtrt-o-ly-do textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 14px;
+  background: var(--mau-trang);
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--mau-chu);
+  resize: vertical;
+}
+
+.qtrt-o-ly-do textarea::placeholder {
+  color: var(--mau-chu-goi-y-o);
+}
+
+.qtrt-o-ly-do textarea:focus {
+  outline: 2px solid var(--mau-chinh);
+}
+
+.qtrt-o-ly-do textarea[aria-invalid='true'] {
+  border-color: var(--mau-loi);
+  background: var(--mau-loi-nen-o);
+}
+
+.qtrt-o-ly-do textarea[aria-invalid='true']:focus {
+  outline-color: var(--mau-loi);
+}
+
+.qtrt-loi-o {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mau-loi);
+}
+
+.qtrt-nhac {
+  font-size: 13px;
+  color: var(--mau-chu-mo);
+}
+
+.hop-thoai p.qtrt-khung-nhac {
+  margin-top: 16px;
+  font-size: 15px;
+  background: var(--mau-nen);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+/* Khung chờ: các dòng bảng */
+.qtrt-cho-bang {
+  padding: 8px 12px;
+}
+
+.qtrt-dong-cho {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 92px;
+}
+
+.qtrt-cot-cho-rong {
+  flex: 1;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .qtrt-goi-y {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .qtrt-dong-cho {
+    gap: 10px;
+  }
+}

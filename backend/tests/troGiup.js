@@ -10,6 +10,7 @@ import { sinhMaGioiThieu } from '../lib/maGioiThieu.js';
 import { VAI_TRO } from '../constants/vaiTro.js';
 import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG, LOAI_BAI_HOC, NGUON_BAN } from '../constants/trangThai.js';
 import { MUC_CHIA_GIOI_THIEU, MUC_CHIA_MAC_DINH } from '../constants/nghiepVu.js';
+import { guiYeuCauRut } from '../chuc_nang/vi_rut_tien/viRutTien.xuLy.js';
 
 let dem = 0;
 
@@ -184,6 +185,26 @@ export async function taoDonHang(
     );
   }
   return don.insertId;
+}
+
+// Người cung cấp mới có một yêu cầu rút 'Chờ duyệt' soTien, gửi bằng đường thật của Phần 17 (guiYeuCauRut): một khóa,
+// một lượt bán giaBan thanh toán 8 ngày trước (60% thành "Có thể rút"), thông tin nhận tiền "Vietcombank",
+// "0123456789", chuTaiKhoan (Phần 23, kế hoạch câu K5). Trả { ncc, idKhoa, idYeuCau }.
+export async function taoYeuCauRutCho(
+  idDanhMuc,
+  soTien,
+  { hoTen = 'Trần Thị Bích', chuTaiKhoan = 'TRAN THI BICH', giaBan = 1000000 } = {},
+) {
+  const ncc = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP, { hoTen });
+  const hv = await taoNguoiDung(VAI_TRO.HOC_VIEN);
+  const idKhoa = await taoKhoaHoc(ncc.id_nguoi_cung_cap, idDanhMuc, { ten: 'Khóa rút tiền', giaBan });
+  await taoDonHang(hv.id_hoc_vien, [{ id: idKhoa, gia: giaBan }], { ngayThanhToanTruoc: 8 });
+  await pool.query(
+    "UPDATE nguoi_cung_cap SET ten_ngan_hang = 'Vietcombank', so_tai_khoan = '0123456789', chu_tai_khoan = ? WHERE id = ?",
+    [chuTaiKhoan, ncc.id_nguoi_cung_cap],
+  );
+  const { id } = await guiYeuCauRut(ncc.id_nguoi_cung_cap, soTien);
+  return { ncc, idKhoa, idYeuCau: id };
 }
 
 // File giả rất nhỏ, đúng mấy byte đầu như Phần chung C12: video có "ftyp" ở byte thứ 4, PDF bắt đầu bằng "%PDF-".

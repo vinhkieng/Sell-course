@@ -21,14 +21,19 @@ export const schemaDanhSach = z.object({
   trang: oTrang,
 });
 
-// Ẩn và gỡ vĩnh viễn: lý do bắt buộc, tối đa 255 ký tự; muc là mục mở từ trang báo cáo ("gioi-thieu" hoặc
-// "bai-<id>", không có thì null); trạng thái khóa lúc admin mở trang (kế hoạch câu N1)
-export const schemaXuLyKhoa = z.object({
-  ly_do: z
+// Ô lý do bắt buộc: bỏ dấu cách hai đầu, trống thì "Vui lòng nhập lý do", quá toiDa ký tự thì "Nội dung quá dài."
+// Dùng chung cho lý do ẩn, gỡ (Phần 19) và lý do từ chối rút tiền (Phần 23, kế hoạch Phần 23 câu K3).
+export const oLyDoBatBuoc = (toiDa) =>
+  z
     .string({ error: THIEU_LY_DO })
     .trim()
     .min(1, THIEU_LY_DO)
-    .refine((v) => soKyTu(v) <= LY_DO_AN_TOI_DA, QUA_DAI),
+    .refine((v) => soKyTu(v) <= toiDa, QUA_DAI);
+
+// Ẩn và gỡ vĩnh viễn: lý do bắt buộc, tối đa 255 ký tự; muc là mục mở từ trang báo cáo ("gioi-thieu" hoặc
+// "bai-<id>", không có thì null); trạng thái khóa lúc admin mở trang (kế hoạch câu N1)
+export const schemaXuLyKhoa = z.object({
+  ly_do: oLyDoBatBuoc(LY_DO_AN_TOI_DA),
   muc: z
     .string({ error: SAI_CHUNG })
     .regex(/^(gioi-thieu|bai-[1-9]\d{0,9})$/, SAI_CHUNG)

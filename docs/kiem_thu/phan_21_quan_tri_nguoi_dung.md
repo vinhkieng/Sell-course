@@ -28,6 +28,7 @@
 - Kết quả mong đợi: K1 'Bị ẩn', 'Hệ thống - khóa tài khoản', ly_do_an "Tài khoản bị khóa", lịch sử 'Hệ thống ẩn do khóa tài khoản', phiếu chờ của K1 giữ nguyên "Chưa xử lý"; K2 'Bị gỡ vĩnh viễn' với lý do "Khóa học bị ẩn lần thứ 2 nên bị gỡ vĩnh viễn", lịch sử 'Hệ thống ẩn do khóa tài khoản' rồi 'Hệ thống gỡ vĩnh viễn', mọi bài khong_chan_ma_bam 1, phiếu chờ của K2 thành 'Gỡ vĩnh viễn'; K3, K4 giữ nguyên; yêu cầu rút 'Từ chối', ly_do_tu_choi "Tài khoản bị khóa", có ngay_xu_ly; đúng 3 thông báo (ẩn K1, gỡ K2, từ chối rút tiền); mọi dòng lịch sử có id_nguoi_dung là admin; học viên đã mua K1 thấy "không khả dụng".
 - Cách kiểm: Tự động
 - Nguồn: Phần 21 mục 21.4, 21.9; Phần 18 mục 18.4
+- Ghi chú: ca này (cùng P21-12) thay cho phần bấm tay "khóa người cung cấp đang có yêu cầu rút chờ duyệt" của P18-09, người dùng chọn bỏ ngày 07/12/2026.
 
 ## P21-04 Mở khóa người cung cấp
 - Mục tiêu: khóa bị hệ thống ẩn bán lại, khóa khác giữ nguyên, lần ẩn vẫn tính.
@@ -100,6 +101,7 @@
 - Kết quả mong đợi: khóa 200; rút xong trước thì yêu cầu thành 'Từ chối' với lý do "Tài khoản bị khóa" và có thông báo 'Từ chối rút tiền'; khóa xong trước thì yêu cầu rút bị 401 TAI_KHOAN_BI_KHOA và không có yêu cầu nào.
 - Cách kiểm: Tự động
 - Nguồn: Phần 21 mục 21.4; Phần 17 mục 17.5; kế hoạch Phần 21 câu K2, K7
+- Ghi chú: ca này (cùng P21-03) thay cho phần bấm tay "khóa người cung cấp đang có yêu cầu rút chờ duyệt" của P18-09, người dùng chọn bỏ ngày 07/12/2026.
 
 ## P21-13 Khóa tài khoản đúng lúc admin khác ẩn một khóa của người đó
 - Mục tiêu: hai việc không kẹt nhau (không có lỗi 500).

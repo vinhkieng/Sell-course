@@ -44,6 +44,7 @@ const TrangBaoCaoKhoaHoc = taiKhiCan(() => import('../pages/quan_tri/quan_tri_ba
 const TrangBaoCaoDanhGia = taiKhiCan(() => import('../pages/quan_tri/quan_tri_bao_cao/TrangBaoCaoDanhGia.jsx'))
 const TrangQuanTriNguoiDung = taiKhiCan(() => import('../pages/quan_tri/quan_tri_nguoi_dung/TrangQuanTriNguoiDung.jsx'))
 const TrangQuanTriDonHang = taiKhiCan(() => import('../pages/quan_tri/quan_tri_don_hang/TrangQuanTriDonHang.jsx'))
+const TrangQuanTriRutTien = taiKhiCan(() => import('../pages/quan_tri/quan_tri_rut_tien/TrangQuanTriRutTien.jsx'))
 const TrangTaoKhoaHoc = taiKhiCan(() => import('../pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx'))
 const TrangQuanLyKhoaHoc = taiKhiCan(() => import('../pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx'))
 const TrangThongBao = taiKhiCan(() => import('../pages/nguoi_cung_cap/thong_bao/TrangThongBao.jsx'))
@@ -53,7 +54,6 @@ const CHO_CODE = <div className="cho-trang" aria-busy="true" />
 
 // tạm: các trang khu quản trị chưa làm mới có tiêu đề như thiết kế; Phần 19-24 thay bằng trang thật
 const TRANG_QUAN_TRI = [
-  ['rut-tien', 'Yêu cầu rút tiền'],
   ['chinh-sach', 'Chính sách và điều khoản'],
 ]
 
@@ -173,6 +173,7 @@ function AppRouter() {
           <Route path="nguoi-dung" element={<TrangQuanTriNguoiDung />} />
           <Route path="danh-muc" element={<TrangQuanTriDanhMuc />} />
           <Route path="don-hang" element={<TrangQuanTriDonHang />} />
+          <Route path="rut-tien" element={<TrangQuanTriRutTien />} />
           {TRANG_QUAN_TRI.map(([duong, tieuDe]) => (
             <Route key={duong} path={duong} element={<h1 className="kqt-tieu-de">{tieuDe}</h1>} />
           ))}

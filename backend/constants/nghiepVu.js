@@ -131,3 +131,8 @@ export const LY_DO_AN_TOI_DA = 255; // lý do ẩn, lý do gỡ vĩnh viễn (c�
 // Quản trị người dùng (Phần 21 mục 21.3; cột nguoi_dung.ly_do_khoa VARCHAR(255), CHECK 5 đến 255 ký tự)
 export const LY_DO_KHOA_TOI_THIEU = 5;
 export const LY_DO_KHOA_TOI_DA = 255;
+
+// Quản trị yêu cầu rút tiền (Phần 23 mục 23.3; cột yeu_cau_rut_tien.ly_do_tu_choi VARCHAR(255),
+// ma_giao_dich_ngan_hang VARCHAR(50))
+export const LY_DO_TU_CHOI_RUT_TOI_DA = 255;
+export const MA_GIAO_DICH_TOI_DA = 50;

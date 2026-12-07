@@ -269,3 +269,73 @@ export async function layKhoaDaMua(idHocVien, trangThaiBiGo) {
   );
   return rows;
 }
+
+// ===== Quản trị đơn hàng (Phần 22) =====
+
+// Điều kiện tìm (mục 22.3): tim = { maDon: { id, ngay } } tìm đúng đơn có id đó và phần ngày khớp ngay_tao;
+// tim = { chu } tìm chứa chữ trong tên đăng nhập hoặc Gmail của học viên (collation không phân biệt hoa thường; thoát
+// %, _ và \ như Phần 10, 21); tim = {} không lọc. Bí danh: dh (don_hang), nd (nguoi_dung của học viên).
+function dieuKienTim({ maDon, chu }) {
+  if (maDon) return { sql: "dh.id = ? AND DATE_FORMAT(dh.ngay_tao, '%y%m%d') = ?", thamSo: [maDon.id, maDon.ngay] };
+  if (chu) {
+    const mau = `%${chu.replace(/[\\%_]/g, '\\$&')}%`;
+    return { sql: '(nd.ten_dang_nhap LIKE ? OR nd.gmail LIKE ?)', thamSo: [mau, mau] };
+  }
+  return { sql: '1 = 1', thamSo: [] };
+}
+
+const TU_DON_HOC_VIEN = `FROM don_hang dh
+       JOIN hoc_vien hv ON hv.id = dh.id_hoc_vien
+       JOIN nguoi_dung nd ON nd.id = hv.id_nguoi_dung`;
+
+// Số đơn của năm lựa chọn lọc, tính theo điều kiện tìm đang có (kế hoạch câu U2)
+export async function demQuanTri(tim) {
+  const { sql, thamSo } = dieuKienTim(tim);
+  const { DA_THANH_TOAN, CHO_THANH_TOAN, THAT_BAI, HET_HAN } = TRANG_THAI_DON_HANG;
+  const [[dong]] = await pool.query(
+    `SELECT COUNT(*) AS tat_ca,
+            CAST(COALESCE(SUM(dh.trang_thai = ?), 0) AS UNSIGNED) AS da_thanh_toan,
+            CAST(COALESCE(SUM(dh.trang_thai = ?), 0) AS UNSIGNED) AS cho_thanh_toan,
+            CAST(COALESCE(SUM(dh.trang_thai = ?), 0) AS UNSIGNED) AS that_bai,
+            CAST(COALESCE(SUM(dh.trang_thai = ?), 0) AS UNSIGNED) AS het_han
+       ${TU_DON_HOC_VIEN}
+      WHERE ${sql}`,
+    [DA_THANH_TOAN, CHO_THANH_TOAN, THAT_BAI, HET_HAN, ...thamSo],
+  );
+  return dong;
+}
+
+// Một trang danh sách đơn cho admin (mục 22.3): mới nhất ở trên; mỗi đơn kèm tên khóa đầu tiên (tên đã chụp lúc mua,
+// theo thứ tự dòng chi tiết) và số khóa còn lại. trangThai null là tất cả.
+export async function layTrangQuanTri(tim, trangThai, soDong, boQua) {
+  const { sql, thamSo } = dieuKienTim(tim);
+  const locTrangThai = trangThai ? ' AND dh.trang_thai = ?' : '';
+  const [rows] = await pool.query(
+    `SELECT dh.id, DATE_FORMAT(dh.ngay_tao, '%y%m%d') AS ngay_ma_don, dh.ngay_tao, nd.ten_dang_nhap, nd.gmail,
+            dh.tong_tien, dh.trang_thai,
+            (SELECT ct.ten_khoa_hoc FROM chi_tiet_don_hang ct WHERE ct.id_don_hang = dh.id ORDER BY ct.id LIMIT 1) AS khoa_dau,
+            (SELECT COUNT(*) - 1 FROM chi_tiet_don_hang ct WHERE ct.id_don_hang = dh.id) AS so_khoa_khac
+       ${TU_DON_HOC_VIEN}
+      WHERE ${sql}${locTrangThai}
+      ORDER BY dh.ngay_tao DESC, dh.id DESC
+      LIMIT ? OFFSET ?`,
+    [...thamSo, ...(trangThai ? [trangThai] : []), soDong, boQua],
+  );
+  return rows;
+}
+
+// Một đơn cho hộp chi tiết của admin (mục 22.4), không có thì null: thông tin học viên từ hồ sơ hiện tại, thời điểm
+// thanh toán và mã giao dịch cổng từ dòng sổ mà id_giao_dich_thanh_toan trỏ tới, tên cổng (Phần chung C11).
+export async function docQuanTri(idDonHang) {
+  const [[don]] = await pool.query(
+    `SELECT dh.id, dh.id_hoc_vien, dh.trang_thai, dh.ngay_tao, DATE_FORMAT(dh.ngay_tao, '%y%m%d') AS ngay_ma_don,
+            dh.tong_tien, dh.ghi_chu, gd.thoi_diem_nhan_ket_qua AS ngay_thanh_toan, gd.ma_giao_dich_cong,
+            ctt.ten AS ten_cong, nd.ho_ten, nd.gmail, nd.so_dien_thoai
+       ${TU_DON_HOC_VIEN}
+       JOIN cong_thanh_toan ctt ON ctt.id = dh.id_cong_thanh_toan
+       LEFT JOIN giao_dich_thanh_toan gd ON gd.id = dh.id_giao_dich_thanh_toan
+      WHERE dh.id = ?`,
+    [idDonHang],
+  );
+  return don ?? null;
+}

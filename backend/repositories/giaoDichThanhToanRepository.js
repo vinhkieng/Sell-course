@@ -22,3 +22,18 @@ export async function them(dong, conn = pool) {
   );
   return kq.insertId;
 }
+
+// Sổ kết quả thanh toán của một đơn cho hộp chi tiết của admin (Phần 22 mục 22.4), mới nhất ở trên. Chỉ lấy vài ô của
+// du_lieu_goc (mã ngân hàng, mã trả lời và trạng thái giao dịch của lệnh tra cứu), không trả nguyên du_lieu_goc.
+export async function layTheoDon(idDonHang) {
+  const [rows] = await pool.query(
+    `SELECT thoi_diem_nhan_ket_qua AS thoi_diem, nguon_den, ma_ket_qua, so_tien, chu_ky_hop_le,
+            JSON_UNQUOTE(JSON_EXTRACT(du_lieu_goc, '$.vnp_BankCode')) AS ngan_hang,
+            JSON_UNQUOTE(JSON_EXTRACT(du_lieu_goc, '$.vnp_TransactionStatus')) AS trang_thai_giao_dich
+       FROM giao_dich_thanh_toan
+      WHERE id_don_hang = ?
+      ORDER BY thoi_diem_nhan_ket_qua DESC, id DESC`,
+    [idDonHang],
+  );
+  return rows;
+}

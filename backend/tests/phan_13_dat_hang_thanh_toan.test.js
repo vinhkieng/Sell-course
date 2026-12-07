@@ -894,9 +894,16 @@ test('P13-20 Kiểm tra lại thanh toán: các câu trả lời khác', async (
     cau: CHUA_GHI_NHAN,
     trangThai: 'Thất bại',
   });
+  // Chữ ký sai hoặc không có chữ ký: câu lỗi kết nối, vẫn ghi sổ gắn đơn (bảng 13.8)
   await thu({
     traLoi: async (yc, id) => ({ ...(await traLoiTraCuu(yc, id)), vnp_SecureHash: 'a'.repeat(128) }),
-    cau: CHUA_GHI_NHAN,
+    cau: KHONG_KET_NOI,
+    chuKy: 0,
+  });
+  // Như VNPay sandbox đang trả: chỉ có mã 99 và câu báo, không có chữ ký
+  await thu({
+    traLoi: () => ({ vnp_ResponseCode: '99', vnp_Message: 'Unexpected error' }),
+    cau: KHONG_KET_NOI,
     chuKy: 0,
   });
   await thu({

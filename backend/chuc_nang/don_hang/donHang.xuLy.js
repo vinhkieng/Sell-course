@@ -106,11 +106,12 @@ export async function kiemTraLai(idHocVien, idDonHang, ip) {
 
   // ==========================================
   // BƯỚC 3: KIỂM CHỮ KÝ VÀ GHI SỔ
-  // Dòng sổ luôn gắn đơn đang kiểm tra, kể cả khi chữ ký sai. Chữ ký sai thì không đổi đơn.
+  // Dòng sổ luôn gắn đơn đang kiểm tra, kể cả khi chữ ký sai. Chữ ký sai hoặc không có chữ ký (ví dụ VNPay trả 99
+  // "Unexpected error") thì không đổi đơn và báo "Không kết nối được": không tin được câu trả lời nên không nói "chưa ghi nhận".
   // ==========================================
   const chuKyHopLe = vnpay.kiemChuKyTraCuu(traLoi);
   const idGiaoDich = await thanhToanXuLy.ghiSo(traLoi, NGUON_DEN.KIEM_TRA_LAI, don.id, chuKyHopLe);
-  if (!chuKyHopLe) return chuaGhiNhan(tenCong);
+  if (!chuKyHopLe) return loiKetNoi(tenCong);
 
   // ==========================================
   // BƯỚC 4: XÉT CÂU TRẢ LỜI (bảng mục 13.8, kế hoạch câu N2)

@@ -1,0 +1,133 @@
+/* Trang Đơn hàng của khu quản trị (thiet_ke/quan_tri_don_hang/don_hang.html) */
+
+/* Ô tìm rộng tối đa 520px như thiết kế */
+.qtdh-o-tim {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 520px;
+}
+
+.qtdh-o-tim svg {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  color: var(--mau-chu-mo);
+  pointer-events: none;
+}
+
+.qtdh-o-tim input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  background: var(--mau-trang);
+  padding: 0 14px 0 44px;
+  font: inherit;
+  color: var(--mau-chu);
+}
+
+.qtdh-o-tim input::placeholder {
+  color: var(--mau-chu-goi-y-o);
+}
+
+.qtdh-o-tim input:focus {
+  outline: 2px solid var(--mau-chinh);
+}
+
+/* Hàng năm nút lọc kèm dòng gợi ý xám */
+.qtdh-loc {
+  align-items: center;
+}
+
+.qtdh-goi-y {
+  color: var(--mau-chu-mo);
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.qtdh-bang-va-trang {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Bảng 900px, cột cố định như thiết kế; bấm cả dòng để mở hộp chi tiết */
+.qtdh-bang {
+  min-width: 900px;
+  table-layout: fixed;
+}
+
+.qtdh-bang td {
+  height: 64px;
+  padding: 10px 8px;
+  overflow-wrap: anywhere;
+}
+
+.qtdh-bang th {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.qtdh-dong {
+  cursor: pointer;
+}
+
+.qtdh-dong:focus-visible {
+  outline: 2px solid var(--mau-chinh);
+  outline-offset: -2px;
+}
+
+.qtdh-dong-chu {
+  display: block;
+  line-height: 1.45;
+}
+
+.qtdh-dong-chu + .qtdh-dong-chu {
+  margin-top: 2px;
+}
+
+.qtdh-ten {
+  font-weight: 600;
+}
+
+.qtdh-mo {
+  color: var(--mau-chu-mo);
+  font-size: 13px;
+}
+
+.qtdh-ngay,
+.qtdh-tien {
+  white-space: nowrap;
+}
+
+/* Bảng trống: câu ở giữa, cao 160px như thiết kế */
+.qtdh-trong td {
+  height: 160px;
+  text-align: center;
+  color: var(--mau-chu-mo);
+  font-weight: 500;
+}
+
+.qtdh-trong:hover {
+  background: none;
+}
+
+/* Khung chờ: các dòng bảng */
+.qtdh-cho-bang {
+  padding: 8px 12px;
+}
+
+.qtdh-dong-cho {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+}
+
+@media (max-width: 600px) {
+  .qtdh-goi-y {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}

@@ -1,11 +1,14 @@
 // Câu SQL của bảng luot_lam_bai: Phần 8 chấm, xóa lượt khi sửa bài; Phần 15 học viên làm bài.
 import pool from '../database/db.js';
 
-// Các lượt đang làm của một bài, kèm het_gio (1 khi đã quá thời gian làm bài, so bằng NOW() của MySQL), khóa dòng
+// Đoạn SQL "lượt đã hết giờ" (Phần 15 mục 15.4: thời gian còn lại bằng 0), so bằng NOW() của MySQL. ll là bí danh của
+// luot_lam_bai, bh là bí danh của bai_hoc của lượt đó. Phần 8 (chấm lượt khi sửa bài) và Phần 22 (tiến độ) dùng chung.
+export const SQL_LUOT_HET_GIO = 'll.thoi_diem_bat_dau + INTERVAL bh.thoi_gian_lam_bai MINUTE <= NOW()';
+
+// Các lượt đang làm của một bài, kèm het_gio (1 khi đã quá thời gian làm bài), khóa dòng
 export async function layTheoBai(idBaiHoc, conn) {
   const [rows] = await conn.query(
-    `SELECT ll.id, ll.id_hoc_vien, ll.cau_tra_loi,
-            ll.thoi_diem_bat_dau + INTERVAL bh.thoi_gian_lam_bai MINUTE <= NOW() AS het_gio
+    `SELECT ll.id, ll.id_hoc_vien, ll.cau_tra_loi, ${SQL_LUOT_HET_GIO} AS het_gio
        FROM luot_lam_bai ll JOIN bai_hoc bh ON bh.id = ll.id_bai_hoc
       WHERE ll.id_bai_hoc = ? FOR UPDATE OF ll`,
     [idBaiHoc],

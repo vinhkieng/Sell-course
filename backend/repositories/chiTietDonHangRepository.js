@@ -1,8 +1,9 @@
-// Câu SQL của bảng chi_tiet_don_hang dùng cho ví người cung cấp (Phần 17 mục 17.3).
-// Câu chi tiết đơn của học viên (Phần 13) nằm ở donHangRepository.js.
+// Câu SQL của bảng chi_tiet_don_hang dùng cho ví người cung cấp (Phần 17 mục 17.3) và hộp chi tiết đơn, hoàn tiền
+// của admin (Phần 22). Câu chi tiết đơn của học viên (Phần 13) nằm ở donHangRepository.js.
 import pool from '../database/db.js';
 import { TRANG_THAI_DON_HANG } from '../constants/trangThai.js';
-import { TAM_GIU_TIEN_NGAY } from '../constants/nghiepVu.js';
+import { TAM_GIU_TIEN_NGAY, HAN_HOAN_TIEN_NGAY } from '../constants/nghiepVu.js';
+import { sqlTenKemDangNhap } from './nguoiDungRepository.js';
 
 // Lượt bán của một người cung cấp: dòng chi_tiet_don_hang của khóa thuộc người đó, nằm trong đơn 'Đã thanh toán'.
 // Thời điểm thanh toán là thoi_diem_nhan_ket_qua của dòng sổ mà đơn trỏ tới (Phần 13 mục 13.6).
@@ -42,4 +43,58 @@ export async function layDoanhThu(idNguoiCungCap, trang, soDong) {
     [...thamSo, soDong, (trang - 1) * soDong],
   );
   return { tong: dem.so, cacLuot };
+}
+
+// ===== Quản trị đơn hàng và hoàn tiền (Phần 22) =====
+
+// Các khóa của một đơn cho hộp chi tiết (mục 22.4), thứ tự dòng chi tiết: giá và tên đã chụp lúc mua, nguồn, mức chia,
+// phần người cung cấp nhận (SQL_TIEN_NHAN, đã hoàn thì 0), người hoàn tiền dạng "Họ tên (tên đăng nhập)" (null khi chưa
+// hoàn), cờ quá 7 ngày kể từ thời điểm thanh toán (tính bằng NOW(); đơn chưa thanh toán thì null).
+export async function layTheoDonQuanTri(idDonHang) {
+  const [rows] = await pool.query(
+    `SELECT ct.id, ct.id_khoa_hoc, ct.ten_khoa_hoc, ct.gia, ct.nguon_ban, ct.ti_le_chia, ct.da_hoan_tien,
+            ${SQL_TIEN_NHAN} AS nguoi_cung_cap_nhan, ${sqlTenKemDangNhap('ndh')} AS nguoi_hoan_tien,
+            NOW() >= gd.thoi_diem_nhan_ket_qua + INTERVAL ? DAY AS qua_7_ngay
+       FROM chi_tiet_don_hang ct
+       JOIN don_hang dh ON dh.id = ct.id_don_hang
+       LEFT JOIN giao_dich_thanh_toan gd ON gd.id = dh.id_giao_dich_thanh_toan
+       LEFT JOIN quan_tri_vien qtv ON qtv.id = ct.id_quan_tri_vien
+       LEFT JOIN nguoi_dung ndh ON ndh.id = qtv.id_nguoi_dung
+      WHERE ct.id_don_hang = ?
+      ORDER BY ct.id`,
+    [HAN_HOAN_TIEN_NGAY, idDonHang],
+  );
+  return rows;
+}
+
+// Người cung cấp chủ khóa của một dòng chi tiết (đọc thường: chủ khóa không bao giờ đổi). Không có dòng thì null.
+export async function docChuKhoa(idChiTiet) {
+  const [[dong]] = await pool.query(
+    `SELECT kh.id_nguoi_cung_cap FROM chi_tiet_don_hang ct JOIN khoa_hoc kh ON kh.id = ct.id_khoa_hoc WHERE ct.id = ?`,
+    [idChiTiet],
+  );
+  return dong ?? null;
+}
+
+// Khóa dòng chi tiết trong giao dịch hoàn tiền (mục 22.5), kèm trạng thái đơn và cờ còn hạn: NOW() nhỏ hơn thời điểm
+// thanh toán cộng 7 ngày. Chỉ khóa dòng chi tiết (FOR UPDATE OF ct).
+export async function khoaDongHoanTien(idChiTiet, conn) {
+  const [[dong]] = await conn.query(
+    `SELECT ct.id, ct.id_don_hang, ct.da_hoan_tien, dh.trang_thai,
+            COALESCE(NOW() < gd.thoi_diem_nhan_ket_qua + INTERVAL ? DAY, 0) AS con_han
+       FROM chi_tiet_don_hang ct
+       JOIN don_hang dh ON dh.id = ct.id_don_hang
+       LEFT JOIN giao_dich_thanh_toan gd ON gd.id = dh.id_giao_dich_thanh_toan
+      WHERE ct.id = ?
+        FOR UPDATE OF ct`,
+    [HAN_HOAN_TIEN_NGAY, idChiTiet],
+  );
+  return dong;
+}
+
+export async function datHoanTien(idChiTiet, idQuanTriVien, conn) {
+  await conn.query('UPDATE chi_tiet_don_hang SET da_hoan_tien = 1, id_quan_tri_vien = ? WHERE id = ?', [
+    idQuanTriVien,
+    idChiTiet,
+  ]);
 }

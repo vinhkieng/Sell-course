@@ -1,5 +1,25 @@
-// Câu SQL của bảng tien_do_hoc. Phần 14, 15 thêm vào đây.
+// Câu SQL của bảng tien_do_hoc. Phần 14, 15, 22 thêm vào đây.
 import pool from '../database/db.js';
+import { SQL_LUOT_HET_GIO } from './luotLamBaiRepository.js';
+
+// Tiến độ của một học viên ở nhiều khóa cho hộp chi tiết đơn của admin (Phần 22 mục 22.4, 22.5): mỗi khóa có tổng số
+// bài chưa xóa và số bài chưa xóa đã học xong (Phần 14 mục 14.5). Bài trắc nghiệm còn lượt đã hết giờ mà chưa chấm cũng
+// tính là xong; mỗi bài đếm một lần. Chỉ đọc, không chấm, không xóa lượt. Khóa không còn bài chưa xóa thì không có dòng.
+// Trả [{ id_khoa_hoc, tong_so_bai, so_bai_xong }].
+export async function layTienDoNhieuKhoa(idHocVien, cacIdKhoa) {
+  const [rows] = await pool.query(
+    `SELECT bh.id_khoa_hoc, COUNT(*) AS tong_so_bai,
+            CAST(SUM(
+              EXISTS(SELECT 1 FROM tien_do_hoc td WHERE td.id_hoc_vien = ? AND td.id_bai_hoc = bh.id AND td.da_hoc_xong = 1)
+              OR EXISTS(SELECT 1 FROM luot_lam_bai ll WHERE ll.id_hoc_vien = ? AND ll.id_bai_hoc = bh.id AND ${SQL_LUOT_HET_GIO})
+            ) AS UNSIGNED) AS so_bai_xong
+       FROM bai_hoc bh
+      WHERE bh.id_khoa_hoc IN (?) AND bh.da_xoa = 0
+      GROUP BY bh.id_khoa_hoc`,
+    [idHocVien, idHocVien, cacIdKhoa],
+  );
+  return rows;
+}
 
 // Tiến độ của học viên ở các bài chưa xóa của một khóa: bài đã học xong, điểm cao nhất bài trắc nghiệm
 // (Phần 11 mục 11.6) và vị trí xem cũ (Phần 14). Bài chưa mở lần nào thì không có dòng.

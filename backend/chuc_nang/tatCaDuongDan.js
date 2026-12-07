@@ -31,6 +31,7 @@ import thongBao from './thong_bao/thongBao.duongDan.js';
 import quanTriKhoaHoc from './quan_tri_khoa_hoc/quanTriKhoaHoc.duongDan.js';
 import quanTriBaoCao from './quan_tri_bao_cao/quanTriBaoCao.duongDan.js';
 import quanTriNguoiDung from './quan_tri_nguoi_dung/quanTriNguoiDung.duongDan.js';
+import quanTriDonHang from './quan_tri_don_hang/quanTriDonHang.duongDan.js';
 
 const router = Router();
 
@@ -74,5 +75,6 @@ router.use(thongBao);
 router.use(quanTriKhoaHoc);
 router.use(quanTriBaoCao);
 router.use(quanTriNguoiDung);
+router.use(quanTriDonHang);
 
 export default router;

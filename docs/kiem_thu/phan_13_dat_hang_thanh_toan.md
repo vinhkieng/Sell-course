@@ -159,9 +159,9 @@
 
 ## P13-20 Kiểm tra lại thanh toán: các câu trả lời khác
 - Mục tiêu: xử lý đúng bảng 13.8.
-- Dữ liệu: VNPay giả trả mã 91; trạng thái 01; trạng thái 02; chữ ký sai; không trả lời quá 10 giây (hoặc lỗi kết nối).
+- Dữ liệu: VNPay giả trả mã 91; trạng thái 01; trạng thái 02; chữ ký sai; câu trả lời không có chữ ký (chỉ có vnp_ResponseCode 99 và vnp_Message "Unexpected error"); không trả lời quá 10 giây (hoặc lỗi kết nối).
 - Các bước: gọi POST /api/don-hang/:id/kiem-tra-lai với một đơn 'Chờ thanh toán' còn hạn cho từng câu trả lời.
-- Kết quả mong đợi: 91 và 01: ghi sổ, đơn không đổi, câu "VNPay chưa ghi nhận thanh toán cho đơn này. Nếu bạn đã bị trừ tiền, vui lòng liên hệ hỗ trợ ở cuối trang."; 02: đơn 'Thất bại', cùng câu; chữ ký sai: sổ chu_ky_hop_le 0, id_don_hang là đơn đang kiểm tra, đơn không đổi, cùng câu; quá 10 giây: không ghi sổ, đơn không đổi, câu "Không kết nối được với VNPay. Vui lòng thử lại sau ít phút."
+- Kết quả mong đợi: 91 và 01: ghi sổ, đơn không đổi, câu "VNPay chưa ghi nhận thanh toán cho đơn này. Nếu bạn đã bị trừ tiền, vui lòng liên hệ hỗ trợ ở cuối trang."; 02: đơn 'Thất bại', cùng câu; chữ ký sai và không có chữ ký: sổ chu_ky_hop_le 0, id_don_hang là đơn đang kiểm tra, đơn không đổi, câu "Không kết nối được với VNPay. Vui lòng thử lại sau ít phút."; quá 10 giây: không ghi sổ, đơn không đổi, cùng câu "Không kết nối được"
 - Cách kiểm: Tự động
 - Nguồn: Phần 13 mục 13.6, 13.8
 

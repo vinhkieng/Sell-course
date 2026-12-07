@@ -75,3 +75,9 @@ export async function khoaDongNhanTien(idNguoiCungCap, conn) {
   );
   return dong;
 }
+
+// Khóa dòng người cung cấp chủ khóa trong giao dịch hoàn tiền (Phần 22 mục 22.5, kế hoạch câu K3): hoàn tiền và gửi
+// yêu cầu rút (khoaDongNhanTien, Phần 17) của cùng người chạy lần lượt, ví không âm ở đúng mốc 7 ngày
+export async function khoaDong(idNguoiCungCap, conn) {
+  await conn.query('SELECT id FROM nguoi_cung_cap WHERE id = ? FOR UPDATE', [idNguoiCungCap]);
+}

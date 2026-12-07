@@ -61,7 +61,7 @@ Làm sau Phần 12. Phần này gồm: trang Thông tin đơn hàng, tạo đơn
 ## 13.6 Nhận kết quả và kiểm tra (dùng chung cho cả ba đường)
 - Ba đường kết quả về AVA: trình duyệt quay về (nguon_den 'Trình duyệt'), máy chủ VNPay gọi IPN ('Máy chủ cổng thanh toán'), máy chủ AVA tự hỏi khi bấm "Kiểm tra lại thanh toán" ('Kiểm tra lại').
 - Mọi kết quả, dù đúng hay sai, đều ghi một dòng vào giao_dich_thanh_toan (sổ kết quả thanh toán, chỉ thêm, không sửa, không xóa): id_cong_thanh_toan = 1; ma_don_cong_gui_ve = vnp_TxnRef; nguon_den; ma_ket_qua = vnp_ResponseCode; so_tien = vnp_Amount chia 100; ma_giao_dich_cong = vnp_TransactionNo; chu_ky_hop_le; du_lieu_goc = toàn bộ tham số nhận được dạng JSON (trong đó có vnp_TransactionStatus và vnp_BankCode); id_don_hang = đơn tìm được (để NULL khi chữ ký sai hoặc không tìm thấy đơn). Chữ ký sai vẫn chép nguyên văn các giá trị nhận được, chu_ky_hop_le = 0.
-- Trước khi ghi sổ, làm sạch để lệnh ghi không bị MySQL từ chối: thiếu vnp_TxnRef thì ghi chuỗi rỗng; vnp_Amount không phải số nguyên thì so_tien = NULL; giá trị dài quá độ dài cột thì cắt bớt (bản đầy đủ vẫn nằm trong du_lieu_goc). Với nguon_den 'Kiểm tra lại', id_don_hang luôn là đơn đang được kiểm tra, kể cả khi chữ ký câu trả lời sai.
+- Trước khi ghi sổ, làm sạch để lệnh ghi không bị MySQL từ chối: thiếu vnp_TxnRef thì ghi chuỗi rỗng; vnp_Amount không phải số nguyên thì so_tien = NULL; giá trị dài quá độ dài cột thì cắt bớt (bản đầy đủ vẫn nằm trong du_lieu_goc). Với nguon_den 'Kiểm tra lại', id_don_hang luôn là đơn đang được kiểm tra, kể cả khi chữ ký câu trả lời sai hoặc không có chữ ký.
 - Kiểm tra theo thứ tự, sai ở bước nào thì dừng ở bước đó:
   - Bước 1, chữ ký. Sai thì không tin gì trong kết quả.
   - Bước 2, tìm đơn theo mã gửi VNPay (mã đơn bỏ gạch nối, dạng AVAyymmddnnnn): tách phần số sau 6 chữ số ngày để tìm theo id, so lại phần ngày với ngay_tao. Không thấy thì dòng sổ không gắn đơn. ma_don_cong_gui_ve trong sổ ghi đúng chuỗi VNPay gửi về.
@@ -111,8 +111,8 @@ Làm sau Phần 12. Phần này gồm: trang Thông tin đơn hàng, tạo đơn
 | vnp_ResponseCode 00, vnp_TransactionStatus 00, đúng số tiền | Hoàn tất đơn như 13.6 | Chuyển sang trang "Thanh toán thành công" (/thanh-toan/ket-qua?don=<id>) |
 | Không tìm thấy giao dịch (mã 91) hoặc giao dịch chưa hoàn tất (trạng thái 01) | Không đổi trạng thái đơn | "VNPay chưa ghi nhận thanh toán cho đơn này. Nếu bạn đã bị trừ tiền, vui lòng liên hệ hỗ trợ ở cuối trang." |
 | Giao dịch lỗi (trạng thái khác 00 và 01) | Như kết quả không thành công ở 13.6 (đơn đang chờ thì thành 'Thất bại') | Câu "chưa ghi nhận" như trên |
-| Chữ ký câu trả lời sai | Ghi sổ chu_ky_hop_le = 0, không đổi đơn | Câu "chưa ghi nhận" như trên |
 | Quá 10 giây không trả lời hoặc lỗi kết nối | Không ghi sổ, không đổi đơn | "Không kết nối được với VNPay. Vui lòng thử lại sau ít phút." |
+| Chữ ký câu trả lời sai hoặc không có chữ ký (ví dụ VNPay trả 99 "Unexpected error" không kèm vnp_SecureHash) | Ghi sổ chu_ky_hop_le = 0 (id_don_hang là đơn đang kiểm tra), không đổi đơn | Câu "Không kết nối được với VNPay" như trên |
 | vnp_ResponseCode 00, vnp_TransactionStatus 00 nhưng lệch số tiền | Ghi sổ, không đổi đơn | Câu "chưa ghi nhận" như trên |
 | Mã khác 00 và 91 (ví dụ 94 trùng yêu cầu trong 5 phút, 99, 02, 03, 97) | Ghi sổ, không đổi đơn | Câu "Không kết nối được với VNPay" như trên |
 

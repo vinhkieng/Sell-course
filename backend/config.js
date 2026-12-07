@@ -78,6 +78,7 @@ if (!ketQua.success) {
 
 const env = ketQua.data;
 const thuMucLuuTru = env.THU_MUC_LUU_TRU || path.join(THU_MUC_BACKEND, 'luu_tru');
+const duongDanChinhSach = env.DUONG_DAN_CHINH_SACH || path.join(thuMucLuuTru, 'noi_dung', 'chinh_sach.json');
 
 const config = {
   moiTruong: env.NODE_ENV,
@@ -116,11 +117,13 @@ const config = {
   // Thư mục lưu file (Phần chung C12)
   thuMucBackend: THU_MUC_BACKEND,
   thuMucLuuTru,
-  duongDanChinhSach:
-    env.DUONG_DAN_CHINH_SACH || path.join(thuMucLuuTru, 'noi_dung', 'chinh_sach.json'),
+  duongDanChinhSach,
   duongDanChinhSachMacDinh: path.join(THU_MUC_BACKEND, 'du_lieu_mac_dinh', 'chinh_sach.json'),
   // Danh sách banner trang chủ (Phần 9 mục 9.5): file đang dùng và thư mục chứa banner.json, ảnh mặc định
   duongDanBanner: path.join(thuMucLuuTru, 'noi_dung', 'banner.json'),
+  // Lịch sử thay đổi chính sách và banner (Phần 24, 25): file riêng đặt cạnh file nội dung
+  duongDanLichSuChinhSach: path.join(path.dirname(duongDanChinhSach), 'lich_su_chinh_sach.json'),
+  duongDanLichSuBanner: path.join(thuMucLuuTru, 'noi_dung', 'lich_su_banner.json'),
   thuMucMacDinh: path.join(THU_MUC_BACKEND, 'du_lieu_mac_dinh'),
 };
 

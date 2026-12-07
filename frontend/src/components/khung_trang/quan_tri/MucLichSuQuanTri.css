@@ -1,0 +1,61 @@
+/* Khối "Lịch sử thay đổi" của hai trang Chính sách, Banner ở khu quản trị (Phần 24 mục 24.3, Phần 25); cùng kiểu khối lịch sử của Phần 19.
+   Bảng dùng kiểu chung .khung-bang-qt, .bang-qt trong styles/base.css: màn hẹp thì bảng kéo ngang trong khung. */
+.hop.lstd {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lstd h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.lstd p {
+  margin: 0;
+  color: var(--mau-chu-mo);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.lstd .lstd-trong {
+  color: var(--mau-chu-phu);
+}
+
+.lstd-than {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lstd-bang {
+  min-width: 640px;
+  table-layout: fixed;
+}
+
+.lstd-cot-thoi-diem {
+  width: 160px;
+}
+
+.lstd-cot-nguoi {
+  width: 260px;
+}
+
+.lstd-o-nguoi {
+  overflow-wrap: anywhere;
+}
+
+/* Hành động dài: một dòng, CSS tự thêm dấu ba chấm (Phần chung C18) */
+.lstd-o-cat {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+  .hop.lstd {
+    padding: 20px;
+  }
+}

@@ -31,3 +31,11 @@ test('Tiêu đề nhỏ, đoạn nối dòng, gạch đầu dòng và "1.000" kh
     { loai: 'doan', chu: '1.000 học viên' },
   ])
 })
+
+test('Thẻ HTML, script chỉ là chữ thường (P24-12)', () => {
+  const noiDung = '<script>alert(1)</script>\n\n- <b>đậm</b>'
+  expect(dungNoiDungChinhSach(noiDung)).toEqual([
+    { loai: 'doan', chu: '<script>alert(1)</script>' },
+    { loai: 'ds-gach', muc: [{ chu: '<b>đậm</b>', con: [] }] },
+  ])
+})

@@ -33,6 +33,8 @@ import quanTriBaoCao from './quan_tri_bao_cao/quanTriBaoCao.duongDan.js';
 import quanTriNguoiDung from './quan_tri_nguoi_dung/quanTriNguoiDung.duongDan.js';
 import quanTriDonHang from './quan_tri_don_hang/quanTriDonHang.duongDan.js';
 import quanTriRutTien from './quan_tri_rut_tien/quanTriRutTien.duongDan.js';
+import quanTriChinhSach from './quan_tri_chinh_sach/quanTriChinhSach.duongDan.js';
+import quanTriBanner from './quan_tri_banner/quanTriBanner.duongDan.js';
 
 const router = Router();
 
@@ -78,5 +80,7 @@ router.use(quanTriBaoCao);
 router.use(quanTriNguoiDung);
 router.use(quanTriDonHang);
 router.use(quanTriRutTien);
+router.use(quanTriChinhSach);
+router.use(quanTriBanner);
 
 export default router;

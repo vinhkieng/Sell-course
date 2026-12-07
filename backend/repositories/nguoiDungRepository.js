@@ -10,6 +10,17 @@ export const sqlTenKemDangNhap = (bang) =>
   `IF(TRIM(COALESCE(${bang}.ho_ten, '')) = '', ${bang}.ten_dang_nhap,
       CONCAT(TRIM(${bang}.ho_ten), ' (', ${bang}.ten_dang_nhap, ')'))`;
 
+// Tên "Họ tên (tên đăng nhập)" của nhiều người theo id, cho lịch sử chính sách và banner nằm trong file (Phần 24, 25).
+// Trả Map id -> tên.
+export async function layTenKemDangNhap(cacId) {
+  if (cacId.length === 0) return new Map();
+  const [rows] = await pool.query(
+    `SELECT nd.id, ${sqlTenKemDangNhap('nd')} AS ten FROM nguoi_dung nd WHERE nd.id IN (?)`,
+    [cacId],
+  );
+  return new Map(rows.map((r) => [r.id, r.ten]));
+}
+
 // Đọc người dùng kèm id bảng con và địa chỉ IP đã xác nhận của học viên (dùng khi kiểm phiên, Phần chung C4)
 export async function timTheoId(id, conn = pool) {
   const [rows] = await conn.query(

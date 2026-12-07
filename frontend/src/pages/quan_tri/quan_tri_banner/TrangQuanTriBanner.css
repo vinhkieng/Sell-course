@@ -1,0 +1,176 @@
+/* Trang Banner trang chủ của khu quản trị (Phần 25 mục 25.3), kèm hộp thêm và hộp xóa. Không có màn thiết kế riêng: hàng
+   tiêu đề, danh sách và nút theo thiet_ke/quan_tri_chinh_sach/ (cùng kiểu trang Chính sách), khung ảnh 3:1 như khối banner
+   trang chủ (pages/chung/trang_chu/cac_phan/KhoiBanner.css) */
+.qtbn-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.qtbn-gioi-thieu {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mau-chu-mo);
+  max-width: var(--do-dai-dong-chu);
+}
+
+.hop.qtbn-trong {
+  margin: 0;
+  padding: 24px;
+  color: var(--mau-chu-phu);
+}
+
+/* Danh sách banner (.box và .rw của thiết kế Chính sách) */
+.hop.qtbn-danh-sach {
+  padding: 0;
+  overflow: hidden;
+}
+
+.qtbn-dong {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+}
+
+.qtbn-dong:last-child {
+  border-bottom: 0;
+}
+
+.qtbn-dong:hover {
+  background: var(--mau-nen-nhat);
+}
+
+/* Khung ảnh 3:1 hiện cả ảnh như trang chủ: ảnh lệch tỉ lệ thì phần thừa để trống (nền như khung banner trang chủ) */
+.qtbn-khung-anh {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--mau-chinh);
+}
+
+.qtbn-khung-anh img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qtbn-khung-anh .anh-giu-cho.cho {
+  background-color: transparent;
+}
+
+/* Chỗ ảnh của khung chờ (cac_phan/ManChoQuanTriBanner.jsx): cùng khung 3:1, khối xám phủ kín */
+.qtbn-o-anh-cho {
+  aspect-ratio: 3 / 1;
+}
+
+.qtbn-khung-anh.lon {
+  border-radius: 16px;
+}
+
+.qtbn-chu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.qtbn-chu b {
+  font-size: 16px;
+}
+
+/* Mô tả dài quá hai dòng thì cắt, CSS tự thêm dấu ba chấm (Phần chung C18); rê chuột thấy đủ */
+.qtbn-mo-ta {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mau-chu-phu);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Nút "Xóa" viền đỏ (.ab .lockb .sm của thiết kế), mờ khi còn 1 banner (.dis) */
+.qtbn-nut-xoa {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--mau-loi);
+  color: var(--mau-loi);
+  background: none;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: normal;
+}
+
+.qtbn-nut-xoa:hover:enabled {
+  background: var(--mau-loi);
+  color: var(--mau-trang);
+}
+
+.qtbn-nut-xoa:disabled {
+  border-color: var(--mau-vien-o);
+  color: var(--mau-chu-nhat);
+  background: var(--mau-nen-nhat);
+  cursor: not-allowed;
+}
+
+/* ===== Hộp thêm banner (chữ đỏ dưới ô như thiet_ke/quan_tri_chinh_sach/chinh_sach_them_dieu_bao_loi.html) ===== */
+.qtbn-them {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qtbn-them .tk-o {
+  font-size: 15px;
+}
+
+.qtbn-bat-buoc {
+  color: var(--mau-loi);
+  font-style: normal;
+  margin-left: 2px;
+}
+
+.qtbn-chon-anh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.qtbn-ten-file {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+  overflow-wrap: anywhere;
+}
+
+/* Hộp xóa: ảnh thu nhỏ trên dòng chữ */
+.qtbn-anh-hop {
+  margin-bottom: 16px;
+}
+
+/* Điện thoại: ảnh nằm trên, chữ và nút "Xóa" xếp xuống dưới */
+@media (max-width: 600px) {
+  .qtbn-dong {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .qtbn-dong > .qtbn-khung-anh,
+  .qtbn-dong > .qtbn-o-anh-cho {
+    grid-column: 1 / -1;
+  }
+}

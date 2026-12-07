@@ -84,6 +84,19 @@
   margin-top: 24px;
 }
 
+/* Hộp soạn rộng (thiet_ke/quan_tri_chinh_sach/chinh_sach_sua_dieu.html: .ov.big, .dg.dgl) */
+.hop-thoai.lon {
+  max-width: 960px;
+}
+
+.hop-thoai-phu:has(.hop-thoai.lon) {
+  padding-top: 40px;
+}
+
+.hop-thoai.lon h2 {
+  margin-bottom: 24px;
+}
+
 @media (max-width: 600px) {
   .hop-thoai {
     padding: 24px;

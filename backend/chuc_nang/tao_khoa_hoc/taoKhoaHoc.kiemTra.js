@@ -34,7 +34,7 @@ export const oMaFileTam = z.string({ error: SAI_CHUNG }).refine(laMaFileTam, SAI
 export const soKyTu = (chu) => [...chu].length;
 
 // Ô chữ bắt buộc: bỏ khoảng trắng đầu cuối, trống thì báo cauTrong, dài quá thì báo cauDai
-const oBatBuoc = (cauTrong, toiDa, cauDai = QUA_DAI) =>
+export const oBatBuoc = (cauTrong, toiDa, cauDai = QUA_DAI) =>
   z
     .string({ error: cauTrong })
     .trim()

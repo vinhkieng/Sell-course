@@ -43,9 +43,10 @@ export async function layDuLieuTrangChu(nguoiXem) {
 }
 
 // ==========================================
-// CHỨC NĂNG: DANH SÁCH BANNER (Phần 9 mục 9.3, 9.5)
-// Đọc luu_tru/noi_dung/banner.json, bỏ qua mục sai (ảnh không đúng mẫu tên, địa chỉ không phải đường dẫn nội bộ
-// bắt đầu bằng một dấu "/"), sắp theo thứ tự. File hỏng thì để lỗi lên bộ xử lý lỗi (trả 500).
+// DÙNG CHUNG: ĐỌC VÀ LỌC BANNER.JSON (Phần 9 mục 9.5; Phần 25 dùng lại ở khu quản trị)
+// docFileBanner đọc nguyên file, kể cả mục sai; file hỏng thì để lỗi lên bộ xử lý lỗi (trả 500).
+// locBannerHopLe bỏ qua mục sai (ảnh không đúng mẫu tên, địa chỉ không phải đường dẫn nội bộ bắt đầu bằng một dấu "/"),
+// sắp theo thứ tự; mỗi mục hợp lệ kèm goc là mục gốc trong file (để khu quản trị xóa đúng mục đó).
 // ==========================================
 const schemaBanner = z.object({
   anh: z.string().refine((anh) => anh.startsWith('anh_banner/') && MAU_TEN_ANH.test(anh.slice('anh_banner/'.length))),
@@ -54,17 +55,31 @@ const schemaBanner = z.object({
   chu_thay_the: z.string().trim().min(1),
 });
 
-export async function layBanner() {
-  const { cac_banner: cacBanner } = JSON.parse(await fs.readFile(config.duongDanBanner, 'utf8'));
+export async function docFileBanner() {
+  return JSON.parse(await fs.readFile(config.duongDanBanner, 'utf8'));
+}
+
+export function locBannerHopLe(cacBanner) {
   const hopLe = [];
   for (const banner of cacBanner) {
     const kq = schemaBanner.safeParse(banner);
-    if (kq.success) hopLe.push(kq.data);
+    if (kq.success) hopLe.push({ ...kq.data, goc: banner });
     else logger.warn('Bỏ qua một banner sai trong banner.json');
   }
+  return hopLe.sort((a, b) => a.thu_tu - b.thu_tu);
+}
+
+// ==========================================
+// CHỨC NĂNG: DANH SÁCH BANNER (Phần 9 mục 9.3, 9.5)
+// Các banner hợp lệ của banner.json theo thứ tự.
+// ==========================================
+export async function layBanner() {
+  const { cac_banner: cacBanner } = await docFileBanner();
   return {
-    cac_banner: hopLe
-      .sort((a, b) => a.thu_tu - b.thu_tu)
-      .map((b) => ({ anh: `/api/anh/${b.anh}`, duong_dan: b.duong_dan, chu_thay_the: b.chu_thay_the })),
+    cac_banner: locBannerHopLe(cacBanner).map((b) => ({
+      anh: `/api/anh/${b.anh}`,
+      duong_dan: b.duong_dan,
+      chu_thay_the: b.chu_thay_the,
+    })),
   };
 }

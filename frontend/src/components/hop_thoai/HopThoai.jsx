@@ -1,6 +1,7 @@
 // Hộp thoại dùng chung: lớp tối phủ trang, hộp trắng có tiêu đề, nội dung và hàng nút bên phải.
 // Theo các hộp ở thiet_ke/quan_tri_danh_muc/. Bấm "Hủy", phím Esc hoặc bấm ra lớp tối đều gọi onDong,
 // trừ khi đang gửi (dangGui) để không đóng giữa chừng.
+// lon: hộp soạn rộng 960px, cách trên 40px (thiet_ke/quan_tri_chinh_sach/chinh_sach_sua_dieu.html, .dg.dgl).
 // rong: hộp rộng 780px, phần giữa tự cuộn (hộp xem bài trắc nghiệm, thiet_ke/chi_tiet_khoa_hoc/chu_khoa_xem_bai_trac_nghiem.html).
 // gon: kiểu hộp của thiet_ke/tao_khoa_hoc/ (tiêu đề 22px, hàng nút bên trái sát nội dung); không truyền tieuDe thì không có tiêu đề.
 // nutX: nút ✕ tròn ở góc phải trên (thiet_ke/trac_nghiem/hoan_thanh.html). chiDongBangNut: phím Esc và bấm ra lớp tối
@@ -14,6 +15,7 @@ function HopThoai({
   dangGui = false,
   gon = false,
   rong = false,
+  lon = false,
   nutX = false,
   chiDongBangNut = false,
   cacNut,
@@ -38,7 +40,7 @@ function HopThoai({
       }}
     >
       <div
-        className={`hop-thoai${gon ? ' gon' : ''}${rong ? ' rong' : ''}${nutX ? ' co-nut-x' : ''}`}
+        className={`hop-thoai${gon ? ' gon' : ''}${rong ? ' rong' : ''}${lon ? ' lon' : ''}${nutX ? ' co-nut-x' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={tieuDe ? idTieuDe : undefined}

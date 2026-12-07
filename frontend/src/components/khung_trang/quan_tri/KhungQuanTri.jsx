@@ -1,4 +1,4 @@
-// Khung khu quản trị: đầu trang "Quản trị" và menu dọc 8 mục, không có chân trang (Phần chung C9).
+// Khung khu quản trị: đầu trang "Quản trị" và menu dọc 9 mục, không có chân trang (Phần chung C9).
 // Theo thiet_ke/quan_tri_khoa_hoc/danh_sach_khoa_hoc.html.
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
@@ -16,6 +16,8 @@ const MUC = [
   ['Đơn hàng', 'don-hang', <g key="h"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.4a1 1 0 0 0 1-.8L19 8H6" /><circle cx="9" cy="19.5" r="1.5" /><circle cx="17" cy="19.5" r="1.5" /></g>],
   ['Yêu cầu rút tiền', 'rut-tien', <g key="h"><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></g>, 'yeu_cau_rut_tien', 'vang'],
   ['Chính sách', 'chinh-sach', <g key="h"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></g>],
+  // Mục thứ 9 không có trong các màn thiết kế (Phần 25 mục 25.3): hình ảnh có núi và mặt trời, không có số tròn
+  ['Banner', 'banner', <g key="h"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="8.5" cy="10" r="1.5" /><path d="m21 16-5-5-8 8" /></g>],
 ]
 
 function KhungQuanTri() {

@@ -136,3 +136,14 @@ export const LY_DO_KHOA_TOI_DA = 255;
 // ma_giao_dich_ngan_hang VARCHAR(50))
 export const LY_DO_TU_CHOI_RUT_TOI_DA = 255;
 export const MA_GIAO_DICH_TOI_DA = 50;
+
+// Quản trị chính sách (Phần 24 mục 24.4)
+export const TEN_DIEU_TOI_DA = 200;
+export const NOI_DUNG_DIEU_TOI_DA = 20000;
+export const SO_DIEU_TOI_DA = 50;
+
+// Quản trị banner trang chủ (Phần 25 mục 25.4)
+export const ANH_BANNER_TOI_DA_MB = 2;
+export const MO_TA_BANNER_TOI_DA = 300;
+export const SO_BANNER_TOI_THIEU = 1;
+export const SO_BANNER_TOI_DA = 5;

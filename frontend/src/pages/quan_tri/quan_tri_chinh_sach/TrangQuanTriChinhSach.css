@@ -1,0 +1,198 @@
+/* Trang Chính sách và điều khoản của khu quản trị (thiet_ke/quan_tri_chinh_sach/), kèm hộp soạn điều */
+.qtcs-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.qtcs-cap-nhat {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}
+
+/* Danh sách các điều (.box và .rw trong thiết kế) */
+.hop.qtcs-danh-sach {
+  padding: 0;
+  overflow: hidden;
+}
+
+.qtcs-dong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--mau-chinh-nhat);
+}
+
+.qtcs-dong:last-child {
+  border-bottom: 0;
+}
+
+.qtcs-dong:hover {
+  background: var(--mau-nen-nhat);
+}
+
+.qtcs-ten {
+  font-size: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.qtcs-cac-nut {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Nút nhỏ viền tròn (.ab .sm, .openb, .lockb, .dis trong thiết kế) */
+.qtcs-nut {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid;
+  font-weight: 600;
+  font-size: 14px;
+  background: none;
+  line-height: normal;
+}
+
+.qtcs-nut.mo {
+  border-color: var(--mau-chinh);
+  color: var(--mau-chinh);
+}
+
+.qtcs-nut.mo:hover:enabled {
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+}
+
+.qtcs-nut.do {
+  border-color: var(--mau-loi);
+  color: var(--mau-loi);
+}
+
+.qtcs-nut.do:hover:enabled {
+  background: var(--mau-loi);
+  color: var(--mau-trang);
+}
+
+.qtcs-nut:disabled {
+  border-color: var(--mau-vien-o);
+  color: var(--mau-chu-nhat);
+  background: var(--mau-nen-nhat);
+  cursor: not-allowed;
+}
+
+/* ===== Hộp soạn điều (thiet_ke/quan_tri_chinh_sach/chinh_sach_sua_dieu.html) ===== */
+.qtcs-soan {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qtcs-soan .tk-o {
+  font-size: 15px;
+}
+
+.qtcs-bat-buoc {
+  color: var(--mau-loi);
+  font-style: normal;
+  margin-left: 2px;
+}
+
+/* Hai cột: ô nội dung bên trái, "Xem trước" bên phải; hẹp hơn 2 x 320px thì xếp chồng */
+.qtcs-soan-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.qtcs-soan-cot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.qtcs-soan-cot.hep {
+  gap: 8px;
+}
+
+.tk-o-nhap.qtcs-o-noi-dung {
+  height: auto;
+  padding: 14px 16px;
+  line-height: 1.6;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+/* Bảng nhắc luật gõ (.gy) */
+.qtcs-luat-go {
+  background: var(--mau-nen-nhat);
+  border: 1px solid var(--mau-chinh-nhat);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mau-chu-phu);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qtcs-luat-go code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--mau-chinh-nhat);
+  border-radius: 6px;
+  padding: 1px 6px;
+  color: var(--mau-chu);
+  white-space: pre;
+}
+
+/* Dòng nhắc vàng (.wn) */
+.qtcs-nhac {
+  background: var(--mau-vang-nen);
+  color: var(--mau-vang-dam);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.qtcs-nhan-xem {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Khung "Xem trước" (.pv): hiện nội dung đúng như trang công khai, dài thì cuộn bên trong */
+.qtcs-xem-truoc {
+  border: 1px solid var(--mau-vien);
+  border-radius: 16px;
+  padding: 20px 24px;
+  min-height: 200px;
+  max-height: 640px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.qtcs-xem-truoc .noi-dung-dieu > :first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .qtcs-dong {
+    padding: 14px 16px;
+  }
+
+  .qtcs-xem-truoc {
+    padding: 16px;
+  }
+}

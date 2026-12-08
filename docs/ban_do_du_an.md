@@ -919,7 +919,7 @@ Thư mục chứa các giá trị cố định dùng ở nhiều nơi. Đặt ri
 Thư mục chứa dữ liệu mặc định được đưa lên GitHub.
 
 #### du_lieu_mac_dinh/chinh_sach.json
-- Làm gì: nội dung mặc định của trang Chính sách: số phiên bản, ngày cập nhật và 12 điều (Giới thiệu và phạm vi áp dụng, Tài khoản, Bảo mật thông tin, Quyền và nghĩa vụ của học viên, Thanh toán, Hoàn tiền, Quy định dành cho người cung cấp, Xử lý khóa học vi phạm, Hành vi nghiêm cấm, Xử lý tài khoản vi phạm, Liên hệ hỗ trợ, Cập nhật điều khoản).
+- Làm gì: nội dung mặc định của trang Chính sách: số phiên bản, ngày cập nhật và 12 điều (Giới thiệu và phạm vi áp dụng, Tài khoản, Bảo mật thông tin, Quyền của học viên, Thanh toán, Hoàn tiền, Quy định dành cho người cung cấp, Xử lý khóa học vi phạm, Hành vi nghiêm cấm, Xử lý tài khoản vi phạm, Liên hệ hỗ trợ, Cập nhật điều khoản).
 - Khi máy chủ bật mà chưa có luu_tru/noi_dung/chinh_sach.json thì chép file này sang. Trang thật đọc bản trong luu_tru (để Phần 24 cho admin sửa mà không đụng bản mặc định).
 - Thuộc: Phần 1 (mục 1.3); Phần 24 sẽ sửa bản trong luu_tru.
 

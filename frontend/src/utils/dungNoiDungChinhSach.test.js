@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest'
 import { dungNoiDungChinhSach } from './dungNoiDungChinhSach.js'
 
-test('Khoản đánh số, gạch con và đoạn thụt vào (như Điều 8 khoản 3)', () => {
+test('Khoản đánh số, gạch con và đoạn thụt vào', () => {
   const noiDung = '3. Mỗi lần ẩn gồm:\n  - quản trị viên ẩn;\n  - hệ thống ẩn.\n  Tự ẩn thì không tính.\n4. Lần hai.'
   expect(dungNoiDungChinhSach(noiDung)).toEqual([
     {

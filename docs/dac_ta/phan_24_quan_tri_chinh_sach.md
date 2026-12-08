@@ -32,7 +32,7 @@ Chức năng thêm, không có trong luận văn. Làm sau Phần 23. Trang Chí
 - Khối "Lịch sử thay đổi" nằm dưới danh sách các điều: dòng "Mọi thay đổi đều được ghi lại. Mới nhất ở trên."; bảng ba cột Thời điểm (dd/mm/yyyy HH:mm), Người thực hiện (họ tên kèm tên đăng nhập trong ngoặc, ví dụ "Lê Việt An (an123)"; họ tên trống thì chỉ tên đăng nhập; Phần chung C10), Hành động. Chữ Hành động: "Thêm Điều 13. <tên>", "Sửa Điều 2. <tên sau khi sửa>", "Xóa Điều 3. <tên>", "Chuyển Điều 1. <tên> xuống Điều 2", "Chuyển Điều 3. <tên> lên Điều 2" (số và tên lúc làm); dài thì cắt một dòng, CSS tự thêm dấu ba chấm, rê chuột thấy đủ. 20 dòng mỗi trang, dòng "Hiển thị a-b trên M thay đổi" và nút "Trước", "Sau" (Phần chung C16). Chưa có dòng nào thì hiện "Chưa có thay đổi nào.". Lưu, thêm, xóa, đổi thứ tự xong thì khối về trang 1 và đọc lại.
 - Đang mở hộp soạn mà nội dung đã thay đổi chưa lưu, nếu người dùng rời trang (đóng thẻ, tải lại, bấm sang trang khác) thì trình duyệt hỏi lại trước khi rời.
 - Máy chủ trả 409 vì admin khác vừa thay đổi chính sách (24.5) thì hiện câu "Chính sách vừa được quản trị viên khác thay đổi. Vui lòng tải lại trang." và không lưu.
-- Chữ "VNPay" trong nội dung các điều là chữ thường do admin gõ; đổi cổng thanh toán thì admin tự sửa chữ này.
+- Nội dung mặc định của các điều chỉ ghi "cổng thanh toán", không ghi tên cổng. Tên cổng (ví dụ "VNPay") mà admin gõ vào nội dung là chữ thường; đổi cổng thanh toán thì admin tự sửa chữ này.
 
 ## 24.4 Quy tắc
 - Tên điều: bắt buộc (bỏ dấu cách ở đầu và cuối rồi mới kiểm), 1 đến 200 ký tự. Ô tên không cho gõ quá 200 ký tự; máy chủ vẫn kiểm lại.

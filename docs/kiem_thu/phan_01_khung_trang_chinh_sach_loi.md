@@ -97,7 +97,7 @@
 - Mục tiêu: trang hiện đúng thiết kế và đúng nội dung.
 - Dữ liệu: nội dung ban đầu.
 - Các bước: mở /chinh-sach.
-- Kết quả mong đợi: tiêu đề "Chính sách và điều khoản", dòng giới thiệu "Điều khoản sử dụng, thanh toán, hoàn tiền, quy định dành cho người cung cấp và xử lý vi phạm trên AVA."; đủ 12 điều, tiêu đề dạng "Điều N. <tên điều>"; không có mục lục; chưa có dòng "Cập nhật lần cuối"; chữ các điều giống màn thiet_ke/chinh_sach_loi/chinh_sach_dieu_khoan.html.
+- Kết quả mong đợi: tiêu đề "Chính sách và điều khoản", dòng giới thiệu "Điều khoản sử dụng, thanh toán, hoàn tiền, quy định dành cho người cung cấp và xử lý vi phạm trên AVA."; đủ 12 điều, tiêu đề dạng "Điều N. <tên điều>"; không có mục lục; chưa có dòng "Cập nhật lần cuối"; chữ các điều giống file backend/du_lieu_mac_dinh/chinh_sach.json (Phần 1 mục 1.3), không so với chữ các điều trong màn thiết kế.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 1 mục 1.3, 1.6
 

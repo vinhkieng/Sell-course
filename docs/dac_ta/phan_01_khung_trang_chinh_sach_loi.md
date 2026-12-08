@@ -10,7 +10,7 @@ Làm sau khi dựng xong dự án (Phần chung). Phần này tạo các khung d
 - thiet_ke/chung/dau_trang_da_dang_nhap.html (màn "Thanh đầu trang - đã đăng nhập"): đầu trang khi học viên và người cung cấp đã đăng nhập, kèm menu mở khi bấm ảnh đại diện.
 - thiet_ke/chung/dau_trang_admin_xem_cong_khai.html (màn "Thanh đầu trang - đã đăng nhập (admin xem trang công khai)"): đầu trang khi admin xem trang công khai.
 - thiet_ke/trang_chu/trang_chu.html (màn "Trang chủ"): chân trang chuẩn dùng cho mọi trang có chân trang (phần chân trang ở cuối màn, không lấy khối "Bắt đầu bài học đầu tiên của bạn hôm nay." đứng ngay trên nó).
-- thiet_ke/chinh_sach_loi/chinh_sach_dieu_khoan.html (màn "Chính sách và điều khoản"): trang Chính sách và điều khoản; đầu trang kiểu khách cũng lấy từ màn này. Ngày "Cập nhật lần cuối: 18/11/2026" trong màn chỉ là mẫu; trang thật làm theo 1.3.
+- thiet_ke/chinh_sach_loi/chinh_sach_dieu_khoan.html (màn "Chính sách và điều khoản"): trang Chính sách và điều khoản; đầu trang kiểu khách cũng lấy từ màn này. Ngày "Cập nhật lần cuối: 18/11/2026" và chữ các điều trong màn chỉ là mẫu; trang thật làm theo 1.3.
 - thiet_ke/chinh_sach_loi/loi_403.html (màn "Lỗi 403 - Không có quyền truy cập"): trang lỗi 403.
 - thiet_ke/chinh_sach_loi/loi_404.html (màn "Lỗi 404 - Không tìm thấy trang"): trang lỗi 404.
 - Đầu trang khu quản trị và menu dọc 8 mục: xem bất kỳ màn nào trong thiet_ke/quan_tri_khoa_hoc/.
@@ -24,7 +24,7 @@ Làm sau khi dựng xong dự án (Phần chung). Phần này tạo các khung d
   - Các điều đọc từ máy chủ (GET /api/chinh-sach), hiện theo thứ tự, tiêu đề mỗi điều là "Điều N. <tên điều>" với N là thứ tự của điều. Mỗi điều có neo #dieu-N. Mở /chinh-sach#dieu-1 thì cuộn tới Điều 1.
   - Không có mục lục.
   - Nội dung mỗi điều dựng thành phần tử React theo luật gõ ở Phần 24 mục 24.4 (không dùng dangerouslySetInnerHTML). Phần 24 dùng lại đúng hàm dựng này cho khung "Xem trước".
-- Nội dung ban đầu của chính sách: đúng 12 điều trong màn thiet_ke/chinh_sach_loi/chinh_sach_dieu_khoan.html (màn "Chính sách và điều khoản"), chữ giữ nguyên văn, viết lại theo luật gõ của Phần 24. Nội dung nằm trong file backend/luu_tru/noi_dung/chinh_sach.json. Thư mục luu_tru không đưa lên GitHub, nên khung dự án có sẵn file mặc định backend/du_lieu_mac_dinh/chinh_sach.json (đưa lên GitHub); máy chủ khởi động mà chưa có luu_tru/noi_dung/chinh_sach.json thì chép file mặc định sang.
+- Nội dung ban đầu của chính sách: đúng 12 điều trong file backend/du_lieu_mac_dinh/chinh_sach.json (bản người dùng chốt ngày 08/12/2026, viết theo luật gõ của Phần 24), không lấy chữ các điều trong màn thiết kế. Điều 1 là "Giới thiệu và phạm vi áp dụng", Điều 12 là "Cập nhật điều khoản". Nội dung các điều chỉ ghi "cổng thanh toán", không ghi tên cổng. Nội dung nằm trong file backend/luu_tru/noi_dung/chinh_sach.json. Thư mục luu_tru không đưa lên GitHub, nên khung dự án có sẵn file mặc định backend/du_lieu_mac_dinh/chinh_sach.json (đưa lên GitHub); máy chủ khởi động mà chưa có luu_tru/noi_dung/chinh_sach.json thì chép file mặc định sang.
 - File chinh_sach.json gồm: danh sách các điều theo thứ tự (mỗi điều có ten và noi_dung, không lưu số điều), thời điểm cập nhật lần cuối (null khi chưa sửa lần nào) và số phiên bản (tăng 1 mỗi lần lưu, dùng ở Phần 24).
 - Chân trang không có dòng "Thanh toán an toàn qua VNPay" (Phần chung C9). Đường GET /api/cong-thanh-toan/mac-dinh vẫn giữ để các phần sau lấy tên cổng từ cong_thanh_toan.ten.
 - Trang 403: số 403, "Bạn không có quyền truy cập", "Tài khoản của bạn không được dùng chức năng này.", nút "Về trang chủ". Hiện ngay tại đường dẫn đang mở, không chuyển sang đường dẫn khác.
@@ -52,7 +52,7 @@ Làm sau khi dựng xong dự án (Phần chung). Phần này tạo các khung d
 ## 1.6 Kiểm tra khi làm xong
 - Mở trang chủ khi chưa đăng nhập thấy đầu trang kiểu khách; đăng nhập bằng từng vai trò thấy đúng kiểu đầu trang và đúng các mục trong menu ảnh đại diện.
 - Gõ một đường dẫn không có thì thấy trang 404; người cung cấp mở /gio-hang thì thấy trang 403 mà đường dẫn vẫn là /gio-hang.
-- Trang Chính sách hiện đủ 12 điều như thiết kế, không có mục lục, chưa có dòng "Cập nhật lần cuối". Bấm "Về AVA" ở chân trang thì mở trang Chính sách và cuộn đúng Điều 1.
+- Trang Chính sách hiện đủ 12 điều đúng file mặc định (1.3), không có mục lục, chưa có dòng "Cập nhật lần cuối". Bấm "Về AVA" ở chân trang thì mở trang Chính sách và cuộn đúng Điều 1.
 - Chân trang ở mọi trang có chân trang giống chân trang trang chủ; bấm "avahotro@gmail.com" thì mở ứng dụng thư.
 - Admin thấy menu quản trị đủ 8 mục, mục "Chính sách" đứng cuối.
 - Danh sách kiểm thử đầy đủ: docs/kiem_thu/phan_01_khung_trang_chinh_sach_loi.md

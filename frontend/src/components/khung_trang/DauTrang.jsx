@@ -1,6 +1,7 @@
 // Đầu trang công khai, 4 kiểu theo người xem: khách, học viên, người cung cấp, admin (Phần chung C9).
 // Màn nhỏ (dưới 1024px): luôn một hàng (logo sát trái; giỏ hoặc chuông, "Đăng nhập" và "Đăng ký" hoặc ảnh đại diện,
 // nút ba gạch bên phải); menu và ô tìm kiếm gom vào nút ba gạch (Phần chung C9).
+// Menu "Danh mục" hai cột: components/khung_trang/MenuDanhMuc.jsx.
 // Người cung cấp có chuông thông báo và bảng "Thông báo" (components/khung_trang/nguoi_cung_cap/ChuongThongBao.jsx, Phần 18).
 // Đang ở /khoa-hoc?tu_khoa=... thì ô tìm kiếm hiện sẵn từ khóa đó, sang trang khác thì trống (kế hoạch Phần 10 câu U10).
 import { useEffect, useRef, useState } from 'react'
@@ -13,6 +14,7 @@ import { chuanHoaTuKhoa } from '../../utils/danhSachKhoaHoc.js'
 import Logo from './Logo.jsx'
 import AnhDaiDien from '../anh/AnhDaiDien.jsx'
 import ChuongThongBao from './nguoi_cung_cap/ChuongThongBao.jsx'
+import MenuDanhMuc from './MenuDanhMuc.jsx'
 import './DauTrang.css'
 
 const MENU_TAI_KHOAN = {
@@ -40,9 +42,6 @@ const MENU_TAI_KHOAN = {
 
 const lopMucNav = ({ isActive }) => (isActive ? 'dt-dang-mo' : undefined)
 
-// Bấm một mục trong menu xổ thì bỏ con trỏ khỏi menu để menu (mở bằng :focus-within) đóng lại
-const boChon = () => document.activeElement?.blur()
-
 function DauTrang({ danhMuc }) {
   const { nguoiDung, dangXuat } = useAuth()
   // Khách đếm theo giỏ tạm trong trình duyệt, học viên đếm theo giỏ của tài khoản (Phần 12 mục 12.3)
@@ -57,9 +56,10 @@ function DauTrang({ danhMuc }) {
   const vaiTro = nguoiDung?.vai_tro
   const coGio = !nguoiDung || vaiTro === VAI_TRO.HOC_VIEN
 
-  // Bấm một liên kết bất kỳ trên đầu trang (sang trang khác) thì đóng các menu đang mở
+  // Bấm một liên kết bất kỳ trên đầu trang (sang trang khác) thì đóng các menu đang mở. Liên kết đã chặn việc đổi
+  // trang (danh mục ở màn hẹp, MenuDanhMuc) thì không đóng.
   function dongMenuKhiBamLienKet(e) {
-    if (e.target.closest('a')) {
+    if (e.target.closest('a') && !e.defaultPrevented) {
       setMoMenuDiDong(false)
       setMoMenuTaiKhoan(false)
     }
@@ -90,26 +90,8 @@ function DauTrang({ danhMuc }) {
 
       <div className={`dt-mo-rong${moMenuDiDong ? ' mo' : ''}`}>
         <nav className="dt-nav">
-          <div className="dt-danh-muc">
-            <button type="button" className="dt-nut-danh-muc">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-              Danh mục
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </button>
-            <div className="dt-xo">
-              <div className="dt-xo-hop">
-                <div className="dt-xo-tieu-de">Danh mục khóa học</div>
-                {danhMuc.map((dm) => (
-                  <Link key={dm.id} to={`/khoa-hoc?danh_muc=${dm.id}`} className="dt-xo-muc" onClick={boChon}>
-                    {dm.ten}
-                  </Link>
-                ))}
-                <Link to="/khoa-hoc" className="dt-xo-muc dt-xo-tat-ca" onClick={boChon}>
-                  Xem tất cả khóa học
-                </Link>
-              </div>
-            </div>
-          </div>
+          {/* key đổi khi mở, đóng menu ba gạch nên menu Danh mục được dựng lại: lần mở sau về danh sách danh mục */}
+          <MenuDanhMuc key={moMenuDiDong ? 'mo' : 'dong'} danhMuc={danhMuc} />
           <NavLink to="/khoa-hoc" end className={lopMucNav}>Khóa học nổi bật</NavLink>
           {vaiTro === VAI_TRO.NGUOI_CUNG_CAP && (
             <NavLink to="/nguoi-cung-cap/tao-khoa-hoc" className={lopMucNav}>Tạo khóa học</NavLink>

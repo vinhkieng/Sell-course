@@ -41,6 +41,7 @@ Làm sau Phần 9.
   - gia_tu lớn hơn gia_den thì không lọc theo giá, các điều kiện khác vẫn lọc.
   - Trang vượt số trang thì trả danh sách rỗng kèm tổng số đúng.
   - Tham số sai định dạng (trang không phải số nguyên từ 1, danh_muc không phải các id, giá âm hoặc không phải số nguyên, sap_xep lạ, từ khóa quá 200 ký tự) thì trả 400 "Thông tin chưa hợp lệ, vui lòng kiểm tra lại.". Trang đã bỏ các giá trị sai trên đường dẫn trước khi gửi nên người dùng không gặp lỗi này.
+- Cột 2 của menu "Danh mục" ở đầu trang (Phần chung C9) dùng lại đường này với danh_muc=<id> và cách sắp mặc định, lấy 6 khóa đầu.
 
 ## 10.6 Bảng dữ liệu dùng
 - Như Phần 9.

@@ -1,0 +1,171 @@
+/* Menu "Danh mục" hai cột ở đầu trang công khai (Phần chung C9). Nút, khung trắng, tiêu đề nhỏ và dòng danh mục
+   theo thiet_ke/chinh_sach_loi/chinh_sach_dieu_khoan.html; cột 2 thiết kế không vẽ, làm cùng kiểu cột 1. */
+.dt-danh-muc {
+  position: relative;
+}
+
+.dt-nut-danh-muc {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--mau-chinh);
+  color: var(--mau-trang);
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 0;
+}
+
+.dt-xo {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  padding-top: 12px;
+  z-index: 30;
+}
+
+.dt-xo-hop {
+  display: flex;
+  align-items: stretch;
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(31, 58, 61, 0.16);
+  color: var(--mau-chu);
+  font-weight: 500;
+  overflow: hidden;
+}
+
+.dt-xo-cot-1,
+.dt-xo-cot-2 {
+  padding-bottom: 8px;
+}
+
+.dt-xo-cot-1 {
+  width: 260px;
+}
+
+.dt-xo-cot-2 {
+  width: 320px;
+  border-left: 1px solid var(--mau-chinh-nhat);
+}
+
+.dt-xo-tieu-de {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--mau-chu-mo);
+  padding: 20px 20px 8px;
+  text-transform: uppercase;
+}
+
+.dt-xo-muc {
+  display: flex;
+  padding: 12px 20px;
+  border-left: 3px solid transparent;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Dòng danh mục: tên bên trái, mũi nhọn bên phải */
+.dt-xo-danh-muc {
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dt-xo-danh-muc svg {
+  flex: none;
+  color: var(--mau-chu-mo);
+}
+
+.dt-xo-muc:hover,
+.dt-xo-danh-muc.dang-chon {
+  background: var(--mau-nen);
+  color: var(--mau-chinh);
+  border-left-color: var(--mau-chinh);
+}
+
+.dt-xo-danh-muc:hover svg,
+.dt-xo-danh-muc.dang-chon svg {
+  color: var(--mau-chinh);
+}
+
+.dt-xo-tat-ca {
+  color: var(--mau-chinh);
+  font-weight: 800;
+  border-top: 1px solid var(--mau-chinh-nhat);
+  margin-top: 6px;
+}
+
+/* Một khóa ở cột 2: chỉ có tên khóa, cùng kiểu chữ dòng danh mục (.dt-xo-muc), tối đa 2 dòng */
+.dt-xo-ten-khoa {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Khung chờ của cột 2: mỗi thanh xám cao bằng một dòng khóa */
+.dt-xo-khoa-cho {
+  display: flex;
+  align-items: center;
+  height: 47px;
+  padding: 0 20px;
+}
+
+.dt-xo-trong {
+  margin: 0;
+  padding: 8px 20px 12px;
+  font-size: 14px;
+  color: var(--mau-chu-mo);
+}
+
+/* Nút "Quay lại" chỉ có khi menu hiện một cột */
+.dt-xo-quay-lai {
+  display: none;
+}
+
+/* Một cột (máy không có chuột, hoặc màn hẹp): đã chọn danh mục thì cột 1 ẩn, cột 2 thay chỗ và có nút "Quay lại" */
+.dt-xo-hop.mot-cot .dt-xo-cot-2 {
+  border-left: 0;
+}
+
+.dt-xo-hop.mot-cot.co-cot-2 .dt-xo-cot-1 {
+  display: none;
+}
+
+.dt-xo-hop.mot-cot .dt-xo-quay-lai {
+  display: block;
+  margin: 16px 20px 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--mau-chinh);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Màn hẹp (Phần chung C9): menu nằm trong nút ba gạch, đẩy nội dung xuống, rộng hết chỗ */
+@media (max-width: 1023px) {
+  .dt-danh-muc {
+    align-self: stretch;
+  }
+
+  .dt-xo {
+    position: static;
+  }
+
+  .dt-xo-hop {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .dt-xo-cot-1,
+  .dt-xo-cot-2 {
+    width: 100%;
+  }
+}

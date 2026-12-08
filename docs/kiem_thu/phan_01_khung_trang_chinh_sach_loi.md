@@ -128,8 +128,8 @@
 ## P01-16 Menu "Danh mục" và ô tìm kiếm
 - Mục tiêu: menu và ô tìm kiếm chạy đúng.
 - Dữ liệu: như P01-07.
-- Các bước: rê hoặc bấm "Danh mục"; bấm "Lập Trình"; bấm "Xem tất cả khóa học"; gõ "figma" vào ô tìm kiếm rồi Enter; xóa trắng ô (hoặc chỉ gõ dấu cách) rồi Enter.
-- Kết quả mong đợi: menu chỉ có "Lập Trình", "Thiết Kế" theo thứ tự tên; mở /khoa-hoc?danh_muc=<id>; mở /khoa-hoc; mở /khoa-hoc?tu_khoa=figma; ô trống thì không làm gì, vẫn ở trang đó.
+- Các bước: ở bề rộng 1280px rê chuột lên nút "Danh mục" (không bấm); bấm "Danh mục"; rê chuột vào "Lập Trình"; bấm "Lập Trình"; mở lại menu, bấm "Xem tất cả khóa học" ở cuối cột 1; gõ "figma" vào ô tìm kiếm rồi Enter; xóa trắng ô (hoặc chỉ gõ dấu cách) rồi Enter.
+- Kết quả mong đợi: rê chuột thì menu không mở; bấm thì menu mở, cột 1 chỉ có "Lập Trình", "Thiết Kế" theo thứ tự tên; rê vào "Lập Trình" thì cột 2 mở (chi tiết ở P01-31); bấm "Lập Trình" thì mở /khoa-hoc?danh_muc=<id> và menu đóng; mở /khoa-hoc; mở /khoa-hoc?tu_khoa=figma; ô trống thì không làm gì, vẫn ở trang đó.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần chung C9
 
@@ -244,3 +244,19 @@
 - Kết quả mong đợi: thanh một hàng, logo sát trái; khách: giỏ hàng, "Đăng nhập", nút "Đăng ký" nhỏ, nút ba gạch ở bên phải; học viên: giỏ, ảnh đại diện, ba gạch; người cung cấp: chuông, ảnh đại diện, ba gạch; admin: ảnh đại diện, ba gạch. Nút ba gạch mở "Danh mục", "Khóa học nổi bật", ("Tạo khóa học" với người cung cấp), "Chính sách", ô tìm kiếm, không có "Đăng nhập", "Đăng ký". Ở 320px chỉ còn hình logo, không có chữ "AVA". Không bề rộng nào phải kéo ngang.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần chung C8, C9; Phần 1 mục 1.3
+
+## P01-31 Menu "Danh mục" hai cột ở màn rộng
+- Mục tiêu: cột 2 hiện đúng khóa của danh mục đang chọn, đóng mở đúng luật.
+- Dữ liệu: một danh mục có từ 7 khóa đang bán trở lên với số học viên khác nhau và một khóa 'Bị ẩn'; một danh mục khác có ít khóa; khóa đang bán có tên dài.
+- Các bước: phải thử ở cửa sổ Chrome thường với chuột thật, tắt chế độ xem điện thoại (F12, Ctrl+Shift+M), vì chế độ đó giả làm máy không có chuột. Ở bề rộng 1280px bấm "Danh mục"; rê chuột vào danh mục nhiều khóa và để yên; rê sang danh mục kia rồi quay lại danh mục đầu; từ danh mục đầu kéo chuột chéo nhanh qua các danh mục bên dưới sang cột 2; đưa chuột ra hẳn ngoài menu; bấm một khóa ở cột 2; mở lại menu, rê vào một danh mục rồi bấm "Xem tất cả khóa học <tên danh mục>"; mở lại menu, bấm vào một danh mục ở cột 1; mở lại menu, bấm phím Tab tới các danh mục rồi bấm Enter ở một danh mục; mở lại menu, bấm ra ngoài; mở lại, bấm Esc; mở lại, bấm nút "Danh mục" lần nữa; xem lúc mạng chậm (F12, Network, Slow 4G); tắt backend rồi rê vào một danh mục chưa tải.
+- Kết quả mong đợi: mới mở chỉ có cột 1, mỗi danh mục có mũi nhọn bên phải (hình vẽ, không phải ký tự); rê vào danh mục (dừng chừng 0,15 giây) thì dòng đó được tô và cột 2 mở bên phải với tiêu đề "KHÓA HỌC <TÊN DANH MỤC>", đúng 6 khóa, nhiều học viên nhất ở trên, không có khóa bị ẩn, mỗi dòng chỉ có tên khóa, cùng kiểu chữ với dòng danh mục ở cột 1 (không có ảnh bìa, không có giá, tên dài cắt ở 2 dòng bằng dấu ba chấm); quay lại danh mục đã xem không hiện khung chờ lần nữa; kéo chuột chéo sang cột 2 thì cột 2 vẫn là danh mục đầu, không nhảy sang danh mục chuột lướt qua; chuột ra ngoài menu thì menu vẫn mở, cột 2 giữ danh mục vừa xem; bấm khóa mở /khoa-hoc/<id> và menu đóng; liên kết cuối cột 2 mở /khoa-hoc?danh_muc=<id> và menu đóng; bấm vào danh mục ở cột 1 mở /khoa-hoc?danh_muc=<id> và menu đóng; Tab tới danh mục nào thì cột 2 hiện danh mục đó, Enter mở trang danh sách của danh mục đó; bấm ra ngoài, Esc, bấm lại nút đều đóng menu, mở lại thì chỉ có cột 1; mạng chậm thì cột 2 hiện khung chờ (3 thanh xám, không có ô ảnh) rồi khóa hiện mờ dần; backend tắt thì hiện ô thông báo nhỏ báo lỗi, cột 2 chỉ còn tiêu đề.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần chung C9; Phần 10 mục 10.4, 10.5
+
+## P01-32 Menu "Danh mục" ở màn hẹp và máy không có chuột
+- Mục tiêu: màn hẹp hoặc máy không có chuột chỉ hiện một cột, chạm danh mục không đổi trang, có nút "Quay lại".
+- Dữ liệu: như P01-31.
+- Các bước: ở bề rộng 768px và 375px bấm nút ba gạch, bấm "Danh mục", rê chuột qua các danh mục (không bấm), bấm một danh mục; bấm "Quay lại"; bấm lại danh mục, đóng nút ba gạch rồi mở lại và bấm "Danh mục"; bấm một khóa. Giả lập máy tính bảng xoay ngang (F12, chế độ xem điện thoại, chọn iPad Pro rồi xoay ngang, rộng 1366px): bấm "Danh mục", chạm một danh mục; bấm "Quay lại"; chạm một danh mục rồi chạm một khóa.
+- Kết quả mong đợi: rê chuột qua danh mục không đổi gì; bấm danh mục thì thanh địa chỉ không đổi, menu ba gạch vẫn mở, danh sách danh mục được thay bằng nút "Quay lại", tiêu đề "KHÓA HỌC <TÊN DANH MỤC>" và các khóa, không có hai cột cạnh nhau, không phải kéo ngang; "Quay lại" về danh sách danh mục; đóng rồi mở lại nút ba gạch thì menu "Danh mục" đang đóng, mở ra thấy danh sách danh mục; bấm khóa mở trang chi tiết, menu ba gạch đóng. Máy tính bảng xoay ngang: không có nút ba gạch, menu xổ ngay dưới nút "Danh mục"; chạm danh mục thì thanh địa chỉ không đổi, cột 1 được thay bằng nút "Quay lại", tiêu đề "KHÓA HỌC <TÊN DANH MỤC>" và các khóa, không có hai cột cạnh nhau; "Quay lại" về danh sách danh mục; chạm khóa mở trang chi tiết và menu đóng.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần chung C8, C9

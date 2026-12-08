@@ -6,6 +6,8 @@
 // Bấm "Thanh toán": POST /api/don-hang rồi chuyển trình duyệt sang VNPay; có thay đổi (409) thì ở lại, hiện dải vàng
 // "Đơn hàng có thay đổi..." và "Giá đã đổi từ ... thành ..." dưới khóa đổi giá, tổng tiền tính lại.
 // Dưới 1024px: "Thông tin người đặt" trên, "Đơn hàng của bạn" dưới, không dính (câu U1).
+// Khối "Phương thức thanh toán" (mục 13.3): chưa chọn mà bấm "Thanh toán" thì báo đỏ, không gửi máy chủ; chọn phương
+// thức chưa hỗ trợ thì nút mờ. Lựa chọn giữ nguyên khi đơn có thay đổi (409), tải lại trang thì về chưa chọn.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useThongBao } from '../../../hooks/useThongBao.js'
@@ -14,6 +16,7 @@ import { dinhDangTien } from '../../../utils/dinhDang.js'
 import { tongTien } from '../../../utils/gioHang.js'
 import { docThamSoDatHang, duongQuayVe, cauBoKhoa, cauDoiGia, gopKhoaBiBo } from '../../../utils/donHang.js'
 import AnhBiaNho from '../../../components/anh/AnhBiaNho.jsx'
+import ChonPhuongThuc from './cac_phan/ChonPhuongThuc.jsx'
 import './TrangThongTinDonHang.css'
 
 const GHI_CHU_TOI_DA = 500
@@ -34,6 +37,8 @@ function TrangThongTinDonHang() {
   const [doiGia, setDoiGia] = useState({})
   const [coThayDoi, setCoThayDoi] = useState(false)
   const [ghiChu, setGhiChu] = useState('')
+  const [phuongThuc, setPhuongThuc] = useState(null)
+  const [loiPhuongThuc, setLoiPhuongThuc] = useState(null)
   const [dangGui, setDangGui] = useState(false)
   // Chỉ báo và chuyển trang một lần (StrictMode chạy effect hai lần ở chế độ chạy thử)
   const daQuayVe = useRef(false)
@@ -84,12 +89,17 @@ function TrangThongTinDonHang() {
   const { nguoi_dat: nguoiDat, ho_so_du: hoSoDu, ten_cong: tenCong } = duLieu
 
   async function thanhToan() {
+    if (!phuongThuc) {
+      setLoiPhuongThuc('Vui lòng chọn phương thức thanh toán')
+      return
+    }
     setDangGui(true)
     try {
       const kq = await taoDon({
         khoa: khoaHoc.map((k) => ({ id: k.id, gia: k.gia_ban })),
         ghi_chu: ghiChu,
         tu: datHang.tu,
+        phuong_thuc: phuongThuc,
       })
       window.location.assign(kq.duong_dan_thanh_toan)
     } catch (loi) {
@@ -107,6 +117,8 @@ function TrangThongTinDonHang() {
         setCoThayDoi(true)
       } else if (loi.ma === 'THIEU_HO_SO') {
         setDuLieu((cu) => ({ ...cu, ho_so_du: false }))
+      } else if (loi.cacO.phuong_thuc) {
+        setLoiPhuongThuc(loi.cacO.phuong_thuc)
       } else {
         hienThongBao(loi.message, 'loi')
       }
@@ -206,7 +218,21 @@ function TrangThongTinDonHang() {
             <b>Tổng tiền</b>
             <b className="ttdh-tong-tien">{dinhDangTien(tongTien(khoaHoc))}</b>
           </div>
-          <button type="button" className="ttdh-nut-thanh-toan" disabled={!hoSoDu || dangGui} onClick={thanhToan}>
+          <ChonPhuongThuc
+            tenCong={tenCong}
+            phuongThuc={phuongThuc}
+            onChon={(ma) => {
+              setPhuongThuc(ma)
+              setLoiPhuongThuc(null)
+            }}
+            loi={loiPhuongThuc}
+          />
+          <button
+            type="button"
+            className="ttdh-nut-thanh-toan"
+            disabled={!hoSoDu || dangGui || (phuongThuc !== null && phuongThuc !== 'vnpay')}
+            onClick={thanhToan}
+          >
             Thanh toán
           </button>
           <div className="ttdh-an-toan">

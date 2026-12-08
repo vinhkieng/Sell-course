@@ -1,0 +1,50 @@
+/* Kiểu khối "Phương thức thanh toán" ở trang Thông tin đơn hàng (Phần 13 mục 13.3). Mọi bề rộng đều xếp dọc. */
+.cpt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cpt-tieu-de {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cpt-ds {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cpt-ds label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.cpt-ds label.dang-chon {
+  border-color: var(--mau-chinh);
+}
+
+.cpt-ds input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--mau-chinh);
+  flex: none;
+}
+
+.cpt-loi {
+  color: var(--mau-loi);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}

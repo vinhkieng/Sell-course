@@ -25,8 +25,17 @@ export const schemaXemTruoc = z
   .refine((q) => (q.khoa === undefined) !== (q.mua_ngay === undefined), SAI_CHUNG)
   .transform((q) => q.khoa ?? [q.mua_ngay]);
 
-// POST /api/don-hang: { khoa: [{ id, gia }], ghi_chu, tu: "gio" | "mua_ngay" }. Ghi chú bỏ trắng thì là null.
-// Đi từ "Mua ngay" thì đúng một khóa.
+// Phương thức: chỉ nhận "vnpay"; MoMo và chuyển khoản chỉ có trên giao diện (Phần 13 mục 13.4).
+// Câu không ghi tên cổng để khỏi viết cứng chữ "VNPay" ở máy chủ (Phần chung C11).
+const CHUA_CHON_PHUONG_THUC = 'Vui lòng chọn phương thức thanh toán';
+const PHUONG_THUC_CHUA_HO_TRO = 'Phương thức này chưa được hỗ trợ.';
+const oPhuongThuc = z.unknown().superRefine((giaTri, ctx) => {
+  if (giaTri === undefined || giaTri === null) ctx.addIssue({ code: 'custom', message: CHUA_CHON_PHUONG_THUC });
+  else if (giaTri !== 'vnpay') ctx.addIssue({ code: 'custom', message: PHUONG_THUC_CHUA_HO_TRO });
+});
+
+// POST /api/don-hang: { khoa: [{ id, gia }], ghi_chu, tu: "gio" | "mua_ngay", phuong_thuc: "vnpay" }.
+// Ghi chú bỏ trắng thì là null. Đi từ "Mua ngay" thì đúng một khóa.
 export const schemaTaoDon = z
   .object({
     khoa: z
@@ -46,5 +55,6 @@ export const schemaTaoDon = z
       .nullish()
       .transform((ghiChu) => ghiChu?.trim() || null),
     tu: z.enum(['gio', 'mua_ngay'], { error: SAI_CHUNG }),
+    phuong_thuc: oPhuongThuc,
   })
   .refine((d) => d.tu !== 'mua_ngay' || d.khoa.length === 1, SAI_CHUNG);

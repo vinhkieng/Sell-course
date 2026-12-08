@@ -25,13 +25,14 @@ Làm sau Phần 12. Phần này gồm: trang Thông tin đơn hàng, tạo đơn
 - Đường dẫn trên cùng: "Trang chủ / Giỏ hàng / Thông tin đơn hàng" (đi từ "Mua ngay" thì thay "Giỏ hàng" bằng tên khóa).
 - Khung "Thông tin người đặt": dòng "Lấy từ hồ sơ của bạn." và liên kết "Cập nhật hồ sơ" (mở /ho-so#thong-tin-ca-nhan); họ và tên, Gmail, số điện thoại lấy từ hồ sơ, chỉ để xem; dòng "Gmail và số điện thoại dùng để quản trị viên liên hệ khi đơn hàng có sự cố."; ô "Ghi chú (không bắt buộc)" nhiều dòng, đếm "0/500 ký tự", không cho gõ quá 500 ký tự.
 - Hồ sơ thiếu họ tên hoặc số điện thoại: dải "Hồ sơ của bạn còn thiếu họ tên hoặc số điện thoại. Vui lòng cập nhật hồ sơ để thanh toán.", nút "Cập nhật hồ sơ", nút "Thanh toán" mờ. Máy chủ cũng chặn.
-- Khung "Đơn hàng của bạn": tên và giá bán hiện tại của từng khóa, "Tổng tiền", nút "Thanh toán", dòng "Thanh toán an toàn qua VNPay" và "Bạn có 30 phút để hoàn tất thanh toán sau khi bấm nút này" (chữ "VNPay" lấy từ cong_thanh_toan.ten).
+- Khung "Đơn hàng của bạn": tên và giá bán hiện tại của từng khóa, "Tổng tiền", khối "Phương thức thanh toán", nút "Thanh toán", dòng "Thanh toán an toàn qua VNPay" và "Bạn có 30 phút để hoàn tất thanh toán sau khi bấm nút này" (chữ "VNPay" lấy từ cong_thanh_toan.ten).
+- Khối "Phương thức thanh toán" (không có trong màn thiết kế): nằm dưới dòng "Tổng tiền", trên nút "Thanh toán". Ba nút tròn chỉ có chữ, chọn đúng một: "VNPay", "Ví MoMo", "Chuyển khoản ngân hàng" (chữ "VNPay" lấy từ cong_thanh_toan.ten). Mở trang thì chưa chọn sẵn cái nào. Chưa chọn mà bấm "Thanh toán" thì hiện chữ đỏ "Vui lòng chọn phương thức thanh toán" dưới khối, không tạo đơn, không gửi máy chủ. Chọn "Ví MoMo" hoặc "Chuyển khoản ngân hàng" thì hiện ngay dưới khối dòng "Phương thức này chưa được hỗ trợ, vui lòng chọn VNPay." và nút "Thanh toán" mờ; chọn lại VNPay thì dòng đó mất, nút sáng lại (trừ khi nút đang mờ vì hồ sơ thiếu thông tin hoặc đang gửi). Ví MoMo và chuyển khoản ngân hàng chỉ có trên giao diện, không có trong cơ sở dữ liệu.
 - Lúc mở trang, khóa nào không mua được (không còn bán, đã xóa, đã sở hữu) thì bị bỏ ra ngay và hiện câu báo như ở 13.4, trong dải vàng ở đầu khung "Đơn hàng của bạn". Không còn khóa nào mua được thì quay về /gio-hang (đi từ giỏ) hoặc /khoa-hoc/:id (đi từ "Mua ngay") kèm ô thông báo nhỏ "Các khóa bạn chọn không còn mua được.". Đường dẫn sai dạng hoặc rỗng (?khoa= không phải danh sách số, có cả ?khoa= và ?mua_ngay=) cũng coi như không còn khóa nào; id không tồn tại thì bỏ, không báo.
 - Hồ sơ thiếu họ tên hoặc số điện thoại thì ô đó ghi "Chưa có" chữ mờ. Ảnh khóa là ảnh bìa hiện tại; chưa có ảnh thì khối màu trang trí như giỏ hàng. Nút "Thanh toán" mờ trong lúc đang gửi, để không tạo hai đơn.
 - Dưới 1024px: khung "Thông tin người đặt" ở trên, khung "Đơn hàng của bạn" ở dưới, không dính khi cuộn.
 
 ## 13.4 Bấm "Thanh toán": kiểm tra lại và tạo đơn
-- Trang gửi lên: danh sách id khóa, giá mỗi khóa mà học viên đang thấy, ghi chú, và nơi đi tới (giỏ hay mua ngay).
+- Trang gửi lên: danh sách id khóa, giá mỗi khóa mà học viên đang thấy, ghi chú, nơi đi tới (giỏ hay mua ngay) và phương thức thanh toán. Máy chủ chỉ nhận VNPay: không gửi phương thức hoặc gửi phương thức khác thì trả 400, không tạo đơn, không ghi gì.
 - Máy chủ kiểm tra lại từng khóa: khóa 'Đang bán', chưa xóa, người cung cấp không bị khóa, học viên chưa có quyền học khóa đó, giá bán hiện tại bằng giá học viên đang thấy. Kiểm tra lại hồ sơ có đủ họ tên và số điện thoại.
 - Có khóa thay đổi thì chưa tạo đơn, trả 409 kèm danh sách mới. Trang ở lại, hiện:
   - Dải vàng đầu khung "Đơn hàng của bạn": dòng đầu "Đơn hàng có thay đổi, vui lòng xem lại trước khi thanh toán.", tiếp theo là các câu khóa bị bỏ.
@@ -135,7 +136,7 @@ Làm sau Phần 12. Phần này gồm: trang Thông tin đơn hàng, tạo đơn
 ## 13.11 Đường xử lý ở máy chủ (chỉ học viên, trừ hai đường của VNPay)
 - Thành công thì trả thẳng dữ liệu, không bọc trong { data }. Lỗi thì trả theo mẫu { loi, ma, cac_o } của Phần chung C6, được thêm trường cùng cấp khi cần. Riêng đường IPN trả đúng { "RspCode", "Message" } như VNPay yêu cầu (13.7).
 - GET /api/dat-hang/xem-truoc?khoa=3,8 hoặc ?mua_ngay=12: thông tin người đặt từ hồ sơ, hồ sơ đủ chưa, các khóa mua được kèm giá hiện tại, các khóa bị bỏ kèm lý do, tên cổng.
-- POST /api/don-hang: nhận { khoa: [{ id, gia }], ghi_chu, tu: "gio" | "mua_ngay" }. Thành công trả { duong_dan_thanh_toan }. Có khóa thay đổi thì trả 409 theo mẫu lỗi với ma "DON_THAY_DOI", danh sách mới đi kèm ở trường cùng cấp (13.4). Hồ sơ thiếu họ tên hoặc số điện thoại thì trả 400 theo mẫu lỗi.
+- POST /api/don-hang: nhận { khoa: [{ id, gia }], ghi_chu, tu: "gio" | "mua_ngay", phuong_thuc: "vnpay" }. Thiếu phuong_thuc hoặc khác "vnpay" thì trả 400 theo mẫu lỗi, câu báo nằm ở cac_o.phuong_thuc. Thành công trả { duong_dan_thanh_toan }. Có khóa thay đổi thì trả 409 theo mẫu lỗi với ma "DON_THAY_DOI", danh sách mới đi kèm ở trường cùng cấp (13.4). Hồ sơ thiếu họ tên hoặc số điện thoại thì trả 400 theo mẫu lỗi.
 - GET /api/thanh-toan/vnpay-tra-ve, GET /api/thanh-toan/vnpay-ipn: như 13.7.
 - POST /api/don-hang/:id/kiem-tra-lai: như 13.8.
 - GET /api/don-hang?trang=: lịch sử đơn. GET /api/don-hang/:id: chi tiết đơn.
@@ -147,6 +148,7 @@ Làm sau Phần 12. Phần này gồm: trang Thông tin đơn hàng, tạo đơn
 - "Hồ sơ của bạn còn thiếu họ tên hoặc số điện thoại. Vui lòng cập nhật hồ sơ để thanh toán."
 - "Đơn hàng có thay đổi, vui lòng xem lại trước khi thanh toán.", "Giá đã đổi từ [giá cũ] thành [giá mới].", "Khóa "[tên khóa]" không còn bán nên đã được bỏ khỏi đơn.", "Bạn đã sở hữu khóa "[tên khóa]" nên khóa này đã được bỏ khỏi đơn.", "Các khóa bạn chọn không còn mua được."
 - "Không xác nhận được kết quả thanh toán. Nếu bạn đã bị trừ tiền, vui lòng bấm Kiểm tra lại thanh toán ở Lịch sử đơn hàng hoặc liên hệ hỗ trợ."
+- "Vui lòng chọn phương thức thanh toán", "Phương thức này chưa được hỗ trợ, vui lòng chọn VNPay."
 - "Đang kiểm tra với VNPay", "VNPay chưa ghi nhận thanh toán cho đơn này. Nếu bạn đã bị trừ tiền, vui lòng liên hệ hỗ trợ ở cuối trang.", "Không kết nối được với VNPay. Vui lòng thử lại sau ít phút."
 - "Bạn chưa có đơn hàng nào."
 

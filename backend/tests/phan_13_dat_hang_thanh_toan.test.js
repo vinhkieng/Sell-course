@@ -68,8 +68,9 @@ const gui = (phuongThuc, duongDan, nguoiDung, duLieu, cookieThem) => {
   return duLieu === undefined ? yc : yc.send(duLieu);
 };
 
-const taoDon = (nguoiDung, khoa, { ghiChu, tu = 'gio', cookie } = {}) =>
-  gui('post', '/don-hang', nguoiDung, { khoa, ghi_chu: ghiChu, tu }, cookie);
+// Luôn gửi phương thức (mặc định VNPay); ca thiếu hẳn trường này ở P13-31 gọi thẳng gui
+const taoDon = (nguoiDung, khoa, { ghiChu, tu = 'gio', cookie, phuongThuc = 'vnpay' } = {}) =>
+  gui('post', '/don-hang', nguoiDung, { khoa, ghi_chu: ghiChu, tu, phuong_thuc: phuongThuc }, cookie);
 
 const demDon = async (idHocVien) => {
   const [[dong]] = await pool.query('SELECT COUNT(*) AS so FROM don_hang WHERE id_hoc_vien = ?', [idHocVien]);
@@ -301,7 +302,8 @@ test('P13-06 Hồ sơ thiếu thông tin', async () => {
   assert.equal(res.body.loi, THIEU_HO_SO);
   assert.equal(await demDon(hv02.id_hoc_vien), 0);
 
-  // Dữ liệu sai dạng: không khóa nào, trùng id, "Mua ngay" hai khóa, ghi chú quá 500 ký tự
+  // Dữ liệu sai dạng: không khóa nào, trùng id, "Mua ngay" hai khóa, ghi chú quá 500 ký tự.
+  // Bộ nào cũng có phương thức đúng để 400 là do đúng chỗ sai đang thử.
   const sai = [
     { khoa: [], tu: 'gio' },
     { khoa: [{ id: K1, gia: 1 }, { id: K1, gia: 1 }], tu: 'gio' },
@@ -309,7 +311,11 @@ test('P13-06 Hồ sơ thiếu thông tin', async () => {
     { khoa: [{ id: K1, gia: 299000 }], tu: 'gio', ghi_chu: 'a'.repeat(501) },
     { khoa: [{ id: K1, gia: 299000 }], tu: 'khac' },
   ];
-  for (const duLieu of sai) assert.equal((await gui('post', '/don-hang', hv01, duLieu)).status, 400);
+  for (const duLieu of sai) {
+    const res = await gui('post', '/don-hang', hv01, { ...duLieu, phuong_thuc: 'vnpay' });
+    assert.equal(res.status, 400);
+    assert.equal(res.body.cac_o?.phuong_thuc, undefined);
+  }
 });
 
 // ==========================================
@@ -360,6 +366,50 @@ test('P13-18 Thiếu cấu hình VNPay', async () => {
   } finally {
     config.vnpay.tmnCode = maCu;
   }
+});
+
+// ==========================================
+// P13-31 PHƯƠNG THỨC THANH TOÁN
+// ==========================================
+test('P13-31 Phương thức thanh toán', async () => {
+  // hv01 có sẵn một đơn đang chờ để thấy gửi sai không chuyển đơn này sang "Hết hạn"
+  assert.equal((await taoDon(hv01, [{ id: K1, gia: 299000 }])).status, 201);
+  const donCho = await donMoiNhat(hv01.id_hoc_vien);
+  const soDonTruoc = await demDon(hv01.id_hoc_vien);
+  const demChiTiet = async () => {
+    const [[dong]] = await pool.query('SELECT COUNT(*) AS so FROM chi_tiet_don_hang');
+    return dong.so;
+  };
+  const soChiTietTruoc = await demChiTiet();
+
+  const CHUA_CHON = 'Vui lòng chọn phương thức thanh toán';
+  const CHUA_HO_TRO = 'Phương thức này chưa được hỗ trợ.';
+  const khoa = [{ id: K1, gia: 299000 }];
+  const cacBo = [
+    [{ khoa, tu: 'gio' }, CHUA_CHON],
+    [{ khoa, tu: 'gio', phuong_thuc: null }, CHUA_CHON],
+    [{ khoa, tu: 'gio', phuong_thuc: 'momo' }, CHUA_HO_TRO],
+    [{ khoa, tu: 'gio', phuong_thuc: 'chuyen_khoan' }, CHUA_HO_TRO],
+    [{ khoa, tu: 'gio', phuong_thuc: 'VNPAY' }, CHUA_HO_TRO],
+    [{ khoa, tu: 'gio', phuong_thuc: 1 }, CHUA_HO_TRO],
+  ];
+  for (const [duLieu, cau] of cacBo) {
+    const res = await gui('post', '/don-hang', hv01, duLieu);
+    assert.equal(res.status, 400, JSON.stringify(duLieu.phuong_thuc));
+    assert.equal(res.body.cac_o.phuong_thuc, cau);
+  }
+  assert.equal(await demDon(hv01.id_hoc_vien), soDonTruoc, 'không có đơn mới');
+  assert.equal(await demChiTiet(), soChiTietTruoc, 'không có dòng chi tiết đơn mới');
+  const [[don]] = await pool.query('SELECT trang_thai FROM don_hang WHERE id = ?', [donCho.id]);
+  assert.equal(don.trang_thai, TRANG_THAI_DON_HANG.CHO_THANH_TOAN, 'đơn chờ cũ giữ nguyên');
+
+  // Hồ sơ thiếu mà không gửi phương thức: báo phương thức trước, chưa tới bước kiểm hồ sơ
+  const thieu = await gui('post', '/don-hang', hv02, { khoa, tu: 'gio' });
+  assert.equal(thieu.status, 400);
+  assert.equal(thieu.body.cac_o.phuong_thuc, CHUA_CHON);
+  assert.notEqual(thieu.body.loi, THIEU_HO_SO);
+
+  assert.equal((await taoDon(hv01, khoa)).status, 201);
 });
 
 // ==========================================

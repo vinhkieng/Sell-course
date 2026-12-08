@@ -6,5 +6,6 @@ import client from './client.js'
 export const xemTruocDon = ({ tu, ids }) =>
   client.get('/dat-hang/xem-truoc', { params: tu === 'mua_ngay' ? { mua_ngay: ids[0] } : { khoa: ids.join(',') } })
 
-// { khoa: [{ id, gia }], ghi_chu, tu } -> { duong_dan_thanh_toan }; có thay đổi thì lỗi 409 DON_THAY_DOI
+// { khoa: [{ id, gia }], ghi_chu, tu, phuong_thuc: 'vnpay' } -> { duong_dan_thanh_toan }; có thay đổi thì lỗi 409
+// DON_THAY_DOI; thiếu hoặc sai phương thức thì lỗi 400 kèm cacO.phuong_thuc
 export const taoDon = (duLieu) => client.post('/don-hang', duLieu)

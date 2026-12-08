@@ -15,7 +15,7 @@
 
 ## P13-02 Tạo đơn hợp lệ
 - Mục tiêu: ghi đơn và chi tiết đơn đúng, trả đường dẫn thanh toán.
-- Dữ liệu: hv01 gửi K1 (299000), K2 (450000), ghi chú "  " (chỉ dấu cách).
+- Dữ liệu: hv01 gửi K1 (299000), K2 (450000), ghi chú "  " (chỉ dấu cách), phương thức VNPay (mọi ca tạo đơn khác trong file này cũng gửi phương thức VNPay, trừ P13-31).
 - Các bước: gọi POST /api/don-hang.
 - Kết quả mong đợi: trả { duong_dan_thanh_toan }; don_hang có id_cong_thanh_toan 1, tong_tien 749000, trang_thai 'Chờ thanh toán', ghi_chu NULL, ngay_gui_cong_thanh_toan có giá trị; hai dòng chi_tiet_don_hang chụp tên và giá, 'Tự nhiên' và 60.
 - Cách kiểm: Tự động
@@ -49,7 +49,7 @@
 - Mục tiêu: máy chủ chặn.
 - Dữ liệu: hv02.
 - Các bước: gọi POST /api/don-hang với K1.
-- Kết quả mong đợi: 400 với "Hồ sơ của bạn còn thiếu họ tên hoặc số điện thoại. Vui lòng cập nhật hồ sơ để thanh toán."; không tạo đơn.
+- Kết quả mong đợi: 400 với "Hồ sơ của bạn còn thiếu họ tên hoặc số điện thoại. Vui lòng cập nhật hồ sơ để thanh toán."; không tạo đơn. Các bộ dữ liệu sai dạng (không khóa nào, trùng id, "Mua ngay" hai khóa, ghi chú quá 500 ký tự, nơi đi tới lạ) đều gửi kèm phương thức VNPay và nhận 400 không do phương thức.
 - Cách kiểm: Tự động
 - Nguồn: Phần 13 mục 13.3, 13.11
 
@@ -201,7 +201,7 @@
 - Mục tiêu: giao diện đúng thiết kế, không ghi gì khi mở trang.
 - Dữ liệu: hv01 và hv02; giỏ có K1, K2, K3.
 - Các bước: từ giỏ bấm "Mua"; từ trang chi tiết bấm "Mua ngay"; gõ ghi chú dài; hv02 mở trang; mở trang chỉ với K3.
-- Kết quả mong đợi: đường dẫn trên cùng "Trang chủ / Giỏ hàng / Thông tin đơn hàng" (mua ngay thì tên khóa thay "Giỏ hàng"); khung "Thông tin người đặt" với "Lấy từ hồ sơ của bạn.", "Cập nhật hồ sơ", dòng "Gmail và số điện thoại dùng để quản trị viên liên hệ khi đơn hàng có sự cố."; ô ghi chú đếm "N/500 ký tự", không gõ quá 500; khung "Đơn hàng của bạn" có "Tổng tiền", "Thanh toán", "Thanh toán an toàn qua VNPay", "Bạn có 30 phút để hoàn tất thanh toán sau khi bấm nút này"; K3 bị bỏ kèm câu báo; hv02 thấy dải thiếu hồ sơ và nút "Thanh toán" mờ như thiet_ke/dat_hang_thanh_toan/thong_tin_don_hang_thieu_ho_so.html; chỉ K3 thì quay về với "Các khóa bạn chọn không còn mua được."
+- Kết quả mong đợi: đường dẫn trên cùng "Trang chủ / Giỏ hàng / Thông tin đơn hàng" (mua ngay thì tên khóa thay "Giỏ hàng"); khung "Thông tin người đặt" với "Lấy từ hồ sơ của bạn.", "Cập nhật hồ sơ", dòng "Gmail và số điện thoại dùng để quản trị viên liên hệ khi đơn hàng có sự cố."; ô ghi chú đếm "N/500 ký tự", không gõ quá 500; khung "Đơn hàng của bạn" có "Tổng tiền", khối "Phương thức thanh toán" (kiểm ở P13-32), "Thanh toán", "Thanh toán an toàn qua VNPay", "Bạn có 30 phút để hoàn tất thanh toán sau khi bấm nút này"; K3 bị bỏ kèm câu báo; hv02 thấy dải thiếu hồ sơ và nút "Thanh toán" mờ như thiet_ke/dat_hang_thanh_toan/thong_tin_don_hang_thieu_ho_so.html; chỉ K3 thì quay về với "Các khóa bạn chọn không còn mua được."
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 13 mục 13.3, 13.13
 
@@ -244,3 +244,19 @@
 - Kết quả mong đợi: đường trả về xóa cookie ava_phien, coi là khách, đơn thành 'Đã thanh toán', trả 401 không kèm mã TAI_KHOAN_BI_KHOA hay DANG_NHAP_NOI_KHAC; GET /api/don-hang vẫn trả 401 kèm DANG_NHAP_NOI_KHAC hoặc TAI_KHOAN_BI_KHOA như Phần chung C4.
 - Cách kiểm: Tự động
 - Nguồn: Phần 13 mục 13.7; Phần chung C4
+
+## P13-31 Phương thức thanh toán
+- Mục tiêu: máy chủ chỉ nhận phương thức VNPay; gửi sai thì không ghi gì.
+- Dữ liệu: hv01 gửi K1 đúng giá, đang có một đơn 'Chờ thanh toán'. Các bộ: không có phuong_thuc; phuong_thuc null; "momo"; "chuyen_khoan"; "VNPAY" (chữ hoa); số 1. Thêm hv02 (thiếu số điện thoại) gửi không có phuong_thuc. Bộ cuối: hv01 gửi "vnpay".
+- Các bước: gọi POST /api/don-hang với từng bộ.
+- Kết quả mong đợi: hai bộ đầu trả 400, cac_o.phuong_thuc "Vui lòng chọn phương thức thanh toán"; bốn bộ sau trả 400, cac_o.phuong_thuc "Phương thức này chưa được hỗ trợ."; số đơn và số dòng chi_tiet_don_hang không đổi, đơn 'Chờ thanh toán' cũ giữ nguyên; hv02 nhận lỗi phương thức (chưa tới bước kiểm hồ sơ); bộ cuối trả 201.
+- Cách kiểm: Tự động
+- Nguồn: Phần 13 mục 13.4, 13.11
+
+## P13-32 Khối phương thức thanh toán trên trang
+- Mục tiêu: khối "Phương thức thanh toán" đúng đặc tả.
+- Dữ liệu: hv01 có một khóa đang bán trong giỏ; hv02 thiếu số điện thoại.
+- Các bước: hv01 bấm "Mua" ở giỏ; bấm "Thanh toán" khi chưa chọn; chọn "Ví MoMo", rồi "Chuyển khoản ngân hàng"; chọn "VNPay" rồi bấm "Thanh toán" (bấm hủy trên trang VNPay); hv02 mở trang, chọn "VNPay" rồi "Ví MoMo"; Tab tới khối rồi đổi lựa chọn bằng phím mũi tên; thử ở 1280, 768, 375px.
+- Kết quả mong đợi: khối nằm dưới "Tổng tiền", trên nút "Thanh toán", tiêu đề "Phương thức thanh toán", ba nút tròn "VNPay", "Ví MoMo", "Chuyển khoản ngân hàng", chưa chọn cái nào; chưa chọn mà bấm thì chữ đỏ "Vui lòng chọn phương thức thanh toán" dưới khối, không có đơn mới ở /ho-so#lich-su-don-hang; chọn MoMo hoặc chuyển khoản thì chữ đỏ đó mất, hiện "Phương thức này chưa được hỗ trợ, vui lòng chọn VNPay." và nút mờ; chọn VNPay thì dòng đó mất, nút sáng, bấm thì sang trang VNPay; hv02 thấy nút mờ dù chọn gì, chọn MoMo thì có thêm dòng "chưa được hỗ trợ"; phím mũi tên đổi được lựa chọn; ba lựa chọn xếp dọc, không vỡ bố cục, không phải kéo ngang.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 13 mục 13.3, 13.13

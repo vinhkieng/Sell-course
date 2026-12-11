@@ -12,7 +12,9 @@ import { useAuth } from '../../../hooks/useAuth.js'
 import { dinhDangSo } from '../../../utils/dinhDang.js'
 import {
   SO_KHOA_MOI_TRANG,
+  coNutBoTuKhoa,
   docBoLoc,
+  duongDanBoTuKhoa,
   taoDuongDan,
   thamSoMayChu,
   tieuDeDanhSach,
@@ -142,10 +144,18 @@ function TrangDanhSachKhoaHoc() {
                   </div>
                   <b>Không tìm thấy khóa học phù hợp</b>
                   <span>Hãy thử đổi từ khóa hoặc bỏ bớt bộ lọc</span>
-                  {/* Bỏ cả từ khóa, danh mục và giá, giữ cách sắp (kế hoạch Phần 10 câu U6) */}
-                  <Link to={taoDuongDan({ sapXep: boLoc.sapXep })} className="nut-dam">
-                    Xóa bộ lọc
-                  </Link>
+                  <div className="dsk-trong-nut">
+                    {/* Bỏ cả từ khóa, danh mục và giá, giữ cách sắp (kế hoạch Phần 10 câu U6) */}
+                    <Link to={taoDuongDan({ sapXep: boLoc.sapXep })} className="nut-dam">
+                      Xóa bộ lọc
+                    </Link>
+                    {/* Chỉ bỏ từ khóa khi đang lọc thêm danh mục hoặc giá (kế hoạch tìm kiếm câu U3) */}
+                    {coNutBoTuKhoa(ketQua.boLoc) && (
+                      <Link to={duongDanBoTuKhoa(ketQua.boLoc)} className="nut-vien">
+                        Bỏ từ khóa, giữ bộ lọc
+                      </Link>
+                    )}
+                  </div>
                 </div>
               )}
             </div>

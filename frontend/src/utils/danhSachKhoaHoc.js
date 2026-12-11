@@ -130,3 +130,26 @@ export function nhanGia(gia) {
   if (k.den === null) return `Giá: Từ ${dinhDangTien(k.tu)}`
   return `Giá: ${dinhDangTien(k.tu)} - ${dinhDangTien(k.den)}`
 }
+
+// Bỏ từ khóa, giữ danh mục, giá, cách sắp, về trang 1 (nút ✕ của nhãn từ khóa và nút "Bỏ từ khóa, giữ bộ lọc")
+export const duongDanBoTuKhoa = (boLoc) => taoDuongDan({ ...boLoc, tuKhoa: '', trang: 1 })
+
+// Hàng nhãn bộ lọc đang dùng dưới tiêu đề: từ khóa đứng đầu, rồi từng danh mục, rồi giá. Mỗi nhãn { khoa, chu, bo },
+// bo là đường dẫn khi bấm ✕ (bỏ đúng mục đó, về trang 1). Id danh mục không có trong danh sách thì không có nhãn.
+export function cacNhanBoLoc(boLoc, cacDanhMuc) {
+  const cacNhan = []
+  if (boLoc.tuKhoa) cacNhan.push({ khoa: 'tu-khoa', chu: `Từ khóa: ${boLoc.tuKhoa}`, bo: duongDanBoTuKhoa(boLoc) })
+  for (const id of boLoc.danhMuc) {
+    const dm = cacDanhMuc.find((d) => d.id === id)
+    if (dm) {
+      const conLai = boLoc.danhMuc.filter((khac) => khac !== id)
+      cacNhan.push({ khoa: `dm${id}`, chu: `Danh mục: ${dm.ten}`, bo: taoDuongDan({ ...boLoc, danhMuc: conLai, trang: 1 }) })
+    }
+  }
+  const chuGia = nhanGia(boLoc.gia)
+  if (chuGia) cacNhan.push({ khoa: 'gia', chu: chuGia, bo: taoDuongDan({ ...boLoc, gia: '', trang: 1 }) })
+  return cacNhan
+}
+
+// Màn không có kết quả có nút "Bỏ từ khóa, giữ bộ lọc" khi có từ khóa và đang lọc danh mục hoặc khoảng giá hợp lệ
+export const coNutBoTuKhoa = ({ tuKhoa, danhMuc, gia }) => Boolean(tuKhoa) && (danhMuc.length > 0 || nhanGia(gia) !== null)

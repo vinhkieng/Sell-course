@@ -683,10 +683,13 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 | 4. Kiểm dữ liệu (kiemTra) | danhSachKhoaHoc.kiemTra.js | backend > chuc_nang > danh_sach_khoa_hoc | `export const schemaDanhSach` | Kiểm các tham số gửi lên đúng mẫu, gộp dấu cách trong từ khóa, đặt cách sắp và số trang mặc định. |
 | 5. Nhận yêu cầu (nhanYeuCau) | danhSachKhoaHoc.nhanYeuCau.js | backend > chuc_nang > danh_sach_khoa_hoc | `export async function danhSach` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
 | 6. Luật nghiệp vụ (xuLy) | danhSachKhoaHoc.xuLy.js | backend > chuc_nang > danh_sach_khoa_hoc | `export async function layDanhSach` | Bỏ lọc giá khi "Từ" lớn hơn "Đến", lấy 9 khóa của trang đang xem và đếm tổng số. |
-| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `function dieuKienLoc` | Ghép điều kiện tìm theo từ khóa, danh mục, giá rồi đọc thẻ khóa theo cách sắp đã chọn. |
+| 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `function dieuKienLoc` | Ghép điều kiện tìm theo từ khóa (bỏ dấu cách, kèm từ đồng nghĩa), danh mục, giá rồi đọc thẻ khóa theo cách sắp đã chọn. |
 
-- File phụ: BangBoLoc.jsx, ChonSapXep.jsx, NhanBoLoc.jsx, PhanTrangDanhSach.jsx (frontend > src > pages > chung > danh_sach_khoa_hoc > cac_phan) vẽ bảng "Bộ lọc", ô "Sắp xếp", nhãn bộ lọc và phân trang, tìm `function BangBoLoc`.
+- File phụ: BangBoLoc.jsx, ChonSapXep.jsx, NhanBoLoc.jsx, PhanTrangDanhSach.jsx (frontend > src > pages > chung > danh_sach_khoa_hoc > cac_phan) vẽ bảng "Bộ lọc", ô "Sắp xếp", nhãn bộ lọc (kể cả nhãn "Từ khóa: ...") và phân trang, tìm `function BangBoLoc`.
 - File phụ: danhSachKhoaHoc.js (frontend > src > utils) đọc và ghi bộ lọc trên đường dẫn, đổi khoảng giá thành số, chọn tiêu đề, tìm `export function docBoLoc`.
+- File phụ: danhSachKhoaHoc.js (frontend > src > utils) dựng hàng nhãn bộ lọc, tìm `export function cacNhanBoLoc`; xét có hiện nút "Bỏ từ khóa, giữ bộ lọc" ở màn không có kết quả không, tìm `export const coNutBoTuKhoa`; đường dẫn khi bỏ từ khóa (giữ danh mục, giá, cách sắp), tìm `export const duongDanBoTuKhoa`.
+- File phụ: mauTimKiem.js (backend > lib) bỏ dấu cách ở tên và từ khóa trước khi so (gõ "laptrinh" ra "Lập trình"), tìm `export const mauChua`; mở rộng từ khóa theo từ đồng nghĩa (gõ "chụp hình" ra cả "Nhiếp ảnh"), tìm `export function moRongTuKhoa`.
+- File phụ: tuDongNghia.js (backend > constants) chứa các nhóm từ đồng nghĩa, muốn thêm hay bớt từ thì sửa ở đây, tìm `export const NHOM_TU_DONG_NGHIA`.
 - File phụ: TheKhoaHoc.jsx (frontend > src > components > the_khoa_hoc) vẽ một thẻ khóa học kèm nhãn "Đã sở hữu", tìm `the-khoa-so-huu`.
 - File phụ: donHangRepository.js (backend > repositories) có câu xét học viên đã mua khóa cho nhãn "Đã sở hữu", tìm `SQL_HOC_VIEN_DA_MUA_KHOA`.
 - Bảng database dùng:

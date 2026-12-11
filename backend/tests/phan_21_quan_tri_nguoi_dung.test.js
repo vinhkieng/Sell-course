@@ -568,3 +568,16 @@ test('P21-14 Người khóa ở danh sách', async () => {
   assert.equal((await dong(hvX)).nguoi_khoa, null);
   assert.equal((await docTaiKhoan(hvX)).id_quan_tri_vien, null);
 });
+
+// ==========================================
+// TÌM HỌ TÊN VIẾT LIỀN (mục 21.3)
+// ==========================================
+test('P21-16 Tìm họ tên viết liền, không dấu', async () => {
+  const duc = await taoNguoiDung(VAI_TRO.HOC_VIEN, { tenDangNhap: 'p21duc', hoTen: 'Đặng Văn Đức' });
+  for (const tuKhoa of ['dangvanduc', 'dang van duc', 'ĐặngVănĐức', 'VanDuc', 'đức']) {
+    const kq = (await danhSach({ tu_khoa: tuKhoa })).body.nguoi_dung;
+    assert.ok(kq.some((nd) => nd.id === duc.id), tuKhoa);
+  }
+  // Tên đăng nhập gõ thừa dấu cách vẫn ra
+  assert.ok((await danhSach({ tu_khoa: 'p21 duc' })).body.nguoi_dung.some((nd) => nd.id === duc.id));
+});

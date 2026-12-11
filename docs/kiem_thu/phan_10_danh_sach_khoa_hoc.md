@@ -108,3 +108,59 @@
 - Kết quả mong đợi: thẻ khóa của mình có nhãn "Khóa học của tôi" ở góc trên bên trái ảnh bìa, cùng kiểu nhãn "Đã sở hữu"; đăng xuất thì nhãn mất ngay; người xem khác không thấy nhãn này.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 9 mục 9.3; Phần 10 mục 10.3; Phần 11 mục 11.3
+
+## P10-14 Gõ liền không dấu cách
+- Mục tiêu: có dấu hay không dấu, có dấu cách hay viết liền, chữ hoa hay chữ thường đều ra cùng một kết quả.
+- Dữ liệu: dữ liệu chung; thêm danh mục "P10 Viết Liền" có hai khóa "Lập trình Python cơ bản" và "Lập  trình hai dấu cách" (hai dấu cách liền nhau trong tên).
+- Các bước: gọi GET /api/khoa-hoc?tu_khoa= với "lập trình", "lap trinh", "laptrinh", "LapTrinh", "laptrình", "lap  trinh"; rồi "lập trìnhpython", "laptrinhpython coban"; rồi "dohoa".
+- Kết quả mong đợi: sáu từ khóa đầu ra cùng 7 khóa (5 khóa có chữ "Lập trình" của dữ liệu chung và hai khóa vừa thêm); hai từ khóa sau chỉ ra "Lập trình Python cơ bản"; "dohoa" ra các khóa danh mục "Đồ Họa" như "do hoa". P10-03, P10-07, P10-08 giữ nguyên kết quả.
+- Cách kiểm: Tự động
+- Nguồn: Phần 10 mục 10.4
+
+## P10-15 Nhãn từ khóa và nút "Bỏ từ khóa, giữ bộ lọc" (hàm thuần)
+- Mục tiêu: hàng nhãn và điều kiện hiện nút tính đúng từ bộ lọc trên đường dẫn.
+- Dữ liệu: bộ lọc có từ khóa "kỹ năng giao tiếp", danh mục 2 (Công Nghệ) và 99 (không có trong danh sách), giá "duoi-200", sắp "gia-tang", trang 3.
+- Các bước: gọi cacNhanBoLoc, duongDanBoTuKhoa, coNutBoTuKhoa trong frontend/src/utils/danhSachKhoaHoc.js.
+- Kết quả mong đợi: nhãn theo thứ tự "Từ khóa: kỹ năng giao tiếp", "Danh mục: Công Nghệ", "Giá: Dưới 200.000đ" (danh mục 99 không có nhãn); bỏ từ khóa ra /khoa-hoc?danh_muc=2%2C99&gia=duoi-200&sap_xep=gia-tang; bỏ một danh mục thì giữ từ khóa; không có từ khóa thì không có nhãn từ khóa; nút chỉ có khi có từ khóa và có danh mục hoặc khoảng giá hợp lệ (khoảng ngược không tính).
+- Cách kiểm: Tự động (vitest, frontend/src/utils/danhSachKhoaHoc.test.js)
+- Nguồn: Phần 10 mục 10.3
+
+## P10-16 Nhãn từ khóa trên trang
+- Mục tiêu: người dùng thấy từ khóa vẫn đang áp dụng cùng bộ lọc và bỏ được riêng từ khóa.
+- Dữ liệu: website thật có danh mục "Công Nghệ".
+- Các bước: tìm "kỹ năng giao tiếp"; tích "Công Nghệ", bấm "Áp dụng bộ lọc"; bấm "Bỏ từ khóa, giữ bộ lọc"; làm lại rồi bấm ✕ trên nhãn từ khóa; có từ khóa và giá, bấm "Xóa tất cả"; chỉ có từ khóa mà ra 0 khóa; gõ từ khóa rất dài; xem ở 1280, 768, 375px.
+- Kết quả mong đợi: hàng nhãn "Từ khóa: kỹ năng giao tiếp" đứng trước "Danh mục: Công Nghệ"; màn không có kết quả có thêm nút viền "Bỏ từ khóa, giữ bộ lọc" cạnh "Xóa bộ lọc"; bấm nút hoặc ✕ thì địa chỉ còn ?danh_muc=..., tiêu đề "Công Nghệ", ô tìm đầu trang trống; "Xóa tất cả" giữ từ khóa; chỉ có từ khóa thì không có nút mới; từ khóa dài bị cắt bằng dấu ba chấm, không phải kéo ngang.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 10 mục 10.3
+
+## P10-17 Mở rộng từ khóa theo từ đồng nghĩa (hàm thuần)
+- Mục tiêu: hàm moRongTuKhoa (backend/lib/mauTimKiem.js) tạo đúng các cách viết.
+- Dữ liệu: các từ khóa "python", "chụp hình", "Đồ Họa", "khóa chụp hình cơ bản", "ChupHinh", "công nghệ thông tin", "giao tiếp tiếng anh", "chụp hình lập trình nấu ăn", "decoder".
+- Các bước: gọi thẳng moRongTuKhoa với từng từ khóa.
+- Kết quả mong đợi: "python" chỉ còn chính nó; "chụp hình" thêm "nhiepanh", "chupanh", "photography"; "Đồ Họa" thêm "thietke", "design"; "khóa chụp hình cơ bản" thêm "khoanhiepanhcoban", "khoachupanhcoban", "khoaphotographycoban"; "công nghệ thông tin" là một cụm (thêm "congnghe", "tinhoc"); "giao tiếp tiếng anh" có 9 cách; "chụp hình lập trình nấu ăn" có 16 cách (không quá 20, phần "nấu ăn" giữ nguyên); "decoder" chỉ sinh cách viết không có thật ("delaptrinhr"...).
+- Cách kiểm: Tự động
+- Nguồn: Phần 10 mục 10.4
+
+## P10-18 Tìm theo từ đồng nghĩa
+- Mục tiêu: gõ một cụm thì ra cả khóa chứa cụm cùng nhóm, không khớp nhầm.
+- Dữ liệu: dữ liệu chung (có "Nhiếp ảnh" và "Photoshop"); thêm danh mục "P10 Nhóm Từ" có "Nhiếp ảnh cơ bản", "Nhiếp ảnh nâng cao", "Chụp hình đường phố", "Thuyết trình tiếng Anh", "Nói chuyện English".
+- Các bước: gọi GET /api/khoa-hoc?tu_khoa= với "chụp hình", "chup hinh", "CHỤPHÌNH", "nhiếp ảnh", "photography"; "chụp hình cơ bản"; "photoshop"; "giao tiếp tiếng anh"; "chụp hình%".
+- Kết quả mong đợi: năm từ khóa đầu cùng ra 4 khóa nhiếp ảnh và chụp hình, không ra "Photoshop"; "chụp hình cơ bản" chỉ ra "Nhiếp ảnh cơ bản"; "photoshop" chỉ ra "Photoshop"; "giao tiếp tiếng anh" ra "Thuyết trình tiếng Anh" và "Nói chuyện English"; "chụp hình%" ra 0 khóa; tong luôn bằng số thẻ.
+- Cách kiểm: Tự động
+- Nguồn: Phần 10 mục 10.4
+
+## P10-19 Từ đồng nghĩa kèm bộ lọc, sắp xếp, phân trang
+- Mục tiêu: từ đồng nghĩa không làm lệch số đếm, sắp xếp, phân trang và bộ lọc.
+- Dữ liệu: danh mục "P10 Ảnh Đẹp" có 11 khóa "Chụp ảnh số 1" đến "Chụp ảnh số 11", giá 100.000đ đến 600.000đ.
+- Các bước: tìm "nhiếp ảnh" lọc danh mục đó, sắp "Giá cao đến thấp", lấy trang 1 và 2; tìm "chụp hình" lọc thêm giá 200.000đ đến 400.000đ, sắp "Giá thấp đến cao".
+- Kết quả mong đợi: tong 11 ở cả hai trang, 11 khóa đúng thứ tự giá giảm dần; lọc giá còn 5 khóa 200.000đ, 250.000đ, 300.000đ, 350.000đ, 400.000đ.
+- Cách kiểm: Tự động
+- Nguồn: Phần 10 mục 10.4, 10.5
+
+## P10-20 Tìm từ đồng nghĩa trên trang
+- Mục tiêu: người dùng gõ cụm đồng nghĩa ra đúng khóa trên website thật.
+- Dữ liệu: website thật có danh mục "Nhiếp Ảnh", "Design", "Kinh Tế"; người cung cấp (ví dụ ncc01) tạo thêm khóa "Chụp hình cơ bản" nếu chưa có khóa nào có chữ "chụp hình".
+- Các bước: tìm "chụp hình", "nhiếp ảnh", "photography", "đồ họa", "kinh doanh"; tìm "chụp hình" rồi lọc thêm danh mục, giá, đổi cách sắp, sang trang 2; ở khu quản trị trang Người dùng tìm "chụp hình".
+- Kết quả mong đợi: "chụp hình", "nhiếp ảnh", "photography" ra cùng một danh sách gồm danh mục "Nhiếp Ảnh" và khóa "Chụp hình cơ bản"; "đồ họa" ra các khóa danh mục "Design"; "kinh doanh" ra các khóa danh mục "Kinh Tế"; tiêu đề vẫn ghi đúng chữ đã gõ, không có dòng báo từ đồng nghĩa; số "Hiển thị N khóa học" khớp số thẻ qua các trang; trang Người dùng không đổi gì.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 10 mục 10.4

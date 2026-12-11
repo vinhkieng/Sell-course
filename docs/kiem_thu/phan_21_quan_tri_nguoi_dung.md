@@ -126,3 +126,11 @@
 - Kết quả mong đợi: dưới nhãn "Bị khóa" là dòng chữ xám nhỏ "Lý do: [lý do]. Người khóa: [Họ tên] ([tên đăng nhập])", lý do đã có dấu chấm thì không thêm dấu chấm; hộp "Mở khóa tài khoản này?" có dòng "Người khóa: ..." ngay dưới "Lý do đã khóa: ..."; ở 375px dòng tự xuống hàng, trang không phải kéo ngang.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 21 mục 21.3, 21.8
+
+## P21-16 Tìm họ tên viết liền, không dấu
+- Mục tiêu: họ tên có chữ "đ" tìm được bằng chữ không dấu, có hay không có dấu cách.
+- Dữ liệu: học viên "p21duc" họ tên "Đặng Văn Đức".
+- Các bước: gọi GET /api/quan-tri/nguoi-dung với tu_khoa "dangvanduc", "dang van duc", "ĐặngVănĐức", "VanDuc", "đức"; rồi "p21 duc".
+- Kết quả mong đợi: mọi từ khóa đều ra tài khoản p21duc (cột ho_ten dùng utf8mb4_unicode_ci coi "đ" khác "d", nên máy chủ đổi "đ", "Đ" thành "d" ở cả hai bên); tên đăng nhập gõ thừa dấu cách vẫn ra.
+- Cách kiểm: Tự động
+- Nguồn: Phần 21 mục 21.3

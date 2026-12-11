@@ -153,6 +153,7 @@ Do_An/                                     Thư mục gốc của đồ án
     constants/
       nghiepVu.js                          Các con số nghiệp vụ (90%, 60%, 7 ngày, 5 lần, 300MB...)
       trangThai.js                         Các giá trị ENUM chép đúng file SQL
+      tuDongNghia.js                       Nhóm từ đồng nghĩa của ô tìm khóa học (tối đa 20 cách viết)
       vaiTro.js                            Số vai trò: 1 admin, 2 học viên, 3 người cung cấp
     database/
       db.js                                Nhóm kết nối MySQL dùng chung và hàm chạy giao dịch
@@ -168,6 +169,7 @@ Do_An/                                     Thư mục gốc của đồ án
       loaiFile.js                          Nhận biết loại file thật bằng mấy byte đầu
       logger.js                            Ghi nhật ký, không ghi mật khẩu hay dữ liệu bí mật
       maGioiThieu.js                       Sinh mã giới thiệu 8 ký tự
+      mauTimKiem.js                        Mẫu tìm LIKE: bỏ dấu cách, đổi "đ" thành "d", mở rộng từ đồng nghĩa
       taoMa6So.js                          Tạo mã 6 chữ số gửi qua Gmail (Phần 3, 4)
       token.js                             Tạo, đọc, xóa cookie phiên ava_phien và cookie chờ xác nhận
     luu_tru/                               File người dùng tải lên và chinh_sach.json đang dùng (không đưa lên GitHub)
@@ -899,6 +901,11 @@ Thư mục chứa các giá trị cố định dùng ở nhiều nơi. Đặt ri
 - Làm gì: các giá trị ENUM (danh sách giá trị cho phép của một cột) chép đúng từng chữ từ file SQL: trạng thái khóa học, bi_an_boi, loại bài học, đáp án A B C D, trạng thái đơn hàng, nguồn bán, nguồn đến của giao dịch, trạng thái rút tiền, loại thông báo, lý do và biện pháp của hai loại báo cáo, 19 hành động của lịch sử khóa học.
 - Đang dùng ở Phần 1 đến 7: TRANG_THAI_KHOA_HOC, LOAI_BAI_HOC, DAP_AN, TRANG_THAI_RUT_TIEN, HANH_DONG_LICH_SU. Các nhóm còn lại chừa sẵn cho Phần 8 đến 23.
 
+#### constants/tuDongNghia.js
+- Làm gì: NHOM_TU_DONG_NGHIA là 10 nhóm từ đồng nghĩa của ô tìm khóa học (ví dụ nhiếp ảnh, chụp hình, chụp ảnh, photography), các cụm trong một nhóm được coi như nhau khi tìm; SO_BIEN_THE_TOI_DA = 20 là số cách viết tối đa của một từ khóa, kể cả từ khóa gốc. Viết cố định trong code, không có bảng, không có trang quản trị.
+- Dùng ở: lib/mauTimKiem.js (moRongTuKhoa), tests/phan_10_danh_sach_khoa_hoc.test.js.
+- Thuộc: Phần 10 mục 10.4 (việc riêng sửa ô tìm kiếm, 11/12/2026).
+
 #### constants/vaiTro.js
 - Làm gì: VAI_TRO = { ADMIN: 1, HOC_VIEN: 2, NGUOI_CUNG_CAP: 3 }, đúng cột nguoi_dung.vai_tro (C4).
 - Dùng ở: middleware/auth.js, chuc_nang/tatCaDuongDan.js, các file .xuLy.js.
@@ -974,6 +981,15 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
 - Làm gì: sinhMaGioiThieu tạo mã 8 ký tự gồm chữ in hoa và số (ví dụ K7P2QX9M). Nơi gọi tự kiểm trùng.
 - Dùng ở: dangKy.xuLy.js (đăng ký), taoAdmin.xuLy.js (seed), tests/troGiup.js.
 - Thuộc: khung dự án; Phần 2 dùng khi đăng ký. Mã này sẽ dùng cho link giới thiệu ở Phần 11.
+
+#### lib/mauTimKiem.js
+- Làm gì: dựng mẫu tìm "chứa chữ" cho câu LIKE, so sau khi bỏ mọi dấu cách ở cả cột và từ khóa (gõ "laptrinh" ra "Lập trình"):
+  - sqlBoDauCach: đoạn SQL bỏ dấu cách của một cột (cột utf8mb4_0900_ai_ci đã tự coi "đ" bằng "d").
+  - sqlBoDauCachDoiD: như trên, đổi thêm "đ", "Đ" thành "d", cho cột utf8mb4_unicode_ci (nguoi_dung.ho_ten) vì bảng mã này coi "đ" khác "d".
+  - mauChua: mẫu %...% của từ khóa: bỏ mọi khoảng trắng, đổi "đ" thành "d", thoát %, _ và \ để tìm đúng như chữ.
+  - moRongTuKhoa: các cách viết của từ khóa theo constants/tuDongNghia.js (từ khóa gốc đứng đầu; thay đúng chỗ chứa một cụm bằng từng cụm cùng nhóm, giữ phần còn lại; chọn cụm dài nhất; tối đa 20 cách).
+- Dùng ở: repositories/khoaHocRepository.js (dieuKienLoc, ô tìm khóa học), repositories/nguoiDungRepository.js (layTrangQuanTri, ô tìm Người dùng của khu quản trị, không dùng từ đồng nghĩa).
+- Thuộc: Phần 10 mục 10.4, Phần 21 mục 21.3 (việc riêng sửa ô tìm kiếm, 11/12/2026).
 
 #### lib/taoMa6So.js
 - Làm gì: taoMa6So tạo mã 6 chữ số ngẫu nhiên gửi qua Gmail.
@@ -1062,7 +1078,7 @@ Mỗi file chứa câu SQL của một bảng, tên file là <tên bảng>Reposi
 #### repositories/khoaHocRepository.js
 - Hàm: nguoiCungCapDaDangKhoa (đã đăng khóa nào chưa, để khóa ô họ tên, số điện thoại), demTheoDanhMuc, khoaTheoDanhMuc (khóa dòng khi gộp), them (thêm khóa mới "Đang bán"), chuyenDanhMuc (khi gộp); layCuaNguoiCungCap, timCuaNguoiCungCap, capNhat (Phần 8).
 - Bảng: khoa_hoc, danh_muc, bai_hoc.
-- Hàm thẻ khóa công khai (Phần 9, 10): layTheKhoaHoc (dữ liệu thẻ khóa, nhận bộ lọc từ khóa, danh mục, giá, cách sắp, phân trang, cờ "Đã sở hữu"), demKhoaCongKhai (đếm theo bộ lọc).
+- Hàm thẻ khóa công khai (Phần 9, 10): layTheKhoaHoc (dữ liệu thẻ khóa, nhận bộ lọc từ khóa, danh mục, giá, cách sắp, phân trang, cờ "Đã sở hữu"), demKhoaCongKhai (đếm theo bộ lọc). Hai hàm dùng chung điều kiện dieuKienLoc: từ khóa so với tên khóa và tên danh mục qua lib/mauTimKiem.js (bỏ dấu cách, từ đồng nghĩa), nên số đếm luôn khớp danh sách.
 - Thuộc: Phần 5, 6, 7, 8, 9, 10. Chừa sẵn cho Phần 11 trở đi.
 
 #### repositories/lichSuKhoaHocRepository.js
@@ -2639,3 +2655,15 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
 - Thêm .vscode/settings.json (bật File Nesting: file .css cùng tên nằm dưới file .jsx, file .test.js nằm dưới file .js) và dòng !.vscode/settings.json trong .gitignore.
 - Chưa dời (để Phần 19, 20 tự dời vào components khi thật sự dùng lại): HopXemTracNghiem, HangSao (chi tiết khóa học), KhungPhatVideo, KhungXemTaiLieu, DanhSachDapAn (trang học).
 - Kế hoạch cũ trong docs/ke_hoach và danh sách trong docs/kiem_thu giữ nguyên đường dẫn lúc làm (bản ghi lịch sử).
+
+## Việc riêng sửa ô tìm kiếm đã thêm những file nào (11/12/2026)
+- Luật: Phần 10 mục 10.3, 10.4; Phần 21 mục 21.3. Không đổi database.
+- Backend:
+  - lib/mauTimKiem.js (mới): sqlBoDauCach, sqlBoDauCachDoiD, mauChua, moRongTuKhoa.
+  - constants/tuDongNghia.js (mới): NHOM_TU_DONG_NGHIA (10 nhóm), SO_BIEN_THE_TOI_DA = 20.
+  - repositories/khoaHocRepository.js: dieuKienLoc so tên khóa và tên danh mục sau khi bỏ dấu cách, kèm mọi cách viết bằng từ đồng nghĩa (moRongTuKhoa). repositories/nguoiDungRepository.js: layTrangQuanTri so họ tên sau khi bỏ dấu cách và đổi "đ" thành "d" (sqlBoDauCachDoiD), không dùng từ đồng nghĩa.
+  - tests/phan_10_danh_sach_khoa_hoc.test.js thêm P10-14 (gõ liền), P10-17 (hàm moRongTuKhoa), P10-18 (tìm theo từ đồng nghĩa), P10-19 (kèm bộ lọc, sắp xếp, phân trang); tests/phan_21_quan_tri_nguoi_dung.test.js thêm P21-16 (họ tên viết liền, không dấu).
+- Frontend:
+  - utils/danhSachKhoaHoc.js thêm duongDanBoTuKhoa (bỏ từ khóa, giữ danh mục, giá, cách sắp, về trang 1), cacNhanBoLoc (hàng nhãn: "Từ khóa: ..." đứng đầu, rồi danh mục, rồi giá), coNutBoTuKhoa (có từ khóa và đang lọc danh mục hoặc giá hợp lệ); danhSachKhoaHoc.test.js thêm 3 ca (P10-15).
+  - pages/chung/danh_sach_khoa_hoc/cac_phan/NhanBoLoc.jsx dùng cacNhanBoLoc, nhãn từ khóa nằm một dòng, dài thì cắt bằng dấu ba chấm; TrangDanhSachKhoaHoc.jsx thêm nút viền "Bỏ từ khóa, giữ bộ lọc" cạnh "Xóa bộ lọc" ở màn không có kết quả; TrangDanhSachKhoaHoc.css thêm .dsk-nhan.tu-khoa, .dsk-trong-nut.
+- Tài liệu: docs/dac_ta/phan_10 (10.3, 10.4, 10.7), phan_21 (21.3); docs/kiem_thu/phan_10 (P10-14 đến P10-20), phan_21 (P21-16), cho_bam_tay.md; backend/CLAUDE.md (cây thư mục).

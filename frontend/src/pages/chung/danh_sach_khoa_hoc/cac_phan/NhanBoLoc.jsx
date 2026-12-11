@@ -1,28 +1,17 @@
-// Phần của trang Danh sách khóa học: hàng nhãn bộ lọc đang dùng dưới tiêu đề ("Danh mục: Lập Trình", "Giá: ...").
-// Theo thiet_ke/danh_sach_khoa_hoc/dang_loc.html; bấm ✕ thì bỏ ngay bộ lọc đó (kế hoạch Phần 10 câu U5).
-// Từ khóa không có nhãn vì tiêu đề đã ghi; id danh mục không có trong danh sách thì không có nhãn.
+// Phần của trang Danh sách khóa học: hàng nhãn bộ lọc đang dùng dưới tiêu đề ("Từ khóa: python", "Danh mục: Lập Trình", "Giá: ...").
+// Theo thiet_ke/danh_sach_khoa_hoc/dang_loc.html; bấm ✕ thì bỏ ngay mục đó (kế hoạch Phần 10 câu U5).
+// Nhãn từ khóa không có trong thiết kế, thêm theo kế hoạch tìm kiếm (câu U1, U2): đứng đầu hàng, dài thì cắt bằng dấu ba chấm.
 import { Link } from 'react-router-dom'
-import { nhanGia, taoDuongDan } from '../../../../utils/danhSachKhoaHoc.js'
+import { cacNhanBoLoc } from '../../../../utils/danhSachKhoaHoc.js'
 
 function NhanBoLoc({ boLoc, danhMuc }) {
-  // Bỏ một bộ lọc thì về trang 1
-  const cacNhan = boLoc.danhMuc
-    .map((id) => danhMuc.find((dm) => dm.id === id))
-    .filter(Boolean)
-    .map((dm) => ({
-      khoa: `dm${dm.id}`,
-      chu: `Danh mục: ${dm.ten}`,
-      bo: taoDuongDan({ ...boLoc, danhMuc: boLoc.danhMuc.filter((id) => id !== dm.id), trang: 1 }),
-    }))
-  const chuGia = nhanGia(boLoc.gia)
-  if (chuGia) cacNhan.push({ khoa: 'gia', chu: chuGia, bo: taoDuongDan({ ...boLoc, gia: '', trang: 1 }) })
-
+  const cacNhan = cacNhanBoLoc(boLoc, danhMuc)
   if (!cacNhan.length) return null
   return (
     <div className="dsk-nhan-hang">
       {cacNhan.map((nhan) => (
-        <span key={nhan.khoa} className="dsk-nhan">
-          {nhan.chu}
+        <span key={nhan.khoa} className={`dsk-nhan${nhan.khoa === 'tu-khoa' ? ' tu-khoa' : ''}`}>
+          <span className="dsk-nhan-chu">{nhan.chu}</span>
           <Link to={nhan.bo} aria-label={`Bỏ bộ lọc ${nhan.chu}`}>
             ✕
           </Link>

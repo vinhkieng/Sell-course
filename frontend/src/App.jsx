@@ -17,7 +17,9 @@ function Goc() {
         <AuthProvider>
           <GioHangProvider>
             <BatLoiTrang>
+
               <AppRouter />
+              
             </BatLoiTrang>
           </GioHangProvider>
         </AuthProvider>

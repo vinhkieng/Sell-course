@@ -2,6 +2,7 @@
 // Tên bảng, tên cột đúng file database/AVA_CSDL_18-11.sql. Mọi giá trị truyền qua dấu ?.
 // Tham số conn: truyền kết nối giao dịch khi cần, mặc định dùng nhóm kết nối chung.
 import pool from '../database/db.js';
+import { mauChua, sqlBoDauCachDoiD } from '../lib/mauTimKiem.js';
 
 // Đoạn SQL dựng tên người ở hai trang báo cáo (Phần 20) và tab "Lịch sử thay đổi" (Phần 19 mục 19.7), ngoại lệ của
 // Phần chung C10: "Họ tên (tên đăng nhập)", họ tên trống thì chỉ tên đăng nhập. bang là bí danh của bảng nguoi_dung
@@ -151,7 +152,8 @@ export async function themNguoiCungCap(idNguoiDung, conn = pool) {
 // ===== Quản trị người dùng (Phần 21) =====
 
 // Một trang danh sách cho admin (mục 21.3): tìm chứa chữ trong tên đăng nhập, họ tên hoặc Gmail (collation
-// utf8mb4_unicode_ci nên không phân biệt hoa thường và dấu), lọc vai trò (null là tất cả). Bảng không có cột ngày
+// utf8mb4_unicode_ci nên không phân biệt hoa thường và dấu, trừ "đ" với "d"; bỏ dấu cách và đổi "đ" thành "d" ở từ
+// khóa và họ tên trước khi so, tên đăng nhập và Gmail vốn không có dấu cách và chữ đ), lọc vai trò (null là tất cả). Bảng không có cột ngày
 // tạo nên "mới tạo ở trên" xếp theo id giảm dần (kế hoạch câu K1). Không đọc cột nhạy cảm.
 // ten_kem_dang_nhap là "Họ tên (tên đăng nhập)" cho dòng "Tài khoản:" trong hộp (kế hoạch câu U3). nguoi_khoa: tên cùng
 // dạng của admin ghi ở nguoi_dung.id_quan_tri_vien (admin đã khóa), null khi tài khoản không bị khóa.
@@ -164,9 +166,8 @@ export async function layTrangQuanTri({ tuKhoa, vaiTro }, soDong, boQua) {
     thamSo.push(vaiTro);
   }
   if (tuKhoa) {
-    // Thoát %, _ và \ để chữ gõ vào được tìm đúng như chữ (giống Phần 10)
-    const mau = `%${tuKhoa.replace(/[\\%_]/g, '\\$&')}%`;
-    cacDieuKien.push('(nd.ten_dang_nhap LIKE ? OR nd.ho_ten LIKE ? OR nd.gmail LIKE ?)');
+    const mau = mauChua(tuKhoa);
+    cacDieuKien.push(`(nd.ten_dang_nhap LIKE ? OR ${sqlBoDauCachDoiD('nd.ho_ten')} LIKE ? OR nd.gmail LIKE ?)`);
     thamSo.push(mau, mau, mau);
   }
   const where = cacDieuKien.length ? `WHERE ${cacDieuKien.join(' AND ')}` : '';

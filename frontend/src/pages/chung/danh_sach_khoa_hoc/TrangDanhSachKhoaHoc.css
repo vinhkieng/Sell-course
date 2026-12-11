@@ -54,6 +54,14 @@
   overflow-wrap: anywhere;
 }
 
+/* Nhãn từ khóa (tối đa 200 ký tự) nằm một dòng, dài thì cắt bằng dấu ba chấm */
+.dsk-nhan.tu-khoa .dsk-nhan-chu {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .dsk-nhan a {
   flex: none;
   width: 22px;
@@ -301,7 +309,12 @@
   color: var(--mau-chu-mo);
 }
 
-.dsk-trong .nut-dam {
+/* "Xóa bộ lọc" và "Bỏ từ khóa, giữ bộ lọc" nằm cạnh nhau, màn hẹp thì xuống hàng */
+.dsk-trong-nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 8px;
 }
 

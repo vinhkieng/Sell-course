@@ -18,6 +18,8 @@ import {
   taoBaiHoc,
   khoaTaiKhoan,
 } from './troGiup.js';
+import { moRongTuKhoa } from '../lib/mauTimKiem.js';
+import { SO_BIEN_THE_TOI_DA } from '../constants/tuDongNghia.js';
 
 // 12 khóa hợp lệ: tên, danh mục, giá, số ngày trước (nhỏ hơn là mới hơn), số học viên, số bài.
 // Có hai khóa cùng số học viên (B, C), hai khóa cùng giá (C, F), hai khóa cùng số bài (B, D).
@@ -285,6 +287,133 @@ test('P10-11 Tham số sai định dạng', async () => {
   }
   // Tham số để trống coi như không gửi
   assert.equal((await goi('?tu_khoa=&danh_muc=&gia_tu=&gia_den=&sap_xep=&trang=')).tong, 12);
+});
+
+test('P10-14 Gõ liền không dấu cách', async () => {
+  // Danh mục riêng có tên không chứa chữ được tìm, để chỉ tên khóa quyết định khóa nào khớp
+  const dmLien = await taoDanhMuc('P10 Viết Liền');
+  const ncc = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP);
+  const python = await taoKhoaHoc(ncc.id_nguoi_cung_cap, dmLien, { ten: 'Lập trình Python cơ bản' });
+  const haiDauCach = await taoKhoaHoc(ncc.id_nguoi_cung_cap, dmLien, { ten: 'Lập  trình hai dấu cách' });
+  const cacId = async (tuKhoa) =>
+    (await goi(`?tu_khoa=${encodeURIComponent(tuKhoa)}`)).khoa_hoc.map((k) => k.id).sort((a, b) => a - b);
+
+  try {
+    // Cùng một kết quả: 5 khóa có chữ "Lập trình" (A và danh mục Lập Trình) cùng hai khóa vừa tạo
+    const lapTrinh = await cacId('lập trình');
+    assert.equal(lapTrinh.length, 7);
+    assert.ok(lapTrinh.includes(python) && lapTrinh.includes(haiDauCach));
+    for (const tuKhoa of ['lap trinh', 'laptrinh', 'LapTrinh', 'laptrình', 'lap  trinh']) {
+      assert.deepEqual(await cacId(tuKhoa), lapTrinh, tuKhoa);
+    }
+    for (const tuKhoa of ['lập trìnhpython', 'laptrinhpython coban']) {
+      assert.deepEqual(await cacId(tuKhoa), [python], tuKhoa);
+    }
+    // Tên danh mục gõ liền
+    assert.deepEqual(
+      (await layHet('tu_khoa=dohoa')).ma,
+      mongDoi((k) => k.danhMuc === 'dh', nhieuHocVien),
+    );
+  } finally {
+    await pool.query('UPDATE khoa_hoc SET da_xoa = 1 WHERE id IN (?)', [[python, haiDauCach]]);
+  }
+});
+
+test('P10-17 Mở rộng từ khóa theo từ đồng nghĩa', () => {
+  // Không chứa cụm nào: chỉ còn từ khóa gốc
+  assert.deepEqual(moRongTuKhoa('python'), ['python']);
+  // Từ khóa gốc đứng đầu, rồi các cụm cùng nhóm (bỏ cách viết trùng từ khóa gốc)
+  assert.deepEqual(moRongTuKhoa('chụp hình'), ['chụp hình', 'nhiepanh', 'chupanh', 'photography']);
+  assert.deepEqual(moRongTuKhoa('Đồ Họa'), ['Đồ Họa', 'thietke', 'design']);
+  // Thay đúng phần khớp, giữ phần còn lại
+  assert.deepEqual(moRongTuKhoa('khóa chụp hình cơ bản').slice(1), [
+    'khoanhiepanhcoban',
+    'khoachupanhcoban',
+    'khoaphotographycoban',
+  ]);
+  // Viết liền, hoa thường, thiếu dấu vẫn nhận ra cụm
+  assert.ok(moRongTuKhoa('ChupHinh').includes('nhiepanh'));
+  // Chọn cụm dài nhất: "công nghệ thông tin" là một cụm, không thành "congnghe" + "thongtin"
+  assert.deepEqual(moRongTuKhoa('công nghệ thông tin').slice(1), ['congnghe', 'tinhoc']);
+  // Khớp hai nhóm: 3 x 3 cách ghép
+  const haiNhom = moRongTuKhoa('giao tiếp tiếng anh');
+  assert.equal(haiNhom.length, 9);
+  assert.ok(haiNhom.includes('thuyettrinhenglish') && haiNhom.includes('noichuyenanhvan'));
+  // Quá 20 cách viết thì chỗ khớp phía sau giữ nguyên: 4 x 4 = 16, nhóm thứ ba (4 cụm) không mở rộng nữa
+  const baNhom = moRongTuKhoa('chụp hình lập trình nấu ăn');
+  assert.equal(baNhom.length, 16);
+  assert.ok(baNhom.length <= SO_BIEN_THE_TOI_DA);
+  assert.ok(baNhom.slice(1).every((cach) => cach.endsWith('nauan')));
+  // Cụm ngắn nằm trong chữ khác chỉ sinh cách viết không có thật
+  assert.deepEqual(moRongTuKhoa('decoder').slice(1), ['delaptrinhr', 'decodingr', 'devietphanmemr']);
+});
+
+test('P10-18 Tìm theo từ đồng nghĩa', async () => {
+  const dmNhom = await taoDanhMuc('P10 Nhóm Từ');
+  const ncc = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP);
+  const tao = (ten, giaBan) => taoKhoaHoc(ncc.id_nguoi_cung_cap, dmNhom, { ten, giaBan });
+  const coBan = await tao('Nhiếp ảnh cơ bản', 300000);
+  const nangCao = await tao('Nhiếp ảnh nâng cao', 600000);
+  const duongPho = await tao('Chụp hình đường phố', 150000);
+  const thuyetTrinh = await tao('Thuyết trình tiếng Anh', 200000);
+  const noiChuyen = await tao('Nói chuyện English', 250000);
+  const cacId = async (thamSo) => {
+    const kq = await goi(`?${thamSo}`);
+    assert.equal(kq.tong, kq.khoa_hoc.length, thamSo); // ít hơn 9 khóa: một trang đủ
+    return kq.khoa_hoc.map((k) => k.id).sort((a, b) => a - b);
+  };
+  const tim = (tuKhoa) => cacId(`tu_khoa=${encodeURIComponent(tuKhoa)}`);
+  const xep = (ds) => [...ds].sort((a, b) => a - b);
+
+  try {
+    // Khóa I "Nhiếp ảnh" của dữ liệu chung cũng ra; khóa H "Photoshop" không ra
+    const chupHinh = xep([id.I, coBan, nangCao, duongPho]);
+    for (const tuKhoa of ['chụp hình', 'chup hinh', 'CHỤPHÌNH', 'nhiếp ảnh', 'photography']) {
+      assert.deepEqual(await tim(tuKhoa), chupHinh, tuKhoa);
+    }
+    // Thay đúng phần khớp: "chụp hình cơ bản" không ra khóa nâng cao
+    assert.deepEqual(await tim('chụp hình cơ bản'), [coBan]);
+    // Cụm ngắn không khớp nhầm
+    assert.deepEqual(await tim('photoshop'), [id.H]);
+    // Khớp hai nhóm cùng lúc
+    assert.deepEqual(await tim('giao tiếp tiếng anh'), xep([thuyetTrinh, noiChuyen]));
+    // Ký tự đại diện của LIKE vẫn được tìm đúng như chữ khi có từ đồng nghĩa
+    assert.deepEqual(await tim('chụp hình%'), []);
+  } finally {
+    await pool.query('UPDATE khoa_hoc SET da_xoa = 1 WHERE id IN (?)', [[coBan, nangCao, duongPho, thuyetTrinh, noiChuyen]]);
+  }
+});
+
+test('P10-19 Từ đồng nghĩa kèm bộ lọc, sắp xếp, phân trang', async () => {
+  // 11 khóa "Chụp ảnh ..." trong một danh mục riêng để có 2 trang; giá 100.000 đến 600.000
+  const dmAnh = await taoDanhMuc('P10 Ảnh Đẹp');
+  const ncc = await taoNguoiDung(VAI_TRO.NGUOI_CUNG_CAP);
+  const cacKhoa = [];
+  for (let so = 1; so <= 11; so += 1) {
+    const gia = 50000 * (so + 1);
+    cacKhoa.push({ id: await taoKhoaHoc(ncc.id_nguoi_cung_cap, dmAnh, { ten: `Chụp ảnh số ${so}`, giaBan: gia }), gia });
+  }
+
+  try {
+    const loc = `tu_khoa=${encodeURIComponent('nhiếp ảnh')}&danh_muc=${dmAnh}&sap_xep=gia-giam`;
+    const trang1 = await goi(`?${loc}`);
+    const trang2 = await goi(`?${loc}&trang=2`);
+    assert.equal(trang1.tong, 11);
+    assert.equal(trang2.tong, 11);
+    assert.deepEqual(
+      [...trang1.khoa_hoc, ...trang2.khoa_hoc].map((k) => k.id),
+      [...cacKhoa].sort((a, b) => b.gia - a.gia).map((k) => k.id),
+    );
+    // Thêm khoảng giá: chỉ còn khóa từ 200.000 đến 400.000, giá thấp đến cao
+    const theoGia = await goi(`?tu_khoa=${encodeURIComponent('chụp hình')}&danh_muc=${dmAnh}&gia_tu=200000&gia_den=400000&sap_xep=gia-tang`);
+    assert.equal(theoGia.tong, 5);
+    assert.deepEqual(
+      theoGia.khoa_hoc.map((k) => Number(k.gia_ban)),
+      [200000, 250000, 300000, 350000, 400000],
+    );
+  } finally {
+    await pool.query('UPDATE khoa_hoc SET da_xoa = 1 WHERE id IN (?)', [cacKhoa.map((k) => k.id)]);
+  }
 });
 
 test('P10-12 Nhãn "Khóa học của tôi" trên thẻ khóa học', async () => {

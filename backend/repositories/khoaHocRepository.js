@@ -4,6 +4,7 @@ import { TRANG_THAI_KHOA_HOC, TRANG_THAI_DON_HANG } from '../constants/trangThai
 import { SQL_SO_HOC_VIEN_MOI_KHOA, SQL_HOC_VIEN_DA_MUA_KHOA } from './donHangRepository.js';
 import { SQL_DIEM_MOI_KHOA, THAM_SO_DIEM_MOI_KHOA } from './danhGiaRepository.js';
 import { SQL_NGUOI_XU_LY_KHOA, THAM_SO_NGUOI_XU_LY_KHOA } from './lichSuKhoaHocRepository.js';
+import { mauChua, moRongTuKhoa, sqlBoDauCach } from '../lib/mauTimKiem.js';
 
 // Người cung cấp đã từng đăng khóa học, kể cả khóa đã xóa (Phần 5 mục 5.3)
 export async function nguoiCungCapDaDangKhoa(idNguoiCungCap) {
@@ -109,16 +110,18 @@ const THU_TU_THE_KHOA = {
 };
 
 // Điều kiện WHERE của khóa công khai kèm bộ lọc Phần 10 (mục nào trống thì không lọc theo mục đó).
-// boLoc: { tuKhoa, danhMuc: [id], giaTu, giaDen }. Từ khóa so với tên khóa và tên danh mục; hai cột dùng bảng mã
-// utf8mb4_0900_ai_ci nên LIKE không phân biệt hoa thường và dấu (Phần 10 mục 10.4).
+// boLoc: { tuKhoa, danhMuc: [id], giaTu, giaDen }. Từ khóa so với tên khóa và tên danh mục sau khi bỏ dấu cách ở cả
+// hai bên; hai cột dùng bảng mã utf8mb4_0900_ai_ci nên LIKE không phân biệt hoa thường và dấu (Phần 10 mục 10.4).
+// Khóa khớp khi chứa từ khóa hoặc một cách viết bằng từ đồng nghĩa (moRongTuKhoa). Câu lấy thẻ và câu đếm cùng dùng
+// điều kiện này nên số "Hiển thị N khóa học" luôn khớp danh sách.
 function dieuKienLoc({ tuKhoa, danhMuc, giaTu, giaDen } = {}) {
   const cacDieuKien = ['kh.trang_thai = ? AND kh.da_xoa = 0 AND nd.khoa = 0'];
   const thamSo = [TRANG_THAI_KHOA_HOC.DANG_BAN];
   if (tuKhoa) {
-    // Thoát %, _ và \ để chữ người dùng gõ được tìm đúng như chữ, không thành ký tự đại diện của LIKE
-    const mau = `%${tuKhoa.replace(/[\\%_]/g, '\\$&')}%`;
-    cacDieuKien.push('(kh.ten_khoa_hoc LIKE ? OR dm.ten LIKE ?)');
-    thamSo.push(mau, mau);
+    const cacMau = moRongTuKhoa(tuKhoa).map(mauChua);
+    const motMau = `${sqlBoDauCach('kh.ten_khoa_hoc')} LIKE ? OR ${sqlBoDauCach('dm.ten')} LIKE ?`;
+    cacDieuKien.push(`(${cacMau.map(() => motMau).join(' OR ')})`);
+    thamSo.push(...cacMau.flatMap((mau) => [mau, mau]));
   }
   if (danhMuc?.length) {
     cacDieuKien.push('kh.id_danh_muc IN (?)');

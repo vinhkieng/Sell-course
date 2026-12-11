@@ -8,6 +8,9 @@ import {
   laKhoangGiaSai,
   tieuDeDanhSach,
   nhanGia,
+  cacNhanBoLoc,
+  coNutBoTuKhoa,
+  duongDanBoTuKhoa,
 } from './danhSachKhoaHoc.js'
 
 const doc = (chuoi) => docBoLoc(new URLSearchParams(chuoi))
@@ -120,5 +123,44 @@ describe('tieuDeDanhSach', () => {
     expect(tieuDeDanhSach({ ...MAC_DINH, danhMuc: [1, 3] }, cacDanhMuc)).toBe('Khóa học nổi bật')
     expect(tieuDeDanhSach({ ...MAC_DINH, danhMuc: [99] }, cacDanhMuc)).toBe('Khóa học nổi bật')
     expect(tieuDeDanhSach(MAC_DINH, cacDanhMuc)).toBe('Khóa học nổi bật')
+  })
+})
+
+describe('nhãn bộ lọc và nút bỏ từ khóa', () => {
+  const cacDanhMuc = [
+    { id: 1, ten: 'Lập Trình' },
+    { id: 2, ten: 'Công Nghệ' },
+  ]
+  const dangLoc = { tuKhoa: 'kỹ năng giao tiếp', danhMuc: [2, 99], gia: 'duoi-200', sapXep: 'gia-tang', trang: 3 }
+
+  test('nhãn từ khóa đứng đầu, rồi danh mục, rồi giá', () => {
+    const cacNhan = cacNhanBoLoc(dangLoc, cacDanhMuc)
+    expect(cacNhan.map((n) => n.chu)).toEqual([
+      'Từ khóa: kỹ năng giao tiếp',
+      'Danh mục: Công Nghệ',
+      'Giá: Dưới 200.000đ',
+    ])
+    // Bỏ từ khóa: giữ danh mục, giá, cách sắp, về trang 1
+    expect(cacNhan[0].bo).toBe('/khoa-hoc?danh_muc=2%2C99&gia=duoi-200&sap_xep=gia-tang')
+    expect(duongDanBoTuKhoa(dangLoc)).toBe(cacNhan[0].bo)
+    // Bỏ một danh mục thì giữ từ khóa
+    expect(doc(cacNhan[1].bo.split('?')[1])).toEqual({ ...dangLoc, danhMuc: [99], trang: 1 })
+  })
+
+  test('không có từ khóa thì không có nhãn từ khóa; khoảng giá ngược không có nhãn', () => {
+    expect(cacNhanBoLoc({ ...MAC_DINH, danhMuc: [1] }, cacDanhMuc).map((n) => n.khoa)).toEqual(['dm1'])
+    expect(cacNhanBoLoc({ ...MAC_DINH, tuKhoa: 'web', gia: '500000-200000' }, cacDanhMuc).map((n) => n.khoa)).toEqual([
+      'tu-khoa',
+    ])
+    expect(cacNhanBoLoc(MAC_DINH, cacDanhMuc)).toEqual([])
+  })
+
+  test('nút "Bỏ từ khóa, giữ bộ lọc" chỉ khi có từ khóa và đang lọc danh mục hoặc giá', () => {
+    expect(coNutBoTuKhoa(dangLoc)).toBe(true)
+    expect(coNutBoTuKhoa({ ...MAC_DINH, tuKhoa: 'web', danhMuc: [99] })).toBe(true)
+    expect(coNutBoTuKhoa({ ...MAC_DINH, tuKhoa: 'web', gia: '300000-' })).toBe(true)
+    expect(coNutBoTuKhoa({ ...MAC_DINH, tuKhoa: 'web' })).toBe(false)
+    expect(coNutBoTuKhoa({ ...MAC_DINH, tuKhoa: 'web', gia: '500000-200000' })).toBe(false)
+    expect(coNutBoTuKhoa({ ...MAC_DINH, danhMuc: [1], gia: 'duoi-200' })).toBe(false)
   })
 })

@@ -5,6 +5,7 @@
 // câu "Không xác nhận được...", không có khối đơn khi không tìm thấy đơn).
 // Trang hết hạn: nút "Kiểm tra lại thanh toán" chỉ khi đơn tạo chưa quá 24 giờ (co_kiem_tra_lai), câu kết quả hiện ở
 // dải ngay dưới nút (mục 13.7, kế hoạch câu U7). kiemTraLai: { dangKiem, ketQua, kiemTra } của hooks/useKiemTraLai.js.
+// là trang hiện trạng thái đơn có thể là thành công/ thất bại hoặc hết hạn
 import { Link } from 'react-router-dom'
 import { dinhDangNgayGio } from '../../../../utils/dinhDang.js'
 import NhanTrangThaiDon from '../../../../components/nhan/NhanTrangThaiDon.jsx'

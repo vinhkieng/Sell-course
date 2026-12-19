@@ -23,6 +23,7 @@ function KhoiThongTinKhoa({ khoa, danhGia }) {
             <span>{dinhDangSo(khoa.so_bai)} bài học</span>
             <span>Người cung cấp: {tenCongKhai(khoa.ho_ten_nguoi_cung_cap)}</span>
             <span>{dinhDangSo(khoa.so_hoc_vien)} học viên</span>
+            
             {danhGia.so_danh_gia > 0 ? (
               <span>
                 <span className="ctk-sao">★</span>{' '}

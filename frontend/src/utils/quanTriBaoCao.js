@@ -31,8 +31,8 @@ export function chuNoiDungBiBaoCao(dong) {
   return `Bài ${soHaiChuSo(so)} - ${ten}${daXoa ? ' (đã xóa)' : ''}`
 }
 
-// Dòng nhỏ "N báo cáo" chỉ khi dòng có từ 2 phiếu (mục 20.3)
-export const chuSoBaoCao = (so) => (so >= 2 ? `${so} báo cáo` : null)
+// Dòng nhỏ "N báo cáo", dòng có 1 phiếu cũng hiện "1 báo cáo" (mục 20.3)
+export const chuSoBaoCao = (so) => `${so} báo cáo`
 
 // Trang chi tiết khóa của admin mở kèm mục bị báo cáo (Phần 19 mục 19.6): ?muc=bai-<id> hoặc ?muc=gioi-thieu
 export const duongMoKhoa = (dong) =>

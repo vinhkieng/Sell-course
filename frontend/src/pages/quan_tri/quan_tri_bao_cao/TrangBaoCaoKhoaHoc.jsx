@@ -71,49 +71,44 @@ function TrangBaoCaoKhoaHoc() {
         </tr>
       </thead>
       <tbody>
-        {cacDong.map((d) => {
-          const soBaoCao = chuSoBaoCao(d.so_bao_cao)
-          return (
-            <tr key={khoaDong(d)} className={d.bien_phap_xu_ly === null ? 'qtbc-cho' : undefined}>
-              <td>
-                <b>{d.ten_khoa_hoc}</b>
-              </td>
-              <td>
-                <div>{chuNoiDungBiBaoCao(d)}</div>
-                {soBaoCao && (
-                  <button type="button" className="qtbck-so-bao-cao" onClick={() => setDongXemPhieu(d)}>
-                    {soBaoCao}
-                  </button>
-                )}
-              </td>
-              <td>{d.ly_do}</td>
-              <td>
-                <div className="qtbc-cat-2-dong" title={d.ghi_chu ?? undefined}>
-                  {oTrong(d.ghi_chu)}
-                </div>
-              </td>
-              <td className="qtbc-ngay">{dinhDangNgay(d.ngay_gui)}</td>
-              <td>{oTrong(d.nguoi_xu_ly)}</td>
-              <td>
-                <NhanKetQuaBaoCao loai="khoa" bienPhap={d.bien_phap_xu_ly} />
-              </td>
-              <td>
-                {d.khoa_da_xoa ? (
-                  <span className="qtbck-khoa-xoa">Khóa đã bị xóa</span>
-                ) : (
-                  <Link
-                    className="nut-bang-qt"
-                    to={duongMoKhoa(d)}
-                    onClick={(e) => bamMoKhoa(e, d)}
-                    onAuxClick={(e) => e.button === 1 && bamMoKhoa(e, d)}
-                  >
-                    Mở khóa học
-                  </Link>
-                )}
-              </td>
-            </tr>
-          )
-        })}
+        {cacDong.map((d) => (
+          <tr key={khoaDong(d)} className={d.bien_phap_xu_ly === null ? 'qtbc-cho' : undefined}>
+            <td>
+              <b>{d.ten_khoa_hoc}</b>
+            </td>
+            <td>
+              <div>{chuNoiDungBiBaoCao(d)}</div>
+              <button type="button" className="qtbck-so-bao-cao" onClick={() => setDongXemPhieu(d)}>
+                {chuSoBaoCao(d.so_bao_cao)}
+              </button>
+            </td>
+            <td>{d.ly_do}</td>
+            <td>
+              <div className="qtbc-cat-2-dong" title={d.ghi_chu ?? undefined}>
+                {oTrong(d.ghi_chu)}
+              </div>
+            </td>
+            <td className="qtbc-ngay">{dinhDangNgay(d.ngay_gui)}</td>
+            <td>{oTrong(d.nguoi_xu_ly)}</td>
+            <td>
+              <NhanKetQuaBaoCao loai="khoa" bienPhap={d.bien_phap_xu_ly} />
+            </td>
+            <td>
+              {d.khoa_da_xoa ? (
+                <span className="qtbck-khoa-xoa">Khóa đã bị xóa</span>
+              ) : (
+                <Link
+                  className="nut-bang-qt"
+                  to={duongMoKhoa(d)}
+                  onClick={(e) => bamMoKhoa(e, d)}
+                  onAuxClick={(e) => e.button === 1 && bamMoKhoa(e, d)}
+                >
+                  Mở khóa học
+                </Link>
+              )}
+            </td>
+          </tr>
+        ))}
       </tbody>
     </>
   )

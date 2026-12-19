@@ -5,6 +5,7 @@
 // "Đáp án đúng"; chỉ có nút "Đóng", không làm bài được, không có điểm học viên.
 // layCauHoi(idBai): hàm gọi máy chủ trả { cau_hoi }, trang gọi tự chọn đường (giữ cố định bằng useCallback hoặc hàm ngoài
 // component để hộp không gọi lại máy chủ mỗi lần trang vẽ lại).
+// trang xem đáp án bài trắc nghiệm của chính nhà cung cấp và admin(Phần 15 mục 15.3) dùng HopKetQuaTracNghiem.jsx, không dùng HopXemTracNghiem.jsx.
 import { useEffect, useState } from 'react'
 import { useThongBao } from '../../hooks/useThongBao.js'
 import { nhanLoaiBai, soHaiChuSo } from '../../utils/chiTietKhoaHoc.js'
@@ -39,7 +40,7 @@ function HopXemTracNghiem({ bai, layCauHoi, onDong }) {
       onDong={onDong}
       cacNut={
         <button type="button" className="nut-vien" onClick={onDong}>
-          Đóng
+          Đóngg
         </button>
       }
     >

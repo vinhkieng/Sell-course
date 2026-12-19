@@ -13,7 +13,7 @@ Làm sau Phần 19.
 ## 20.3 Cách gom phiếu thành dòng (dùng cho cả hai trang)
 - Trang "Báo cáo khóa học" gom phiếu theo từng mục bị báo cáo: một bài (id_bai_hoc), hoặc phần giới thiệu của một khóa (id_khoa_hoc). Trang "Báo cáo đánh giá" gom theo từng đánh giá (id_danh_gia).
 - Trong một mục, các phiếu đang chờ (bien_phap_xu_ly NULL) gom thành một dòng "Chưa xử lý"; các phiếu đã xử lý gom thành dòng riêng theo từng kết quả. Vì vậy một mục có thể có một dòng chờ và một hoặc nhiều dòng đã xử lý (mỗi kết quả một dòng) cùng lúc.
-- Mỗi dòng hiện lý do, ghi chú, ngày gửi của phiếu mới nhất trong dòng, và dòng nhỏ "N báo cáo" khi dòng có từ 2 phiếu trở lên. Dòng xếp theo ngày gửi của phiếu mới nhất, mới nhất ở trên (dòng chữ "Mới nhất ở trên").
+- Mỗi dòng hiện lý do, ghi chú, ngày gửi của phiếu mới nhất trong dòng, và ở trang "Báo cáo khóa học" thêm dòng nhỏ "N báo cáo" (dòng chỉ có 1 phiếu cũng hiện "1 báo cáo"). Dòng xếp theo ngày gửi của phiếu mới nhất, mới nhất ở trên (dòng chữ "Mới nhất ở trên").
 - Ba lựa chọn lọc kèm số dòng: "Tất cả", "Chưa xử lý", "Đã xử lý". 20 dòng mỗi trang, dòng "Hiển thị 1-9 trên 9 mục bị báo cáo (20 dòng mỗi trang)" (đổi chữ theo bộ lọc như thiết kế).
 - Số tròn ở menu: "Báo cáo khóa học" = số dòng "Chưa xử lý"; "Báo cáo đánh giá" = số đánh giá đang có phiếu chờ.
 - Tên người trên hai trang và trong các hộp (Người viết, Người báo cáo, Người xử lý, Người ẩn) hiện họ tên kèm tên đăng nhập trong ngoặc, ví dụ "Nguyễn Văn An (anv01)"; họ tên trống (hoặc chỉ có dấu cách) thì chỉ hiện tên đăng nhập (ngoại lệ của Phần chung C10).

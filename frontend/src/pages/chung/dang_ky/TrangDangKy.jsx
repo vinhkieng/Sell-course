@@ -72,6 +72,7 @@ function TrangDangKy() {
       cauLon="Bắt đầu hành trình học của bạn."
       cauNho="Tạo tài khoản miễn phí và chọn khóa học đầu tiên của bạn."
     >
+      
       <form className="trang-dang-ky" onSubmit={guiDangKy} noValidate>
         <div>
           <h1>Tạo tài khoản</h1>

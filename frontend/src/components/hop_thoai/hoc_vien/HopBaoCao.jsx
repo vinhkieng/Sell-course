@@ -5,6 +5,7 @@
 // kế hoạch Phần 16 câu U4); báo cáo đánh giá thì ghi chú luôn không bắt buộc.
 // guiBaoCao({ ly_do, ghi_chu }) gọi máy chủ; gửi được thì onXong(); lỗi dưới ô hiện ngay trong hộp, lỗi khác (trạng thái
 // vừa đổi) chuyển cho onLoi(loi) để trang báo và tải lại (kế hoạch câu U5).
+// hộp báo cáo đánh giá và báo cáo khóa học
 import { useId, useState } from 'react'
 import HopThoai from '../HopThoai.jsx'
 import { GHI_CHU_BAO_CAO_TOI_DA, kiemLoiBaoCao } from '../../../utils/danhGiaBaoCao.js'

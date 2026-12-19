@@ -54,8 +54,8 @@ describe('Trang "Báo cáo khóa học" (mục 20.4)', () => {
     expect(chuNoiDungBiBaoCao({ bai: { so_thu_tu: 12, ten_bai_hoc: 'X', da_xoa: false } })).toBe('Bài 12 - X')
   })
 
-  test('"N báo cáo" chỉ khi từ 2 phiếu', () => {
-    expect(chuSoBaoCao(1)).toBe(null)
+  test('"N báo cáo", 1 phiếu cũng hiện', () => {
+    expect(chuSoBaoCao(1)).toBe('1 báo cáo')
     expect(chuSoBaoCao(2)).toBe('2 báo cáo')
     expect(chuSoBaoCao(15)).toBe('15 báo cáo')
   })

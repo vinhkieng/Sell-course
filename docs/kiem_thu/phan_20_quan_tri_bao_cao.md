@@ -89,7 +89,7 @@
 - Mục tiêu: giao diện đúng thiết kế.
 - Dữ liệu: như P20-01 và P20-06.
 - Các bước: mở /quan-tri/bao-cao-khoa-hoc; đổi bộ lọc; bấm chữ "3 báo cáo"; bấm chỗ khác trên dòng; bấm "Mở khóa học" ở dòng chưa xử lý; quay lại, bấm chuột giữa vào "Mở khóa học" của một dòng chưa xử lý khác.
-- Kết quả mong đợi: cột Khóa học, Nội dung bị báo cáo ("Bài 05 - <tên>" kèm "3 báo cáo", hoặc "Phần giới thiệu khóa học"), Lý do, Ghi chú (trống thì "-"), Ngày gửi, Trạng thái, Hành động; dòng "Mới nhất ở trên"; "Hiển thị 1-N trên M mục bị báo cáo (20 dòng mỗi trang)"; cột Người xử lý trước cột Trạng thái (dòng "Chưa xử lý" hiện "-", dòng đã xử lý hiện tên admin dạng "Họ tên (tên đăng nhập)", chưa có họ tên thì chỉ tên đăng nhập); bấm "3 báo cáo" mở hộp "Các báo cáo (3)" đủ 3 phiếu kèm cột Người xử lý, đóng hộp thì dòng vẫn "Chưa xử lý"; bấm chỗ khác trên dòng không làm gì; bấm "Mở khóa học" thì mở /quan-tri/khoa-hoc/<id>?muc=bai-<id>, quay lại thì dòng đổi "Không vi phạm", số tròn giảm; bấm chuột giữa thì thẻ mới mở trang chi tiết, thẻ cũ tự tải lại bảng, dòng đổi "Không vi phạm"; giống thiet_ke/quan_tri_bao_cao/bao_cao_khoa_hoc.html.
+- Kết quả mong đợi: cột Khóa học, Nội dung bị báo cáo ("Bài 05 - <tên>" kèm "3 báo cáo", hoặc "Phần giới thiệu khóa học" kèm "1 báo cáo"), Lý do, Ghi chú (trống thì "-"), Ngày gửi, Trạng thái, Hành động; dòng "Mới nhất ở trên"; "Hiển thị 1-N trên M mục bị báo cáo (20 dòng mỗi trang)"; cột Người xử lý trước cột Trạng thái (dòng "Chưa xử lý" hiện "-", dòng đã xử lý hiện tên admin dạng "Họ tên (tên đăng nhập)", chưa có họ tên thì chỉ tên đăng nhập); bấm "3 báo cáo" mở hộp "Các báo cáo (3)" đủ 3 phiếu kèm cột Người xử lý, đóng hộp thì dòng vẫn "Chưa xử lý"; bấm chỗ khác trên dòng không làm gì; bấm "Mở khóa học" thì mở /quan-tri/khoa-hoc/<id>?muc=bai-<id>, quay lại thì dòng đổi "Không vi phạm", số tròn giảm; bấm chuột giữa thì thẻ mới mở trang chi tiết, thẻ cũ tự tải lại bảng, dòng đổi "Không vi phạm"; giống thiet_ke/quan_tri_bao_cao/bao_cao_khoa_hoc.html.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 20 mục 20.3, 20.4, 20.8
 
@@ -120,8 +120,8 @@
 ## P20-15 Hộp "Các báo cáo (N)" ở trang "Báo cáo khóa học"
 - Mục tiêu: xem đủ các phiếu của một dòng, không đổi kết quả.
 - Dữ liệu: như P20-01.
-- Các bước: gọi GET /api/quan-tri/bao-cao-khoa-hoc (tự động); mở trang, bấm chữ "3 báo cáo" (bấm tay).
-- Kết quả mong đợi: dòng bài 05 "Chưa xử lý" có danh sách 3 phiếu (tên người báo cáo, lý do, ghi chú, ngày), dòng "Không vi phạm" có danh sách 1 phiếu, không có phiếu của dòng khác; hộp có tiêu đề "Các báo cáo (3)", dòng "Khóa học", "Nội dung bị báo cáo", bảng Người báo cáo, Lý do, Ghi chú (trống thì "-"), Ngày gửi, nút ✕ và "Đóng"; đóng hộp thì 3 phiếu vẫn "Chưa xử lý".
+- Các bước: gọi GET /api/quan-tri/bao-cao-khoa-hoc (tự động); mở trang, bấm chữ "3 báo cáo", đóng hộp, bấm chữ "1 báo cáo" ở dòng phần giới thiệu (bấm tay).
+- Kết quả mong đợi: dòng bài 05 "Chưa xử lý" có danh sách 3 phiếu (tên người báo cáo, lý do, ghi chú, ngày), dòng "Không vi phạm" có danh sách 1 phiếu, không có phiếu của dòng khác; hộp có tiêu đề "Các báo cáo (3)", dòng "Khóa học", "Nội dung bị báo cáo", bảng Người báo cáo, Lý do, Ghi chú (trống thì "-"), Ngày gửi, nút ✕ và "Đóng"; đóng hộp thì 3 phiếu vẫn "Chưa xử lý"; bấm "1 báo cáo" mở hộp "Các báo cáo (1)" cùng các phần như trên với đúng 1 phiếu, đóng hộp thì phiếu vẫn "Chưa xử lý".
 - Cách kiểm: Tự động (dữ liệu) và bấm tay (hộp)
 - Nguồn: Phần 20 mục 20.4, 20.6
 

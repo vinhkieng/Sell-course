@@ -1,6 +1,7 @@
 // Đầu trang "Quản trị": dùng ở khu quản trị (KhungQuanTri) và trang hồ sơ của admin (Phần chung C9).
 // Menu ảnh đại diện bấm thì mở, bấm ra ngoài, phím Esc hoặc bấm một mục thì đóng, giống đầu trang công khai
 // (kế hoạch Phần 18, việc thêm).
+// bấm vào avataer của quản trị viên thì mở menu, bấm ra ngoài, phím Esc hoặc bấm một mục thì đóng. Menu có các mục: Trang quản trị, Hồ sơ, Đăng xuất.
 import { useCallback, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDongKhiBamNgoai } from '../../../hooks/useDongKhiBamNgoai.js'

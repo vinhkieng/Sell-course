@@ -1,5 +1,7 @@
 // Khung khu quản trị: đầu trang "Quản trị" và menu dọc 9 mục, không có chân trang (Phần chung C9).
+
 // Theo thiet_ke/quan_tri_khoa_hoc/danh_sach_khoa_hoc.html.
+//thanh menu dọc bên trái có 9 mục, mỗi mục có chữ, hình, số tròn (trường trong GET /api/quan-tri/so-cho-xu-ly), kiểu số tròn. Mục thứ 9 không có trong các màn thiết kế (Phần 25 mục 25.3): hình ảnh có núi và mặt trời, không có số tròn. Mục thứ 7 là "Yêu cầu rút tiền" (Phần 25 mục 25.3). Mục thứ 8 là "Chính sách" (Phần 25 mục 25.3). Mục thứ 9 là "Banner" (Phần 25 mục 25.3).
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { laySoChoXuLy } from '../../../api/khungTrang.js'

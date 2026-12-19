@@ -4,6 +4,7 @@
 // Mã đơn, Trạng thái, Ngày đặt, Ngày thanh toán ("Chưa thanh toán"), Phương thức, "Mã giao dịch VNPay" ("Chưa có"),
 // "Thông tin người đặt" lấy từ hồ sơ hiện tại (ghi chú hiện đủ, kế hoạch câu U7), các khóa kèm giá lúc mua và nhãn
 // "Đã hoàn tiền", "Tổng tiền", nút "Quay lại lịch sử đơn hàng". Không có nguồn bán và mức chia.
+// là trang bấm từ lịch sử đơn hàng/chi tiết xem chi tiết đơn hàng đã giao dịch du thành công hay thất bại hay hết hạn
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useThongBao } from '../../../hooks/useThongBao.js'
@@ -66,7 +67,9 @@ function TrangChiTietDonHang() {
             <DongThongTin nhan="Số điện thoại">{don.nguoi_dat.so_dien_thoai}</DongThongTin>
             {don.ghi_chu && <DongThongTin nhan="Ghi chú">{don.ghi_chu}</DongThongTin>}
           </div>
+
         </KhungThongTinDon>
+        
         <div className="ctdh-nut">
           <Link to="/ho-so#lich-su-don-hang" className="nut-vien">
             Quay lại lịch sử đơn hàng

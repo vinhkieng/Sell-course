@@ -5,6 +5,7 @@
 // là mất. Chủ khóa và admin: danh sách câu hỏi kèm đáp án đúng qua đường xem của Phần 11 (kế hoạch câu U2, K4), không
 // làm bài, không tạo lượt.
 // Máy chủ trả 404 (mất quyền học giữa chừng) thì gọi onMatQuyen để trang học tải lại và đi theo Phần 14 mục 14.3.
+// màn xem đáp án của học viên
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { batDauLamBai, layTracNghiem } from '../../../../api/tracNghiem.js'
 import { layTracNghiemXem } from '../../../../api/chiTietKhoaHoc.js'

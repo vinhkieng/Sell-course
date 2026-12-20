@@ -21,22 +21,23 @@ import { thongTinNguoiXem } from '../khung_trang/khungTrang.xuLy.js';
 // ==========================================
 // DÙNG CHUNG: CÂU BÁO VÀ HÀM PHỤ
 // Các câu báo đúng nguyên văn Phần 3. Lỗi của trang xác nhận hiện chữ đỏ dưới ô mã.
+// Phần có export được trang đổi Gmail (Phần 5) dùng lại.
 // ==========================================
 const SAI_TEN_MAT_KHAU = 'Tên đăng nhập hoặc mật khẩu không đúng';
-const GUI_MA_QUA_NHIEU = 'Bạn đã yêu cầu gửi mã quá nhiều lần. Vui lòng thử lại sau.';
-const MA_KHONG_DUNG = 'Mã xác nhận không đúng.';
-const MA_HET_HAN = 'Mã đã hết hạn, vui lòng bấm Gửi lại mã.';
-const MA_SAI_QUA_NHIEU = 'Bạn đã nhập sai quá nhiều lần, vui lòng bấm Gửi lại mã.';
+export const GUI_MA_QUA_NHIEU = 'Bạn đã yêu cầu gửi mã quá nhiều lần. Vui lòng thử lại sau.';
+export const MA_KHONG_DUNG = 'Mã xác nhận không đúng.';
+export const MA_HET_HAN = 'Mã đã hết hạn, vui lòng bấm Gửi lại mã.';
+export const MA_SAI_QUA_NHIEU = 'Bạn đã nhập sai quá nhiều lần, vui lòng bấm Gửi lại mã.';
 
 // Tên không tồn tại vẫn so với một bản băm giả, để thời gian trả lời như khi sai mật khẩu
 const BAM_GIA = bcrypt.hashSync('000000', 10);
 
-const loiMa = (cau) => loi400(cau, { cacO: { ma: cau } });
+export const loiMa = (cau) => loi400(cau, { cacO: { ma: cau } });
 const khongCoLuotCho = () =>
   loi400('Không có lượt đăng nhập đang chờ xác nhận.', { ma: 'KHONG_CO_LUOT_CHO_XAC_NHAN' });
 
 // "an01@gmail.com" thành "a***@gmail.com"
-function cheGmail(gmail) {
+export function cheGmail(gmail) {
   const [ten, mien] = gmail.split('@');
   return `${ten[0]}***@${mien}`;
 }

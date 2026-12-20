@@ -31,21 +31,24 @@ export const SO_THONG_BAO_TRONG_CHUONG = 5;
 export const SO_THONG_BAO_MOI_TRANG = 10; // trang Thông báo (Phần 18)
 
 // Bộ đếm trong bộ nhớ (Phần chung C13)
-export const SAI_THEO_TEN_TOI_DA = 5; // sai 5 lần liên tiếp theo tên đăng nhập
-export const CHAN_THEO_TEN_PHUT = 5; // thì chặn tên đó 5 phút
+export const SAI_THEO_TEN_TOI_DA = 5; // sai 5 lần liên tiếp theo tên đăng nhập, hoặc mật khẩu hiện tại khi đổi mật khẩu (Phần 5)
+export const CHAN_THEO_TEN_PHUT = 5; // thì chặn tên đó (hoặc trang đổi mật khẩu của tài khoản đó) 5 phút
 export const SAI_THEO_IP_TOI_DA = 20; // 20 lần sai theo địa chỉ IP
 export const KHUNG_DEM_SAI_THEO_IP_PHUT = 15; // trong 15 phút
 export const CHAN_THEO_IP_PHUT = 15; // thì chặn địa chỉ đó 15 phút
-export const GUI_MA_XAC_NHAN_TOI_DA = 5; // tối đa 5 lần gửi mã xác nhận đăng nhập
+export const GUI_MA_XAC_NHAN_TOI_DA = 5; // tối đa 5 lần gửi mã xác nhận đăng nhập, hoặc mã đổi Gmail (đếm riêng, Phần 5)
 export const KHUNG_GUI_MA_XAC_NHAN_GIO = 1; // trong 1 giờ
 
-// Mã 6 chữ số gửi qua Gmail: xác nhận địa chỉ mạng (Phần 3 mục 3.4) và đặt lại mật khẩu (Phần 4 mục 4.4)
+// Mã 6 chữ số gửi qua Gmail: xác nhận địa chỉ mạng (Phần 3 mục 3.4), đặt lại mật khẩu (Phần 4 mục 4.4), đổi Gmail (Phần 5 mục 5.4)
 export const HIEU_LUC_MA_XAC_NHAN_PHUT = 10;
 export const NHAP_MA_SAI_TOI_DA = 5;
 export const GIAY_CHO_GUI_LAI_MA = 60;
 
 // Ảnh đại diện (Phần 5 mục 5.4)
 export const ANH_DAI_DIEN_TOI_DA_MB = 2;
+
+// Đổi mật khẩu, đổi Gmail (Phần 5 mục 5.4): qua bước 1 rồi thì có 10 phút để làm bước 2
+export const HAN_LAM_BUOC_2_PHUT = 10;
 
 // Tên danh mục (Phần 6 mục 6.4, ràng buộc ck_danh_muc_ten trong file SQL)
 export const TEN_DANH_MUC_TOI_THIEU = 2;

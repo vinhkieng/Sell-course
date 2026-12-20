@@ -1,13 +1,12 @@
-// Luật của trang hồ sơ (Phần 5): xem, sửa thông tin, đổi ảnh đại diện, đổi mật khẩu, thông tin hợp đồng admin.
+// Luật của trang hồ sơ (Phần 5): xem, sửa thông tin, đổi ảnh đại diện, thông tin hợp đồng admin.
 // Số CCCD chỉ trả cho chính admin đó và không bao giờ ghi vào nhật ký (C2).
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import bcrypt from 'bcrypt';
 import config from '../../config.js';
 import { VAI_TRO } from '../../constants/vaiTro.js';
 import { withTransaction } from '../../database/db.js';
-import { loi400, loi409 } from '../../lib/httpError.js';
+import { loi400 } from '../../lib/httpError.js';
 import { loaiFile } from '../../lib/loaiFile.js';
 import { NGAY_SINH_SAI } from './hoSo.kiemTra.js';
 import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js';
@@ -23,9 +22,8 @@ import * as heThongRepo from '../../repositories/heThongRepository.js';
 export const ANH_SAI = 'Ảnh phải là jpg hoặc png, tối đa 2MB';
 const CO_DON_HANG = 'Bạn đã có đơn hàng nên cần giữ họ tên và số điện thoại.';
 const DA_DANG_KHOA = 'Đã đăng khóa học nên không đổi được họ tên và số điện thoại.';
-const GMAIL_DA_DUNG = 'Gmail này đã được sử dụng';
 
-const loiCacO = (cacO, taoLoi = loi400) => taoLoi(Object.values(cacO)[0], { cacO });
+const loiCacO = (cacO) => loi400(Object.values(cacO)[0], { cacO });
 
 // ==========================================
 // CHỨC NĂNG: XEM HỒ SƠ VÀ THÔNG TIN HỢP ĐỒNG ADMIN (Phần 5)
@@ -56,7 +54,7 @@ export async function xemHoSo(idNguoiDung) {
 // CHỨC NĂNG: SỬA THÔNG TIN CÁ NHÂN (Phần 5)
 // PUT /api/ho-so. nd: người đang đăng nhập (req.nguoiDung). duLieu đã qua schemaCapNhatHoSo.
 // Câu báo: "Bạn đã có đơn hàng nên cần giữ họ tên và số điện thoại.",
-// "Đã đăng khóa học nên không đổi được họ tên và số điện thoại.", "Gmail này đã được sử dụng".
+// "Đã đăng khóa học nên không đổi được họ tên và số điện thoại."
 // ==========================================
 export async function capNhatHoSo(nd, duLieu) {
   const hoTen = duLieu.ho_ten || null;
@@ -81,33 +79,19 @@ export async function capNhatHoSo(nd, duLieu) {
   if (Object.keys(cacO).length > 0) throw loiCacO(cacO);
 
   // ==========================================
-  // BƯỚC 2: CHẶN GMAIL TRÙNG NGƯỜI KHÁC
-  // ==========================================
-  const trung = await nguoiDungRepo.timTheoGmail(duLieu.gmail);
-  if (trung && trung.id !== nd.id) throw loiCacO({ gmail: GMAIL_DA_DUNG }, loi409);
-
-  // ==========================================
-  // BƯỚC 3: GHI THÔNG TIN TRONG MỘT GIAO DỊCH
+  // BƯỚC 2: GHI THÔNG TIN TRONG MỘT GIAO DỊCH
   // Học viên ghi thêm nghề nghiệp, ngày sinh.
   // ==========================================
-  try {
-    await withTransaction(async (conn) => {
-      await nguoiDungRepo.capNhatThongTin(nd.id, { hoTen, gmail: duLieu.gmail, soDienThoai }, conn);
-      if (nd.vai_tro === VAI_TRO.HOC_VIEN) {
-        await nguoiDungRepo.capNhatHocVien(
-          nd.id_hoc_vien,
-          { ngheNghiep: duLieu.nghe_nghiep || null, ngaySinh: duLieu.ngay_sinh || null },
-          conn,
-        );
-      }
-    });
-  } catch (loi) {
-    // Người khác vừa lấy Gmail này ngay trước đó
-    if (loi.code === 'ER_DUP_ENTRY' && loi.message.includes('uq_nguoi_dung_gmail')) {
-      throw loiCacO({ gmail: GMAIL_DA_DUNG }, loi409);
+  await withTransaction(async (conn) => {
+    await nguoiDungRepo.capNhatThongTin(nd.id, { hoTen, soDienThoai }, conn);
+    if (nd.vai_tro === VAI_TRO.HOC_VIEN) {
+      await nguoiDungRepo.capNhatHocVien(
+        nd.id_hoc_vien,
+        { ngheNghiep: duLieu.nghe_nghiep || null, ngaySinh: duLieu.ngay_sinh || null },
+        conn,
+      );
     }
-    throw loi;
-  }
+  });
   return xemHoSo(nd.id);
 }
 
@@ -135,19 +119,4 @@ export async function doiAnhDaiDien(nd, file) {
     await fs.rm(path.join(config.thuMucLuuTru, 'anh_dai_dien', path.basename(nd.anh_dai_dien)), { force: true });
   }
   return { anh_dai_dien: `/api/anh/${duongDanMoi}` };
-}
-
-// ==========================================
-// CHỨC NĂNG: ĐỔI MẬT KHẨU (Phần 5)
-// POST /api/ho-so/doi-mat-khau (ba ô đã qua schemaDoiMatKhau). Sai mật khẩu hiện tại không bị chặn.
-// Câu báo: "Mật khẩu hiện tại không đúng", "Mật khẩu mới trùng với mật khẩu cũ, vui lòng nhập mật khẩu khác".
-// ==========================================
-export async function doiMatKhau(nd, { mat_khau_hien_tai: hienTai, mat_khau_moi: moi }) {
-  if (!(await bcrypt.compare(hienTai, await nguoiDungRepo.layMatKhauDaBam(nd.id)))) {
-    throw loiCacO({ mat_khau_hien_tai: 'Mật khẩu hiện tại không đúng' });
-  }
-  if (moi === hienTai) {
-    throw loiCacO({ mat_khau_moi: 'Mật khẩu mới trùng với mật khẩu cũ, vui lòng nhập mật khẩu khác' });
-  }
-  await nguoiDungRepo.capNhatMatKhau(nd.id, await bcrypt.hash(moi, 10));
 }

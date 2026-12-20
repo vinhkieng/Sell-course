@@ -31,6 +31,8 @@ const TrangXacNhanDangNhap = taiKhiCan(() => import('../pages/chung/dang_nhap/Tr
 const TrangQuenMatKhau = taiKhiCan(() => import('../pages/chung/quen_mat_khau/TrangQuenMatKhau.jsx'))
 const TrangDatLaiMatKhau = taiKhiCan(() => import('../pages/chung/quen_mat_khau/TrangDatLaiMatKhau.jsx'))
 const TrangHoSo = taiKhiCan(() => import('../pages/chung/ho_so/TrangHoSo.jsx'))
+const TrangDoiMatKhau = taiKhiCan(() => import('../pages/chung/doi_mat_khau/TrangDoiMatKhau.jsx'))
+const TrangDoiGmail = taiKhiCan(() => import('../pages/chung/doi_gmail/TrangDoiGmail.jsx'))
 const TrangGioHang = taiKhiCan(() => import('../pages/chung/gio_hang/TrangGioHang.jsx'))
 const TrangThongTinDonHang = taiKhiCan(() => import('../pages/hoc_vien/dat_hang_thanh_toan/TrangThongTinDonHang.jsx'))
 const TrangKetQuaThanhToan = taiKhiCan(() => import('../pages/hoc_vien/dat_hang_thanh_toan/TrangKetQuaThanhToan.jsx'))
@@ -150,6 +152,23 @@ function AppRouter() {
           element={
             <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN, VAI_TRO.NGUOI_CUNG_CAP, VAI_TRO.ADMIN]}>
               <TrangHoSo />
+            </ChanTheoVaiTro>
+          }
+        />
+        {/* Hai trang mở từ menu hồ sơ, khung như trang đăng nhập (Phần 5 mục 5.3) */}
+        <Route
+          path="doi-mat-khau"
+          element={
+            <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN, VAI_TRO.NGUOI_CUNG_CAP, VAI_TRO.ADMIN]}>
+              <TrangDoiMatKhau />
+            </ChanTheoVaiTro>
+          }
+        />
+        <Route
+          path="doi-gmail"
+          element={
+            <ChanTheoVaiTro vaiTro={[VAI_TRO.HOC_VIEN, VAI_TRO.NGUOI_CUNG_CAP, VAI_TRO.ADMIN]}>
+              <TrangDoiGmail />
             </ChanTheoVaiTro>
           }
         />

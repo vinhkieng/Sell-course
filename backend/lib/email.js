@@ -1,4 +1,4 @@
-// Gửi email bằng nodemailer qua Gmail của website (Phần chung C14). Phần 3 và Phần 4 dùng.
+// Gửi email bằng nodemailer qua Gmail của website (Phần chung C14). Phần 3, 4 và đổi Gmail (Phần 5) dùng.
 // Khi chạy kiểm thử thì không gửi thật mà bỏ thư vào hộp thư giả để kiểm thử đọc được.
 import nodemailer from 'nodemailer';
 import config from '../config.js';

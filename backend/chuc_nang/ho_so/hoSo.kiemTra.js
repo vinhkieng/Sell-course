@@ -1,6 +1,5 @@
 // Luật kiểm dữ liệu gửi lên của trang hồ sơ (Phần 5 mục 5.4, 5.7). Câu lỗi đúng nguyên văn đặc tả.
 import { z } from 'zod';
-import { oGmail, oMatKhau } from '../dang_ky/dangKy.kiemTra.js';
 import { CHU_VIET } from '../../lib/chuViet.js';
 
 const HO_TEN_SAI = 'Họ tên từ 2 đến 100 ký tự, chỉ gồm chữ và dấu cách';
@@ -19,12 +18,12 @@ function ngayCoThat(chu) {
   return !Number.isNaN(ngay.getTime()) && ngay.toISOString().slice(0, 10) === chu && chu >= '1900-01-01';
 }
 
+// Gmail không nhận ở đây, gửi kèm thì bị bỏ qua; đổi Gmail ở chuc_nang/doi_gmail
 export const schemaCapNhatHoSo = z.object({
   // Chuẩn hóa dấu tiếng Việt (NFC) rồi bỏ khoảng trắng thừa ở đầu, cuối và giữa
   ho_ten: oChu(HO_TEN_SAI)
     .transform((v) => v.normalize('NFC').replace(/\s+/g, ' ').trim())
     .refine((v) => v === '' || HO_TEN_DUNG.test(v), HO_TEN_SAI),
-  gmail: oGmail,
   so_dien_thoai: oChu(SDT_SAI)
     .trim()
     .refine((v) => v === '' || /^0\d{9}$/.test(v), SDT_SAI),
@@ -37,15 +36,3 @@ export const schemaCapNhatHoSo = z.object({
     .optional()
     .default(''),
 });
-
-export const schemaDoiMatKhau = z
-  .object({
-    mat_khau_hien_tai: oChu('Vui lòng nhập mật khẩu').min(1, 'Vui lòng nhập mật khẩu'),
-    mat_khau_moi: oMatKhau,
-    xac_nhan: oChu('Vui lòng nhập lại mật khẩu').min(1, 'Vui lòng nhập lại mật khẩu'),
-  })
-  .refine((d) => d.mat_khau_moi === d.xac_nhan, {
-    path: ['xac_nhan'],
-    message: 'Mật khẩu nhập lại không khớp',
-    when: () => true,
-  });

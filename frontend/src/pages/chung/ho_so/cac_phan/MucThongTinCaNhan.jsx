@@ -20,7 +20,6 @@ const ANH_SAI = 'Ảnh phải là jpg hoặc png, tối đa 2MB'
 // Giá trị các ô lấy từ hồ sơ đang lưu (nút "Hủy" cũng trả về đây)
 const oTuHoSo = (hs) => ({
   ho_ten: hs.ho_ten ?? '',
-  gmail: hs.gmail,
   so_dien_thoai: hs.so_dien_thoai ?? '',
   nghe_nghiep: hs.nghe_nghiep ?? '',
   ngay_sinh: ngayLuuSangHienThi(hs.ngay_sinh),
@@ -125,14 +124,8 @@ function MucThongTinCaNhan({ hoSo, setHoSo }) {
             disabled={khoaHoTen}
             onChange={(e) => doi('ho_ten', e.target.value)}
           />
-          <ONhapChung
-            nhan="Gmail"
-            loi={loi.gmail}
-            type="email"
-            placeholder="ten@gmail.com"
-            value={form.gmail}
-            onChange={(e) => doi('gmail', e.target.value)}
-          />
+          {/* Chỉ xem, đổi ở trang /doi-gmail */}
+          <ONhapChung nhan="Gmail" value={hoSo.gmail} disabled />
           <ONhapChung
             nhan="Số điện thoại"
             loi={loi.so_dien_thoai}

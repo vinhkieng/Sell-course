@@ -1,5 +1,5 @@
 // Khung trang hồ sơ (Phần chung C2, Phần 5 mục 5.3): tiêu đề "Hồ sơ cá nhân", menu trái theo vai trò, các mục bên phải.
-// Bấm một mục thì TuCuonTrang cuộn tới neo (Phần chung C7). Mục được tô là mục ứng với neo đang mở,
+// Bấm một mục thì TuCuonTrang cuộn tới neo (Phần chung C7); "Đổi mật khẩu", "Đổi Gmail" mở trang riêng. Mục được tô là mục ứng với neo đang mở,
 // không có neo thì "Thông tin cá nhân". Theo thiet_ke/ho_so/.
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
@@ -9,24 +9,28 @@ import AnhDaiDien from '../anh/AnhDaiDien.jsx'
 import './KhungHoSo.css'
 
 const THONG_TIN = ['thong-tin-ca-nhan', 'Thông tin cá nhân']
-const DOI_MAT_KHAU = ['doi-mat-khau', 'Đổi mật khẩu']
+// Mục bắt đầu bằng "/" là trang riêng, còn lại là neo trong trang hồ sơ
+const TRANG_RIENG = [
+  ['/doi-mat-khau', 'Đổi mật khẩu'],
+  ['/doi-gmail', 'Đổi Gmail'],
+]
 
 const MUC_HO_SO = {
   [VAI_TRO.HOC_VIEN]: [
     THONG_TIN,
-    DOI_MAT_KHAU,
+    ...TRANG_RIENG,
     ['khoa-hoc-cua-toi', 'Khóa học của tôi'],
     ['tien-do-hoc', 'Tiến độ học'],
     ['lich-su-don-hang', 'Lịch sử đơn hàng'],
   ],
   [VAI_TRO.NGUOI_CUNG_CAP]: [
     THONG_TIN,
-    DOI_MAT_KHAU,
+    ...TRANG_RIENG,
     ['quan-ly-khoa-hoc', 'Quản lý khóa học'],
     ['vi', 'Ví'],
     ['rut-tien', 'Rút tiền'],
   ],
-  [VAI_TRO.ADMIN]: [THONG_TIN, ['thong-tin-hop-dong', 'Thông tin hợp đồng'], DOI_MAT_KHAU],
+  [VAI_TRO.ADMIN]: [THONG_TIN, ['thong-tin-hop-dong', 'Thông tin hợp đồng'], ...TRANG_RIENG],
 }
 
 function KhungHoSo({ children }) {
@@ -49,7 +53,7 @@ function KhungHoSo({ children }) {
           <div className="khs-nhom">Tài khoản</div>
           <nav>
             {MUC_HO_SO[nguoiDung.vai_tro].map(([neo, chu]) => (
-              <Link key={neo} to={`/ho-so#${neo}`} className={neo === neoDangMo ? 'on' : undefined}>
+              <Link key={neo} to={neo.startsWith('/') ? neo : `/ho-so#${neo}`} className={neo === neoDangMo ? 'on' : undefined}>
                 {chu}
               </Link>
             ))}

@@ -14,7 +14,6 @@ import KhungCongKhai from '../../../components/khung_trang/KhungCongKhai.jsx'
 import DauTrangQuanTri from '../../../components/khung_trang/quan_tri/DauTrangQuanTri.jsx'
 import KhungHoSo from '../../../components/khung_trang/KhungHoSo.jsx'
 import MucThongTinCaNhan from './cac_phan/MucThongTinCaNhan.jsx'
-import MucDoiMatKhau from './cac_phan/MucDoiMatKhau.jsx'
 import MucHopDong from './cac_phan/quan_tri/thong_tin_hop_dong/MucHopDong.jsx'
 import MucQuanLyKhoaHoc from './cac_phan/nguoi_cung_cap/quan_ly_khoa_hoc/MucQuanLyKhoaHoc.jsx'
 import MucLichSuDonHang from './cac_phan/hoc_vien/lich_su_don_hang/MucLichSuDonHang.jsx'
@@ -58,7 +57,6 @@ function TrangHoSo() {
         <>
           <MucThongTinCaNhan hoSo={hoSo} setHoSo={setHoSo} />
           {laAdmin && <MucHopDong hoSo={hoSo} />}
-          <MucDoiMatKhau />
           {nguoiDung.vai_tro === VAI_TRO.NGUOI_CUNG_CAP && (
             <>
               <MucQuanLyKhoaHoc hoSo={hoSo} />

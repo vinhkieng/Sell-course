@@ -1,7 +1,7 @@
 # Tra cứu chức năng: chức năng X nằm ở file nào
 
 File này dùng để tra nhanh: khi được hỏi "chức năng X nằm ở đâu" thì mở đúng mục bên dưới, rồi mở đúng file.
-Có 44 chức năng đã làm (Phần 1 đến Phần 16), xếp theo thứ tự người dùng gặp.
+Có 45 chức năng đã làm (Phần 1 đến Phần 16), xếp theo thứ tự người dùng gặp.
 
 Mỗi chức năng có một thư mục mang tên chức năng ở cả hai bên:
 - Frontend: thư mục trang trong frontend > src > pages (ví dụ frontend > src > pages > chung > dang_nhap) và một file gọi máy chủ cùng tên trong frontend > src > api (ví dụ dangNhap.js).
@@ -166,7 +166,7 @@ Ngoài 7 bước, mọi lần gửi lên máy chủ còn đi qua hai chỗ dùng
   - nguoi_dung: lưu mật khẩu mới.
 
 ## Hồ sơ cá nhân
-- Người dùng làm gì: Mở trang hồ sơ, sửa họ tên, Gmail, số điện thoại (học viên có thêm nghề nghiệp, ngày sinh) rồi bấm nút Lưu thay đổi.
+- Người dùng làm gì: Mở trang hồ sơ, sửa họ tên, số điện thoại (học viên có thêm nghề nghiệp, ngày sinh) rồi bấm nút Lưu thay đổi. Ô Gmail chỉ để xem, đổi ở trang Đổi Gmail.
 - Địa chỉ trang: /ho-so (mục #thong-tin-ca-nhan)
 - Chữ trên trang để tìm bằng Ctrl+Shift+F: "Thông tin cá nhân", "Đã cập nhật thông tin", "Bạn đã có đơn hàng nên cần giữ họ tên và số điện thoại."
 - Thư mục trang: frontend > src > pages > chung > ho_so
@@ -178,16 +178,16 @@ Ngoài 7 bước, mọi lần gửi lên máy chủ còn đi qua hai chỗ dùng
 | 1. Trang nhìn thấy | MucThongTinCaNhan.jsx | frontend > src > pages > chung > ho_so > cac_phan | `async function luu` | Vẽ mục Thông tin cá nhân và gửi các ô đã sửa khi bấm Lưu thay đổi. |
 | 2. Gửi lên máy chủ | hoSo.js | frontend > src > api | `export const capNhatHoSo` | Gửi thông tin đã sửa lên máy chủ. |
 | 3. Địa chỉ API (duongDan) | hoSo.duongDan.js | backend > chuc_nang > ho_so | `router.put('/ho-so'` | Đưa yêu cầu sửa hồ sơ tới đúng chỗ xử lý, chỉ nhận người đã đăng nhập (chặn ở tatCaDuongDan.js). |
-| 4. Kiểm dữ liệu (kiemTra) | hoSo.kiemTra.js | backend > chuc_nang > ho_so | `export const schemaCapNhatHoSo` | Kiểm họ tên, Gmail, số điện thoại 10 chữ số, nghề nghiệp, ngày sinh có thật. |
+| 4. Kiểm dữ liệu (kiemTra) | hoSo.kiemTra.js | backend > chuc_nang > ho_so | `export const schemaCapNhatHoSo` | Kiểm họ tên, số điện thoại 10 chữ số, nghề nghiệp, ngày sinh có thật. |
 | 5. Nhận yêu cầu (nhanYeuCau) | hoSo.nhanYeuCau.js | backend > chuc_nang > ho_so | `export async function capNhat` | Nhận yêu cầu, giao cho phần luật, trả lại hồ sơ mới. |
-| 6. Luật nghiệp vụ (xuLy) | hoSo.xuLy.js | backend > chuc_nang > ho_so | `export async function capNhatHoSo` | Không cho xóa trống họ tên, số điện thoại khi đã có đơn hàng hoặc đã đăng khóa, chặn Gmail trùng người khác. |
-| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function capNhatThongTin` (học viên thêm `export async function capNhatHocVien`) | Ghi họ tên, Gmail, số điện thoại; học viên ghi thêm nghề nghiệp, ngày sinh. |
+| 6. Luật nghiệp vụ (xuLy) | hoSo.xuLy.js | backend > chuc_nang > ho_so | `export async function capNhatHoSo` | Không cho xóa trống họ tên, số điện thoại khi đã có đơn hàng, không cho đổi hai ô đó khi đã đăng khóa. |
+| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function capNhatThongTin` (học viên thêm `export async function capNhatHocVien`) | Ghi họ tên, số điện thoại; học viên ghi thêm nghề nghiệp, ngày sinh. |
 
 - File phụ: TrangHoSo.jsx (frontend > src > pages > chung > ho_so) mở trang và đọc hồ sơ từ máy chủ, tìm `layHoSo().then`; phía máy chủ đi qua `router.get('/ho-so'` (hoSo.duongDan.js), `export async function xem` (hoSo.nhanYeuCau.js), `export async function xemHoSo` (hoSo.xuLy.js).
 - File phụ: kiemTraHoSo.js (frontend > src > utils) kiểm các ô ngay trên trang trước khi gửi, tìm `export function kiemTraThongTin`.
 - File phụ: donHangRepository.js (xem học viên có đơn chưa, tìm `hocVienCoDonHang`) và khoaHocRepository.js (xem người cung cấp đã đăng khóa chưa, tìm `nguoiCungCapDaDangKhoa`), cùng thư mục backend > repositories.
 - Bảng database dùng:
-  - nguoi_dung: lưu họ tên, Gmail, số điện thoại.
+  - nguoi_dung: lưu họ tên, số điện thoại.
   - hoc_vien: lưu nghề nghiệp, ngày sinh của học viên.
   - don_hang: chỉ đọc, để biết học viên đã có đơn hàng chưa.
   - khoa_hoc: chỉ đọc, để biết người cung cấp đã đăng khóa chưa.
@@ -217,26 +217,51 @@ Ngoài 7 bước, mọi lần gửi lên máy chủ còn đi qua hai chỗ dùng
   - nguoi_dung: lưu đường dẫn ảnh đại diện (cột anh_dai_dien).
 
 ## Đổi mật khẩu
-- Người dùng làm gì: Ở trang hồ sơ, gõ mật khẩu hiện tại, mật khẩu mới, xác nhận mật khẩu mới rồi bấm nút Đổi mật khẩu.
-- Địa chỉ trang: /ho-so (mục #doi-mat-khau)
-- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Xác nhận mật khẩu mới", "Đã đổi mật khẩu", "Mật khẩu hiện tại không đúng"
-- Thư mục trang: frontend > src > pages > chung > ho_so
-- File api: frontend > src > api > hoSo.js
-- Thư mục backend: backend > chuc_nang > ho_so
+- Người dùng làm gì: Ở trang hồ sơ bấm "Đổi mật khẩu" để mở trang riêng; bước 1 gõ mật khẩu hiện tại rồi bấm Tiếp tục; bước 2 gõ mật khẩu mới hai lần rồi bấm Đổi mật khẩu.
+- Địa chỉ trang: /doi-mat-khau
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Xác nhận mật khẩu mới", "Đổi mật khẩu thành công", "Mật khẩu hiện tại không đúng"
+- Thư mục trang: frontend > src > pages > chung > doi_mat_khau
+- File api: frontend > src > api > doiMatKhau.js
+- Thư mục backend: backend > chuc_nang > doi_mat_khau
 
 | Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
 |---|---|---|---|---|
-| 1. Trang nhìn thấy | MucDoiMatKhau.jsx | frontend > src > pages > chung > ho_so > cac_phan | `async function gui` | Vẽ mục Đổi mật khẩu và gửi ba ô khi bấm nút. |
-| 2. Gửi lên máy chủ | hoSo.js | frontend > src > api | `export const doiMatKhau` | Gửi mật khẩu cũ và mới lên máy chủ. |
-| 3. Địa chỉ API (duongDan) | hoSo.duongDan.js | backend > chuc_nang > ho_so | `router.post('/ho-so/doi-mat-khau'` | Đưa yêu cầu đổi mật khẩu tới đúng chỗ xử lý, chỉ nhận người đã đăng nhập. |
-| 4. Kiểm dữ liệu (kiemTra) | hoSo.kiemTra.js | backend > chuc_nang > ho_so | `export const schemaDoiMatKhau` | Kiểm đã gõ đủ ba ô, mật khẩu mới 6 chữ số, nhập lại có khớp không. |
-| 5. Nhận yêu cầu (nhanYeuCau) | hoSo.nhanYeuCau.js | backend > chuc_nang > ho_so | `export async function doiMatKhau` | Nhận yêu cầu, giao cho phần luật, xong thì báo thành công. |
-| 6. Luật nghiệp vụ (xuLy) | hoSo.xuLy.js | backend > chuc_nang > ho_so | `export async function doiMatKhau` | So mật khẩu hiện tại, chặn mật khẩu mới trùng mật khẩu cũ, cất mật khẩu mới đã mã hóa. |
+| 1. Trang nhìn thấy | TrangDoiMatKhau.jsx | frontend > src > pages > chung > doi_mat_khau | `async function gui` | Vẽ cả hai bước và gửi ô của bước đang làm khi bấm nút. |
+| 2. Gửi lên máy chủ | doiMatKhau.js | frontend > src > api | `export const kiemTraMatKhauHienTai` và `export const doiMatKhau` | Gửi mật khẩu hiện tại (bước 1) hoặc mật khẩu mới (bước 2) lên máy chủ. |
+| 3. Địa chỉ API (duongDan) | doiMatKhau.duongDan.js | backend > chuc_nang > doi_mat_khau | `'/ho-so/doi-mat-khau/kiem-tra'` và `'/ho-so/doi-mat-khau'` | Đưa yêu cầu của từng bước tới đúng chỗ xử lý, chỉ nhận người đã đăng nhập (chặn ở tatCaDuongDan.js). |
+| 4. Kiểm dữ liệu (kiemTra) | doiMatKhau.kiemTra.js | backend > chuc_nang > doi_mat_khau | `export const schemaMatKhauHienTai` và `export const schemaMatKhauMoi` | Kiểm đã gõ ô bước 1; mật khẩu mới 6 chữ số, nhập lại có khớp không. |
+| 5. Nhận yêu cầu (nhanYeuCau) | doiMatKhau.nhanYeuCau.js | backend > chuc_nang > doi_mat_khau | `export async function kiemTraMatKhauHienTai` và `export async function doiMatKhau` | Nhận yêu cầu, giao cho phần luật, xong thì báo thành công. |
+| 6. Luật nghiệp vụ (xuLy) | doiMatKhau.xuLy.js | backend > chuc_nang > doi_mat_khau | `export async function kiemTraMatKhauHienTai` và `export async function doiMatKhau` | So mật khẩu hiện tại, sai 5 lần thì chặn 5 phút; chỉ cho đổi khi đã qua bước 1 trong 10 phút; chặn mật khẩu mới trùng mật khẩu cũ. |
 | 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function layMatKhauDaBam` và `export async function capNhatMatKhau` | Đọc mật khẩu cũ đã mã hóa và ghi mật khẩu mới. |
 
-- File phụ: kiemTraHoSo.js (frontend > src > utils) kiểm ba ô ngay trên trang trước khi gửi, tìm `export function kiemTraDoiMatKhau`.
+- File phụ: luotDoiTaiKhoan.js (backend > lib) nhớ ai đã qua bước 1, tìm `export function daQuaBuoc1MatKhau`; boDem.js cùng thư mục đếm số lần sai, tìm `ghiSaiMatKhauHienTai`.
+- File phụ: kiemTraHoSo.js (frontend > src > utils) kiểm hai ô của bước 2 ngay trên trang trước khi gửi, tìm `export function kiemTraMatKhauMoi`.
 - Bảng database dùng:
   - nguoi_dung: lưu mật khẩu đã mã hóa.
+
+## Đổi Gmail
+- Người dùng làm gì: Ở trang hồ sơ bấm "Đổi Gmail" để mở trang riêng; bước 1 bấm Gửi mã, mở Gmail hiện tại lấy mã 6 chữ số, gõ mã rồi bấm Tiếp tục; bước 2 gõ Gmail mới rồi bấm Đổi Gmail.
+- Địa chỉ trang: /doi-gmail
+- Chữ trên trang để tìm bằng Ctrl+Shift+F: "Nhập Gmail mới cho tài khoản.", "Đổi Gmail thành công", "Gmail mới phải khác Gmail hiện tại"
+- Thư mục trang: frontend > src > pages > chung > doi_gmail
+- File api: frontend > src > api > doiGmail.js
+- Thư mục backend: backend > chuc_nang > doi_gmail
+
+| Bước | Tên file | Nằm ở thư mục (ghi từng cấp, ví dụ: frontend > src > pages > chung > dang_nhap) | Tìm trong file bằng Ctrl+F | File này làm gì (một câu bằng lời thường, không thuật ngữ) |
+|---|---|---|---|---|
+| 1. Trang nhìn thấy | TrangDoiGmail.jsx | frontend > src > pages > chung > doi_gmail | `async function guiMa` và `async function gui` | Vẽ cả hai bước, gửi mã, gửi ô của bước đang làm, đếm ngược 60 giây. |
+| 2. Gửi lên máy chủ | doiGmail.js | frontend > src > api | `export const guiMaGmailCu`, `export const xacNhanGmailCu`, `export const doiGmail` | Xin gửi mã, gửi mã đã gõ, gửi Gmail mới lên máy chủ. |
+| 3. Địa chỉ API (duongDan) | doiGmail.duongDan.js | backend > chuc_nang > doi_gmail | `'/ho-so/doi-gmail'` | Đưa từng yêu cầu tới đúng chỗ xử lý, chỉ nhận người đã đăng nhập (chặn ở tatCaDuongDan.js). |
+| 4. Kiểm dữ liệu (kiemTra) | doiGmail.kiemTra.js | backend > chuc_nang > doi_gmail | `export const schemaGmailMoi` | Kiểm Gmail mới đúng mẫu, cùng luật lúc đăng ký (ô mã dùng lại luật của trang xác nhận đăng nhập). |
+| 5. Nhận yêu cầu (nhanYeuCau) | doiGmail.nhanYeuCau.js | backend > chuc_nang > doi_gmail | `export async function doiGmail` | Nhận yêu cầu, giao cho phần luật, trả kết quả. |
+| 6. Luật nghiệp vụ (xuLy) | doiGmail.xuLy.js | backend > chuc_nang > doi_gmail | `export async function guiMaGmailCu`, `export async function xacNhanGmailCu`, `export async function doiGmail` | Tạo mã và gửi thư, so mã, chặn Gmail trùng, đổi Gmail và hủy các mã đã gửi tới Gmail cũ. |
+| 7. Đọc ghi database (repositories) | nguoiDungRepository.js | backend > repositories | `export async function capNhatGmail` | Ghi Gmail mới vào tài khoản. |
+
+- File phụ: luotDoiTaiKhoan.js (backend > lib) nhớ mã đã mã hóa, số lần nhập sai và ai đã qua bước 1, tìm `export function moLuotGmail`; boDem.js cùng thư mục đếm 5 lần gửi mỗi giờ, tìm `export function conGuiDuocMa`.
+- File phụ: email.js (backend > lib) gửi thư có mã tới Gmail hiện tại, tìm `export async function guiEmail`.
+- Bảng database dùng:
+  - nguoi_dung: lưu Gmail mới.
+  - ma_dat_lai_mat_khau, xac_minh_ip: hủy các mã đang chờ đã gửi tới Gmail cũ.
 
 ## Thông tin hợp đồng admin
 - Người dùng làm gì: Admin mở trang hồ sơ để xem số CCCD, ngày cấp, nơi cấp, số hợp đồng, ngày bắt đầu làm (chỉ xem, không sửa).

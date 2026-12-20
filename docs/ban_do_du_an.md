@@ -105,11 +105,21 @@ Do_An/                                     Thư mục gốc của đồ án
       dang_xuat/                           Đăng xuất (Phần 3)
         dangXuat.duongDan.js               Địa chỉ POST /api/tai-khoan/dang-xuat
         dangXuat.nhanYeuCau.js             Xóa cookie phiên
+      doi_gmail/                           Trang Đổi Gmail (Phần 5)
+        doiGmail.duongDan.js               Xem lượt, gửi mã, xác nhận mã, đổi, hủy
+        doiGmail.kiemTra.js                Luật ô "Gmail mới"
+        doiGmail.nhanYeuCau.js             Nhận yêu cầu, trả kết quả
+        doiGmail.xuLy.js                   Gửi mã tới Gmail hiện tại, so mã, đổi Gmail, hủy mã cũ
+      doi_mat_khau/                        Trang Đổi mật khẩu (Phần 5)
+        doiMatKhau.duongDan.js             Kiểm mật khẩu hiện tại, đổi mật khẩu
+        doiMatKhau.kiemTra.js              Luật ô mật khẩu của hai bước
+        doiMatKhau.nhanYeuCau.js           Nhận yêu cầu, trả kết quả
+        doiMatKhau.xuLy.js                 So mật khẩu hiện tại, chặn khi sai 5 lần, đổi mật khẩu
       ho_so/                               Hồ sơ cá nhân và hợp đồng admin (Phần 5)
         hoSo.duongDan.js                   Địa chỉ /api/ho-so (cần đăng nhập)
-        hoSo.kiemTra.js                    Luật ô hồ sơ và đổi mật khẩu
+        hoSo.kiemTra.js                    Luật ô hồ sơ
         hoSo.nhanYeuCau.js                 Nhận yêu cầu, nhận file ảnh đại diện
-        hoSo.xuLy.js                       Xem, sửa hồ sơ, đổi ảnh đại diện, đổi mật khẩu
+        hoSo.xuLy.js                       Xem, sửa hồ sơ, đổi ảnh đại diện
       khung_trang/                         Khung trang dùng chung (Phần 1)
         khungTrang.duongDan.js             Người đang xem, menu danh mục, cổng thanh toán, số tròn, kiểm tra kết nối
         khungTrang.nhanYeuCau.js           Trả dữ liệu cho đầu trang, chân trang, menu quản trị
@@ -160,7 +170,7 @@ Do_An/                                     Thư mục gốc của đồ án
     du_lieu_mac_dinh/
       chinh_sach.json                      Nội dung mặc định 12 điều của trang Chính sách
     lib/
-      boDem.js                             Ba bộ đếm trong bộ nhớ (sai mật khẩu, chặn IP, số lần gửi mã)
+      boDem.js                             Các bộ đếm trong bộ nhớ (sai mật khẩu, chặn IP, số lần gửi mã)
       chuViet.js                           Bảng chữ cái tiếng Việt có dấu được chấp nhận
       diaChiIp.js                          Lấy và chuẩn hóa địa chỉ IP
       email.js                             Gửi email qua Gmail, hộp thư giả khi kiểm thử
@@ -168,9 +178,10 @@ Do_An/                                     Thư mục gốc của đồ án
       khoiDong.js                          Tạo thư mục luu_tru, chép file chính sách mặc định
       loaiFile.js                          Nhận biết loại file thật bằng mấy byte đầu
       logger.js                            Ghi nhật ký, không ghi mật khẩu hay dữ liệu bí mật
+      luotDoiTaiKhoan.js                   Lượt đổi mật khẩu, đổi Gmail đang làm dở, trong bộ nhớ (Phần 5)
       maGioiThieu.js                       Sinh mã giới thiệu 8 ký tự
       mauTimKiem.js                        Mẫu tìm LIKE: bỏ dấu cách, đổi "đ" thành "d", mở rộng từ đồng nghĩa
-      taoMa6So.js                          Tạo mã 6 chữ số gửi qua Gmail (Phần 3, 4)
+      taoMa6So.js                          Tạo mã 6 chữ số gửi qua Gmail (Phần 3, 4, 5)
       token.js                             Tạo, đọc, xóa cookie phiên ava_phien và cookie chờ xác nhận
     luu_tru/                               File người dùng tải lên và chinh_sach.json đang dùng (không đưa lên GitHub)
     middleware/
@@ -209,6 +220,7 @@ Do_An/                                     Thư mục gốc của đồ án
       phan_02_dang_ky.test.js              Kiểm thử Phần 2
       phan_03_dang_nhap.test.js            Kiểm thử Phần 3
       phan_04_quen_mat_khau.test.js        Kiểm thử Phần 4
+      phan_05_doi_mat_khau_gmail.test.js   Kiểm thử Phần 5: hai trang Đổi mật khẩu, Đổi Gmail
       phan_05_ho_so.test.js                Kiểm thử Phần 5
       phan_06_quan_tri_danh_muc.test.js    Kiểm thử Phần 6
       phan_07_tao_khoa_hoc.test.js         Kiểm thử Phần 7
@@ -292,6 +304,8 @@ Do_An/                                     Thư mục gốc của đồ án
         dangKy.js                          Gọi API đăng ký
         dangNhap.js                        Gọi API đăng nhập, xác nhận mã, gửi lại mã
         dangXuat.js                        Gọi API đăng xuất
+        doiGmail.js                        Gọi API trang Đổi Gmail
+        doiMatKhau.js                      Gọi API trang Đổi mật khẩu
         hoSo.js                            Gọi API hồ sơ
         khungTrang.js                      Gọi API cho khung trang (người đang xem, menu, cổng thanh toán, số tròn)
         quanLyKhoaHoc.js                   Gọi API quản lý khóa học (danh sách, chi tiết, đăng thay đổi, ẩn, đăng lại, xóa)
@@ -326,7 +340,7 @@ Do_An/                                     Thư mục gốc của đồ án
           DauTrang.jsx, .css               Đầu trang công khai 4 kiểu theo người xem
           KhungCongKhai.jsx, .css          Khung đầu trang + nội dung + chân trang
           KhungHoSo.jsx, .css              Khung trang hồ sơ có menu trái
-          KhungTaiKhoan.jsx, .css          Khung hai cột của trang đăng ký, đăng nhập, quên mật khẩu (chỉ khách, để chung)
+          KhungTaiKhoan.jsx, .css          Khung hai cột của trang đăng ký, đăng nhập, quên mật khẩu, đổi mật khẩu, đổi Gmail
           Logo.jsx                         Logo AVA, bấm về trang chủ
           nguoi_cung_cap/
             ChuongThongBao.jsx, .css       Chuông và bảng "Thông báo" ở đầu trang (Phần 18)
@@ -385,13 +399,16 @@ Do_An/                                     Thư mục gốc của đồ án
             TrangDangNhap.css              Kiểu trang đăng nhập
             TrangXacNhanDangNhap.jsx       Trang /xac-nhan-dang-nhap (nhập mã 6 số)
             TrangXacNhanDangNhap.css       Kiểu trang xác nhận đăng nhập
+          doi_gmail/
+            TrangDoiGmail.jsx              Trang /doi-gmail (hai bước)
+          doi_mat_khau/
+            TrangDoiMatKhau.jsx            Trang /doi-mat-khau (hai bước)
           ho_so/
             TrangHoSo.jsx                  Trang /ho-so, ghép các mục theo vai trò
             TrangHoSo.css                  Kiểu chung của các mục hồ sơ
             cac_phan/                      Mục chung của cả ba vai trò để ngoài; mục của một vai trò nằm trong thư mục vai trò rồi tới thư mục theo tên mục
               ManChoHoSo.jsx               Khung chờ cột phải lúc đang tải hồ sơ
               MucThongTinCaNhan.jsx        Mục "Thông tin cá nhân" và đổi ảnh đại diện
-              MucDoiMatKhau.jsx            Mục "Đổi mật khẩu"
               hoc_vien/
                 khoa_hoc_cua_toi/
                   MucKhoaHocCuaToi.jsx, .cssMục "Khóa học của tôi" (Phần 14)
@@ -460,7 +477,7 @@ Do_An/                                     Thư mục gốc của đồ án
         kiemTraDangKy.test.js              Kiểm thử vitest cho kiemTraDangKy.js
         kiemTraDanhMuc.js                  Chuẩn hóa và kiểm tên danh mục
         kiemTraDanhMuc.test.js             Kiểm thử vitest cho kiemTraDanhMuc.js
-        kiemTraHoSo.js                     Kiểm trước các ô hồ sơ và đổi mật khẩu
+        kiemTraHoSo.js                     Kiểm trước các ô hồ sơ và mật khẩu mới
         kiemTraHoSo.test.js                Kiểm thử vitest cho kiemTraHoSo.js
         thoiGianChoGuiLaiMa.js             Nhớ Gmail và đếm ngược của lượt chờ nhập mã
         phanTrang.js                       Tính các số trang và dòng "Hiển thị a-b trên N"
@@ -824,12 +841,28 @@ Chức năng nào không cần file nào thì không có file đó. Trong file .
 - Thuộc: Phần 4.
 
 #### chuc_nang/ho_so
-- Đường API (cần đăng nhập, cả ba vai trò): GET /api/ho-so, PUT /api/ho-so, POST /api/ho-so/anh-dai-dien, POST /api/ho-so/doi-mat-khau.
+- Đường API (cần đăng nhập, cả ba vai trò): GET /api/ho-so, PUT /api/ho-so, POST /api/ho-so/anh-dai-dien.
 - File:
-  - hoSo.kiemTra.js: schemaCapNhatHoSo (họ tên 2 đến 100 ký tự chỉ chữ và dấu cách, Gmail, số điện thoại 10 số bắt đầu bằng 0, nghề nghiệp tối đa 100 ký tự, ngày sinh có thật từ 1900), schemaDoiMatKhau (ba ô, mật khẩu nhập lại phải khớp).
+  - hoSo.kiemTra.js: schemaCapNhatHoSo (họ tên 2 đến 100 ký tự chỉ chữ và dấu cách, số điện thoại 10 số bắt đầu bằng 0, nghề nghiệp tối đa 100 ký tự, ngày sinh có thật từ 1900). Không có Gmail, gửi kèm thì bỏ qua.
   - hoSo.nhanYeuCau.js: nhanFileAnhDaiDien nhận ảnh bằng multer giữ trong bộ nhớ, ô gửi tên "anh", tối đa 2MB, lỗi đổi thành câu "Ảnh phải là jpg hoặc png, tối đa 2MB".
-  - hoSo.xuLy.js: xemHoSo (học viên thêm nghề nghiệp, ngày sinh; người cung cấp thêm cờ "đã đăng khóa"; admin thêm thông tin hợp đồng); capNhatHoSo (học viên đã có đơn thì không được để trống họ tên, số điện thoại; ngày sinh phải trước hôm nay; người cung cấp đã đăng khóa thì không đổi họ tên, số điện thoại; Gmail trùng thì 409); doiAnhDaiDien (kiểm loại thật jpg hoặc png, ghi file mới, cập nhật cột, xóa file cũ); doiMatKhau (sai mật khẩu hiện tại hoặc mật khẩu mới trùng cũ thì báo lỗi dưới ô).
+  - hoSo.xuLy.js: xemHoSo (học viên thêm nghề nghiệp, ngày sinh; người cung cấp thêm cờ "đã đăng khóa"; admin thêm thông tin hợp đồng); capNhatHoSo (học viên đã có đơn thì không được để trống họ tên, số điện thoại; ngày sinh phải trước hôm nay; người cung cấp đã đăng khóa thì không đổi họ tên, số điện thoại); doiAnhDaiDien (kiểm loại thật jpg hoặc png, ghi file mới, cập nhật cột, xóa file cũ).
 - Bảng: nguoi_dung, hoc_vien, quan_tri_vien, don_hang, khoa_hoc.
+- Thuộc: Phần 5.
+
+#### chuc_nang/doi_mat_khau
+- Đường API (cần đăng nhập, cả ba vai trò): POST /api/ho-so/doi-mat-khau/kiem-tra (bước 1), POST /api/ho-so/doi-mat-khau (bước 2).
+- File:
+  - doiMatKhau.kiemTra.js: schemaMatKhauHienTai, schemaMatKhauMoi.
+  - doiMatKhau.xuLy.js: kiemTraMatKhauHienTai (sai 5 lần liên tiếp thì chặn 5 phút, đúng thì ghi nhớ đã qua bước 1 trong 10 phút), doiMatKhau (chưa qua bước 1 thì 409, trùng mật khẩu cũ thì báo dưới ô).
+- Bảng: nguoi_dung. Dùng lib/boDem.js, lib/luotDoiTaiKhoan.js.
+- Thuộc: Phần 5.
+
+#### chuc_nang/doi_gmail
+- Đường API (cần đăng nhập, cả ba vai trò): GET, POST, DELETE /api/ho-so/doi-gmail; POST /api/ho-so/doi-gmail/gui-ma-gmail-cu; POST /api/ho-so/doi-gmail/xac-nhan-gmail-cu.
+- File:
+  - doiGmail.kiemTra.js: schemaGmailMoi (dùng oGmail của dang_ky); ô mã dùng schemaXacNhanDangNhap của dang_nhap.
+  - doiGmail.xuLy.js: xemLuot (đang ở bước nào), guiMaGmailCu (chờ 60 giây, tối đa 5 lần mỗi giờ), xacNhanGmailCu (mã 10 phút, sai 5 lần phải gửi lại), doiGmail (ghi Gmail mới và hủy mã đặt lại mật khẩu, mã xác nhận đăng nhập đang chờ trong một giao dịch), huyDoiGmail.
+- Bảng: nguoi_dung, ma_dat_lai_mat_khau, xac_minh_ip. Dùng lib/boDem.js, lib/luotDoiTaiKhoan.js, lib/taoMa6So.js, lib/email.js.
 - Thuộc: Phần 5.
 
 #### chuc_nang/lay_anh
@@ -935,13 +968,19 @@ Thư mục chứa dữ liệu mặc định được đưa lên GitHub.
 Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ của riêng phần nào.
 
 #### lib/boDem.js
-- Làm gì: ba bộ đếm lưu trong bộ nhớ máy chủ (Map), khởi động lại máy chủ thì về 0 (C13, C17):
+- Làm gì: các bộ đếm lưu trong bộ nhớ máy chủ (Map), khởi động lại máy chủ thì về 0 (C13, C17):
   - dangBiChan: tên đăng nhập hoặc IP có đang bị tạm chặn không.
   - ghiSaiDangNhap: ghi một lần sai, đủ 5 lần liên tiếp theo tên thì chặn tên 5 phút, đủ 20 lần trong 15 phút theo IP thì chặn IP 15 phút.
   - xoaSaiTheoTen: đăng nhập đúng hoặc đặt lại mật khẩu xong thì xóa số lần sai của tên.
-  - conGuiDuocMa, ghiDaGuiMa: mỗi học viên gửi mã xác nhận đăng nhập tối đa 5 lần trong 1 giờ.
-- Dùng ở: dangNhap.xuLy.js, quenMatKhau.xuLy.js.
-- Thuộc: Phần 3 (hạ tầng C13); Phần 4 dùng lại xoaSaiTheoTen.
+  - conGuiDuocMa, ghiDaGuiMa: gửi mã tối đa 5 lần trong 1 giờ, đếm riêng mã xác nhận đăng nhập (theo học viên) và mã đổi Gmail (theo tài khoản).
+  - dangBiChanMatKhauHienTai, ghiSaiMatKhauHienTai, xoaSaiMatKhauHienTai: sai mật khẩu hiện tại 5 lần liên tiếp ở trang đổi mật khẩu thì chặn 5 phút, không chặn đăng nhập.
+- Dùng ở: dangNhap.xuLy.js, quenMatKhau.xuLy.js, doiMatKhau.xuLy.js, doiGmail.xuLy.js.
+- Thuộc: Phần 3 (hạ tầng C13); Phần 4 dùng lại xoaSaiTheoTen; Phần 5 dùng thêm.
+
+#### lib/luotDoiTaiKhoan.js
+- Làm gì: nhớ lượt đổi mật khẩu và lượt đổi Gmail đang làm dở trong bộ nhớ máy chủ (C13): đã qua bước 1 chưa, mã 6 số đã băm, số lần nhập sai, lúc gửi mã. Mỗi lượt gắn với đúng phiên đăng nhập đã làm bước 1 (dauPhien băm cookie phiên).
+- Dùng ở: doi_mat_khau, doi_gmail (file .nhanYeuCau.js và .xuLy.js).
+- Thuộc: Phần 5.
 
 #### lib/chuViet.js
 - Làm gì: bảng chữ cái a-z và chữ tiếng Việt có dấu (kể cả đ), hoa và thường. Dùng để kiểm họ tên (ho_so/hoSo.kiemTra.js, Phần 5) và tên danh mục (quan_tri_danh_muc/quanTriDanhMuc.kiemTra.js, Phần 6). Có bản giống hệt ở frontend/src/utils/chuViet.js.
@@ -954,8 +993,8 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
 
 #### lib/email.js
 - Làm gì: guiEmail gửi thư qua Gmail bằng nodemailer. Khi kiểm thử (NODE_ENV=test) không gửi thật mà bỏ thư vào mảng hopThuGia để kiểm thử đọc mã. Thiếu GMAIL_USER hoặc GMAIL_APP_PASSWORD thì báo rõ thiếu dòng nào (C14).
-- Dùng ở: dangNhap.xuLy.js (mã xác nhận đăng nhập), quenMatKhau.xuLy.js (mã đặt lại mật khẩu).
-- Thuộc: Phần 3 (hạ tầng C14); Phần 4 dùng lại.
+- Dùng ở: dangNhap.xuLy.js (mã xác nhận đăng nhập), quenMatKhau.xuLy.js (mã đặt lại mật khẩu), doiGmail.xuLy.js (mã xác nhận đổi Gmail).
+- Thuộc: Phần 3 (hạ tầng C14); Phần 4, 5 dùng lại.
 
 #### lib/httpError.js
 - Làm gì: lớp HttpError (lỗi có mã HTTP, câu báo, mã lỗi, lỗi từng ô, trường thêm) và các hàm tắt loi400, loi401, loi403, loi404, loi409, loi413, loi429. File .xuLy.js gặp lỗi thì ném ra, middleware/errorHandler.js đổi thành JSON đúng mẫu { loi, ma, cac_o } (C6).
@@ -993,8 +1032,8 @@ Các hàm tiện ích dùng ở nhiều nơi, không chứa luật nghiệp vụ
 
 #### lib/taoMa6So.js
 - Làm gì: taoMa6So tạo mã 6 chữ số ngẫu nhiên gửi qua Gmail.
-- Dùng ở: dangNhap.xuLy.js (mã xác nhận đăng nhập), quenMatKhau.xuLy.js (mã đặt lại mật khẩu).
-- Thuộc: Phần 3, 4.
+- Dùng ở: dangNhap.xuLy.js (mã xác nhận đăng nhập), quenMatKhau.xuLy.js (mã đặt lại mật khẩu), doiGmail.xuLy.js (mã xác nhận đổi Gmail).
+- Thuộc: Phần 3, 4, 5.
 
 #### lib/token.js
 - Làm gì:
@@ -1101,7 +1140,7 @@ Mỗi file chứa câu SQL của một bảng, tên file là <tên bảng>Reposi
 #### repositories/nguoiDungRepository.js
 - Hàm:
   - Đọc: timTheoId (kèm id bảng con và IP đã xác nhận), timTheoTenDangNhapHoacGmail, timDeDangNhap (kèm mật khẩu đã băm), timTheoGmail, docHocVien, layMatKhauDaBam, maGioiThieuDaCo.
-  - Ghi: themNguoiDung, themHocVien, themNguoiCungCap, capNhatMatKhau, capNhatThongTin, capNhatHocVien, capNhatAnhDaiDien, capNhatDiaChiIp.
+  - Ghi: themNguoiDung, themHocVien, themNguoiCungCap, capNhatMatKhau, capNhatThongTin, capNhatGmail, capNhatHocVien, capNhatAnhDaiDien, capNhatDiaChiIp.
 - Bảng: nguoi_dung, hoc_vien, nguoi_cung_cap, quan_tri_vien.
 - Thuộc: khung dự án, Phần 2, 3, 4, 5, 7.
 
@@ -1178,7 +1217,10 @@ Mỗi phần một file, tên trùng tên file danh sách trong docs/kiem_thu. M
 - Kiểm: P04-01 đến P04-12: Gmail có tài khoản, không có tài khoản, tài khoản bị khóa, sai định dạng, bấm gửi lần hai trong 60 giây, đặt lại thành công, mật khẩu mới sai, mã sai và sai đủ 5 lần, mã quá 10 phút, gửi lại mã, gửi lại với Gmail không có, đặt lại mật khẩu gỡ tạm chặn đăng nhập.
 
 #### tests/phan_05_ho_so.test.js
-- Kiểm: P05-01 đến P05-13: xem hồ sơ theo vai trò, cập nhật hợp lệ, họ tên, số điện thoại, ngày sinh, nghề nghiệp sai, Gmail sai hoặc trùng, học viên có đơn không xóa trống họ tên, người cung cấp đã đăng khóa không đổi họ tên, đổi ảnh đại diện, ảnh sai loại hoặc quá 2MB, đường lấy ảnh chỉ cho hai thư mục, đổi mật khẩu đúng và sai, admin không sửa được hợp đồng.
+- Kiểm: P05-01 đến P05-10 và P05-13: xem hồ sơ theo vai trò, cập nhật hợp lệ, họ tên, số điện thoại, ngày sinh, nghề nghiệp sai, sửa hồ sơ không đổi được Gmail, học viên có đơn không xóa trống họ tên, người cung cấp đã đăng khóa không đổi họ tên, đổi ảnh đại diện, ảnh sai loại hoặc quá 2MB, đường lấy ảnh chỉ cho hai thư mục, admin không sửa được hợp đồng.
+
+#### tests/phan_05_doi_mat_khau_gmail.test.js
+- Kiểm: P05-11, P05-12, P05-19 đến P05-28: đổi mật khẩu đúng và sai, không bỏ qua được bước 1, sai 5 lần thì chặn 5 phút, khách không gọi được, gửi mã tới Gmail hiện tại, đổi Gmail ở cả ba vai trò, mã sai và hết hạn, Gmail mới sai hoặc trùng, tối đa 5 lần gửi mỗi giờ, hủy giữa chừng, hủy các mã đã gửi tới Gmail cũ. Tua giờ bằng đồng hồ giả của node:test.
 
 #### tests/phan_06_quan_tri_danh_muc.test.js
 - Kiểm: P06-01 đến P06-11: thêm và chuẩn hóa tên, trùng không phân biệt hoa thường và dấu, tên sai luật, sửa tên, số khóa đếm cả bốn loại, xóa danh mục, gộp vào tên của một danh mục đang tích, gộp thành tên mới, gộp bị từ chối, chỉ admin dùng được, danh sách danh mục cho người đã đăng nhập.
@@ -1276,8 +1318,12 @@ Mọi lời gọi máy chủ đi qua đây. Trang không gọi axios trực ti�
 - Hàm và đường API: dangXuat (POST /api/tai-khoan/dang-xuat), tự xử lý lỗi bị khóa (boQuaBiDayRa).
 - Dùng ở: AuthProvider.jsx (Phần 3). Cùng tên thư mục backend/chuc_nang/dang_xuat.
 
+#### api/doiMatKhau.js và api/doiGmail.js
+- Hàm và đường API: kiemTraMatKhauHienTai, doiMatKhau (POST dưới /api/ho-so/doi-mat-khau); xemLuotDoiGmail, guiMaGmailCu, xacNhanGmailCu, doiGmail, huyDoiGmail (dưới /api/ho-so/doi-gmail).
+- Dùng ở: TrangDoiMatKhau.jsx, TrangDoiGmail.jsx (Phần 5). Cùng tên thư mục backend/chuc_nang/doi_mat_khau, doi_gmail.
+
 #### api/hoSo.js
-- Hàm và đường API: layHoSo (GET /api/ho-so), capNhatHoSo (PUT /api/ho-so), doiAnhDaiDien (POST /api/ho-so/anh-dai-dien, gửi file trong ô "anh"), doiMatKhau (POST /api/ho-so/doi-mat-khau).
+- Hàm và đường API: layHoSo (GET /api/ho-so), capNhatHoSo (PUT /api/ho-so), doiAnhDaiDien (POST /api/ho-so/anh-dai-dien, gửi file trong ô "anh").
 - Dùng ở: các file trong pages/chung/ho_so (Phần 5), TrangTaoKhoaHoc.jsx (Phần 7, kiểm thiếu họ tên). Cùng tên thư mục backend/chuc_nang/ho_so.
 
 #### api/khungTrang.js
@@ -1314,7 +1360,7 @@ Ngày 05/12/2026 các mảnh được xếp lại theo công dụng và vai trò
 - Thuộc: Phần 1.
 
 #### components/he_thong/TuCuonTrang.jsx
-- Làm gì: khi chuyển trang, địa chỉ có #ten-muc thì cuộn tới phần có id đó (ví dụ /chinh-sach#dieu-1, /ho-so#doi-mat-khau), không có thì cuộn lên đầu. Phần chưa hiện ngay thì thử lại vài lần. Bấm Quay lại của trình duyệt thì giữ vị trí cũ. Cuộn trước khi trình duyệt vẽ trang mới; bấm neo ngay trong trang thì trượt mượt, đến từ trang khác thì nhảy thẳng; máy bật giảm chuyển động thì không trượt (việc riêng "Chuyển trang mượt").
+- Làm gì: khi chuyển trang, địa chỉ có #ten-muc thì cuộn tới phần có id đó (ví dụ /chinh-sach#dieu-1, /ho-so#thong-tin-ca-nhan), không có thì cuộn lên đầu. Phần chưa hiện ngay thì thử lại vài lần. Bấm Quay lại của trình duyệt thì giữ vị trí cũ. Cuộn trước khi trình duyệt vẽ trang mới; bấm neo ngay trong trang thì trượt mượt, đến từ trang khác thì nhảy thẳng; máy bật giảm chuyển động thì không trượt (việc riêng "Chuyển trang mượt").
 - Dùng ở: App.jsx (một lần cho toàn web).
 - Thuộc: khung dự án; Phần 1 thêm cuộn tới neo.
 
@@ -1372,10 +1418,10 @@ Ngày 05/12/2026 các mảnh được xếp lại theo công dụng và vai trò
 - Thuộc: Phần 1.
 
 #### components/khung_trang/KhungHoSo.jsx và KhungHoSo.css
-- Làm gì: khung trang hồ sơ: tiêu đề "Hồ sơ cá nhân", menu trái có thẻ ảnh đại diện, tên, nhãn vai trò, các mục theo vai trò, nút "Đăng xuất". Mục được tô là mục ứng với neo đang mở.
-  - Học viên: Thông tin cá nhân, Đổi mật khẩu, Khóa học của tôi, Tiến độ học, Lịch sử đơn hàng.
-  - Người cung cấp: Thông tin cá nhân, Đổi mật khẩu, Quản lý khóa học, Ví, Rút tiền.
-  - Admin: Thông tin cá nhân, Thông tin hợp đồng, Đổi mật khẩu.
+- Làm gì: khung trang hồ sơ: tiêu đề "Hồ sơ cá nhân", menu trái có thẻ ảnh đại diện, tên, nhãn vai trò, các mục theo vai trò, nút "Đăng xuất". Mục được tô là mục ứng với neo đang mở. "Đổi mật khẩu", "Đổi Gmail" mở trang riêng.
+  - Học viên: Thông tin cá nhân, Đổi mật khẩu, Đổi Gmail, Khóa học của tôi, Tiến độ học, Lịch sử đơn hàng.
+  - Người cung cấp: Thông tin cá nhân, Đổi mật khẩu, Đổi Gmail, Quản lý khóa học, Ví, Rút tiền.
+  - Admin: Thông tin cá nhân, Thông tin hợp đồng, Đổi mật khẩu, Đổi Gmail.
 - Dùng ở: TrangHoSo.jsx.
 - Thuộc: Phần 5.
 
@@ -1386,8 +1432,8 @@ Ngày 05/12/2026 các mảnh được xếp lại theo công dụng và vai trò
 
 #### components/khung_trang/KhungTaiKhoan.jsx và KhungTaiKhoan.css
 - Làm gì: khung hai cột của các trang tài khoản: cột xanh bên trái (logo, câu lớn, câu nhỏ, năm), cột phải là thẻ trắng chứa form. Không có đầu trang, chân trang. Có thêm thành phần DongBao (dòng báo trong thẻ: đỏ cho lỗi, vàng để nhắc, xanh khi gửi lại mã thành công, xanh nhạt để thông tin).
-- Dùng ở: TrangDangKy, TrangDangNhap, TrangXacNhanDangNhap, TrangQuenMatKhau, TrangDatLaiMatKhau.
-- Thuộc: Phần 2; Phần 3, 4 dùng lại và thêm DongBao.
+- Dùng ở: TrangDangKy, TrangDangNhap, TrangXacNhanDangNhap, TrangQuenMatKhau, TrangDatLaiMatKhau, TrangDoiMatKhau, TrangDoiGmail.
+- Thuộc: Phần 2; Phần 3, 4 dùng lại và thêm DongBao; Phần 5 dùng lại.
 
 #### components/khung_trang/Logo.jsx
 - Làm gì: logo AVA (hình vẽ và chữ), bấm về trang chủ ở mọi trang (C9).
@@ -1480,7 +1526,7 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 
 #### hooks/useDemNguoc.js
 - Làm gì: đếm ngược số giây còn lại tới một mốc, cập nhật mỗi giây.
-- Dùng ở: TrangXacNhanDangNhap.jsx (Phần 3), TrangDatLaiMatKhau.jsx (Phần 4) cho nút "Gửi lại mã".
+- Dùng ở: TrangXacNhanDangNhap.jsx (Phần 3), TrangDatLaiMatKhau.jsx (Phần 4), TrangDoiGmail.jsx (Phần 5) cho nút "Gửi lại mã".
 
 #### hooks/useHoiKhiRoiTrang.js
 - Làm gì: khi đang có dữ liệu chưa lưu: đóng tab hoặc tải lại thì trình duyệt tự hỏi; bấm liên kết trong web thì trả blocker để trang hiện hộp "Rời trang?". Chuyển trang có state.boQuaHoiRoiTrang (đăng xuất, bị đẩy ra, đăng xong) thì không hỏi.
@@ -1557,23 +1603,30 @@ Ngày 30/11/2026 (Phần 8 đợt 2) các file này chuyển từ pages/nguoi_cu
 - Trang: /ho-so (cần đăng nhập, cả ba vai trò).
 - Làm gì: gọi GET /api/ho-so rồi ghép các mục theo vai trò trong KhungHoSo. Học viên và người cung cấp dùng khung công khai (có chân trang); admin dùng đầu trang "Quản trị" (không chân trang). TrangHoSo.css chứa kiểu chung của mọi mục hồ sơ.
 - Tạm: các mục của phần sau (Khóa học của tôi, Tiến độ học; Ví, Rút tiền) mới có khung và tiêu đề, Phần 14, 17 sẽ thay bằng mục thật. Mục "Lịch sử đơn hàng" của học viên là cac_phan/hoc_vien/lich_su_don_hang/MucLichSuDonHang.jsx (Phần 13).
-- Thành phần: KhungCongKhai, DauTrangQuanTri, KhungHoSo, MucThongTinCaNhan, MucDoiMatKhau, MucHopDong, MucQuanLyKhoaHoc.
+- Thành phần: KhungCongKhai, DauTrangQuanTri, KhungHoSo, MucThongTinCaNhan, MucHopDong, MucQuanLyKhoaHoc.
 - Thiết kế: thiet_ke/ho_so/ (6 màn).
 - Thuộc: Phần 5.
 
 ##### pages/chung/ho_so/cac_phan/MucThongTinCaNhan.jsx
 - Mục: /ho-so#thong-tin-ca-nhan.
-- Làm gì: thẻ ảnh đại diện có nút đổi ảnh (kiểm trước loại và cỡ 2MB, gửi lên ngay); các ô tên đăng nhập (chỉ xem), họ tên, Gmail, số điện thoại; học viên thêm nghề nghiệp, ngày sinh dạng dd/mm/yyyy. Người cung cấp đã đăng khóa thì ô họ tên, số điện thoại bị khóa. Nút "Lưu" và "Hủy". Lưu xong báo "Đã cập nhật thông tin" và cập nhật tên ở đầu trang.
+- Làm gì: thẻ ảnh đại diện có nút đổi ảnh (kiểm trước loại và cỡ 2MB, gửi lên ngay); các ô tên đăng nhập (chỉ xem), họ tên, Gmail (chỉ xem), số điện thoại; học viên thêm nghề nghiệp, ngày sinh dạng dd/mm/yyyy. Người cung cấp đã đăng khóa thì ô họ tên, số điện thoại bị khóa. Nút "Lưu" và "Hủy". Lưu xong báo "Đã cập nhật thông tin" và cập nhật tên ở đầu trang.
 - Gọi: api/hoSo.js (capNhatHoSo, doiAnhDaiDien).
 - Thành phần: AnhDaiDien, ONhapChung; utils/kiemTraHoSo.js.
 - Thuộc: Phần 5.
 
-##### pages/chung/ho_so/cac_phan/MucDoiMatKhau.jsx
-- Mục: /ho-so#doi-mat-khau.
-- Làm gì: ba ô mật khẩu hiện tại, mật khẩu mới, xác nhận; kiểm trước; xong báo "Đã đổi mật khẩu".
-- Gọi: api/hoSo.js (doiMatKhau).
-- Thành phần: ONhapChung; utils/kiemTraHoSo.js.
-- Thuộc: Phần 5.
+##### pages/chung/doi_mat_khau/TrangDoiMatKhau.jsx
+- Trang: /doi-mat-khau (cần đăng nhập, cả ba vai trò).
+- Làm gì: bước 1 nhập mật khẩu hiện tại, bước 2 nhập mật khẩu mới hai lần; xong về trang chủ kèm "Đổi mật khẩu thành công". Tải lại trang thì về bước 1.
+- Gọi: api/doiMatKhau.js.
+- Thành phần: KhungTaiKhoan, DongBao, ONhapChung; utils/kiemTraHoSo.js (kiemTraMatKhauMoi).
+- Thiết kế: không có màn riêng, theo khung trang đăng nhập. Thuộc: Phần 5.
+
+##### pages/chung/doi_gmail/TrangDoiGmail.jsx
+- Trang: /doi-gmail (cần đăng nhập, cả ba vai trò).
+- Làm gì: bước 1 gửi mã tới Gmail hiện tại và nhập mã, bước 2 nhập Gmail mới; xong về trang chủ kèm "Đổi Gmail thành công". Tải lại trang vẫn ở đúng bước; "Quay lại hồ sơ" thì hủy lượt.
+- Gọi: api/doiGmail.js.
+- Thành phần: KhungTaiKhoan, DongBao, ONhapChung, KhoiCho; hooks/useDemNguoc.js; utils/kiemTraDangKy.js (kiemTraGmail).
+- Thiết kế: không có màn riêng, theo khung trang đăng nhập và trang xác nhận đăng nhập. Thuộc: Phần 5.
 
 ##### pages/chung/ho_so/cac_phan/quan_tri/thong_tin_hop_dong/MucHopDong.jsx
 - Mục: /ho-so#thong-tin-hop-dong (chỉ admin).
@@ -1697,8 +1750,8 @@ Hàm thuần là hàm chỉ nhận vào và trả ra, không có giao diện, n�
 - Dùng ở: HopTenDanhMuc.jsx, soanKhoaHoc.js. Thuộc: Phần 6.
 
 #### utils/kiemTraHoSo.js và kiemTraHoSo.test.js
-- Hàm: chuanHoaHoTen, ngayHienThiSangLuu ("15/03/2004" thành "2004-03-15"), ngayLuuSangHienThi, homQua, kiemTraThongTin, kiemTraDoiMatKhau.
-- Kiểm thử: đổi ngày qua lại, để trống được nhận, báo đúng câu từng ô, họ tên chỉ nhận chữ tiếng Việt, đổi mật khẩu.
+- Hàm: chuanHoaHoTen, ngayHienThiSangLuu ("15/03/2004" thành "2004-03-15"), ngayLuuSangHienThi, homQua, kiemTraThongTin, kiemTraMatKhauMoi.
+- Kiểm thử: đổi ngày qua lại, để trống được nhận, báo đúng câu từng ô, họ tên chỉ nhận chữ tiếng Việt, mật khẩu mới.
 - Thuộc: Phần 5.
 
 #### utils/thoiGianChoGuiLaiMa.js
@@ -1782,7 +1835,7 @@ Thư mục chứa toàn bộ tài liệu chữ. Chia ba nhóm: dac_ta (đặc t�
 | phan_02_dang_ky.md | Đăng ký tài khoản | dang_ky/ (4) | Đã làm |
 | phan_03_dang_nhap.md | Đăng nhập, đăng xuất, xác nhận địa chỉ mạng | dang_nhap/ (13) | Đã làm |
 | phan_04_quen_mat_khau.md | Quên và đặt lại mật khẩu | quen_mat_khau/ (2) | Đã làm |
-| phan_05_ho_so.md | Hồ sơ cá nhân và đổi mật khẩu | ho_so/ (6) | Đã làm |
+| phan_05_ho_so.md | Hồ sơ cá nhân, đổi mật khẩu, đổi Gmail | ho_so/ (6) | Đã làm |
 | phan_06_quan_tri_danh_muc.md | Quản trị danh mục | quan_tri_danh_muc/ (2) | Đã làm |
 | phan_07_tao_khoa_hoc.md | Tạo khóa học | tao_khoa_hoc/ (11) | Đã làm |
 | phan_08_quan_ly_khoa_hoc.md | Sửa, ẩn, đăng lại, xóa khóa | quan_ly_khoa_hoc/ (10), ho_so_nguoi_cung_cap.html | Đã làm |
@@ -1884,9 +1937,9 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 | File | Màn | Trang thật |
 | --- | --- | --- |
 | ho_so_hoc_vien.html | Hồ sơ học viên (có các mục Khóa học của tôi, Tiến độ, Lịch sử đơn) | TrangHoSo.jsx; mục Lịch sử đơn hàng là cac_phan/hoc_vien/lich_su_don_hang/MucLichSuDonHang.jsx (Phần 13); Khóa học của tôi, Tiến độ chưa làm (Phần 14) |
-| ho_so_hoc_vien_bao_loi.html | Hồ sơ học viên báo lỗi ảnh, số điện thoại, để trống mật khẩu | MucThongTinCaNhan.jsx, MucDoiMatKhau.jsx |
-| ho_so_hoc_vien_loi_mat_khau.html | Lỗi mật khẩu sai định dạng, không khớp | MucDoiMatKhau.jsx |
-| ho_so_hoc_vien_da_luu.html | Đã lưu thông tin, mật khẩu mới trùng cũ | MucThongTinCaNhan.jsx, MucDoiMatKhau.jsx |
+| ho_so_hoc_vien_bao_loi.html | Hồ sơ học viên báo lỗi ảnh, số điện thoại, để trống mật khẩu | MucThongTinCaNhan.jsx (đổi mật khẩu đã chuyển sang TrangDoiMatKhau.jsx) |
+| ho_so_hoc_vien_loi_mat_khau.html | Lỗi mật khẩu sai định dạng, không khớp | TrangDoiMatKhau.jsx (chỉ lấy câu lỗi, bố cục là trang riêng) |
+| ho_so_hoc_vien_da_luu.html | Đã lưu thông tin, mật khẩu mới trùng cũ | MucThongTinCaNhan.jsx (đổi mật khẩu đã chuyển sang TrangDoiMatKhau.jsx) |
 | ho_so_nguoi_cung_cap.html | Hồ sơ người cung cấp (Quản lý khóa học, Ví, Rút tiền) | TrangHoSo.jsx, MucQuanLyKhoaHoc.jsx (Phần 7), TheKhoaQuanLy.jsx (Phần 8); ví (Phần 17) chưa làm |
 | ho_so_admin.html | Hồ sơ admin (có Thông tin hợp đồng) | TrangHoSo.jsx, MucHopDong.jsx |
 
@@ -2063,7 +2116,7 @@ Các bảng dưới đây: cột "Trang thật" ghi file frontend đang làm the
 
 # PHẦN C. Bảng tra ngược theo chức năng
 
-## Bảng tất cả đường API đang có (47 đường)
+## Bảng tất cả đường API đang có (74 đường)
 
 Mọi đường bắt đầu bằng /api. Cột "Ai dùng": Công khai là ai cũng gọi được (kể cả khách); Khách là chỉ người chưa đăng nhập; Đã đăng nhập là cả ba vai trò.
 
@@ -2092,7 +2145,13 @@ Mọi đường bắt đầu bằng /api. Cột "Ai dùng": Công khai là ai c�
 | GET /api/ho-so | Đã đăng nhập | ho_so | hoSo.nhanYeuCau.xem | hoSo.xuLy.xemHoSo | 5 |
 | PUT /api/ho-so | Đã đăng nhập | ho_so | hoSo.nhanYeuCau.capNhat | hoSo.xuLy.capNhatHoSo | 5 |
 | POST /api/ho-so/anh-dai-dien | Đã đăng nhập | ho_so | hoSo.nhanYeuCau.doiAnhDaiDien (nhận file: nhanFileAnhDaiDien) | hoSo.xuLy.doiAnhDaiDien | 5 |
-| POST /api/ho-so/doi-mat-khau | Đã đăng nhập | ho_so | hoSo.nhanYeuCau.doiMatKhau | hoSo.xuLy.doiMatKhau | 5 |
+| POST /api/ho-so/doi-mat-khau/kiem-tra | Đã đăng nhập | doi_mat_khau | doiMatKhau.nhanYeuCau.kiemTraMatKhauHienTai | doiMatKhau.xuLy.kiemTraMatKhauHienTai | 5 |
+| POST /api/ho-so/doi-mat-khau | Đã đăng nhập | doi_mat_khau | doiMatKhau.nhanYeuCau.doiMatKhau | doiMatKhau.xuLy.doiMatKhau | 5 |
+| GET /api/ho-so/doi-gmail | Đã đăng nhập | doi_gmail | doiGmail.nhanYeuCau.xem | doiGmail.xuLy.xemLuot | 5 |
+| POST /api/ho-so/doi-gmail/gui-ma-gmail-cu | Đã đăng nhập | doi_gmail | doiGmail.nhanYeuCau.guiMaGmailCu | doiGmail.xuLy.guiMaGmailCu | 5 |
+| POST /api/ho-so/doi-gmail/xac-nhan-gmail-cu | Đã đăng nhập | doi_gmail | doiGmail.nhanYeuCau.xacNhanGmailCu | doiGmail.xuLy.xacNhanGmailCu | 5 |
+| POST /api/ho-so/doi-gmail | Đã đăng nhập | doi_gmail | doiGmail.nhanYeuCau.doiGmail | doiGmail.xuLy.doiGmail | 5 |
+| DELETE /api/ho-so/doi-gmail | Đã đăng nhập | doi_gmail | doiGmail.nhanYeuCau.huy | doiGmail.xuLy.huyDoiGmail | 5 |
 | GET /api/anh/:thuMuc/:tenFile | Công khai | lay_anh | layAnh.nhanYeuCau.layAnh | (đọc file trong luu_tru) | 5 |
 | POST /api/nguoi-cung-cap/file-tam | Người cung cấp | tao_khoa_hoc | taoKhoaHoc.nhanYeuCau.luuFileTam (nhận file: nhanFileGuiLen) | taoKhoaHoc.xuLy.nhanFileTam | 7, 8 |
 | DELETE /api/nguoi-cung-cap/file-tam/:ma_file_tam | Người cung cấp | tao_khoa_hoc | taoKhoaHoc.nhanYeuCau.xoaMotFileTam | taoKhoaHoc.xuLy.xoaFileTam | 7 |
@@ -2154,6 +2213,8 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 | /xac-nhan-dang-nhap | Khách đang chờ mã | pages/chung/dang_nhap/TrangXacNhanDangNhap.jsx | KhungTaiKhoan | Đã làm (Phần 3) |
 | /quen-mat-khau | Khách | pages/chung/quen_mat_khau/TrangQuenMatKhau.jsx | KhungTaiKhoan | Đã làm (Phần 4) |
 | /dat-lai-mat-khau | Khách đang chờ mã | pages/chung/quen_mat_khau/TrangDatLaiMatKhau.jsx | KhungTaiKhoan | Đã làm (Phần 4) |
+| /doi-mat-khau | Cả ba vai trò | pages/chung/doi_mat_khau/TrangDoiMatKhau.jsx | KhungTaiKhoan | Đã làm (Phần 5) |
+| /doi-gmail | Cả ba vai trò | pages/chung/doi_gmail/TrangDoiGmail.jsx | KhungTaiKhoan | Đã làm (Phần 5) |
 | /ho-so (và các neo #...) | Cả ba vai trò | pages/chung/ho_so/TrangHoSo.jsx | KhungCongKhai hoặc DauTrangQuanTri, bên trong KhungHoSo | Đã làm (Phần 5, 7, 8, 13, 14); hai mục Ví, Rút tiền tạm chờ Phần 17 |
 | /nguoi-cung-cap/tao-khoa-hoc | Người cung cấp | pages/nguoi_cung_cap/tao_khoa_hoc/TrangTaoKhoaHoc.jsx | KhungCongKhai | Đã làm (Phần 7) |
 | /nguoi-cung-cap/khoa-hoc/:id | Người cung cấp chủ khóa | pages/nguoi_cung_cap/quan_ly_khoa_hoc/TrangQuanLyKhoaHoc.jsx | KhungCongKhai | Đã làm (Phần 8) |
@@ -2274,15 +2335,15 @@ Khai báo trong frontend/src/router/AppRouter.jsx.
 - Kiểm thử: docs/kiem_thu/phan_05_ho_so.md; backend/tests/phan_05_ho_so.test.js (P05-01 đến P05-10); frontend/src/utils/kiemTraHoSo.test.js.
 - Thiết kế: thiet_ke/ho_so/ho_so_hoc_vien.html, ho_so_hoc_vien_bao_loi.html, ho_so_hoc_vien_da_luu.html, ho_so_nguoi_cung_cap.html, ho_so_admin.html.
 
-### 12. Đổi mật khẩu (Phần 5)
-- Trang người dùng thấy: /ho-so#doi-mat-khau, file frontend/src/pages/chung/ho_so/cac_phan/MucDoiMatKhau.jsx.
-- Thành phần giao diện: ONhapChung, hooks/useThongBao.js; utils/kiemTraHoSo.js (kiemTraDoiMatKhau).
-- File frontend gọi máy chủ: api/hoSo.js (doiMatKhau).
-- Đường API và file backend: POST /api/ho-so/doi-mat-khau (thư mục backend/chuc_nang/ho_so: hoSo.kiemTra.js schemaDoiMatKhau, hoSo.nhanYeuCau.js doiMatKhau, hoSo.xuLy.js doiMatKhau; repositories/nguoiDungRepository.js layMatKhauDaBam và capNhatMatKhau).
-- Bảng database: nguoi_dung.
+### 12. Đổi mật khẩu và đổi Gmail (Phần 5)
+- Trang người dùng thấy: /doi-mat-khau, file frontend/src/pages/chung/doi_mat_khau/TrangDoiMatKhau.jsx; /doi-gmail, file frontend/src/pages/chung/doi_gmail/TrangDoiGmail.jsx.
+- Thành phần giao diện: KhungTaiKhoan, DongBao, ONhapChung, hooks/useThongBao.js, hooks/useDemNguoc.js; utils/kiemTraHoSo.js (kiemTraMatKhauMoi), utils/kiemTraDangKy.js (kiemTraGmail).
+- File frontend gọi máy chủ: api/doiMatKhau.js, api/doiGmail.js.
+- Đường API và file backend: hai đường dưới /api/ho-so/doi-mat-khau (thư mục backend/chuc_nang/doi_mat_khau), năm đường dưới /api/ho-so/doi-gmail (thư mục backend/chuc_nang/doi_gmail); lib/luotDoiTaiKhoan.js, lib/boDem.js, lib/email.js; repositories/nguoiDungRepository.js layMatKhauDaBam, capNhatMatKhau, capNhatGmail.
+- Bảng database: nguoi_dung; đổi Gmail thêm ma_dat_lai_mat_khau, xac_minh_ip (hủy mã đang chờ).
 - Đặc tả: phan_05 mục 5.3, 5.4.
-- Kiểm thử: P05-11, P05-12; kiemTraHoSo.test.js (test "Đổi mật khẩu").
-- Thiết kế: thiet_ke/ho_so/ho_so_hoc_vien_loi_mat_khau.html, ho_so_hoc_vien_da_luu.html, ho_so_hoc_vien_bao_loi.html.
+- Kiểm thử: P05-11, P05-12, P05-19 đến P05-28 (backend/tests/phan_05_doi_mat_khau_gmail.test.js); kiemTraHoSo.test.js (test "Đổi mật khẩu, bước 2"); bấm tay P05-29 đến P05-31.
+- Thiết kế: không có màn riêng, theo khung trang đăng nhập (thiet_ke/dang_nhap/).
 
 ### 13. Thông tin hợp đồng của admin (Phần 5)
 - Trang người dùng thấy: /ho-so#thong-tin-hop-dong (chỉ admin), file frontend/src/pages/chung/ho_so/cac_phan/quan_tri/thong_tin_hop_dong/MucHopDong.jsx.
@@ -2667,3 +2728,12 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - utils/danhSachKhoaHoc.js thêm duongDanBoTuKhoa (bỏ từ khóa, giữ danh mục, giá, cách sắp, về trang 1), cacNhanBoLoc (hàng nhãn: "Từ khóa: ..." đứng đầu, rồi danh mục, rồi giá), coNutBoTuKhoa (có từ khóa và đang lọc danh mục hoặc giá hợp lệ); danhSachKhoaHoc.test.js thêm 3 ca (P10-15).
   - pages/chung/danh_sach_khoa_hoc/cac_phan/NhanBoLoc.jsx dùng cacNhanBoLoc, nhãn từ khóa nằm một dòng, dài thì cắt bằng dấu ba chấm; TrangDanhSachKhoaHoc.jsx thêm nút viền "Bỏ từ khóa, giữ bộ lọc" cạnh "Xóa bộ lọc" ở màn không có kết quả; TrangDanhSachKhoaHoc.css thêm .dsk-nhan.tu-khoa, .dsk-trong-nut.
 - Tài liệu: docs/dac_ta/phan_10 (10.3, 10.4, 10.7), phan_21 (21.3); docs/kiem_thu/phan_10 (P10-14 đến P10-20), phan_21 (P21-16), cho_bam_tay.md; backend/CLAUDE.md (cây thư mục).
+
+## Việc riêng hai trang Đổi mật khẩu, Đổi Gmail đã thêm những file nào (19/12/2026)
+- Luật: Phần 5; Phần chung C5, C7, C9, C10, C13, C14, C17. Không đổi database.
+- Backend:
+  - chuc_nang/doi_mat_khau, chuc_nang/doi_gmail (mới, mỗi thư mục 4 file); lib/luotDoiTaiKhoan.js (mới); tests/phan_05_doi_mat_khau_gmail.test.js (mới).
+  - chuc_nang/ho_so bỏ đổi mật khẩu và bỏ nhận Gmail; repositories/nguoiDungRepository.js thêm capNhatGmail; lib/boDem.js thêm bộ đếm sai mật khẩu hiện tại, hàm đếm gửi mã nhận khóa bất kỳ; dang_nhap, dang_ky xuất các câu báo để dùng lại; constants/nghiepVu.js thêm HAN_LAM_BUOC_2_PHUT.
+- Frontend:
+  - api/doiMatKhau.js, api/doiGmail.js, pages/chung/doi_mat_khau/TrangDoiMatKhau.jsx, pages/chung/doi_gmail/TrangDoiGmail.jsx (mới).
+  - Xóa pages/chung/ho_so/cac_phan/MucDoiMatKhau.jsx. Menu trái hồ sơ (KhungHoSo.jsx) mở hai trang mới; ô Gmail ở MucThongTinCaNhan.jsx chỉ xem; AppRouter.jsx thêm hai địa chỉ.

@@ -83,13 +83,13 @@ export async function docHocVien(idHocVien) {
 }
 
 // Giá trị rỗng truyền vào là null (để trống)
-export async function capNhatThongTin(id, { hoTen, gmail, soDienThoai }, conn = pool) {
-  await conn.query('UPDATE nguoi_dung SET ho_ten = ?, gmail = ?, so_dien_thoai = ? WHERE id = ?', [
-    hoTen,
-    gmail,
-    soDienThoai,
-    id,
-  ]);
+export async function capNhatThongTin(id, { hoTen, soDienThoai }, conn = pool) {
+  await conn.query('UPDATE nguoi_dung SET ho_ten = ?, so_dien_thoai = ? WHERE id = ?', [hoTen, soDienThoai, id]);
+}
+
+// gmail đã viết thường. Trùng tài khoản khác thì MySQL báo ER_DUP_ENTRY (uq_nguoi_dung_gmail).
+export async function capNhatGmail(id, gmail, conn = pool) {
+  await conn.query('UPDATE nguoi_dung SET gmail = ? WHERE id = ?', [gmail, id]);
 }
 
 export async function capNhatHocVien(idHocVien, { ngheNghiep, ngaySinh }, conn = pool) {

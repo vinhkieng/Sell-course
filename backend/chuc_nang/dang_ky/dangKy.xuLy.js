@@ -11,7 +11,7 @@ import * as nguoiDungRepo from '../../repositories/nguoiDungRepository.js';
 // Trùng tên đăng nhập hoặc Gmail thì trả 409 kèm lỗi dưới đúng ô; câu chung là câu của ô đầu tiên bị trùng.
 // ==========================================
 const TEN_DA_DUNG = 'Tên đăng nhập đã được sử dụng';
-const GMAIL_DA_DUNG = 'Gmail này đã được sử dụng';
+export const GMAIL_DA_DUNG = 'Gmail này đã được sử dụng';
 
 function loiTrung(trungTen, trungGmail) {
   const cacO = {};

@@ -83,7 +83,7 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
 | --- | --- | --- | --- | --- |
 | Xem trang chủ, danh sách và chi tiết khóa học đang bán; tìm kiếm, lọc, sắp xếp; xem bài học thử | Có | Có | Có | Có |
 | Đăng ký, đăng nhập, quên mật khẩu | Có | Không | Không | Không |
-| Đăng xuất, xem và sửa hồ sơ, đổi mật khẩu | Không | Có | Có | Có |
+| Đăng xuất, xem và sửa hồ sơ, đổi mật khẩu, đổi Gmail | Không | Có | Có | Có |
 | Giỏ hàng | Có (giỏ tạm trong trình duyệt) | Có | Không | Không |
 | Thanh toán, lịch sử và chi tiết đơn hàng, kiểm tra lại thanh toán | Phải đăng nhập bằng tài khoản học viên | Đơn của mình | Không | Không |
 | Vào học, làm bài trắc nghiệm, tiến độ học | Chỉ bài học thử, không có tiến độ | Khóa có quyền học (có tiến độ); khóa khác chỉ bài học thử | Khóa của mình, không tạo tiến độ | Mọi khóa, không tạo tiến độ |
@@ -117,7 +117,8 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
 - / trang chủ; /khoa-hoc danh sách khóa học (nhận ?tu_khoa=, ?danh_muc=, ?gia=, ?sap_xep=, ?trang=); /khoa-hoc/:id chi tiết khóa học (đường dẫn dùng số id của khóa, không dùng chữ không dấu; chữ "ava.vn/khoa-hoc/lap-trinh-web" trong thiết kế chỉ là minh họa); /khoa-hoc/:id/hoc/:idBai trang học.
 - /dang-ky, /dang-nhap, /xac-nhan-dang-nhap, /quen-mat-khau, /dat-lai-mat-khau.
 - /gio-hang, /thong-tin-don-hang, /thanh-toan/ket-qua (trang kết quả sau khi cổng thanh toán đưa về), /don-hang/:id (chi tiết đơn của học viên).
-- /ho-so (trang hồ sơ dài, menu trái bấm thì cuộn tới mục). Các mục: #thong-tin-ca-nhan, #doi-mat-khau; học viên thêm #khoa-hoc-cua-toi, #tien-do-hoc, #lich-su-don-hang; người cung cấp thêm #quan-ly-khoa-hoc, #vi, #rut-tien; admin thêm #thong-tin-hop-dong.
+- /ho-so (trang hồ sơ dài, menu trái bấm thì cuộn tới mục). Các mục: #thong-tin-ca-nhan; học viên thêm #khoa-hoc-cua-toi, #tien-do-hoc, #lich-su-don-hang; người cung cấp thêm #quan-ly-khoa-hoc, #vi, #rut-tien; admin thêm #thong-tin-hop-dong.
+- /doi-mat-khau (đổi mật khẩu), /doi-gmail (đổi Gmail): hai trang riêng, phải đăng nhập, dùng cho học viên, người cung cấp và admin (Phần 5).
 - /nguoi-cung-cap/tao-khoa-hoc (tạo khóa), /nguoi-cung-cap/khoa-hoc/:id (quản lý khóa), /thong-bao (tất cả thông báo của người cung cấp).
 - /chinh-sach: mỗi điều có neo #dieu-<số thứ tự của điều>, ví dụ #dieu-1 là Điều 1.
 - Khu quản trị: /quan-tri/khoa-hoc (trang mở đầu khi admin đăng nhập), /quan-tri/khoa-hoc/:id, /quan-tri/bao-cao-khoa-hoc, /quan-tri/bao-cao-danh-gia, /quan-tri/nguoi-dung, /quan-tri/danh-muc, /quan-tri/don-hang, /quan-tri/rut-tien, /quan-tri/chinh-sach, /quan-tri/banner.
@@ -156,13 +157,13 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
   - Khối "Liên hệ hỗ trợ": "Gmail: avahotro@gmail.com", "Điện thoại: 028 7300 8899", "Giờ làm việc: 8:00 - 17:00, thứ Hai đến thứ Sáu".
   - Dòng cuối: "© [Năm] AVA. Bảo lưu mọi quyền." (điền năm hiện tại). Chân trang không có dòng "Thanh toán an toàn qua ..."; màn thiet_ke/trang_chu/trang_chu.html (và các màn khác có vẽ chân trang) vẫn còn dòng này nhưng không làm.
 - Trang có chân trang: mọi trang dùng đầu trang công khai (trừ trang học và trang làm bài trắc nghiệm), gồm trang chủ, danh sách khóa học, chi tiết khóa học, giỏ hàng, thông tin đơn hàng, kết quả thanh toán, chi tiết đơn hàng, hồ sơ, trang Thông báo, tạo khóa học, quản lý khóa học (kể cả thêm và sửa bài), Chính sách, trang lỗi 403 và 404. Nhiều màn thiết kế của các trang này không vẽ chân trang, nhưng trang thật vẫn có.
-- Trang không có chân trang: các trang tài khoản không dùng đầu trang công khai (đăng nhập, xác nhận đăng nhập, đăng ký, quên mật khẩu, đặt lại mật khẩu), trang học, trang làm bài trắc nghiệm và mọi trang dùng đầu trang "Quản trị" (toàn bộ khu quản trị và trang hồ sơ của admin).
+- Trang không có chân trang: các trang tài khoản không dùng đầu trang công khai (đăng nhập, xác nhận đăng nhập, đăng ký, quên mật khẩu, đặt lại mật khẩu, đổi mật khẩu, đổi Gmail), trang học, trang làm bài trắc nghiệm và mọi trang dùng đầu trang "Quản trị" (toàn bộ khu quản trị và trang hồ sơ của admin).
 - Khu quản trị có đầu trang gọn chữ "Quản trị" và menu dọc 9 mục: Khóa học, Báo cáo khóa học, Báo cáo đánh giá, Người dùng, Danh mục, Đơn hàng, Yêu cầu rút tiền, Chính sách, Banner (mục "Banner" không có trong các màn thiết kế, Phần 25). Ba mục có số tròn: "Báo cáo khóa học" = số dòng đang chưa xử lý (cách gom dòng ở Phần 20), "Báo cáo đánh giá" = số đánh giá đang có phiếu chưa xử lý, "Yêu cầu rút tiền" = số yêu cầu "Chờ duyệt". Số bằng 0 thì không hiện. Hai mục "Chính sách" và "Banner" không có số tròn.
 - Thông báo sau khi làm xong một việc hoặc sau khi chuyển trang (ví dụ "Đã thêm vào giỏ hàng") hiện thành ô nhỏ ở giữa, phía trên, ngay dưới đầu trang (trang không có đầu trang thì sát phía trên), tự tắt sau khoảng 5 giây. Lỗi dưới ô nhập thì hiện chữ đỏ ngay dưới ô.
 - Chuyển trang: trang đang tải dữ liệu hiện khung chờ (các khối xám đúng hình dáng nội dung, không có chữ) thay cho chỗ trống; có dữ liệu thì nội dung hiện mờ dần khoảng 150 đến 200ms. Chuyển giữa hai trang cùng loại (bài này sang bài khác, khóa này sang khóa khác, đổi bộ lọc) thì giữ nội dung cũ tới khi có nội dung mới. Chỗ ảnh luôn được giữ sẵn đúng kích thước. Máy bật chế độ giảm chuyển động thì tắt hiệu ứng mờ dần và nhấp nháy, khung chờ đứng yên; riêng vòng xoay báo đang xử lý (ví dụ cạnh "Đang kiểm tra với VNPay") vẫn quay, chậm hơn, vì đứng yên trông như web bị treo.
 
 ## C10. Định dạng chung
-- Giờ: mọi mốc thời gian tính theo giờ Việt Nam (+07:00). Kết nối mysql2 đặt timezone '+07:00' và chạy SET time_zone = '+07:00' cho mỗi kết nối. Mọi phép so thời gian (30 phút, 24 giờ, 7 ngày, 10 phút, 60 giây) làm trong câu SQL bằng NOW() của MySQL, không trộn giờ của Node với giờ của MySQL. Ngoại lệ thứ nhất: ngày "Cập nhật lần cuối" của trang Chính sách và thời điểm trong lịch sử thay đổi của chính sách và banner lấy theo giờ Node ở múi giờ Asia/Ho_Chi_Minh, vì các nội dung này nằm trong file, không nằm trong MySQL (Phần 24 mục 24.4, Phần 25 mục 25.4). Ngoại lệ thứ hai: dọn file tạm quá 24 giờ so theo giờ của file trên máy chủ, vì file tạm không nằm trong MySQL.
+- Giờ: mọi mốc thời gian tính theo giờ Việt Nam (+07:00). Kết nối mysql2 đặt timezone '+07:00' và chạy SET time_zone = '+07:00' cho mỗi kết nối. Mọi phép so thời gian (30 phút, 24 giờ, 7 ngày, 10 phút, 60 giây) làm trong câu SQL bằng NOW() của MySQL, không trộn giờ của Node với giờ của MySQL. Ngoại lệ thứ nhất: ngày "Cập nhật lần cuối" của trang Chính sách và thời điểm trong lịch sử thay đổi của chính sách và banner lấy theo giờ Node ở múi giờ Asia/Ho_Chi_Minh, vì các nội dung này nằm trong file, không nằm trong MySQL (Phần 24 mục 24.4, Phần 25 mục 25.4). Ngoại lệ thứ hai: dọn file tạm quá 24 giờ so theo giờ của file trên máy chủ, vì file tạm không nằm trong MySQL. Ngoại lệ thứ ba: các bộ đếm, lượt đổi mật khẩu và lượt đổi Gmail ở mục C13 so theo giờ của Node, vì nằm trong bộ nhớ máy chủ, không nằm trong MySQL.
 - Ngày hiển thị dạng dd/mm/yyyy, ngày giờ dạng dd/mm/yyyy HH:mm. Thời điểm trong chuông thông báo hiện kiểu "5 phút trước", "2 giờ trước", "Hôm qua", "3 ngày trước", quá 7 ngày thì hiện ngày.
 - Tiền là số nguyên đồng, hiện có dấu chấm ngăn nghìn và chữ đ liền sau, ví dụ 349.000đ.
 - Điểm, phần trăm: điểm trung bình đánh giá làm tròn 1 chữ số thập phân, dùng dấu phẩy (4,7); tỷ lệ từng mức sao làm tròn thành số nguyên phần trăm; điểm trắc nghiệm làm tròn 2 chữ số thập phân, hiện dạng 8,00/10; tiến độ khóa làm tròn xuống thành số nguyên phần trăm; phần tiền người cung cấp nhận làm tròn xuống đồng, phần AVA nhận = giá trừ phần người cung cấp.
@@ -187,16 +188,19 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
 - Thời lượng video do trình duyệt đọc được khi phát thử và gửi lên (giây, số nguyên làm tròn lên); máy chủ chỉ kiểm tra trong khoảng 1 đến 21600 giây (1 giây đến 6 giờ). Không dùng ffmpeg.
 
 ## C13. Bộ đếm trong bộ nhớ máy chủ và việc chạy định kỳ
-- Ba bộ đếm sau lưu trong bộ nhớ của máy chủ Node (một Map), không lưu cơ sở dữ liệu; khởi động lại máy chủ thì về 0 (hạn chế đã biết):
+- Các bộ đếm và lượt đang làm dở sau lưu trong bộ nhớ của máy chủ Node (một Map), không lưu cơ sở dữ liệu; khởi động lại máy chủ thì về 0 (hạn chế đã biết):
   - Số lần đăng nhập sai liên tiếp theo tên đăng nhập (viết thường): sai 5 lần liên tiếp thì chặn tên đó 5 phút.
   - Số lần đăng nhập sai theo địa chỉ IP: 20 lần sai trong 15 phút thì chặn địa chỉ đó 15 phút.
   - Số lần gửi mã xác nhận đăng nhập theo từng học viên: tối đa 5 lần trong 1 giờ.
+  - Số lần nhập sai mật khẩu hiện tại liên tiếp ở trang đổi mật khẩu theo từng tài khoản (Phần 5): sai 5 lần liên tiếp thì chặn bước đó 5 phút, không chặn đăng nhập.
+  - Số lần gửi mã đổi Gmail theo từng tài khoản (Phần 5): tối đa 5 lần trong 1 giờ, đếm riêng, không chung với mã xác nhận đăng nhập.
+  - Lượt đổi mật khẩu và lượt đổi Gmail đang làm dở (Phần 5): mỗi tài khoản tối đa một lượt mỗi loại, gắn với đúng phiên đăng nhập đã làm bước 1. Lượt đổi Gmail giữ bản băm của mã 6 số, thời điểm gửi mã và số lần nhập sai.
 - Việc chạy định kỳ trong máy chủ:
   - Mỗi phút: chuyển mọi đơn "Chờ thanh toán" có ngay_tao quá 30 phút sang "Hết hạn".
   - Mỗi giờ: xóa file tạm (và file mô tả kèm theo) trong luu_tru/tam có thời điểm tải lên quá 24 giờ.
 
 ## C14. Email
-- Website chỉ gửi email ở hai chỗ: mã đặt lại mật khẩu (Phần 4) và mã xác nhận đăng nhập khi học viên đăng nhập từ địa chỉ IP mới (Phần 3). Gửi bằng một Gmail riêng của website dùng mật khẩu ứng dụng. Không gửi email ở bất kỳ chỗ nào khác.
+- Website chỉ gửi email ở ba chỗ: mã đặt lại mật khẩu (Phần 4), mã xác nhận đăng nhập khi học viên đăng nhập từ địa chỉ IP mới (Phần 3) và mã xác nhận đổi Gmail gửi tới Gmail hiện tại (Phần 5; không gửi thư nào tới Gmail mới). Gửi bằng một Gmail riêng của website dùng mật khẩu ứng dụng. Không gửi email ở bất kỳ chỗ nào khác.
 - Chưa điền Gmail hoặc mật khẩu ứng dụng trong backend/.env mà dùng tới chức năng gửi email thì máy chủ báo lỗi rõ ràng là đang thiếu dòng nào. Khi chạy kiểm thử thì dùng hộp thư giả, không gửi thư thật.
 
 ## C15. Lịch sử khóa học (dùng ở nhiều phần)
@@ -209,8 +213,10 @@ Mọi đường xử lý ở máy chủ đều kiểm tra đăng nhập và vai 
 ## C17. Hạn chế đã biết (không cần xử lý)
 - Không dùng chống sao chép nội dung số (DRM): học viên đã mua vẫn có thể quay màn hình hoặc tải video qua trình duyệt.
 - Máy chủ tin thời lượng video do trình duyệt gửi lên.
-- Bộ đếm sai mật khẩu, chặn địa chỉ IP và số lần gửi mã mất khi khởi động lại máy chủ.
-- Gmail không được kiểm tra lúc đăng ký và lúc đổi Gmail.
+- Bộ đếm sai mật khẩu, chặn địa chỉ IP và số lần gửi mã mất khi khởi động lại máy chủ. Lượt đổi mật khẩu, đổi Gmail đang làm dở cũng mất, người dùng làm lại từ bước 1 (Phần 5).
+- Gmail không được xác minh lúc đăng ký.
+- Đổi Gmail không xác minh Gmail mới, chỉ xác minh Gmail hiện tại: gõ nhầm Gmail mới thì các mã sau này (đặt lại mật khẩu, xác nhận đăng nhập, đổi Gmail) gửi tới hộp thư sai (Phần 5).
+- Người không còn mở được Gmail hiện tại thì không tự đổi Gmail được, vì phải nhập mã gửi tới Gmail đó (Phần 5).
 - Lượt làm bài trắc nghiệm bỏ dở mà học viên không mở lại bài thì nằm lại trong bảng.
 - Không lưu đề cũ khi người cung cấp sửa bài trắc nghiệm; chỉ lưu điểm cao nhất, không lưu lịch sử từng lần làm.
 - Đơn được hoàn tất nhờ "Kiểm tra lại thanh toán" có thời điểm thanh toán là lúc AVA nhận được câu trả lời, muộn hơn lúc học viên trả tiền thật.

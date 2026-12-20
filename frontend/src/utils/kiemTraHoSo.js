@@ -1,7 +1,6 @@
-// Kiểm trước các ô của trang hồ sơ, cùng luật và cùng câu với máy chủ (Phần 5 mục 5.4, 5.7).
+// Kiểm trước các ô của trang hồ sơ và trang đổi mật khẩu, cùng luật và cùng câu với máy chủ (Phần 5 mục 5.4, 5.7).
 // Luật "học viên đã có đơn" và "người cung cấp đã đăng khóa" chỉ máy chủ kiểm.
 import { VAI_TRO } from '../constants/vaiTro.js'
-import { kiemTraGmail } from './kiemTraDangKy.js'
 import { CHU_VIET } from './chuViet.js'
 
 const NGAY_SINH_SAI = 'Ngày sinh không hợp lệ'
@@ -35,14 +34,11 @@ export function homQua(bayGio = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-// form: { ho_ten, gmail, so_dien_thoai, nghe_nghiep, ngay_sinh (dd/mm/yyyy) }. Trả { ten_o: câu lỗi }.
+// form: { ho_ten, so_dien_thoai, nghe_nghiep, ngay_sinh (dd/mm/yyyy) }. Trả { ten_o: câu lỗi }.
 export function kiemTraThongTin(form, vaiTro, bayGio = new Date()) {
   const loi = {}
   const hoTen = chuanHoaHoTen(form.ho_ten)
   if (hoTen && !HO_TEN_DUNG.test(hoTen)) loi.ho_ten = 'Họ tên từ 2 đến 100 ký tự, chỉ gồm chữ và dấu cách'
-
-  const loiGmail = kiemTraGmail(form.gmail)
-  if (loiGmail) loi.gmail = loiGmail
 
   const sdt = form.so_dien_thoai.trim()
   if (sdt && !/^0\d{9}$/.test(sdt)) loi.so_dien_thoai = 'Số điện thoại gồm 10 chữ số, bắt đầu bằng số 0'
@@ -57,10 +53,9 @@ export function kiemTraThongTin(form, vaiTro, bayGio = new Date()) {
   return loi
 }
 
-// form: { mat_khau_hien_tai, mat_khau_moi, xac_nhan } (Phần 5 mục 5.4, 5.7)
-export function kiemTraDoiMatKhau({ mat_khau_hien_tai, mat_khau_moi, xac_nhan }) {
+// Bước 2 của trang đổi mật khẩu (Phần 5 mục 5.4, 5.7)
+export function kiemTraMatKhauMoi({ mat_khau_moi, xac_nhan }) {
   const loi = {}
-  if (!mat_khau_hien_tai) loi.mat_khau_hien_tai = 'Vui lòng nhập mật khẩu'
   if (!mat_khau_moi) loi.mat_khau_moi = 'Vui lòng nhập mật khẩu'
   else if (!/^\d{6}$/.test(mat_khau_moi)) loi.mat_khau_moi = 'Mật khẩu phải gồm đúng 6 chữ số'
   if (!xac_nhan) loi.xac_nhan = 'Vui lòng nhập lại mật khẩu'

@@ -45,12 +45,3 @@ export async function capNhat(req, res) {
 export async function doiAnhDaiDien(req, res) {
   res.json(await xuLy.doiAnhDaiDien(req.nguoiDung, req.file));
 }
-
-// ==========================================
-// CHỨC NĂNG: ĐỔI MẬT KHẨU (Phần 5)
-// Giao ba ô mật khẩu cho phần luật; đổi xong trả 200.
-// ==========================================
-export async function doiMatKhau(req, res) {
-  await xuLy.doiMatKhau(req.nguoiDung, req.validated.body);
-  res.status(200).end();
-}

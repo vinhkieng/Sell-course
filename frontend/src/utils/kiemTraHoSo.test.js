@@ -6,11 +6,11 @@ import {
   ngayLuuSangHienThi,
   homQua,
   kiemTraThongTin,
-  kiemTraDoiMatKhau,
+  kiemTraMatKhauMoi,
 } from './kiemTraHoSo.js'
 
 const HOM_NAY = new Date(2026, 10, 24) // 24/11/2026
-const hopLe = { ho_ten: 'Nguyễn Văn An', gmail: 'an@gmail.com', so_dien_thoai: '0912345678', nghe_nghiep: '', ngay_sinh: '' }
+const hopLe = { ho_ten: 'Nguyễn Văn An', so_dien_thoai: '0912345678', nghe_nghiep: '', ngay_sinh: '' }
 
 test('Đổi ngày qua lại và chuẩn hóa họ tên', () => {
   expect(ngayHienThiSangLuu('15/03/2004')).toBe('2004-03-15')
@@ -32,13 +32,12 @@ test('Thông tin hợp lệ và để trống được nhận', () => {
 test('Báo đúng câu từng ô', () => {
   expect(
     kiemTraThongTin(
-      { ho_ten: 'An123', gmail: 'an@yahoo.com', so_dien_thoai: '091234567', nghe_nghiep: 'a'.repeat(101), ngay_sinh: '24/11/2026' },
+      { ho_ten: 'An123', so_dien_thoai: '091234567', nghe_nghiep: 'a'.repeat(101), ngay_sinh: '24/11/2026' },
       2,
       HOM_NAY,
     ),
   ).toEqual({
     ho_ten: 'Họ tên từ 2 đến 100 ký tự, chỉ gồm chữ và dấu cách',
-    gmail: 'Gmail phải có đuôi @gmail.com',
     so_dien_thoai: 'Số điện thoại gồm 10 chữ số, bắt đầu bằng số 0',
     nghe_nghiep: 'Nghề nghiệp tối đa 100 ký tự',
     ngay_sinh: 'Ngày sinh không hợp lệ',
@@ -56,14 +55,14 @@ test('Họ tên chỉ nhận chữ a-z và chữ tiếng Việt có dấu', () =
   expect(kiemTraThongTin({ ...hopLe, ho_ten: 'Đặng Thị Ánh Tuyết'.normalize('NFD') }, 2, HOM_NAY)).toEqual({})
 })
 
-test('Đổi mật khẩu', () => {
-  expect(kiemTraDoiMatKhau({ mat_khau_hien_tai: '', mat_khau_moi: '', xac_nhan: '' })).toEqual({
-    mat_khau_hien_tai: 'Vui lòng nhập mật khẩu',
+test('Đổi mật khẩu, bước 2', () => {
+  expect(kiemTraMatKhauMoi({ mat_khau_moi: '', xac_nhan: '' })).toEqual({
     mat_khau_moi: 'Vui lòng nhập mật khẩu',
     xac_nhan: 'Vui lòng nhập lại mật khẩu',
   })
-  expect(kiemTraDoiMatKhau({ mat_khau_hien_tai: '123456', mat_khau_moi: '123', xac_nhan: '654321' })).toEqual({
+  expect(kiemTraMatKhauMoi({ mat_khau_moi: '123', xac_nhan: '654321' })).toEqual({
     mat_khau_moi: 'Mật khẩu phải gồm đúng 6 chữ số',
     xac_nhan: 'Mật khẩu nhập lại không khớp',
   })
+  expect(kiemTraMatKhauMoi({ mat_khau_moi: '654321', xac_nhan: '654321' })).toEqual({})
 })

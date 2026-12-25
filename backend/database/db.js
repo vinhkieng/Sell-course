@@ -27,7 +27,8 @@ export async function withTransaction(congViec) {
     const ketQua = await congViec(conn);
     await conn.commit();
     return ketQua;
-  } catch (loi) {
+  } 
+  catch (loi) {
     await conn.rollback();
     throw loi;
   } finally {

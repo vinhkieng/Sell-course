@@ -16,12 +16,12 @@ export async function demCoKhoaDangBan() {
   return dong.so;
 }
 
-// Chuyên gia ở trang chủ (Phần 9 mục 9.3): người cung cấp không bị khóa, có ít nhất một khóa 'Đang bán' chưa xóa.
-// Tổng học viên = cộng số học viên của từng khóa chưa xóa đang 'Đang bán' hoặc 'Bị ẩn' (không tính khóa bị gỡ).
+// Chuyên gia ở trang chủ (Phần 9 mục 9.3): mọi người cung cấp không bị khóa, có ít nhất một khóa 'Đang bán' chưa xóa.
+// Tổng học viên nhiều hơn đứng trước. Tổng học viên = cộng số học viên của từng khóa chưa xóa đang 'Đang bán' hoặc 'Bị ẩn' (không tính khóa bị gỡ).
 // Bằng nhau thì người tham gia AVA trước (id nhỏ hơn) đứng trước.
-export async function layChuyenGia(soNguoi) {
+export async function layChuyenGia() {
   const [rows] = await pool.query(
-    `SELECT nd.id, nd.ho_ten, nd.anh_dai_dien, COALESCE(SUM(hv.so_hoc_vien), 0) AS tong_hoc_vien
+    `SELECT nd.id, nd.ho_ten, nd.anh_dai_dien
        FROM nguoi_cung_cap ncc
        JOIN nguoi_dung nd ON nd.id = ncc.id_nguoi_dung
        JOIN khoa_hoc kh ON kh.id_nguoi_cung_cap = ncc.id AND kh.da_xoa = 0 AND kh.trang_thai IN (?, ?)
@@ -29,14 +29,12 @@ export async function layChuyenGia(soNguoi) {
       WHERE nd.khoa = 0
       GROUP BY nd.id, nd.ho_ten, nd.anh_dai_dien
      HAVING SUM(kh.trang_thai = ?) > 0
-      ORDER BY tong_hoc_vien DESC, nd.id
-      LIMIT ?`,
+      ORDER BY COALESCE(SUM(hv.so_hoc_vien), 0) DESC, nd.id`,
     [
       TRANG_THAI_KHOA_HOC.DANG_BAN,
       TRANG_THAI_KHOA_HOC.BI_AN,
       TRANG_THAI_DON_HANG.DA_THANH_TOAN,
       TRANG_THAI_KHOA_HOC.DANG_BAN,
-      soNguoi,
     ],
   );
   return rows;

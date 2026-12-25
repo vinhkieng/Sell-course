@@ -2,7 +2,7 @@
 import fs from 'node:fs/promises';
 import { z } from 'zod';
 import config from '../../config.js';
-import { SO_KHOA_TRANG_CHU, SO_CHUYEN_GIA_TRANG_CHU } from '../../constants/nghiepVu.js';
+import { SO_KHOA_TRANG_CHU } from '../../constants/nghiepVu.js';
 import { MAU_TEN_ANH } from '../lay_anh/layAnh.nhanYeuCau.js';
 import logger from '../../lib/logger.js';
 import * as khoaHocRepo from '../../repositories/khoaHocRepository.js';
@@ -13,7 +13,7 @@ import * as nguoiCungCapRepo from '../../repositories/nguoiCungCapRepository.js'
 // ==========================================
 // CHỨC NĂNG: DỮ LIỆU TRANG CHỦ (Phần 9 mục 9.3, 9.4)
 // Ba con số, danh mục (giống menu "Danh mục"), 4 khóa nhiều học viên nhất, 4 khóa mới nhất (kèm cờ đăng trong
-// 7 ngày qua) và 6 chuyên gia. Chỉ tính khóa 'Đang bán', chưa xóa, người cung cấp không bị khóa. Học viên đang
+// 7 ngày qua) và mọi chuyên gia đủ điều kiện. Chỉ tính khóa 'Đang bán', chưa xóa, người cung cấp không bị khóa. Học viên đang
 // xem thì mỗi thẻ khóa có thêm cờ "Đã sở hữu"; người cung cấp đang xem thì khóa của chính họ có cờ "Khóa học của tôi"
 // (nguoiXem: { idHocVien, idNguoiCungCap }, null với vai trò không có).
 // ==========================================
@@ -25,7 +25,7 @@ export async function layDuLieuTrangChu(nguoiXem) {
     danhMucRepo.layMenu(),
     khoaHocRepo.layTheKhoaHoc({ sapXep: 'nhieu-hoc-vien', soKhoa: SO_KHOA_TRANG_CHU, ...nguoiXem }),
     khoaHocRepo.layTheKhoaHoc({ sapXep: 'moi-nhat', soKhoa: SO_KHOA_TRANG_CHU, ...nguoiXem }),
-    nguoiCungCapRepo.layChuyenGia(SO_CHUYEN_GIA_TRANG_CHU),
+    nguoiCungCapRepo.layChuyenGia(),
   ]);
   return {
     so_lieu: { hoc_vien: hocVien, khoa_hoc: khoaHoc, nguoi_cung_cap: nguoiCungCap },
@@ -37,7 +37,6 @@ export async function layDuLieuTrangChu(nguoiXem) {
       ho_ten: ng.ho_ten,
       // Ảnh lấy qua GET /api/anh (Phần chung C12)
       anh_dai_dien: ng.anh_dai_dien ? `/api/anh/${ng.anh_dai_dien}` : null,
-      tong_hoc_vien: ng.tong_hoc_vien,
     })),
   };
 }

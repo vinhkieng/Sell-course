@@ -1,7 +1,8 @@
-// Phần của trang Trang chủ: khung chờ lúc đang tải (ba con số, danh mục, khóa học nổi bật)
+// Phần của trang Trang chủ: khung chờ lúc đang tải (ba con số, danh mục, khóa học nổi bật, khóa học mới nhất, chuyên gia)
 // Phần chung C9, dòng "Chuyển trang": khối xám đúng hình dáng các khối của trang, không có chữ.
 import KhoiCho from '../../../../components/cho_tai/KhoiCho.jsx'
 import TheKhoaHocCho from '../../../../components/the_khoa_hoc/TheKhoaHocCho.jsx'
+import KhoiChuyenGia from './KhoiChuyenGia.jsx'
 
 function ManChoTrangChu() {
   return (
@@ -36,6 +37,19 @@ function ManChoTrangChu() {
           ))}
         </div>
       </section>
+
+      <section className="tc-khoi">
+        <div className="tc-dau-khoi">
+          <KhoiCho rong={260} cao={36} />
+        </div>
+        <div className="tc-luoi-ngang">
+          {[0, 1, 2, 3].map((i) => (
+            <TheKhoaHocCho key={i} kieu="ngang" />
+          ))}
+        </div>
+      </section>
+
+      <KhoiChuyenGia cacChuyenGia={null} />
     </>
   )
 }

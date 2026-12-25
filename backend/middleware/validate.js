@@ -19,6 +19,9 @@ export function validate(schemas, cauChung = 'Thông tin chưa hợp lệ, vui l
   return (req, res, next) => {
     req.validated = {};
     for (const phan of ['body', 'query', 'params']) {
+      //body nội dung gửi lên
+      //query nội dung trong đường dẫn
+      //params nội dung trong đường dẫn có dấu :id
       if (!schemas[phan]) continue;
       const ketQua = schemas[phan].safeParse(req[phan] ?? {});
       if (!ketQua.success) {

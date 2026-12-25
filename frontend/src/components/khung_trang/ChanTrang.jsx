@@ -52,12 +52,12 @@ function ChanTrang({ danhMuc }) {
               <Link to="/chinh-sach" className="ct-lien-ket">Chính sách và điều khoản</Link>
             </div>
           </div>
-          <div>
+          {/* <div>
             <b className="ct-tieu-de">Hỗ trợ</b>
             <div className="ct-cot">
               <a href="mailto:avahotro@gmail.com" className="ct-lien-ket">avahotro@gmail.com</a>
             </div>
-          </div>
+          </div> */}
           <div>
             <b className="ct-tieu-de">Liên hệ hỗ trợ</b>
             <div className="ct-cot ct-lien-he">

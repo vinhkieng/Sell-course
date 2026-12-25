@@ -678,10 +678,11 @@ Lưu ý: bấm Lưu bài học chưa gửi gì lên máy chủ. Câu hỏi đư�
 | 3. Địa chỉ API (duongDan) | trangChu.duongDan.js | backend > chuc_nang > trang_chu | `router.get('/trang-chu'` | Đưa yêu cầu tới đúng chỗ xử lý, ai cũng gọi được. |
 | 4. Kiểm dữ liệu (kiemTra) | Không có | Không có | Không có | Trang chủ không gửi ô nào lên nên không có gì để kiểm. |
 | 5. Nhận yêu cầu (nhanYeuCau) | trangChu.nhanYeuCau.js | backend > chuc_nang > trang_chu | `export async function duLieuTrangChu` | Nhận yêu cầu, giao cho phần luật rồi trả kết quả. |
-| 6. Luật nghiệp vụ (xuLy) | trangChu.xuLy.js | backend > chuc_nang > trang_chu | `export async function layDuLieuTrangChu` | Gom ba con số, danh mục, 4 khóa nổi bật, 4 khóa mới nhất và 6 chuyên gia. |
+| 6. Luật nghiệp vụ (xuLy) | trangChu.xuLy.js | backend > chuc_nang > trang_chu | `export async function layDuLieuTrangChu` | Gom ba con số, danh mục, 4 khóa nổi bật, 4 khóa mới nhất và mọi chuyên gia đủ điều kiện. |
 | 7. Đọc ghi database (repositories) | khoaHocRepository.js | backend > repositories | `export async function layTheKhoaHoc` | Đọc dữ liệu thẻ khóa: số bài, số học viên, điểm, giá, khóa đăng trong 7 ngày qua. |
 
 - File phụ: TheKhoaHoc.jsx (frontend > src > components > the_khoa_hoc) vẽ một thẻ khóa học, Phần 10, 11 dùng lại, tìm `function TheKhoaHoc`.
+- File phụ: KhoiChuyenGia.jsx (frontend > src > pages > chung > trang_chu > cac_phan) vẽ khối chuyên gia, tự trượt sau 5 giây, hai nút trước và sau, tìm `function KhoiChuyenGia`; phần tính ai đứng ở đâu nằm ở khoiChuyenGia.js (frontend > src > utils).
 - File phụ: nguoiCungCapRepository.js (backend > repositories) đọc danh sách chuyên gia và đếm người cung cấp, tìm `export async function layChuyenGia`.
 - File phụ: donHangRepository.js (backend > repositories) đếm học viên đã mua và số học viên của từng khóa, tìm `export async function demHocVienDaMua`.
 - File phụ: danhGiaRepository.js (backend > repositories) tính điểm và số lượt đánh giá hợp lệ của từng khóa, tìm `export const SQL_DIEM_MOI_KHOA`.

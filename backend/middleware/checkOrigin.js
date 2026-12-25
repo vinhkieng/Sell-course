@@ -7,9 +7,9 @@ import { loi403 } from '../lib/httpError.js';
 const PHUONG_THUC_DOC = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 export function checkOrigin(req, res, next) {
-  if (PHUONG_THUC_DOC.has(req.method)) return next();
-  if (req.get('origin') !== config.clientOrigin) {
+  if (PHUONG_THUC_DOC.has(req.method)) return next();// nếu là việc chỉ xem thì cho đi tiếp
+  if (req.get('origin') !== config.clientOrigin) {//nếu mà việc thay đổi dữ liệu mà không phải từ trang web của mình thì chặn
     throw loi403('Yêu cầu không hợp lệ.');
   }
-  next();
+  next();//đúng là của từ trang web của mình thì cho đi tiếp
 }

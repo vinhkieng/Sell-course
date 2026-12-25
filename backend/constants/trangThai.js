@@ -106,9 +106,11 @@ export const HANH_DONG_LICH_SU = Object.freeze({
   NGUOI_CUNG_CAP_AN: 'Người cung cấp ẩn',
   NGUOI_CUNG_CAP_DANG_LAI: 'Người cung cấp đăng lại',
   NGUOI_CUNG_CAP_XOA_KHOA_HOC: 'Người cung cấp xóa khóa học',
+
   QUAN_TRI_VIEN_AN_KHOA: 'Quản trị viên ẩn khóa',
   QUAN_TRI_VIEN_GO_VINH_VIEN: 'Quản trị viên gỡ vĩnh viễn',
   QUAN_TRI_VIEN_GOP_DANH_MUC: 'Quản trị viên gộp danh mục',
+  
   HE_THONG_AN_DO_KHOA_TAI_KHOAN: 'Hệ thống ẩn do khóa tài khoản',
   HE_THONG_GO_VINH_VIEN: 'Hệ thống gỡ vĩnh viễn',
   HE_THONG_BAN_LAI_DO_MO_KHOA_TAI_KHOAN: 'Hệ thống bán lại do mở khóa tài khoản',

@@ -13,13 +13,13 @@ function Goc() {
     <>
       <TuCuonTrang />
       {/* Ô thông báo bọc ngoài để AuthProvider hiện được "Bạn đã đăng xuất." (Phần 3 mục 3.5) */}
-      <ThongBaoProvider>
-        <AuthProvider>
-          <GioHangProvider>
+      <ThongBaoProvider> {/* Hàm hiện ô thông báo nhỏ, ví dụ "Bạn đã đăng xuất." */}
+        <AuthProvider> {/* người đăng nhập là ai */}
+          <GioHangProvider> {/* giỏ hàng của người dùng */}
             <BatLoiTrang>
 
               <AppRouter />
-              
+              {/* thứ bên trong mới dùng được dữ liệu của lớp bên ngoài */}
             </BatLoiTrang>
           </GioHangProvider>
         </AuthProvider>

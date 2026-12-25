@@ -5,12 +5,13 @@
 // xong thì lúc trình duyệt rảnh tải trước các gói còn lại, nên bấm sang trang khác không phải chờ tải code. Đang chờ code thì
 // React Router giữ nguyên trang cũ (chuyển trang kiểu "chờ xong mới đổi"), chỉ lần mở thẳng địa chỉ mới hiện chỗ trống giữ
 // chiều cao (lớp .cho-trang).
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'// suspense hiện chỗ chờ trong lúc code trang đang vẽ , lazy tải code trang khi cần , useEffect chay một việc sau khi vẽ xong
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { VAI_TRO } from '../constants/vaiTro.js'
 import KhungCongKhai from '../components/khung_trang/KhungCongKhai.jsx'
 import KhungQuanTri from '../components/khung_trang/quan_tri/KhungQuanTri.jsx'
 import ChanTheoVaiTro from '../components/he_thong/ChanTheoVaiTro.jsx'
+//5 trang tải ngay
 import TrangLoi from '../pages/chung/chinh_sach_loi/TrangLoi.jsx'
 import TrangChinhSach from '../pages/chung/chinh_sach_loi/TrangChinhSach.jsx'
 import TrangChu from '../pages/chung/trang_chu/TrangChu.jsx'
@@ -71,9 +72,10 @@ function AppRouter() {
   return (
     <Suspense fallback={CHO_CODE}>
       <Routes>
+
         <Route element={<KhungCongKhai />}>
           <Route index element={<TrangChu />} />
-          <Route path="khoa-hoc" element={<TrangDanhSachKhoaHoc />} />
+          <Route path="khoa-hoc" element={<TrangDanhSachKhoaHoc />} /> {/* path là đường dẫn còn element là tran được tải */}
           <Route path="khoa-hoc/:id" element={<TrangChiTietKhoaHoc />} />
           <Route path="chinh-sach" element={<TrangChinhSach />} />
           {/* Khách và học viên có giỏ; người cung cấp, admin thấy 403 (Phần 12 mục 12.1) */}

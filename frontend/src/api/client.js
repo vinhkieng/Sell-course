@@ -11,6 +11,7 @@ const client = axios.create({
 // AuthProvider đăng ký hàm xử lý (chuyển về trang đăng nhập kèm câu báo).
 const MA_BI_DAY_RA = ['TAI_KHOAN_BI_KHOA', 'DANG_NHAP_NOI_KHAC']
 let xuLyBiDayRa = null
+
 export function datXuLyBiDayRa(ham) {
   xuLyBiDayRa = ham
 }

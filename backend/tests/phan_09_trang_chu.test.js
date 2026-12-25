@@ -231,7 +231,7 @@ test('P09-06 Dữ liệu thẻ khóa học', async () => {
   assert.equal(theY.so_danh_gia, 0);
 });
 
-test('P09-07 Sáu chuyên gia', async () => {
+test('P09-07 Chuyên gia đủ điều kiện', async () => {
   await donKhoaCu();
   // A: 5 học viên ở khóa đang bán + 4 ở khóa bị ẩn = 9; khóa bị gỡ 10 học viên không tính (N3)
   const a = await taoNcc('Người A');
@@ -249,12 +249,33 @@ test('P09-07 Sáu chuyên gia', async () => {
   await khoaTaiKhoan(c.id, admin.id_quan_tri_vien);
   const d = await taoNcc('Người D');
   await choMua(await taoKhoaHoc(d.id_nguoi_cung_cap, idDanhMuc, { trangThai: BI_AN, biAnBoi: BI_AN_BOI.TU_AN }), 15);
+  // E 12 học viên: đứng trên A (9) vì khóa bị gỡ của A không tính; A đứng trên B (7) vì khóa bị ẩn của A có tính
+  const e = await taoNcc('Người E');
+  await choMua(await taoKhoaHoc(e.id_nguoi_cung_cap, idDanhMuc), 12);
 
   const { chuyen_gia: chuyenGia } = await layTrangChu();
   assert.deepEqual(chuyenGia, [
-    { id: a.id, ho_ten: 'Người A', anh_dai_dien: null, tong_hoc_vien: 9 },
-    { id: b.id, ho_ten: 'Người B', anh_dai_dien: null, tong_hoc_vien: 7 },
+    { id: e.id, ho_ten: 'Người E', anh_dai_dien: null },
+    { id: a.id, ho_ten: 'Người A', anh_dai_dien: null },
+    { id: b.id, ho_ten: 'Người B', anh_dai_dien: null },
   ]);
+});
+
+test('P09-14 Nhiều hơn 6 chuyên gia thì trả đủ, đúng thứ tự', async () => {
+  await donKhoaCu();
+  // Số học viên của 8 người theo thứ tự tham gia; bằng nhau thì người tham gia trước đứng trước
+  const cacNguoi = [];
+  for (const [i, soHocVien] of [1, 3, 0, 2, 3, 0, 1, 4].entries()) {
+    const ncc = await taoNcc(`Chuyên gia ${i + 1}`);
+    await choMua(await taoKhoaHoc(ncc.id_nguoi_cung_cap, idDanhMuc), soHocVien);
+    cacNguoi.push(ncc);
+  }
+
+  const { chuyen_gia: chuyenGia } = await layTrangChu();
+  assert.deepEqual(
+    chuyenGia.map((ng) => ng.id),
+    [7, 1, 4, 3, 0, 6, 2, 5].map((i) => cacNguoi[i].id),
+  );
 });
 
 test('P09-08 Danh mục ở trang chủ', async () => {

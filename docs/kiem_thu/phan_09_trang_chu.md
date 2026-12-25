@@ -53,11 +53,11 @@
 - Cách kiểm: Tự động
 - Nguồn: Phần 9 mục 9.3, 9.4
 
-## P09-07 Sáu chuyên gia
-- Mục tiêu: người cung cấp có tổng học viên nhiều nhất, không bị khóa, có khóa đang bán.
-- Dữ liệu: A có khóa 'Đang bán' 5 học viên và khóa 'Bị ẩn' 4 học viên (tổng 9), thêm khóa 'Bị gỡ vĩnh viễn' 10 học viên (không tính); B tổng 7; C bị khóa có 20; D chỉ có khóa 'Bị ẩn' 15 học viên (không có khóa đang bán).
+## P09-07 Chuyên gia đủ điều kiện
+- Mục tiêu: mọi người cung cấp không bị khóa, có khóa đang bán; tổng học viên nhiều hơn đứng trước.
+- Dữ liệu: A có khóa 'Đang bán' 5 học viên và khóa 'Bị ẩn' 4 học viên (tổng 9), thêm khóa 'Bị gỡ vĩnh viễn' 10 học viên (không tính); B tổng 7; C bị khóa có 20; D chỉ có khóa 'Bị ẩn' 15 học viên (không có khóa đang bán); E có 12.
 - Các bước: gọi GET /api/trang-chu.
-- Kết quả mong đợi: danh sách A (9) rồi B (7) (chỉ 2 người vì không đủ 6), mỗi người có họ tên, ảnh hoặc chữ cái đầu, số học viên; không có C, D.
+- Kết quả mong đợi: danh sách E (12), A (9), B (7), mỗi người có họ tên, ảnh (chưa có thì null), không có ô số học viên; không có C, D.
 - Cách kiểm: Tự động
 - Nguồn: Phần 9 mục 9.3
 
@@ -73,7 +73,7 @@
 - Mục tiêu: giống thiết kế, đủ khối, liên kết đúng.
 - Dữ liệu: dữ liệu chung.
 - Các bước: mở /; bấm một banner, một danh mục, hai nút "Xem tất cả", một thẻ khóa.
-- Kết quả mong đợi: các khối như thiet_ke/trang_chu/trang_chu.html (khối mở đầu thay bằng khối banner), không có khối "Học ở đây khác ở chỗ nào?" và "Câu hỏi thường gặp"; bấm banner mở /khoa-hoc; dòng nhỏ của thẻ khóa có các phần cách nhau bằng khoảng trắng, không dấu phẩy, mỗi phần không bị cắt đôi khi xuống dòng; mỗi chuyên gia có họ tên một dòng riêng và "N học viên" một dòng riêng ở dưới, cả hai canh giữa dưới vòng tròn, tên dài tự xuống dòng không bị cắt; chuyên gia không bấm được; danh mục mở /khoa-hoc?danh_muc=<id>; "Xem tất cả" của nổi bật mở /khoa-hoc, của mới nhất mở /khoa-hoc?sap_xep=moi-nhat; thẻ mở /khoa-hoc/<id>; khóa không có ảnh bìa dùng ảnh mặc định; có chân trang chuẩn; hiển thị tốt ở 1280px, 768px, 375px.
+- Kết quả mong đợi: các khối như thiet_ke/trang_chu/trang_chu.html (khối mở đầu thay bằng khối banner), không có khối "Học ở đây khác ở chỗ nào?" và "Câu hỏi thường gặp"; bấm banner mở /khoa-hoc; dòng nhỏ của thẻ khóa có các phần cách nhau bằng khoảng trắng, không dấu phẩy, mỗi phần không bị cắt đôi khi xuống dòng; mỗi chuyên gia chỉ có ảnh đại diện (hoặc chữ cái đầu) và họ tên canh giữa dưới vòng tròn, không có dòng số học viên, tên dài tự xuống dòng không bị cắt; chuyên gia không bấm được; danh mục mở /khoa-hoc?danh_muc=<id>; "Xem tất cả" của nổi bật mở /khoa-hoc, của mới nhất mở /khoa-hoc?sap_xep=moi-nhat; thẻ mở /khoa-hoc/<id>; khóa không có ảnh bìa dùng ảnh mặc định; có chân trang chuẩn; hiển thị tốt ở 1280px, 768px, 375px.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 9 mục 9.3, 9.7; Phần chung C8
 
@@ -106,5 +106,29 @@
 - Dữ liệu: dữ liệu chung; một khóa có tên dài hơn 2 dòng trên thẻ.
 - Các bước: mở / ở bề rộng 1280px, 768px, 375px; xem khối ba con số và thẻ của khóa tên dài.
 - Kết quả mong đợi: ba con số luôn nằm 3 cột trên một hàng; màn hẹp cỡ số và chữ nhỏ lại, "Người cung cấp khóa học" xuống 2 dòng trong cột của nó; không phải kéo ngang. Tên khóa dài bị cắt ở cuối dòng thứ hai kèm dấu ba chấm.
+- Cách kiểm: Bấm tay
+- Nguồn: Phần 9 mục 9.3
+
+## P09-14 Nhiều hơn 6 chuyên gia
+- Mục tiêu: máy chủ trả đủ mọi người đủ điều kiện, không giới hạn 6 người.
+- Dữ liệu: 8 người cung cấp không bị khóa, mỗi người một khóa 'Đang bán', số học viên theo thứ tự tham gia là 1, 3, 0, 2, 3, 0, 1, 4.
+- Các bước: gọi GET /api/trang-chu.
+- Kết quả mong đợi: đủ 8 người, xếp theo số học viên 4, 3, 3, 2, 1, 1, 0, 0; bằng nhau thì người tham gia AVA trước đứng trước.
+- Cách kiểm: Tự động
+- Nguồn: Phần 9 mục 9.3, 9.5
+
+## P09-15 Tính chỗ đứng của khối chuyên gia
+- Mục tiêu: số người hiện cùng lúc và thứ tự người trong khung khi trượt.
+- Dữ liệu: các bề rộng 375, 600, 601, 731, 732, 768, 909, 910, 1087, 1088, 1920px; danh sách 8 người và 3 người.
+- Các bước: gọi các hàm trong frontend/src/utils/khoiChuyenGia.js.
+- Kết quả mong đợi: hiện 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6 người; mỗi lần trượt 1 người; qua người cuối thì nối về người đầu, lùi qua người đầu thì hiện người cuối.
+- Cách kiểm: Tự động (vitest)
+- Nguồn: Phần 9 mục 9.3
+
+## P09-16 Khối chuyên gia trượt được
+- Mục tiêu: trượt, tạm dừng, hai nút, trường hợp đủ chỗ.
+- Dữ liệu: có nhiều hơn 6 người cung cấp đủ điều kiện; ít hơn thì thu hẹp cửa sổ để số người hiện cùng lúc nhỏ hơn số người đủ điều kiện.
+- Các bước: mở /, cuộn tới khối "Học hỏi và gặp gỡ cùng những chuyên gia"; để chuột ngoài khối hơn 5 giây; rê chuột vào khối hơn 5 giây rồi rời ra; bấm nút phải, nút trái, bấm liên tục nhiều lần; đổi bề rộng cửa sổ; bật chế độ giảm chuyển động của máy.
+- Kết quả mong đợi: cứ 5 giây trượt êm 1 người, hết người cuối thì nối về người đầu, không giật; rê chuột thì dừng, rời thì chạy tiếp; mỗi lần bấm trượt đúng 1 người; số người hiện cùng lúc đúng mục 9.3; màn đủ chỗ cho mọi người thì không trượt, không có nút; bật giảm chuyển động thì đổi người ngay, không trượt; trang không phải kéo ngang, chân trang không nhấp nhô.
 - Cách kiểm: Bấm tay
 - Nguồn: Phần 9 mục 9.3

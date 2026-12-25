@@ -8,7 +8,9 @@ Cách cập nhật (Claude Code làm mỗi khi xong một phần):
 - Chỉ xóa một trường hợp khỏi file sau khi người dùng báo đã kiểm đạt.
 - Nhóm nào hết trường hợp thì xóa luôn tiêu đề nhóm đó.
 
-Đã soát sau: hai trang Đổi mật khẩu, Đổi Gmail (19/12/2026, Phần 5): thêm P05-19 đến P05-28 (tự động), P05-29 đến P05-31 (bấm tay), sửa P05-15, P05-16, P05-18; các ca bấm tay này kiểm trọn được ngay trong hướng dẫn của lần này nên không thêm dòng chờ; P01-19, CTM-01: hai trang mới không có chân trang, đã đưa vào P05-31; không mở khóa trường hợp cũ nào.
+Đã soát sau: khối chuyên gia ở trang chủ trượt được (25/12/2026, Phần 9): sửa P09-07, thêm P09-14 (tự động), P09-15 (vitest), P09-16 (bấm tay); P09-16 kiểm trọn được ngay trong hướng dẫn bấm tay của lần này nên không thêm dòng chờ; không mở khóa trường hợp cũ nào; P01-19, CTM-01: không có trang mới.
+
+Đã soát trước đó: hai trang Đổi mật khẩu, Đổi Gmail (19/12/2026, Phần 5): thêm P05-19 đến P05-28 (tự động), P05-29 đến P05-31 (bấm tay), sửa P05-15, P05-16, P05-18; các ca bấm tay này kiểm trọn được ngay trong hướng dẫn của lần này nên không thêm dòng chờ; P01-19, CTM-01: hai trang mới không có chân trang, đã đưa vào P05-31; không mở khóa trường hợp cũ nào.
 
 Đã soát trước đó: sửa ô tìm kiếm (11/12/2026, Phần 10 và 21): gõ liền không dấu cách (P10-14, P21-16, tự động), nhãn "Từ khóa: ..." và nút "Bỏ từ khóa, giữ bộ lọc" ở trang /khoa-hoc (P10-15 vitest, P10-16 bấm tay), tìm theo từ đồng nghĩa (P10-17 đến P10-19 tự động, P10-20 bấm tay); P10-16, P10-20 kiểm trọn được ngay trong hướng dẫn bấm tay của lần này nên không thêm dòng chờ; không mở khóa trường hợp cũ nào; P01-19, CTM-01: không có trang mới.
 

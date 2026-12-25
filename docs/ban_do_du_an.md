@@ -2583,7 +2583,7 @@ Ba file .gitkeep của backend/controllers, services, validators đã mất cùn
   - du_lieu_mac_dinh/banner.json và du_lieu_mac_dinh/anh_banner (3 ảnh); luu_tru/anh_banner (thư mục con thứ 8); lib/khoiDong.js thêm chepBannerMacDinh; lay_anh nhận thêm thư mục anh_banner.
   - tests/phan_09_trang_chu.test.js; tests/troGiup.js thêm taoBaiHoc, taoDanhGia, khoaTaiKhoan.
 - Frontend:
-  - pages/chung/trang_chu: TrangChu.jsx, TrangChu.css; cac_phan/KhoiBanner.jsx, KhoiBanner.css.
+  - pages/chung/trang_chu: TrangChu.jsx, TrangChu.css; cac_phan/KhoiBanner.jsx, KhoiBanner.css, KhoiChuyenGia.jsx, KhoiChuyenGia.css (khối chuyên gia trượt được, hàm tính ở utils/khoiChuyenGia.js).
   - components/the_khoa_hoc/TheKhoaHoc.jsx, TheKhoaHoc.css: thẻ khóa học dùng chung (Phần 10, 11 dùng lại).
   - api/trangChu.js; utils/dinhDang.js thêm dinhDangSo, dinhDangDiemTrungBinh, tenCongKhai.
 

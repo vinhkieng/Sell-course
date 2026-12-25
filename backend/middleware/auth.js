@@ -37,7 +37,7 @@ export async function docPhien(req, res, next) {
     xoaPhien(res);
     return next();
   }
-
+  // tài khoản bị khóa thì bị đẩy ra ở bước tiếp theo ở đây
   if (nguoiDung.khoa === 1) {
     xoaPhien(res);
     if (DUONG_PHIEN_HONG_LA_KHACH.has(req.path)) return next();
@@ -62,21 +62,24 @@ export async function docPhien(req, res, next) {
 
 // Bắt buộc đăng nhập. Dùng sau docPhien.
 export function canDangNhap(req, res, next) {
-  if (!req.nguoiDung) throw loi401();
+      //trống là khách
+  if (!req.nguoiDung) throw loi401();// bắt ai chưa đăng nhập khi bấm vào phần cần đăng nhập
   next();
 }
 
 // Chỉ cho khách (chưa đăng nhập): đăng ký, đăng nhập, quên mật khẩu (Phần chung C5)
 export function canChuaDangNhap(req, res, next) {
-  if (req.nguoiDung) throw loi403();
+    //đã đăng nhập
+  if (req.nguoiDung) throw loi403();//bắt ai đã đăng nhập rồi mà bấm vào phần như đăng ký/đăng nhập
   next();
 }
 
 // Chỉ cho các vai trò được liệt kê (sai vai trò trả 403). Ví dụ: canVaiTro(VAI_TRO.ADMIN)
+//Khác nhau giữa 401 và 403: 401 là "bạn chưa đăng nhập". 403 là "bạn đã đăng nhập nhưng không có quyền".
 export function canVaiTro(...danhSachVaiTro) {
   return (req, res, next) => {
-    if (!req.nguoiDung) throw loi401();
-    if (!danhSachVaiTro.includes(req.nguoiDung.vai_tro)) throw loi403();
+    if (!req.nguoiDung) throw loi401();// chưa đăng nhập 
+    if (!danhSachVaiTro.includes(req.nguoiDung.vai_tro)) throw loi403();//đăng nhập rồi nhưng không đủ quyền
     next();
   };
 }

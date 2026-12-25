@@ -5,9 +5,9 @@
 function ghi(muc, thongDiep, chiTiet) {
   const thoiGian = new Date().toISOString();
   const dong = `[${thoiGian}] ${muc} ${thongDiep}`;
-  if (muc === 'ERROR') console.error(dong, chiTiet ?? '');
-  else if (muc === 'WARN') console.warn(dong, chiTiet ?? '');
-  else console.info(dong, chiTiet ?? '');
+  if (muc === 'ERROR') console.error(dong, chiTiet ?? '');// error lỗi
+  else if (muc === 'WARN') console.warn(dong, chiTiet ?? '');//warn cảnh báo
+  else console.info(dong, chiTiet ?? '');// info thông tin bình thường
 }
 
 const logger = {

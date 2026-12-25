@@ -4,6 +4,7 @@
 import { Router } from 'express';
 import { canDangNhap, canVaiTro } from '../middleware/auth.js';
 import { VAI_TRO } from '../constants/vaiTro.js';
+
 import khungTrang from './khung_trang/khungTrang.duongDan.js';
 import chinhSach from './chinh_sach/chinhSach.duongDan.js';
 import dangKy from './dang_ky/dangKy.duongDan.js';
@@ -39,7 +40,6 @@ import quanTriChinhSach from './quan_tri_chinh_sach/quanTriChinhSach.duongDan.js
 import quanTriBanner from './quan_tri_banner/quanTriBanner.duongDan.js';
 
 const router = Router();
-
 // Chặn theo nhóm địa chỉ (Phần chung C5). Đặt trước mọi chức năng nên chặn cả địa chỉ gõ sai trong nhóm:
 // chưa đăng nhập thì 401, sai vai trò thì 403.
 router.use('/quan-tri', canVaiTro(VAI_TRO.ADMIN));

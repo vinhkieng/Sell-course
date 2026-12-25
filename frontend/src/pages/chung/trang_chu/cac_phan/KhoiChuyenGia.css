@@ -1,0 +1,111 @@
+/* Khối chuyên gia của trang chủ (Phần 9 mục 9.3), theo thiet_ke/trang_chu/trang_chu.html; phần trượt và hai nút là phần thêm.
+   --cg-so-hien (số người hiện cùng lúc) và --cg-cho (chỗ đứng của từng người) do KhoiChuyenGia.jsx đặt. */
+.cg-tieu-de {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 12px;
+  letter-spacing: -0.5px;
+}
+
+.cg-gioi-thieu {
+  margin: 0 0 32px;
+  color: var(--mau-chu-phu);
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+.cg-hang {
+  --cg-cach: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cg-khung {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Mọi người nằm chung một ô lưới nên khối luôn cao bằng người có tên dài nhất, trượt không làm trang nhấp nhô */
+.cg-bang {
+  display: grid;
+}
+
+.cg-nguoi {
+  grid-area: 1 / 1;
+  width: calc((100% - (var(--cg-so-hien) - 1) * var(--cg-cach)) / var(--cg-so-hien));
+  transform: translateX(calc(var(--cg-cho) * (100% + var(--cg-cach))));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  min-width: 0;
+}
+
+/* Tên dài thì tự xuống dòng, không cắt (Phần 9 mục 9.3) */
+.cg-nguoi b {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Nút nằm ngang giữa vòng tròn ảnh đại diện (cao 120px) */
+.cg-nut {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-top: 40px;
+  padding: 0;
+  border: 1px solid var(--mau-vien-o);
+  border-radius: 50%;
+  background: var(--mau-trang);
+  color: var(--mau-chinh);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cg-nut:hover {
+  background: var(--mau-xanh-nen);
+}
+
+/* Khung chờ cao bằng chữ thật; màn hẹp thì tiêu đề 2 dòng, câu giới thiệu 3 dòng */
+.cg-cho-tieu-de {
+  height: 48px;
+  margin-bottom: 12px;
+}
+
+.cg-cho-gioi-thieu {
+  height: 48px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 600px) {
+  .cg-tieu-de {
+    font-size: 24px;
+  }
+
+  .cg-cho-tieu-de,
+  .cg-cho-gioi-thieu {
+    height: 72px;
+  }
+
+  .cg-hang {
+    --cg-cach: 20px;
+  }
+
+  /* Hai nút lấn ra lề trang để 2 vòng tròn 120px vẫn vừa trên điện thoại hẹp nhất (320px) */
+  .cg-hang.co-truot {
+    --cg-cach: 8px;
+    gap: 0;
+    margin: 0 -12px;
+  }
+
+  .cg-nut {
+    width: 32px;
+    height: 32px;
+    margin-top: 44px;
+  }
+}

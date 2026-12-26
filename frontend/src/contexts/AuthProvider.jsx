@@ -48,9 +48,9 @@ export function AuthProvider({ children }) {
       // vẫn đưa về khách
     }
     // boQuaHoiRoiTrang: đăng xuất luôn, không hỏi "Rời trang?" ở trang đang tạo khóa (Phần 7)
-    navigate('/', { state: { boQuaHoiRoiTrang: true } })
+    navigate('/', { state: { boQuaHoiRoiTrang: true } })     
     setNguoiDung(null)
-    hienThongBao('Bạn đã đăng xuất.')
+    hienThongBao('Bạn đã đăng xuất.')// dòng sẽ hiện thông báo nhỏ "Bạn đã đăng xuất." ở góc dưới bên trái màn hình
   }, [navigate, hienThongBao])
 
   const giaTri = useMemo(
